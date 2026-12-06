@@ -2127,6 +2127,26 @@
   .ko-cat-row .ko-bar { flex: 1; margin-top: 0; }
   .ko-cat-row .ko-cat-n { flex: 0 0 52px; text-align: right; color: var(--text-faint); font-size: 12px; }
   @media (max-width: 760px) { .ko-cat-row .ko-cat-name { flex: 0 0 110px; } }
+  /* ---- Exercices de coréen ---- */
+  .ko-ex-cahier { font-size: 13px; font-weight: 500; color: var(--text-faint); margin-left: 6px; }
+  .ko-ex-intro { font-size: 13.5px; color: var(--text-soft); background: var(--accent-soft); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 16px; }
+  .ko-ex-group { margin-bottom: 20px; }
+  .ko-ex-consigne { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-soft); margin-bottom: 8px; }
+  .ko-ex-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; margin: 8px 0; box-shadow: var(--shadow-sm); }
+  .ko-ex-q { font-size: 15px; color: var(--text); }
+  .ko-ex-fr { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
+  .ko-ex-reveal-btn { margin-top: 9px; border: 1px dashed var(--border); background: var(--bg-soft); color: var(--text-soft); border-radius: var(--radius-sm); padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .ko-ex-reveal-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-ex-answer { margin-top: 9px; background: var(--accent-soft); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 15px; color: var(--text); }
+  .ko-ex-tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-right: 6px; vertical-align: middle; }
+  .ko-ex-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .ko-ex-choice { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: 7px 14px; font-size: 15px; cursor: pointer; color: var(--text); }
+  .ko-ex-choice:hover { border-color: var(--accent); }
+  .ko-ex-choice.good { background: #e5f3e8; border-color: #9fc4a6; color: #37613f; }
+  .ko-ex-choice.bad { background: #f6e4e4; border-color: #d8a7a7; color: #8a4040; }
+  .ko-ex-expl { margin-top: 8px; font-size: 13px; color: var(--text-soft); }
+  .ko-ex-reveal-all { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 7px 14px; font-size: 13px; cursor: pointer; margin-right: 10px; }
+  .ko-ex-reveal-all:hover { border-color: var(--accent); color: var(--accent); }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22108,6 +22128,12 @@ const KO_CATS = {
   chiffres: { l: 'Chiffres',           e: '🔢' },
   quest:    { l: 'Questions',          e: '❓' },
   emprunt:  { l: "Mots d'emprunt",     e: '🔤' },
+  adjectifs:{ l: 'Adjectifs',          e: '🎨' },
+  famille:  { l: 'Famille',            e: '👪' },
+  emotions: { l: 'Émotions',           e: '😊' },
+  resto:    { l: 'Au restaurant',      e: '🍽️' },
+  liaison:  { l: 'Liaisons & adverbes', e: '🔗' },
+  dramas:   { l: 'Dramas',             e: '🎬' },
 };
 // Vocabulaire (ko = coréen, ro = lecture, fr = sens, cat, note = présent poli pour les verbes)
 const KO_VOCAB = [
@@ -22244,6 +22270,127 @@ const KO_VOCAB = [
   { ko: '노트북', ro: 'no-teu-buk', fr: 'ordinateur portable', cat: 'emprunt' },
   { ko: '아이스크림', ro: 'a-i-seu-keu-rim', fr: 'glace', cat: 'emprunt' },
   { ko: '초콜릿', ro: 'cho-kol-lit', fr: 'chocolat', cat: 'emprunt' },
+  // Adjectifs (cahier 9 — note = présent poli ; * = irrégulier, voir leçon)
+  { ko: '크다', ro: 'keu-da', fr: 'être grand', cat: 'adjectifs', note: '커요' },
+  { ko: '작다', ro: 'jak-da', fr: 'être petit', cat: 'adjectifs', note: '작아요' },
+  { ko: '많다', ro: 'man-ta', fr: 'être nombreux, beaucoup', cat: 'adjectifs', note: '많아요' },
+  { ko: '적다', ro: 'jeok-da', fr: 'être peu nombreux', cat: 'adjectifs', note: '적어요' },
+  { ko: '비싸다', ro: 'bi-ssa-da', fr: 'être cher', cat: 'adjectifs', note: '비싸요' },
+  { ko: '싸다', ro: 'ssa-da', fr: 'être bon marché', cat: 'adjectifs', note: '싸요' },
+  { ko: '좋다', ro: 'jo-ta', fr: 'être bon, bien', cat: 'adjectifs', note: '좋아요' },
+  { ko: '나쁘다', ro: 'na-ppeu-da', fr: 'être mauvais', cat: 'adjectifs', note: '나빠요' },
+  { ko: '쉽다', ro: 'swip-da', fr: 'être facile', cat: 'adjectifs', note: '쉬워요' },
+  { ko: '어렵다', ro: 'eo-ryeop-da', fr: 'être difficile', cat: 'adjectifs', note: '어려워요' },
+  { ko: '덥다', ro: 'deop-da', fr: 'il fait chaud', cat: 'adjectifs', note: '더워요' },
+  { ko: '춥다', ro: 'chup-da', fr: 'il fait froid', cat: 'adjectifs', note: '추워요' },
+  { ko: '길다', ro: 'gil-da', fr: 'être long', cat: 'adjectifs', note: '길어요' },
+  { ko: '짧다', ro: 'jjalb-da', fr: 'être court', cat: 'adjectifs', note: '짧아요' },
+  { ko: '멀다', ro: 'meol-da', fr: 'être loin', cat: 'adjectifs', note: '멀어요' },
+  { ko: '가깝다', ro: 'ga-kkap-da', fr: 'être proche', cat: 'adjectifs', note: '가까워요' },
+  { ko: '바쁘다', ro: 'ba-ppeu-da', fr: 'être occupé', cat: 'adjectifs', note: '바빠요' },
+  { ko: '한가하다', ro: 'han-ga-ha-da', fr: 'être libre, pas occupé', cat: 'adjectifs', note: '한가해요' },
+  { ko: '예쁘다', ro: 'ye-ppeu-da', fr: 'être joli', cat: 'adjectifs', note: '예뻐요' },
+  { ko: '귀엽다', ro: 'gwi-yeop-da', fr: 'être mignon', cat: 'adjectifs', note: '귀여워요' },
+  { ko: '맛있다', ro: 'ma-sit-da', fr: 'être délicieux', cat: 'adjectifs', note: '맛있어요' },
+  { ko: '맛없다', ro: 'ma-deop-da', fr: 'ne pas être bon', cat: 'adjectifs', note: '맛없어요' },
+  { ko: '재미있다', ro: 'jae-mi-it-da', fr: 'être intéressant, drôle', cat: 'adjectifs', note: '재미있어요' },
+  { ko: '재미없다', ro: 'jae-mi-eop-da', fr: 'être ennuyeux', cat: 'adjectifs', note: '재미없어요' },
+  // Famille (cahier 7)
+  { ko: '엄마', ro: 'eom-ma', fr: 'maman', cat: 'famille' },
+  { ko: '어머니', ro: 'eo-meo-ni', fr: 'mère (respectueux)', cat: 'famille' },
+  { ko: '아빠', ro: 'a-ppa', fr: 'papa', cat: 'famille' },
+  { ko: '아버지', ro: 'a-beo-ji', fr: 'père (respectueux)', cat: 'famille' },
+  { ko: '할머니', ro: 'hal-meo-ni', fr: 'grand-mère', cat: 'famille' },
+  { ko: '할아버지', ro: 'ha-ra-beo-ji', fr: 'grand-père', cat: 'famille' },
+  { ko: '남편', ro: 'nam-pyeon', fr: 'mari', cat: 'famille' },
+  { ko: '아내', ro: 'a-nae', fr: 'épouse', cat: 'famille' },
+  { ko: '아들', ro: 'a-deul', fr: 'fils', cat: 'famille' },
+  { ko: '딸', ro: 'ttal', fr: 'fille (enfant)', cat: 'famille' },
+  { ko: '오빠', ro: 'o-ppa', fr: 'grand frère (dit par une fille)', cat: 'famille' },
+  { ko: '형', ro: 'hyeong', fr: 'grand frère (dit par un garçon)', cat: 'famille' },
+  { ko: '남자친구', ro: 'nam-ja-chin-gu', fr: 'petit ami', cat: 'famille' },
+  { ko: '여자친구', ro: 'yeo-ja-chin-gu', fr: 'petite amie', cat: 'famille' },
+  // Émotions (cahier 7 — déjà au présent poli)
+  { ko: '기뻐요', ro: 'gi-ppeo-yo', fr: 'je suis contente', cat: 'emotions' },
+  { ko: '슬퍼요', ro: 'seul-peo-yo', fr: 'je suis triste', cat: 'emotions' },
+  { ko: '화가 나요', ro: 'hwa-ga na-yo', fr: 'je suis en colère', cat: 'emotions' },
+  { ko: '무서워요', ro: 'mu-seo-wo-yo', fr: "j'ai peur ; c'est effrayant", cat: 'emotions' },
+  { ko: '심심해요', ro: 'sim-sim-hae-yo', fr: "je m'ennuie", cat: 'emotions' },
+  { ko: '설레요', ro: 'seol-le-yo', fr: "j'ai le cœur qui bat", cat: 'emotions' },
+  { ko: '피곤해요', ro: 'pi-gon-hae-yo', fr: 'je suis fatiguée', cat: 'emotions' },
+  { ko: '배고파요', ro: 'bae-go-pa-yo', fr: "j'ai faim", cat: 'emotions' },
+  { ko: '배불러요', ro: 'bae-bul-leo-yo', fr: "je n'ai plus faim", cat: 'emotions' },
+  { ko: '아파요', ro: 'a-pa-yo', fr: "j'ai mal ; je suis malade", cat: 'emotions' },
+  { ko: '괜찮아요', ro: 'gwaen-cha-na-yo', fr: "ça va ; ce n'est pas grave", cat: 'emotions' },
+  // Au restaurant (cahier 7)
+  { ko: '라면', ro: 'ra-myeon', fr: 'nouilles instantanées', cat: 'resto' },
+  { ko: '치킨', ro: 'chi-kin', fr: 'poulet frit', cat: 'resto' },
+  { ko: '떡볶이', ro: 'tteok-bo-kki', fr: 'gâteaux de riz épicés', cat: 'resto' },
+  { ko: '과일', ro: 'gwa-il', fr: 'fruit', cat: 'resto' },
+  { ko: '차', ro: 'cha', fr: 'thé', cat: 'resto' },
+  { ko: '맥주', ro: 'maek-ju', fr: 'bière', cat: 'resto' },
+  { ko: '소주', ro: 'so-ju', fr: 'soju', cat: 'resto' },
+  { ko: '주세요', ro: 'ju-se-yo', fr: 'donnez-moi, s\'il vous plaît', cat: 'resto' },
+  { ko: '이거 주세요', ro: 'i-geo ju-se-yo', fr: 'celui-ci, s\'il vous plaît', cat: 'resto' },
+  { ko: '계산해 주세요', ro: 'gye-san-hae ju-se-yo', fr: "l'addition, s'il vous plaît", cat: 'resto' },
+  { ko: '매워요', ro: 'mae-wo-yo', fr: "c'est piquant", cat: 'resto' },
+  { ko: '얼마예요?', ro: 'eol-ma-ye-yo', fr: "c'est combien ?", cat: 'resto' },
+  // Liaisons & adverbes (cahier 6)
+  { ko: '그래서', ro: 'geu-rae-seo', fr: "donc, c'est pourquoi", cat: 'liaison' },
+  { ko: '하지만', ro: 'ha-ji-man', fr: 'mais', cat: 'liaison' },
+  { ko: '그런데', ro: 'geu-reon-de', fr: 'mais, au fait', cat: 'liaison' },
+  { ko: '근데', ro: 'geun-de', fr: 'mais, au fait (oral)', cat: 'liaison' },
+  { ko: '그럼', ro: 'geu-reom', fr: 'alors, dans ce cas', cat: 'liaison' },
+  { ko: '하고', ro: 'ha-go', fr: 'et (entre deux noms)', cat: 'liaison' },
+  { ko: '진짜', ro: 'jin-jja', fr: 'vraiment (familier)', cat: 'liaison' },
+  { ko: '정말', ro: 'jeong-mal', fr: 'vraiment', cat: 'liaison' },
+  { ko: '너무', ro: 'neo-mu', fr: 'très, trop', cat: 'liaison' },
+  { ko: '아주', ro: 'a-ju', fr: 'très', cat: 'liaison' },
+  { ko: '많이', ro: 'ma-ni', fr: 'beaucoup', cat: 'liaison' },
+  { ko: '좀', ro: 'jom', fr: 'un peu ; s\'il te plaît', cat: 'liaison' },
+  { ko: '같이', ro: 'ga-chi', fr: 'ensemble', cat: 'liaison' },
+  { ko: '자주', ro: 'ja-ju', fr: 'souvent', cat: 'liaison' },
+  { ko: '또', ro: 'tto', fr: 'encore, de nouveau', cat: 'liaison' },
+  // Verbes (cahiers 6-11 — note = présent poli)
+  { ko: '있다', ro: 'it-da', fr: 'avoir, être là', cat: 'verbes', note: '있어요' },
+  { ko: '없다', ro: 'eop-da', fr: 'ne pas avoir, ne pas être là', cat: 'verbes', note: '없어요' },
+  { ko: '만들다', ro: 'man-deul-da', fr: 'fabriquer, faire', cat: 'verbes', note: '만들어요' },
+  { ko: '운동하다', ro: 'un-dong-ha-da', fr: 'faire du sport', cat: 'verbes', note: '운동해요' },
+  { ko: '샤워하다', ro: 'sya-wo-ha-da', fr: 'se doucher', cat: 'verbes', note: '샤워해요' },
+  { ko: '묻다', ro: 'mut-da', fr: 'demander', cat: 'verbes', note: '물어요' },
+  { ko: '받다', ro: 'bat-da', fr: 'recevoir', cat: 'verbes', note: '받아요' },
+  { ko: '입다', ro: 'ip-da', fr: 'porter (un vêtement)', cat: 'verbes', note: '입어요' },
+  { ko: '웃다', ro: 'ut-da', fr: 'rire', cat: 'verbes', note: '웃어요' },
+  { ko: '울다', ro: 'ul-da', fr: 'pleurer', cat: 'verbes', note: '울어요' },
+  { ko: '돕다', ro: 'dop-da', fr: 'aider', cat: 'verbes', note: '도와요' },
+  { ko: '기다리다', ro: 'gi-da-ri-da', fr: 'attendre', cat: 'verbes', note: '기다려요' },
+  { ko: '나가다', ro: 'na-ga-da', fr: 'sortir', cat: 'verbes', note: '나가요' },
+  { ko: '운전하다', ro: 'un-jeon-ha-da', fr: 'conduire', cat: 'verbes', note: '운전해요' },
+  { ko: '알다', ro: 'al-da', fr: 'savoir, connaître', cat: 'verbes', note: '알아요' },
+  { ko: '모르다', ro: 'mo-reu-da', fr: 'ne pas savoir', cat: 'verbes', note: '몰라요' },
+  { ko: '시작하다', ro: 'si-ja-ka-da', fr: 'commencer', cat: 'verbes', note: '시작해요' },
+  { ko: '부르다', ro: 'bu-reu-da', fr: 'appeler, chanter', cat: 'verbes', note: '불러요' },
+  { ko: '고르다', ro: 'go-reu-da', fr: 'choisir', cat: 'verbes', note: '골라요' },
+  { ko: '수영하다', ro: 'su-yeong-ha-da', fr: 'nager', cat: 'verbes', note: '수영해요' },
+  // Dramas : répliques cultes & appellations (cahier 13)
+  { ko: '대박', ro: 'dae-bak', fr: 'génial ! incroyable !', cat: 'dramas' },
+  { ko: '헐', ro: 'heol', fr: 'hein ?! (choc)', cat: 'dramas' },
+  { ko: '어떡해', ro: 'eo-tteo-kae', fr: "oh non, qu'est-ce que je fais ?", cat: 'dramas' },
+  { ko: '잠깐만', ro: 'jam-kkan-man', fr: 'attends !', cat: 'dramas' },
+  { ko: '가지 마', ro: 'ga-ji ma', fr: 'ne pars pas', cat: 'dramas' },
+  { ko: '하지 마', ro: 'ha-ji ma', fr: 'arrête, ne fais pas ça', cat: 'dramas' },
+  { ko: '안 돼', ro: 'an dwae', fr: 'non ! pas question !', cat: 'dramas' },
+  { ko: '뭐라고?', ro: 'mwo-ra-go', fr: "quoi ? qu'est-ce que tu as dit ?", cat: 'dramas' },
+  { ko: '알았어', ro: 'a-ra-sseo', fr: "d'accord, compris", cat: 'dramas' },
+  { ko: '몰라', ro: 'mol-la', fr: 'je ne sais pas ; laisse tomber', cat: 'dramas' },
+  { ko: '맞아', ro: 'ma-ja', fr: "exactement, c'est vrai", cat: 'dramas' },
+  { ko: '미쳤어?', ro: 'mi-chyeo-sseo', fr: 'tu es fou ?', cat: 'dramas' },
+  { ko: '보고 싶어', ro: 'bo-go si-peo', fr: 'tu me manques', cat: 'dramas' },
+  { ko: '잘 자', ro: 'jal ja', fr: 'bonne nuit', cat: 'dramas' },
+  { ko: '가자', ro: 'ga-ja', fr: 'allons-y !', cat: 'dramas' },
+  { ko: '조심해', ro: 'jo-sim-hae', fr: 'fais attention', cat: 'dramas' },
+  { ko: '설마', ro: 'seol-ma', fr: 'ne me dis pas que…', cat: 'dramas' },
+  { ko: '자기야', ro: 'ja-gi-ya', fr: 'chéri(e) (entre amoureux)', cat: 'dramas' },
 ];
 
 const KO_INT = [0, 1, 2, 4, 8, 16]; // intervalle en jours selon la boîte Leitner (1..5)
@@ -22255,8 +22402,9 @@ function koData() {
   if (!k.studied || typeof k.studied !== 'object') k.studied = {};
   if (typeof k.dailyGoal !== 'number') k.dailyGoal = 10;
   if (!Array.isArray(k.lessonsSeen)) k.lessonsSeen = [];
+  if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  if (k.tab !== 'apprendre' && k.tab !== 'progression') k.tab = 'reviser';
+  if (k.tab !== 'apprendre' && k.tab !== 'progression' && k.tab !== 'exercices') k.tab = 'reviser';
   if (typeof k.cat !== 'string') k.cat = 'all';
   return k;
 }
@@ -22325,6 +22473,28 @@ function koSetGoal(delta) {
   save(); render();
 }
 window.koSetGoal = koSetGoal;
+// Exercices (fin de cahier) : état de la fiche ouverte, non sauvegardé sauf « déjà faite »
+let koExo = null; // { id, picks:{}, shown:{} }
+function koOpenExo(id) {
+  const k = koData();
+  koExo = { id, picks: {}, shown: {} };
+  if (!k.exosSeen.includes(id)) k.exosSeen.push(id);
+  save(); render();
+}
+window.koOpenExo = koOpenExo;
+function koCloseExo() { koExo = null; render(); }
+window.koCloseExo = koCloseExo;
+function koReveal(key) { if (koExo) { koExo.shown[key] = true; render(); } }
+window.koReveal = koReveal;
+function koPick(key, idx) { if (koExo) { koExo.picks[key] = idx; render(); } }
+window.koPick = koPick;
+function koRevealAll() {
+  if (!koExo) return;
+  const ex = KO_EXOS.find(x => x.id === koExo.id); if (!ex) return;
+  ex.groups.forEach((g, gi) => g.items.forEach((it, ii) => { koExo.shown['g' + gi + 'i' + ii] = true; }));
+  render();
+}
+window.koRevealAll = koRevealAll;
 
 /* ---- Leçons (résumés des cahiers de Clémence) ---- */
 const KO_LESSONS = [
@@ -22471,6 +22641,300 @@ const KO_LESSONS = [
     <tr><td class="kr">컴퓨터</td><td>computer</td><td>ordinateur</td></tr>
     <tr><td class="kr">핸드폰</td><td>hand + phone</td><td>téléphone portable</td></tr></table>
     <div class="ko-note">Faux amis (« konglish ») : <span class="kr">화이팅</span> (fighting) = « courage ! », <span class="kr">서비스</span> (service) = cadeau offert par le commerçant.</div>` },
+  { id: 'avoir', icon: '🫲', titre: 'Avoir et être là', sous: '있어요 / 없어요', html: `
+    <p><span class="kr">있어요</span> veut dire <b>avoir</b>, <b>il y a</b>, ou <b>être quelque part</b>. Son contraire est toujours <span class="kr">없어요</span>, jamais <span class="kr">안 있어요</span>.</p>
+    <table class="ko-tbl"><tr><th>Structure</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td class="kr">[chose] 이/가 있어요</td><td>avoir / il y a</td><td class="kr">시간이 있어요 (j'ai le temps)</td></tr>
+    <tr><td class="kr">[chose] 이/가 없어요</td><td>ne pas avoir</td><td class="kr">돈이 없어요 (je n'ai pas d'argent)</td></tr>
+    <tr><td class="kr">[qui] 는/은 [lieu]에 있어요</td><td>être à un endroit</td><td class="kr">저는 집에 있어요 (je suis à la maison)</td></tr></table>
+    <div class="ko-note">La chose prend <span class="kr">가</span> après une voyelle, <span class="kr">이</span> après une consonne : 고양이<b>가</b> 있어요, 돈<b>이</b> 없어요. Le lieu prend <span class="kr">에</span>.</div>
+    <p>Deux mots très utiles cachent <span class="kr">있어요</span> : <span class="kr">재미있어요</span> (c'est drôle) et <span class="kr">맛있어요</span> (c'est délicieux).</p>` },
+  { id: 'liaison', icon: '🔗', titre: 'Relier ses phrases', sous: 'Mots de liaison & adverbes', html: `
+    <p>Ces mots relient <b>deux phrases complètes</b> : la première finit par son verbe, puis le mot de liaison ouvre la deuxième.</p>
+    <table class="ko-tbl"><tr><th>Mot</th><th>Sens</th><th>Quand</th></tr>
+    <tr><td class="kr">그리고</td><td>et, et puis</td><td>ajouter une info</td></tr>
+    <tr><td class="kr">그래서</td><td>donc, c'est pourquoi</td><td>une conséquence</td></tr>
+    <tr><td class="kr">하지만</td><td>mais</td><td>opposer, ton soutenu</td></tr>
+    <tr><td class="kr">그런데 / 근데</td><td>mais, au fait</td><td>opposer ou changer de sujet (근데 = oral)</td></tr>
+    <tr><td class="kr">그럼</td><td>alors, dans ce cas</td><td>réagir à ce qu'on vient de dire</td></tr></table>
+    <p><b>L'adverbe</b> se place <b>juste avant le verbe</b> : <span class="kr">커피를 많이 마셔요</span>.</p>
+    <table class="ko-tbl"><tr><th>Adverbe</th><th>Sens</th></tr>
+    <tr><td class="kr">진짜 / 정말</td><td>vraiment</td></tr>
+    <tr><td class="kr">너무</td><td>très, trop</td></tr>
+    <tr><td class="kr">아주</td><td>très</td></tr>
+    <tr><td class="kr">많이</td><td>beaucoup</td></tr>
+    <tr><td class="kr">좀</td><td>un peu</td></tr>
+    <tr><td class="kr">같이</td><td>ensemble</td></tr>
+    <tr><td class="kr">자주</td><td>souvent</td></tr></table>
+    <div class="ko-note">Pour relier deux <b>noms</b> (et non deux phrases), on utilise <span class="kr">하고</span> : <span class="kr">커피하고 빵</span> = un café et du pain. 많이 se dit <i>ma-ni</i>, 같이 se dit <i>ga-chi</i>.</div>` },
+  { id: 'relier', icon: '🧵', titre: 'Relier deux idées', sous: '-고 / -지만 / -아서 / -(으)면', html: `
+    <p>Au lieu de deux phrases, on colle une terminaison au premier verbe : les deux idées tiennent en une seule phrase. <b>Le temps et le 요 ne se mettent que sur le dernier verbe.</b></p>
+    <table class="ko-tbl"><tr><th>Terminaison</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td class="kr">-고</td><td>et, et puis</td><td class="kr">밥을 먹고 자요 (je mange puis je dors)</td></tr>
+    <tr><td class="kr">-지만</td><td>mais</td><td class="kr">비싸지만 맛있어요 (c'est cher mais bon)</td></tr>
+    <tr><td class="kr">-아서 / -어서</td><td>parce que ; et ensuite</td><td class="kr">피곤해서 자요 (je dors car fatiguée)</td></tr>
+    <tr><td class="kr">-(으)면</td><td>si, quand</td><td class="kr">시간이 있으면 가요 (si j'ai le temps, j'y vais)</td></tr></table>
+    <p><b>-고</b> et <b>-지만</b> : on enlève <span class="kr">다</span> et on ajoute la terminaison. <b>-아서/어서</b> : on prend le présent poli et on remplace <span class="kr">요</span> par <span class="kr">서</span> (가요 → 가서). <b>-(으)면</b> : <span class="kr">면</span> après une voyelle, <span class="kr">으면</span> après une consonne.</p>
+    <div class="ko-note">Pièges : jamais de passé avant <span class="kr">서</span> (피곤<b>해서</b> 잤어요, pas 피곤했어서). Seul <span class="kr">-지만</span> accepte le passé : 갔<b>지만</b>…</div>` },
+  { id: 'vouloir', icon: '🙏', titre: 'Vouloir et la politesse', sous: '-고 싶어요 & formules', html: `
+    <p>Pour « je veux + verbe », on enlève <span class="kr">다</span> et on ajoute <span class="kr">고 싶어요</span>. Aucune règle de voyelle.</p>
+    <table class="ko-tbl"><tr><th>Verbe</th><th>Je veux…</th></tr>
+    <tr><td class="kr">가다</td><td class="kr">가고 싶어요 (je veux y aller)</td></tr>
+    <tr><td class="kr">먹다</td><td class="kr">먹고 싶어요 (je veux manger)</td></tr>
+    <tr><td class="kr">보다</td><td class="kr">보고 싶어요 (je veux voir ; tu me manques)</td></tr></table>
+    <p>Passé : <span class="kr">가고 싶었어요</span> (je voulais). Question : <span class="kr">뭐 먹고 싶어요?</span>. Pour quelqu'un d'autre : <span class="kr">싶어해요</span>.</p>
+    <table class="ko-tbl"><tr><th>Situation</th><th>Formule</th></tr>
+    <tr><td>Au revoir à qui part</td><td class="kr">안녕히 가세요</td></tr>
+    <tr><td>Au revoir si c'est toi qui pars</td><td class="kr">안녕히 계세요</td></tr>
+    <tr><td>Avant de manger</td><td class="kr">잘 먹겠습니다</td></tr>
+    <tr><td>S'excuser</td><td class="kr">죄송합니다 / 미안해요</td></tr>
+    <tr><td>Interpeller</td><td class="kr">저기요</td></tr></table>
+    <div class="ko-note">On évite « tu » : on dit le prénom + <span class="kr">씨</span> (지민 씨), ou un titre + <span class="kr">님</span> (사장님). On n'ajoute jamais 님 à son propre titre.</div>` },
+  { id: 'adjectifs', icon: '🎨', titre: 'Les adjectifs', sous: 'Un adjectif est un verbe', html: `
+    <p><span class="kr">비싸다</span> ne veut pas dire « cher » mais « <b>être</b> cher ». Pas besoin de <span class="kr">이에요</span> : l'adjectif se conjugue seul, comme un verbe.</p>
+    <table class="ko-tbl"><tr><th>Forme</th><th>비싸다 (être cher)</th></tr>
+    <tr><td>Présent</td><td class="kr">비싸요</td></tr>
+    <tr><td>Passé</td><td class="kr">비쌌어요</td></tr>
+    <tr><td>Négation</td><td class="kr">안 비싸요</td></tr>
+    <tr><td>Avec -지만</td><td class="kr">비싸지만 맛있어요</td></tr></table>
+    <p><b>Devant un nom</b>, l'adjectif prend une terminaison et se place <b>avant</b> le nom :</p>
+    <table class="ko-tbl"><tr><th>Finit par…</th><th>Ajout</th><th>Exemple</th></tr>
+    <tr><td>voyelle</td><td class="kr">+ ㄴ</td><td class="kr">크다 → 큰 집 (grande maison)</td></tr>
+    <tr><td>consonne</td><td class="kr">+ 은</td><td class="kr">작다 → 작은 고양이 (petit chat)</td></tr>
+    <tr><td class="kr">ㄹ</td><td class="kr">ㄹ tombe + ㄴ</td><td class="kr">길다 → 긴 머리 (cheveux longs)</td></tr>
+    <tr><td class="kr">있다/없다</td><td class="kr">+ 는</td><td class="kr">재미있는 드라마</td></tr></table>
+    <div class="ko-note"><b>Comparer</b> : A가 B<span class="kr">보다</span> 더 [adjectif]. 서울이 부산보다 더 커요 (Séoul est plus grande que Busan). <span class="kr">제일</span> = le plus, <span class="kr">덜</span> = moins.</div>` },
+  { id: 'pouvoir', icon: '💪', titre: 'Pouvoir, savoir, devoir', sous: '수 있어요, 줄 알아요, -아야 해요', html: `
+    <p><b>Pouvoir</b> : radical + <span class="kr">(으)ㄹ 수 있어요</span> (je peux) ou <span class="kr">수 없어요</span> (je ne peux pas). Même début que le futur.</p>
+    <table class="ko-tbl"><tr><th>Verbe</th><th>Je peux</th></tr>
+    <tr><td class="kr">가다</td><td class="kr">갈 수 있어요</td></tr>
+    <tr><td class="kr">먹다</td><td class="kr">먹을 수 있어요</td></tr></table>
+    <p><span class="kr">못</span> est le « je ne peux pas » court et oral, placé devant le verbe : <span class="kr">못 가요</span>. Différence avec <span class="kr">안</span> : 안 = c'est un choix, 못 = c'est impossible.</p>
+    <p><b>Savoir faire</b> (compétence) : radical + <span class="kr">(으)ㄹ 줄 알아요</span> / <span class="kr">줄 몰라요</span>. <span class="kr">수영할 줄 알아요</span> = je sais nager.</p>
+    <p><b>Devoir</b> : présent poli − 요 + <span class="kr">야 해요</span>. <span class="kr">가요 → 가야 해요</span> (je dois y aller). À l'oral, <span class="kr">가야 돼요</span>.</p>
+    <div class="ko-note"><b>Avoir le droit</b> : présent − 요 + <span class="kr">도 돼요</span> (앉아도 돼요? = je peux m'asseoir ?). <b>Interdit</b> : <span class="kr">-(으)면 안 돼요</span> (가면 안 돼요 = tu ne dois pas partir). Attention : 돼요, jamais 되요.</div>` },
+  { id: 'irregul', icon: '🌀', titre: 'Les verbes irréguliers', sous: '7 familles', html: `
+    <p>Un verbe irrégulier change son radical <b>seulement</b> devant une terminaison qui commence par une voyelle (-아요, -었어요, -(으)면…). Devant une consonne (-고, -지만), il reste normal.</p>
+    <table class="ko-tbl"><tr><th>Famille</th><th>Ce qui se passe</th><th>Exemple</th></tr>
+    <tr><td class="kr">ㅡ</td><td>le ㅡ disparaît</td><td class="kr">바쁘다 → 바빠요</td></tr>
+    <tr><td class="kr">르</td><td>on ajoute un ㄹ</td><td class="kr">모르다 → 몰라요</td></tr>
+    <tr><td class="kr">ㅂ</td><td>ㅂ devient 우</td><td class="kr">춥다 → 추워요</td></tr>
+    <tr><td class="kr">ㄷ</td><td>ㄷ devient ㄹ</td><td class="kr">듣다 → 들어요</td></tr>
+    <tr><td class="kr">ㅅ</td><td>ㅅ disparaît</td><td class="kr">낫다 → 나아요</td></tr>
+    <tr><td class="kr">ㅎ</td><td>ㅎ part, voyelle → ㅐ</td><td class="kr">그렇다 → 그래요</td></tr>
+    <tr><td class="kr">ㄹ</td><td>ㄹ tombe devant ㄴ, ㅂ, ㅅ</td><td class="kr">살다 → 사는, 삽니다</td></tr></table>
+    <div class="ko-note">Les plus fréquentes sont <span class="kr">ㅡ</span> et <span class="kr">ㅂ</span>. Attention aux faux irréguliers : 입다 → 입어요, 받다 → 받아요, 웃다 → 웃어요 restent réguliers. Astuce : les adjectifs en ㅂ sont presque toujours irréguliers.</div>` },
+  { id: 'niveaux', icon: '🎚️', titre: 'Les niveaux de langue', sous: 'Formel, poli, 반말 & honorifiques', html: `
+    <p>Le style poli en <span class="kr">요</span> est ton choix par défaut. Il existe deux autres niveaux courants.</p>
+    <table class="ko-tbl"><tr><th>Niveau</th><th>Aller</th><th>Avec qui</th></tr>
+    <tr><td>Formel (합쇼체)</td><td class="kr">갑니다</td><td>discours, service client, patron</td></tr>
+    <tr><td>Poli (해요체)</td><td class="kr">가요</td><td>par défaut : inconnus, collègues</td></tr>
+    <tr><td>Familier (반말)</td><td class="kr">가</td><td>amis proches, famille, plus jeunes</td></tr></table>
+    <p><b>Formel</b> : radical + <span class="kr">ㅂ니다</span> (voyelle) ou <span class="kr">습니다</span> (consonne). Question : <span class="kr">-ㅂ니까?</span>. <span class="kr">저는 클레멍스입니다</span>.</p>
+    <p><b>반말</b> : on enlève <span class="kr">요</span> (가요 → 가, 먹어요 → 먹어). Quelques mots changent : <span class="kr">네 → 응</span>, <span class="kr">저 → 나</span>, <span class="kr">이에요 → 이야/야</span>.</p>
+    <p><b>Honorifique -(으)시-</b> : montre du respect envers la personne dont on parle. <span class="kr">가세요</span>, <span class="kr">읽으세요</span>. Verbes spéciaux : <span class="kr">드세요</span> (manger), <span class="kr">주무세요</span> (dormir), <span class="kr">계세요</span> (être là).</p>
+    <div class="ko-note">Passer au 반말 sans permission est impoli. <span class="kr">안녕히 가세요</span> et <span class="kr">안녕히 계세요</span> sont déjà des honorifiques de 가다 et 있다.</div>` },
+  { id: 'dramas', icon: '🎬', titre: "Comprendre l'oral des dramas", sous: 'Contractions & répliques', html: `
+    <p>À l'oral, on raccourcit les mots et on laisse tomber les particules. Une phrase « trop courte » est souvent une contraction.</p>
+    <table class="ko-tbl"><tr><th>Écrit</th><th>Oral</th><th>Sens</th></tr>
+    <tr><td class="kr">무엇</td><td class="kr">뭐</td><td>quoi</td></tr>
+    <tr><td class="kr">그런데</td><td class="kr">근데</td><td>mais, au fait</td></tr>
+    <tr><td class="kr">저는 / 나는</td><td class="kr">전 / 난</td><td>moi, je</td></tr>
+    <tr><td class="kr">이것은</td><td class="kr">이건</td><td>ceci</td></tr>
+    <tr><td class="kr">저는 밥을 먹었어요</td><td class="kr">밥 먹었어요</td><td>j'ai mangé</td></tr></table>
+    <p><b>Répliques cultes</b> (en 반말) : <span class="kr">진짜?</span> (vraiment ?), <span class="kr">대박!</span> (génial !), <span class="kr">괜찮아?</span> (ça va ?), <span class="kr">가지 마</span> (ne pars pas), <span class="kr">안 돼!</span> (non !), <span class="kr">보고 싶어</span> (tu me manques), <span class="kr">화이팅!</span> (courage !).</p>
+    <div class="ko-note">Deux terminaisons à repérer : <span class="kr">-지 마</span> = ne fais pas (가지 마, 울지 마), et <span class="kr">-자</span> = faisons (가자, 먹자). Pour s'entraîner : prends une scène de 2-3 min, regarde-la avec sous-titres FR, puis KR, puis sans, et répète (shadowing).</div>` },
+];
+
+/* ---- Exercices de fin de cahier ----
+   type 'qcm'  : choix multiples (choices au niveau du groupe), item = {q, correct, a?}
+   type 'reveal': on réfléchit puis on dévoile la correction, item = {q, a} */
+const KO_EXOS = [
+  { id: 'ex6', icon: '🔗', titre: 'Avoir & relier', sous: 'Cahier 6', groups: [
+    { c: 'A. Choisis le bon mot', type: 'qcm', choices: ['그리고', '그래서', '하지만'], items: [
+      { q: '배가 고파요. ___ 밥을 먹어요.', fr: "J'ai faim. Donc je mange.", correct: 1 },
+      { q: '저는 커피를 마셔요. ___ 빵을 먹어요.', fr: 'Je bois un café. Et puis je mange du pain.', correct: 0 },
+      { q: '이 드라마는 길어요. ___ 재미있어요.', fr: 'Ce drama est long. Mais il est drôle.', correct: 2 },
+      { q: '비가 와요. ___ 집에 있어요.', fr: 'Il pleut. Donc je reste à la maison.', correct: 1 },
+    ]},
+    { c: "B. Place l'adverbe au bon endroit", type: 'reveal', items: [
+      { q: '저는 드라마를 봐요. (자주)', a: '저는 드라마를 자주 봐요.' },
+      { q: '저는 고기를 안 먹어요. (많이)', a: '저는 고기를 많이 안 먹어요.' },
+      { q: '친구하고 영화를 봤어요. (같이)', a: '친구하고 같이 영화를 봤어요.' },
+    ]},
+    { c: 'C. Traduis en coréen', type: 'reveal', items: [
+      { q: "J'ai un chat. Et puis j'ai un chien.", a: '저는 고양이가 있어요. 그리고 개가 있어요.' },
+      { q: "Je n'ai pas le temps. Mais je vais regarder ce drama.", a: '시간이 없어요. 하지만 이 드라마를 볼 거예요.' },
+      { q: 'Au fait, tu es où ?', a: '근데 지금 어디에 있어요?' },
+    ]},
+  ]},
+  { id: 'ex7', icon: '🙏', titre: 'Vouloir & politesse', sous: 'Cahier 7', groups: [
+    { c: 'A. Vouloir : traduis', type: 'reveal', items: [
+      { q: 'Je veux aller en Corée.', a: '한국에 가고 싶어요.' },
+      { q: 'Je veux manger du kimchi.', a: '김치를 먹고 싶어요.' },
+      { q: "Qu'est-ce que tu veux boire ?", a: '뭐 마시고 싶어요?' },
+      { q: 'Je voulais voir ce drama.', a: '이 드라마를 보고 싶었어요.' },
+      { q: 'Tu me manques.', a: '보고 싶어요.' },
+    ]},
+    { c: 'B. Au restaurant : traduis', type: 'reveal', items: [
+      { q: 'Excusez-moi ! De l\'eau, s\'il vous plaît.', a: '저기요! 물 주세요.' },
+      { q: 'Deux bières, s\'il vous plaît.', a: '맥주 두 잔 주세요.' },
+      { q: "C'est délicieux, mais c'est piquant.", a: '맛있지만 매워요.' },
+    ]},
+    { c: 'C. Famille et émotions : traduis', type: 'reveal', items: [
+      { q: "J'ai un grand frère et une petite sœur. (avec 그리고)", a: '저는 오빠가 있어요. 그리고 동생이 있어요.' },
+      { q: 'Je suis fatiguée. Donc je veux dormir.', a: '피곤해요. 그래서 자고 싶어요.' },
+      { q: 'Ça va ? Où as-tu mal ?', a: '괜찮아요? 어디가 아파요?' },
+    ]},
+    { c: "D. L'heure et les prix : écris en coréen", type: 'reveal', items: [
+      { q: 'Il est 9 h.', a: '아홉 시예요.' },
+      { q: 'Il est 14 h 30. (avec 오후)', a: '오후 두 시 반이에요.' },
+      { q: '15 000 ₩', a: '만 오천 원' },
+      { q: '3 000 ₩', a: '삼천 원' },
+    ]},
+    { c: 'E. Politesse : quelle formule ?', type: 'reveal', items: [
+      { q: 'Tu quittes un magasin, la vendeuse reste.', a: '안녕히 계세요.' },
+      { q: 'Ton amie part de chez toi.', a: '안녕히 가세요.' },
+      { q: 'Tu vas commencer à manger.', a: '잘 먹겠습니다.' },
+      { q: 'Tu appelles ta collègue Su-jin (수진).', a: '수진 씨.' },
+    ]},
+  ]},
+  { id: 'ex8', icon: '🧵', titre: 'Relier deux idées', sous: 'Cahier 8', groups: [
+    { c: 'A. Relie avec la terminaison indiquée', type: 'reveal', items: [
+      { q: '커피를 마셔요. 그리고 일해요. (-고)', a: '커피를 마시고 일해요.' },
+      { q: '이 식당은 비싸요. 하지만 맛있어요. (-지만)', a: '이 식당은 비싸지만 맛있어요.' },
+      { q: '배가 고파요. 그래서 라면을 먹어요. (-아서)', a: '배가 고파서 라면을 먹어요.' },
+      { q: '돈이 없어요. 그래서 안 사요. (-어서)', a: '돈이 없어서 안 사요.' },
+    ]},
+    { c: 'B. Choisis : -고, -지만, -아서/어서 ou -(으)면', type: 'reveal', items: [
+      { q: '시간이 ___ 드라마를 봐요. (있다)', fr: "Quand j'ai le temps, je regarde des dramas.", a: '시간이 있으면 드라마를 봐요.' },
+      { q: '한국어는 ___ 재미있어요. (어렵다)', fr: 'Le coréen est difficile, mais intéressant.', a: '한국어는 어렵지만 재미있어요.' },
+      { q: '카페에 ___ 친구를 만났어요. (가다)', fr: "Je suis allée au café et j'y ai vu une amie.", a: '카페에 가서 친구를 만났어요.' },
+      { q: '밥을 ___ 샤워해요. (먹다)', fr: 'Je mange, puis je me douche.', a: '밥을 먹고 샤워해요.' },
+    ]},
+    { c: 'C. Traduis en coréen', type: 'reveal', items: [
+      { q: "S'il pleut, je ne sors pas.", a: '비가 오면 안 나가요.' },
+      { q: "Je suis fatiguée parce que j'ai beaucoup travaillé.", a: '많이 일해서 피곤해요.' },
+      { q: "Si j'ai de l'argent, je veux aller en Corée.", a: '돈이 있으면 한국에 가고 싶어요.' },
+      { q: "C'était cher, mais j'ai acheté.", a: '비쌌지만 샀어요.' },
+    ]},
+  ]},
+  { id: 'ex9', icon: '🎨', titre: 'Les adjectifs', sous: 'Cahier 9', groups: [
+    { c: "A. Conjugue l'adjectif", type: 'reveal', items: [
+      { q: '덥다, au présent — Il fait chaud.', a: '더워요.' },
+      { q: "싸다, au passé — C'était bon marché.", a: '쌌어요.' },
+      { q: '바쁘다, à la négation — Je ne suis pas occupée.', a: '안 바빠요.' },
+    ]},
+    { c: "B. Mets l'adjectif devant le nom", type: 'reveal', items: [
+      { q: '작다 + 카페 — un petit café', a: '작은 카페' },
+      { q: '좋다 + 친구 — une bonne amie', a: '좋은 친구' },
+      { q: '멀다 + 나라 — un pays lointain', a: '먼 나라' },
+      { q: '재미없다 + 영화 — un film ennuyeux', a: '재미없는 영화' },
+      { q: '춥다 + 날 — un jour froid', a: '추운 날' },
+    ]},
+    { c: 'C. Traduis en coréen', type: 'reveal', items: [
+      { q: 'Ce drama est plus drôle que ce film.', a: '이 드라마가 이 영화보다 더 재미있어요.' },
+      { q: 'Le kimchi est délicieux, mais il est piquant.', a: '김치는 맛있지만 매워요.' },
+      { q: "J'ai mangé dans un joli restaurant.", a: '예쁜 식당에서 먹었어요.' },
+      { q: "Qu'est-ce qui est le plus difficile ?", a: '뭐가 제일 어려워요?' },
+    ]},
+  ]},
+  { id: 'ex10', icon: '💪', titre: 'Pouvoir, savoir, devoir', sous: 'Cahier 10', groups: [
+    { c: 'A. Transforme avec 수 있어요 / 수 없어요', type: 'reveal', items: [
+      { q: '오다 — Je peux venir.', a: '올 수 있어요.' },
+      { q: '읽다 — Je ne peux pas lire.', a: '읽을 수 없어요.' },
+      { q: '놀다 — Je peux jouer.', a: '놀 수 있어요.' },
+    ]},
+    { c: '안 ou 못 ?', type: 'qcm', choices: ['안', '못'], items: [
+      { q: 'Je n\'ai pas faim, donc je ne mange pas.', fr: '→ ___ 먹어요', correct: 0 },
+      { q: 'J\'ai mal à la jambe, donc je ne peux pas marcher.', fr: '→ ___ 걸어요', correct: 1 },
+      { q: 'Je ne bois pas d\'alcool, je n\'aime pas ça.', fr: '→ ___ 마셔요', correct: 0 },
+    ]},
+    { c: 'C. Devoir : traduis', type: 'reveal', items: [
+      { q: 'Je dois étudier le coréen.', a: '한국어를 공부해야 해요.' },
+      { q: 'Je dois partir maintenant.', a: '지금 가야 해요.' },
+      { q: "Hier, j'ai dû travailler.", a: '어제 일해야 했어요.' },
+    ]},
+    { c: 'D. Permission, interdiction, savoir-faire', type: 'reveal', items: [
+      { q: 'Je peux manger ceci ?', a: '이거 먹어도 돼요?' },
+      { q: 'On ne prend pas de photos ici.', a: '여기서 사진 찍으면 안 돼요.' },
+      { q: 'Tu sais nager ?', a: '수영할 줄 알아요?' },
+      { q: 'Je ne sais pas conduire.', a: '운전할 줄 몰라요.' },
+    ]},
+  ]},
+  { id: 'ex11', icon: '🌀', titre: 'Verbes irréguliers', sous: 'Cahier 11', groups: [
+    { c: 'A. Conjugue au présent poli', type: 'reveal', items: [
+      { q: "쓰다 — J'écris.", a: '써요.' },
+      { q: "아프다 — J'ai mal.", a: '아파요.' },
+      { q: ' 모르다 — Je ne sais pas.', a: '몰라요.' },
+      { q: ' 춥다 — Il fait froid.', a: '추워요.' },
+      { q: "듣다 — J'écoute.", a: '들어요.' },
+      { q: '그렇다 — Ah bon ?', a: '그래요?' },
+    ]},
+    { c: 'B. Conjugue au passé', type: 'reveal', items: [
+      { q: "바쁘다 — J'étais occupée.", a: '바빴어요.' },
+      { q: "맵다 — C'était piquant.", a: '매웠어요.' },
+      { q: "걷다 — J'ai marché.", a: '걸었어요.' },
+      { q: "고르다 — J'ai choisi.", a: '골랐어요.' },
+    ]},
+    { c: 'C. Régulier ou irrégulier ? Donne le présent', type: 'reveal', items: [
+      { q: '받다 (recevoir)', a: '받아요 — régulier.' },
+      { q: '입다 (porter un vêtement)', a: '입어요 — régulier.' },
+      { q: '웃다 (rire)', a: '웃어요 — régulier.' },
+      { q: '좋다 (être bien)', a: '좋아요 — régulier.' },
+    ]},
+    { c: 'D. Traduis en coréen', type: 'reveal', items: [
+      { q: "Le coréen est difficile, mais c'est amusant.", a: '한국어는 어렵지만 재미있어요.' },
+      { q: "J'ai un chat mignon.", a: '귀여운 고양이가 있어요.' },
+      { q: "J'écoute de la musique coréenne.", a: '한국 음악을 들어요.' },
+      { q: 'Comment était le drama ?', a: '드라마가 어땠어요?' },
+    ]},
+  ]},
+  { id: 'ex12', icon: '🎚️', titre: 'Niveaux de langue', sous: 'Cahier 12', groups: [
+    { c: 'A. Passe au style formel', type: 'reveal', items: [
+      { q: '감사해요 — Merci.', a: '감사합니다.' },
+      { q: '저는 프랑스 사람이에요. — Je suis française.', a: '저는 프랑스 사람입니다.' },
+      { q: "어제 회의를 했어요. — Hier, j'ai eu une réunion.", a: '어제 회의를 했습니다.' },
+    ]},
+    { c: 'B. Passe au 반말', type: 'reveal', items: [
+      { q: '배고파요? — Tu as faim ?', a: '배고파?' },
+      { q: '네, 괜찮아요. — Oui, ça va.', a: '응, 괜찮아.' },
+      { q: '내일 같이 갈 거예요? — Tu viens avec moi demain ?', a: '내일 같이 갈 거야?' },
+      { q: '이게 뭐예요? — C\'est quoi, ça ?', a: '이게 뭐야?' },
+    ]},
+    { c: "C. Passe à l'honorifique", type: 'reveal', items: [
+      { q: '할머니가 자요. — Grand-mère dort.', a: '할머니께서 주무세요.' },
+      { q: '선생님, 커피 마셔요? — Professeur, vous buvez un café ?', a: '선생님, 커피 드세요?' },
+      { q: '사장님이 사무실에 있어요. — Le patron est au bureau.', a: '사장님께서 사무실에 계세요.' },
+    ]},
+    { c: 'D. Quel niveau choisir ?', type: 'qcm', choices: ['Formel', 'Poli', 'Familier'], items: [
+      { q: 'Tu écris à un client.', correct: 0 },
+      { q: 'Tu parles à ta meilleure amie.', correct: 2 },
+      { q: 'Tu demandes ton chemin à un inconnu dans la rue.', correct: 1 },
+    ]},
+  ]},
+  { id: 'ex13', icon: '🎬', titre: "L'oral des dramas", sous: 'Cahier 13', groups: [
+    { c: 'A. Écris la forme complète (non contractée)', type: 'reveal', items: [
+      { q: '난 몰라.', a: '나는 몰라.' },
+      { q: '이건 뭐야?', a: '이것은 뭐야?' },
+      { q: '근데 걔 어디 갔어?', a: '그런데 그 아이 어디에 갔어?' },
+      { q: '밥 먹었어?', a: '밥을 먹었어?' },
+    ]},
+    { c: 'B. Que veut dire la réplique, et quelle émotion ?', type: 'reveal', items: [
+      { q: '헐, 진짜?', a: '« Hein ?! Vraiment ? » — choc, surprise.' },
+      { q: '가지 마…', a: '« Ne pars pas… » — supplication, tristesse.' },
+      { q: '어떡해!', a: "« Oh non, qu'est-ce que je fais ! » — panique." },
+      { q: '됐어.', a: '« Ça suffit, laisse tomber. » — agacement, résignation.' },
+    ]},
+    { c: 'C. Qui parle à qui ? (niveau + relation)', type: 'reveal', items: [
+      { q: '오빠, 밥 먹었어?', a: '반말 — une femme à un homme plus âgé et proche (frère ou petit ami).' },
+      { q: '선배님, 커피 드세요.', a: 'Poli + honorifique — un cadet à son aîné (école ou travail).' },
+      { q: '사장님, 회의 시작하겠습니다.', a: 'Formel — un employé à son patron.' },
+    ]},
+    { c: 'D. Écoute active', type: 'reveal', items: [
+      { q: 'Choisis une scène de ton drama du moment, applique la méthode (FR, puis KR, puis sans sous-titres, puis shadowing) et note trois phrases.', a: 'Pas de correction unique : c\'est un exercice à faire. Note pour chaque phrase le coréen, la lecture, la traduction, et souligne le verbe final.' },
+    ]},
+  ]},
 ];
 
 /* ---- Rendu de l'espace ---- */
@@ -22555,6 +23019,62 @@ function koApprendreHtml() {
     </button>`;
   }).join('')}</div>`;
 }
+function koExercicesHtml() {
+  const k = koData();
+  if (koExo) {
+    const ex = KO_EXOS.find(x => x.id === koExo.id);
+    if (ex) {
+      const groups = ex.groups.map((g, gi) => {
+        const items = g.items.map((it, ii) => {
+          const key = 'g' + gi + 'i' + ii;
+          const qLine = /[가-힣]/.test(it.q)
+            ? `<div class="ko-ex-q"><span class="kr">${esc(it.q)}</span></div>`
+            : `<div class="ko-ex-q">${esc(it.q)}</div>`;
+          const frLine = it.fr ? `<div class="ko-ex-fr">${esc(it.fr)}</div>` : '';
+          if (g.type === 'qcm') {
+            const picked = koExo.picks[key];
+            const btns = g.choices.map((ch, ci) => {
+              let cls = 'ko-ex-choice';
+              if (picked != null) {
+                if (ci === it.correct) cls += ' good';
+                else if (ci === picked) cls += ' bad';
+              }
+              return `<button class="${cls}" onclick="koPick('${key}',${ci})">${/[가-힣]/.test(ch) ? `<span class="kr">${esc(ch)}</span>` : esc(ch)}</button>`;
+            }).join('');
+            const fb = picked != null
+              ? `<div class="ko-ex-expl">${picked === it.correct ? '✓ Correct.' : '✗ La bonne réponse : '}${picked === it.correct ? '' : (/[가-힣]/.test(g.choices[it.correct]) ? `<b class="kr">${esc(g.choices[it.correct])}</b>` : `<b>${esc(g.choices[it.correct])}</b>`)}${it.a ? ' — ' + esc(it.a) : ''}</div>`
+              : '';
+            return `<div class="ko-ex-item">${qLine}${frLine}<div class="ko-ex-choices">${btns}</div>${fb}</div>`;
+          }
+          const shown = koExo.shown[key];
+          const rev = shown
+            ? `<div class="ko-ex-answer"><span class="ko-ex-tag">Correction</span> ${/[가-힣]/.test(it.a) ? `<span class="kr">${esc(it.a)}</span>` : esc(it.a)}</div>`
+            : `<button class="ko-ex-reveal-btn" onclick="koReveal('${key}')">Voir la correction</button>`;
+          return `<div class="ko-ex-item">${qLine}${frLine}${rev}</div>`;
+        }).join('');
+        return `<div class="ko-ex-group"><div class="ko-ex-consigne">${esc(g.c)}</div>${items}</div>`;
+      }).join('');
+      return `<div class="ko-ex-open">
+        <button class="ko-back" onclick="koCloseExo()">← Tous les exercices</button>
+        <div class="ko-les-h">${ex.icon} ${esc(ex.titre)} <span class="ko-ex-cahier">${esc(ex.sous)}</span></div>
+        <div class="ko-ex-intro">Réfléchis d'abord (sur papier, comme dans le cahier), puis dévoile la correction.</div>
+        ${groups}
+        <div class="ko-les-foot"><button class="ko-ex-reveal-all" onclick="koRevealAll()">Tout révéler</button><button class="ko-back" onclick="koCloseExo()">← Retour</button></div>
+      </div>`;
+    }
+  }
+  return `<div class="ko-les-grid">${KO_EXOS.map(ex => {
+    const seen = k.exosSeen.includes(ex.id);
+    const n = ex.groups.reduce((s, g) => s + g.items.length, 0);
+    return `<button class="ko-les-card ${seen ? 'seen' : ''}" onclick="koOpenExo('${ex.id}')">
+      <span class="ko-les-ico">${ex.icon}</span>
+      <span class="ko-les-num">${esc(ex.sous)}</span>
+      <span class="ko-les-title">${esc(ex.titre)}</span>
+      <span class="ko-les-sub">${n} questions</span>
+      ${seen ? '<span class="ko-les-check">✓</span>' : ''}
+    </button>`;
+  }).join('')}</div>`;
+}
 function koProgressionHtml() {
   const k = koData(), today = ymd(new Date());
   const total = KO_VOCAB.length;
@@ -22569,6 +23089,7 @@ function koProgressionHtml() {
     <div class="ko-stat"><div class="ko-stat-big">${known}<span style="font-size:18px;color:var(--text-faint)">/${total}</span></div><div class="ko-stat-lbl">mots connus</div></div>
     <div class="ko-stat"><div class="ko-stat-big">${mastered}</div><div class="ko-stat-lbl">mots maîtrisés</div></div>
     <div class="ko-stat"><div class="ko-stat-big">${k.lessonsSeen.length}<span style="font-size:18px;color:var(--text-faint)">/${KO_LESSONS.length}</span></div><div class="ko-stat-lbl">leçons lues</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${k.exosSeen.length}<span style="font-size:18px;color:var(--text-faint)">/${KO_EXOS.length}</span></div><div class="ko-stat-lbl">exercices ouverts</div></div>
   </div>`;
   const goalBox = `<div class="ko-goal">
     <div class="ko-goal-top">
@@ -22592,9 +23113,10 @@ function koProgressionHtml() {
 function renderKoreanSpace() {
   const k = koData();
   const head = `<div class="space-head"><span class="space-title">Coréen · 한국어</span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
   let body;
   if (k.tab === 'apprendre') body = koApprendreHtml();
+  else if (k.tab === 'exercices') body = koExercicesHtml();
   else if (k.tab === 'progression') body = koProgressionHtml();
   else body = koReviserHtml();
   canvas.innerHTML = `<div class="space wide">${head}${tabs}<div class="ko-body">${body}</div></div>`;
