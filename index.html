@@ -2043,6 +2043,90 @@
   .tc-wk-diff.over { color: #5f8e68; }
   .tc-target-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--text-soft); }
   .tc-target-row input { width: 64px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 7px; font-size: 13px; background: var(--surface); color: var(--text); }
+  /* ---- Espace Coréen ---- */
+  .ko-tabs { display: flex; gap: 6px; margin: 16px 0 4px; flex-wrap: wrap; }
+  .ko-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-md); padding: 8px 14px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .ko-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ko-body { margin-top: 14px; }
+  .ko-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .ko-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .ko-chip:hover { border-color: var(--accent); }
+  .ko-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .ko-chip-n { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; font-size: 11px; padding: 0 6px; margin-left: 4px; }
+  .ko-start { max-width: 440px; margin: 10px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 28px 24px; }
+  .ko-start-big { font-size: 52px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .ko-start-sub { font-size: 15px; color: var(--text); margin-top: 6px; }
+  .ko-start-meta { font-size: 13px; color: var(--text-faint); margin-top: 4px; }
+  .ko-go { margin-top: 20px; border: none; background: var(--accent); color: #fff; border-radius: var(--radius-md); padding: 14px 24px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ko-go:hover { filter: brightness(1.06); }
+  .ko-done-msg { margin-top: 18px; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+  .ko-dir-row { margin-top: 22px; font-size: 12.5px; color: var(--text-faint); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+  .ko-dir { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
+  .ko-dir.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .ko-sess-top { display: flex; align-items: center; justify-content: space-between; max-width: 460px; margin: 0 auto 10px; font-size: 13px; color: var(--text-soft); }
+  .ko-stop { border: none; background: none; color: var(--text-faint); cursor: pointer; font-size: 13px; text-decoration: underline; }
+  .ko-stop:hover { color: var(--accent); }
+  .ko-card { position: relative; max-width: 460px; margin: 0 auto; min-height: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 40px 24px 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .ko-card.flipped { cursor: default; }
+  .ko-card-cat { position: absolute; top: 14px; left: 0; right: 0; font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; }
+  .ko-card-front { font-size: 34px; font-weight: 700; color: var(--text); }
+  .ko-card-front.kr { font-size: 48px; }
+  .ko-card-hint { position: absolute; bottom: 14px; left: 0; right: 0; font-size: 12px; color: var(--text-faint); }
+  .ko-card-kr { font-size: 46px; font-weight: 700; color: var(--text); }
+  .ko-card-ro { font-size: 15px; color: var(--text-soft); margin-top: 6px; font-style: italic; }
+  .ko-card-fr { font-size: 20px; color: var(--text); margin-top: 10px; }
+  .ko-card-note { font-size: 13px; color: var(--text-faint); margin-top: 10px; }
+  .ko-card-note b { color: var(--accent); }
+  .ko-judge { display: flex; gap: 10px; margin-top: 24px; }
+  .ko-j { border: none; border-radius: var(--radius-md); padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; color: #fff; }
+  .ko-j.again { background: #c89b4a; }
+  .ko-j.ok { background: #6f9e78; }
+  .ko-j:hover { filter: brightness(1.06); }
+  .ko-finish { max-width: 440px; margin: 10px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 24px; box-shadow: var(--shadow-sm); }
+  .ko-finish-big { font-size: 40px; }
+  .ko-les-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .ko-les-card { position: relative; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+  .ko-les-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .ko-les-ico { font-size: 26px; }
+  .ko-les-num { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); margin-top: 4px; }
+  .ko-les-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .ko-les-sub { font-size: 12.5px; color: var(--text-soft); }
+  .ko-les-card.seen { border-color: #9fc4a6; }
+  .ko-les-check { position: absolute; top: 12px; right: 14px; color: #6f9e78; font-weight: 700; }
+  .ko-les-open { max-width: 720px; margin: 0 auto; }
+  .ko-back { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .ko-back:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-les-h { font-size: 24px; font-weight: 700; color: var(--text); margin: 16px 0 14px; }
+  .ko-les-body { font-size: 14.5px; color: var(--text); line-height: 1.6; }
+  .ko-les-body h4 { font-size: 15px; font-weight: 700; margin: 18px 0 6px; color: var(--text); }
+  .ko-les-body p { margin: 8px 0; }
+  .ko-les-body ul { margin: 8px 0; padding-left: 20px; }
+  .ko-les-body li { margin: 4px 0; }
+  .ko-les-body .kr { font-weight: 600; }
+  .ko-les-foot { margin-top: 20px; }
+  .ko-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  .ko-tbl th, .ko-tbl td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; }
+  .ko-tbl th { background: var(--bg-soft); font-weight: 600; color: var(--text-soft); }
+  .ko-note { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13.5px; margin: 12px 0; }
+  .ko-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .ko-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px; text-align: center; }
+  .ko-stat-big { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .ko-stat-lbl { font-size: 12.5px; color: var(--text-soft); margin-top: 6px; }
+  .ko-goal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 18px; margin-top: 16px; }
+  .ko-goal-top { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text); }
+  .ko-goal-top b { font-weight: 700; }
+  .ko-step { border: 1px solid var(--border); background: var(--surface); width: 28px; height: 28px; border-radius: var(--radius-sm); cursor: pointer; color: var(--text-soft); font-size: 15px; }
+  .ko-step:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-bar { height: 10px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; margin-top: 10px; }
+  .ko-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .ko-cat-prog { margin-top: 18px; }
+  .ko-cat-prog h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); margin-bottom: 8px; }
+  .ko-cat-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+  .ko-cat-row .ko-cat-name { flex: 0 0 150px; color: var(--text); }
+  .ko-cat-row .ko-bar { flex: 1; margin-top: 0; }
+  .ko-cat-row .ko-cat-n { flex: 0 0 52px; text-align: right; color: var(--text-faint); font-size: 12px; }
+  @media (max-width: 760px) { .ko-cat-row .ko-cat-name { flex: 0 0 110px; } }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -3374,6 +3458,12 @@
       <button class="nav-item" data-section="timeclock">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <span class="nav-label">Heures de travail</span>
+      </button>
+
+      <!-- Coréen -->
+      <button class="nav-item" data-section="korean">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10h8M8 12.5h5"/></svg>
+        <span class="nav-label">Coréen</span>
       </button>
 
       <!-- Mail -->
@@ -14724,6 +14814,7 @@ function render() {
   else if (state.view === 'bilan') renderBilanSpace();
   else if (state.view === 'objectives') renderObjectivesSpace();
   else if (state.view === 'timeclock') renderTimeclockSpace();
+  else if (state.view === 'korean') renderKoreanSpace();
   else if (state.view === 'mail') { renderMailSpace(); gmailAutoLoad(); }
   else if (state.view === 'month') { isMobile() ? renderMonthMobile() : renderMonth(); }
   else if (state.view === 'agenda') renderAgenda();
@@ -14741,7 +14832,7 @@ const dayBlockN = () => Math.min(14, Math.max(2, state.dayBlock || 3));
 const viewDayCount = () => state.view === 'week' ? 7 : state.view === 'days' ? dayBlockN() : 1;
 
 // les vues qui ne sont pas un calendrier (espaces de travail plein cadre)
-const SPACE_VIEWS = ['home', 'daily', 'tasks', 'projects', 'notes', 'crm', 'health', 'habits', 'bilan', 'mail', 'tags', 'objectives', 'timeclock'];
+const SPACE_VIEWS = ['home', 'daily', 'tasks', 'projects', 'notes', 'crm', 'health', 'habits', 'bilan', 'mail', 'tags', 'objectives', 'timeclock', 'korean'];
 const isSpaceView = v => SPACE_VIEWS.includes(v);
 
 function renderPeriodTitle() {
@@ -17587,10 +17678,11 @@ const TB_ICO = {
   daily:  '<path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M18.5 14.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
   objectives: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
   timeclock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  korean: '<path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10h8M8 12.5h5"/>',
 };
 const TABBAR_PAGES = [
   [ ['home',"Aujourd'hui"], ['cal','Calendrier'], ['tasks','Tâches'], ['habits','Habitudes'], ['health','Santé'], ['more','Plus'] ],
-  [ ['back','Retour'], ['projects','Projets'], ['notes','Notes'], ['objectives','Objectifs'], ['timeclock','Heures'], ['daily','Widgets'], ['bilan','Bilan'], ['crm','CRM'] ],
+  [ ['back','Retour'], ['projects','Projets'], ['notes','Notes'], ['objectives','Objectifs'], ['timeclock','Heures'], ['korean','Coréen'], ['daily','Widgets'], ['bilan','Bilan'], ['crm','CRM'] ],
 ];
 // sur quelle page se trouve une destination (pour afficher la bonne page au chargement)
 function tabbarPageOf(view) {
@@ -21994,6 +22086,520 @@ function renderTimeclockSpace() {
   canvas.innerHTML = `<div class="space wide">${head}<div class="tc-wrap">${left}${week}</div></div>`;
 }
 window.renderTimeclockSpace = renderTimeclockSpace;
+
+/* ============================================================
+   ESPACE CORÉEN — révision (flashcards), leçons, progression
+   Contenu tiré des « Cahiers de coréen » de Clémence.
+   Données : state.korean = {
+     srs: { '<mot coréen>': { box: 0..5, due: 'AAAA-MM-JJ' } },  // répétition espacée (Leitner)
+     studied: { 'AAAA-MM-JJ': nombre de cartes réussies },
+     dailyGoal, lessonsSeen: [], dir: 'kofr'|'frko', tab, cat, openLesson
+   }
+   ============================================================ */
+const KO_CATS = {
+  expr:     { l: 'Expressions',        e: '💬' },
+  gens:     { l: 'Personnes',          e: '🧑' },
+  lieux:    { l: 'Lieux',              e: '🏠' },
+  nature:   { l: 'Nature & animaux',   e: '🌿' },
+  food:     { l: 'À manger & à boire', e: '🍚' },
+  verbes:   { l: 'Verbes',             e: '🏃' },
+  temps:    { l: 'Le temps',           e: '🕒' },
+  jours:    { l: 'Jours',              e: '📅' },
+  chiffres: { l: 'Chiffres',           e: '🔢' },
+  quest:    { l: 'Questions',          e: '❓' },
+  emprunt:  { l: "Mots d'emprunt",     e: '🔤' },
+};
+// Vocabulaire (ko = coréen, ro = lecture, fr = sens, cat, note = présent poli pour les verbes)
+const KO_VOCAB = [
+  // Expressions
+  { ko: '안녕하세요', ro: 'an-nyeong-ha-se-yo', fr: 'bonjour', cat: 'expr' },
+  { ko: '만나서 반갑습니다', ro: 'man-na-seo ban-gap-seum-ni-da', fr: 'enchanté(e)', cat: 'expr' },
+  { ko: '네', ro: 'ne', fr: 'oui', cat: 'expr' },
+  { ko: '아니요', ro: 'a-ni-yo', fr: 'non (poli)', cat: 'expr' },
+  { ko: '저기요', ro: 'jeo-gi-yo', fr: 'excusez-moi (pour interpeller)', cat: 'expr' },
+  { ko: '그리고', ro: 'geu-ri-go', fr: 'et, ensuite', cat: 'expr' },
+  { ko: '어머', ro: 'eo-meo', fr: 'oh mon dieu !', cat: 'expr' },
+  { ko: '화이팅', ro: 'hwa-i-ting', fr: 'courage ! bonne chance !', cat: 'expr' },
+  { ko: '있어요', ro: 'i-sseo-yo', fr: 'il y a, être (quelque part)', cat: 'expr' },
+  { ko: '행복해요', ro: 'haeng-bok-hae-yo', fr: 'être heureux', cat: 'expr' },
+  // Personnes & pronoms
+  { ko: '사람', ro: 'sa-ram', fr: 'personne', cat: 'gens' },
+  { ko: '친구', ro: 'chin-gou', fr: 'ami(e)', cat: 'gens' },
+  { ko: '아이', ro: 'a-i', fr: 'enfant', cat: 'gens' },
+  { ko: '여자', ro: 'yeo-ja', fr: 'femme', cat: 'gens' },
+  { ko: '누나', ro: 'nou-na', fr: 'grande sœur (dit par un homme)', cat: 'gens' },
+  { ko: '언니', ro: 'eon-ni', fr: 'grande sœur (dit par une fille)', cat: 'gens' },
+  { ko: '동생', ro: 'dong-saeng', fr: 'petit frère / petite sœur', cat: 'gens' },
+  { ko: '가수', ro: 'ga-sou', fr: 'chanteur, chanteuse', cat: 'gens' },
+  { ko: '저', ro: 'jeo', fr: 'je, moi (poli)', cat: 'gens' },
+  { ko: '나', ro: 'na', fr: 'je, moi (familier)', cat: 'gens' },
+  { ko: '너', ro: 'neo', fr: 'tu, toi (familier)', cat: 'gens' },
+  { ko: '우리', ro: 'ou-ri', fr: 'nous', cat: 'gens' },
+  { ko: '머리', ro: 'meo-ri', fr: 'tête, cheveux', cat: 'gens' },
+  { ko: '다리', ro: 'da-ri', fr: 'jambe, pont', cat: 'gens' },
+  // Lieux
+  { ko: '집', ro: 'jip', fr: 'maison', cat: 'lieux' },
+  { ko: '학교', ro: 'hak-gyo', fr: 'école', cat: 'lieux' },
+  { ko: '나라', ro: 'na-ra', fr: 'pays', cat: 'lieux' },
+  { ko: '한국', ro: 'han-gouk', fr: 'Corée', cat: 'lieux' },
+  { ko: '거리', ro: 'geo-ri', fr: 'rue', cat: 'lieux' },
+  { ko: '카페', ro: 'ka-pe', fr: 'café (le lieu)', cat: 'lieux' },
+  { ko: '호텔', ro: 'ho-tel', fr: 'hôtel', cat: 'lieux' },
+  { ko: '레스토랑', ro: 're-seu-to-rang', fr: 'restaurant', cat: 'lieux' },
+  // Nature & animaux
+  { ko: '나무', ro: 'na-mou', fr: 'arbre', cat: 'nature' },
+  { ko: '바다', ro: 'ba-da', fr: 'mer', cat: 'nature' },
+  { ko: '강', ro: 'gang', fr: 'rivière', cat: 'nature' },
+  { ko: '호수', ro: 'ho-sou', fr: 'lac', cat: 'nature' },
+  { ko: '고양이', ro: 'go-yang-i', fr: 'chat', cat: 'nature' },
+  { ko: '여우', ro: 'yeo-ou', fr: 'renard', cat: 'nature' },
+  // À manger & à boire
+  { ko: '밥', ro: 'bap', fr: 'riz, repas', cat: 'food' },
+  { ko: '물', ro: 'moul', fr: 'eau', cat: 'food' },
+  { ko: '김치', ro: 'gim-chi', fr: 'kimchi', cat: 'food' },
+  { ko: '고기', ro: 'go-gi', fr: 'viande', cat: 'food' },
+  { ko: '바나나', ro: 'ba-na-na', fr: 'banane', cat: 'food' },
+  { ko: '빵', ro: 'ppang', fr: 'pain', cat: 'food' },
+  { ko: '우유', ro: 'ou-you', fr: 'lait', cat: 'food' },
+  { ko: '커피', ro: 'keo-pi', fr: 'café (la boisson)', cat: 'food' },
+  { ko: '주스', ro: 'ju-seu', fr: 'jus', cat: 'food' },
+  { ko: '케이크', ro: 'ke-i-keu', fr: 'gâteau', cat: 'food' },
+  { ko: '피자', ro: 'pi-ja', fr: 'pizza', cat: 'food' },
+  { ko: '와인', ro: 'wa-in', fr: 'vin', cat: 'food' },
+  // Verbes (note = présent poli)
+  { ko: '가다', ro: 'ga-da', fr: 'aller', cat: 'verbes', note: '가요' },
+  { ko: '오다', ro: 'o-da', fr: 'venir', cat: 'verbes', note: '와요' },
+  { ko: '먹다', ro: 'meok-da', fr: 'manger', cat: 'verbes', note: '먹어요' },
+  { ko: '마시다', ro: 'ma-si-da', fr: 'boire', cat: 'verbes', note: '마셔요' },
+  { ko: '자다', ro: 'ja-da', fr: 'dormir', cat: 'verbes', note: '자요' },
+  { ko: '일어나다', ro: 'il-eo-na-da', fr: 'se lever', cat: 'verbes', note: '일어나요' },
+  { ko: '씻다', ro: 'ssit-da', fr: 'se laver', cat: 'verbes', note: '씻어요' },
+  { ko: '보다', ro: 'bo-da', fr: 'voir, regarder', cat: 'verbes', note: '봐요' },
+  { ko: '듣다', ro: 'deut-da', fr: 'écouter', cat: 'verbes', note: '들어요' },
+  { ko: '읽다', ro: 'ilg-da', fr: 'lire', cat: 'verbes', note: '읽어요' },
+  { ko: '쓰다', ro: 'sseu-da', fr: 'écrire', cat: 'verbes', note: '써요' },
+  { ko: '말하다', ro: 'mal-ha-da', fr: 'parler', cat: 'verbes', note: '말해요' },
+  { ko: '공부하다', ro: 'gong-bou-ha-da', fr: 'étudier', cat: 'verbes', note: '공부해요' },
+  { ko: '일하다', ro: 'il-ha-da', fr: 'travailler', cat: 'verbes', note: '일해요' },
+  { ko: '사다', ro: 'sa-da', fr: 'acheter', cat: 'verbes', note: '사요' },
+  { ko: '주다', ro: 'ju-da', fr: 'donner', cat: 'verbes', note: '줘요' },
+  { ko: '만나다', ro: 'man-na-da', fr: 'rencontrer', cat: 'verbes', note: '만나요' },
+  { ko: '좋아하다', ro: 'jo-a-ha-da', fr: 'aimer (apprécier)', cat: 'verbes', note: '좋아해요' },
+  { ko: '사랑하다', ro: 'sa-rang-ha-da', fr: "aimer (d'amour)", cat: 'verbes', note: '사랑해요' },
+  { ko: '달리다', ro: 'dal-li-da', fr: 'courir', cat: 'verbes', note: '달려요' },
+  { ko: '걷다', ro: 'geot-da', fr: 'marcher', cat: 'verbes', note: '걸어요' },
+  { ko: '앉다', ro: 'an-da', fr: "s'asseoir", cat: 'verbes', note: '앉아요' },
+  { ko: '놀다', ro: 'nol-da', fr: 'jouer, s\'amuser', cat: 'verbes', note: '놀아요' },
+  { ko: '살다', ro: 'sal-da', fr: 'vivre, habiter', cat: 'verbes', note: '살아요' },
+  { ko: '하다', ro: 'ha-da', fr: 'faire', cat: 'verbes', note: '해요' },
+  // Le temps
+  { ko: '어제', ro: 'eo-je', fr: 'hier', cat: 'temps' },
+  { ko: '오늘', ro: 'o-neul', fr: "aujourd'hui", cat: 'temps' },
+  { ko: '내일', ro: 'nae-il', fr: 'demain', cat: 'temps' },
+  { ko: '지금', ro: 'ji-geum', fr: 'maintenant', cat: 'temps' },
+  { ko: '아침', ro: 'a-chim', fr: 'matin', cat: 'temps' },
+  { ko: '주말', ro: 'ju-mal', fr: 'week-end', cat: 'temps' },
+  { ko: '밤', ro: 'bam', fr: 'nuit', cat: 'temps' },
+  // Jours
+  { ko: '월요일', ro: 'wol-yo-il', fr: 'lundi', cat: 'jours' },
+  { ko: '화요일', ro: 'hwa-yo-il', fr: 'mardi', cat: 'jours' },
+  { ko: '수요일', ro: 'sou-yo-il', fr: 'mercredi', cat: 'jours' },
+  { ko: '목요일', ro: 'mok-yo-il', fr: 'jeudi', cat: 'jours' },
+  { ko: '금요일', ro: 'geum-yo-il', fr: 'vendredi', cat: 'jours' },
+  { ko: '토요일', ro: 'to-yo-il', fr: 'samedi', cat: 'jours' },
+  { ko: '일요일', ro: 'il-yo-il', fr: 'dimanche', cat: 'jours' },
+  // Chiffres (sino-coréen)
+  { ko: '일', ro: 'il', fr: 'un (1)', cat: 'chiffres' },
+  { ko: '이', ro: 'i', fr: 'deux (2)', cat: 'chiffres' },
+  { ko: '삼', ro: 'sam', fr: 'trois (3)', cat: 'chiffres' },
+  { ko: '사', ro: 'sa', fr: 'quatre (4)', cat: 'chiffres' },
+  { ko: '오', ro: 'o', fr: 'cinq (5)', cat: 'chiffres' },
+  { ko: '육', ro: 'youk', fr: 'six (6)', cat: 'chiffres' },
+  { ko: '칠', ro: 'chil', fr: 'sept (7)', cat: 'chiffres' },
+  { ko: '팔', ro: 'pal', fr: 'huit (8)', cat: 'chiffres' },
+  { ko: '구', ro: 'gou', fr: 'neuf (9)', cat: 'chiffres' },
+  { ko: '십', ro: 'sip', fr: 'dix (10)', cat: 'chiffres' },
+  // Questions
+  { ko: '뭐', ro: 'mwo', fr: 'quoi', cat: 'quest' },
+  { ko: '어디', ro: 'eo-di', fr: 'où', cat: 'quest' },
+  { ko: '누구', ro: 'nou-gou', fr: 'qui', cat: 'quest' },
+  { ko: '언제', ro: 'eon-je', fr: 'quand', cat: 'quest' },
+  { ko: '왜', ro: 'wae', fr: 'pourquoi', cat: 'quest' },
+  { ko: '얼마', ro: 'eol-ma', fr: 'combien (prix)', cat: 'quest' },
+  // Mots d'emprunt
+  { ko: '파티', ro: 'pa-ti', fr: 'fête, soirée', cat: 'emprunt' },
+  { ko: '쇼핑', ro: 'syo-ping', fr: 'shopping', cat: 'emprunt' },
+  { ko: '택시', ro: 'taek-si', fr: 'taxi', cat: 'emprunt' },
+  { ko: '버스', ro: 'beo-seu', fr: 'bus', cat: 'emprunt' },
+  { ko: '컴퓨터', ro: 'keom-pyu-teo', fr: 'ordinateur', cat: 'emprunt' },
+  { ko: '인터넷', ro: 'in-teo-net', fr: 'internet', cat: 'emprunt' },
+  { ko: '이메일', ro: 'i-me-il', fr: 'e-mail', cat: 'emprunt' },
+  { ko: '게임', ro: 'ge-im', fr: 'jeu', cat: 'emprunt' },
+  { ko: '앱', ro: 'aep', fr: 'application', cat: 'emprunt' },
+  { ko: '요가', ro: 'yo-ga', fr: 'yoga', cat: 'emprunt' },
+  { ko: '카메라', ro: 'ka-me-ra', fr: 'appareil photo', cat: 'emprunt' },
+  { ko: '티셔츠', ro: 'ti-syeo-cheu', fr: 't-shirt', cat: 'emprunt' },
+  { ko: '핸드폰', ro: 'haen-deu-pon', fr: 'téléphone portable', cat: 'emprunt' },
+  { ko: '아파트', ro: 'a-pa-teu', fr: 'appartement', cat: 'emprunt' },
+  { ko: '노트북', ro: 'no-teu-buk', fr: 'ordinateur portable', cat: 'emprunt' },
+  { ko: '아이스크림', ro: 'a-i-seu-keu-rim', fr: 'glace', cat: 'emprunt' },
+  { ko: '초콜릿', ro: 'cho-kol-lit', fr: 'chocolat', cat: 'emprunt' },
+];
+
+const KO_INT = [0, 1, 2, 4, 8, 16]; // intervalle en jours selon la boîte Leitner (1..5)
+
+function koData() {
+  if (!state.korean || typeof state.korean !== 'object') state.korean = {};
+  const k = state.korean;
+  if (!k.srs || typeof k.srs !== 'object') k.srs = {};
+  if (!k.studied || typeof k.studied !== 'object') k.studied = {};
+  if (typeof k.dailyGoal !== 'number') k.dailyGoal = 10;
+  if (!Array.isArray(k.lessonsSeen)) k.lessonsSeen = [];
+  if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
+  if (k.tab !== 'apprendre' && k.tab !== 'progression') k.tab = 'reviser';
+  if (typeof k.cat !== 'string') k.cat = 'all';
+  return k;
+}
+function koAddDays(dStr, n) { const dt = parseYmd(dStr); dt.setDate(dt.getDate() + n); return ymd(dt); }
+// cartes « dues » aujourd'hui (jamais vues, ou dont la date de révision est passée)
+function koDue(cat) {
+  const k = koData(), today = ymd(new Date());
+  return KO_VOCAB.filter(c => {
+    if (cat && cat !== 'all' && c.cat !== cat) return false;
+    const s = k.srs[c.ko];
+    return !s || !s.due || s.due <= today;
+  });
+}
+function koStreak() {
+  const k = koData(); let streak = 0; const d = new Date();
+  if (!k.studied[ymd(d)]) d.setDate(d.getDate() - 1); // rien aujourd'hui → on part d'hier
+  while (k.studied[ymd(d)] > 0) { streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+
+let koSession = null; // session de révision en cours (non sauvegardée)
+function koSetTab(t) { const k = koData(); k.tab = t; k.openLesson = null; save(); render(); }
+window.koSetTab = koSetTab;
+function koSetCat(c) { const k = koData(); k.cat = c; koSession = null; save(); render(); }
+window.koSetCat = koSetCat;
+function koSetDir(d) { const k = koData(); k.dir = d; save(); render(); }
+window.koSetDir = koSetDir;
+function koStart() {
+  const k = koData();
+  const q = koDue(k.cat).map(c => c.ko);
+  for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; }
+  koSession = { queue: q.slice(0, 30), flipped: false, done: 0 };
+  render();
+}
+window.koStart = koStart;
+function koFlip() { if (koSession) { koSession.flipped = true; render(); } }
+window.koFlip = koFlip;
+function koStop() { koSession = null; render(); }
+window.koStop = koStop;
+function koJudge(known) {
+  if (!koSession || !koSession.queue.length) return;
+  const k = koData(), today = ymd(new Date());
+  const ko = koSession.queue[0];
+  const s = k.srs[ko] || { box: 0, due: today };
+  if (known) s.box = Math.min(5, (s.box || 0) + 1);
+  else s.box = 1;
+  s.due = koAddDays(today, KO_INT[s.box]);
+  k.srs[ko] = s;
+  koSession.queue.shift();
+  if (known) { koSession.done++; k.studied[today] = (k.studied[today] || 0) + 1; }
+  else koSession.queue.push(ko); // à revoir plus tard dans la même session
+  koSession.flipped = false;
+  save(); render();
+}
+window.koJudge = koJudge;
+function koOpenLesson(id) {
+  const k = koData(); k.openLesson = id;
+  if (!k.lessonsSeen.includes(id)) k.lessonsSeen.push(id);
+  save(); render();
+}
+window.koOpenLesson = koOpenLesson;
+function koCloseLesson() { const k = koData(); k.openLesson = null; save(); render(); }
+window.koCloseLesson = koCloseLesson;
+function koSetGoal(delta) {
+  const k = koData(); k.dailyGoal = Math.max(5, Math.min(60, k.dailyGoal + delta));
+  save(); render();
+}
+window.koSetGoal = koSetGoal;
+
+/* ---- Leçons (résumés des cahiers de Clémence) ---- */
+const KO_LESSONS = [
+  { id: 'hangeul', icon: '🔠', titre: 'Le hangeul', sous: 'Lire par blocs', html: `
+    <p>Le hangeul s'écrit en <b>blocs</b> : un bloc = une syllabe. On lit chaque bloc de gauche à droite, puis de haut en bas.</p>
+    <p>Un bloc = <b>consonne + voyelle</b> (+ parfois une consonne finale, placée en bas).</p>
+    <ul><li><span class="kr">ㅁ</span> + <span class="kr">ㅏ</span> = <span class="kr">마</span> (ma)</li>
+    <li><span class="kr">ㅅ</span> + <span class="kr">ㅏ</span> + <span class="kr">ㄹ</span> (en bas) = <span class="kr">살</span> (sal)</li></ul>
+    <div class="ko-note">Un mot peut coller plusieurs blocs : <span class="kr">안녕하세요</span> = 1 mot, 5 blocs. Les espaces séparent les mots, pas les syllabes.</div>
+    <p>Pas de majuscules ni de minuscules : chaque lettre a une seule forme. Astuce : lis à voix haute, bloc par bloc, sans romanisation.</p>` },
+  { id: 'voyelles', icon: '🅰️', titre: 'Les voyelles', sous: '10 voyelles de base', html: `
+    <p>Une voyelle ne s'écrit jamais seule : en début de syllabe, on la précède de <span class="kr">ㅇ</span> (muet). Exemple : <span class="kr">아</span> = a.</p>
+    <table class="ko-tbl"><tr><th>Lettre</th><th>Son</th><th>Exemple</th></tr>
+    <tr><td class="kr">ㅏ</td><td>a</td><td class="kr">아니 (a-ni)</td></tr>
+    <tr><td class="kr">ㅓ</td><td>eo (o ouvert)</td><td class="kr">어머 (eo-meo)</td></tr>
+    <tr><td class="kr">ㅗ</td><td>o</td><td class="kr">고기 (go-gi)</td></tr>
+    <tr><td class="kr">ㅜ</td><td>ou</td><td class="kr">누나 (nou-na)</td></tr>
+    <tr><td class="kr">ㅡ</td><td>eu (lèvres étirées)</td><td class="kr">스 (seu)</td></tr>
+    <tr><td class="kr">ㅣ</td><td>i</td><td class="kr">아이 (a-i)</td></tr></table>
+    <p>Avec un petit trait en plus, on « yod-ise » : <span class="kr">ㅑ</span> ya, <span class="kr">ㅕ</span> yeo, <span class="kr">ㅛ</span> yo, <span class="kr">ㅠ</span> you. Et <span class="kr">ㅔ</span> / <span class="kr">ㅐ</span> se prononcent tous les deux « é/è ».</p>
+    <div class="ko-note">Piège : <span class="kr">ㅓ</span> (eo, trait à gauche) ≠ <span class="kr">ㅗ</span> (o, trait au-dessus).</div>` },
+  { id: 'consonnes', icon: '🔡', titre: 'Les consonnes', sous: '14 de base', html: `
+    <table class="ko-tbl"><tr><th>Lettre</th><th>Son</th><th>Exemple</th></tr>
+    <tr><td class="kr">ㄱ</td><td>g / k</td><td class="kr">가수 (ga-sou)</td></tr>
+    <tr><td class="kr">ㄴ</td><td>n</td><td class="kr">나무 (na-mou)</td></tr>
+    <tr><td class="kr">ㄷ</td><td>d / t</td><td class="kr">다리 (da-ri)</td></tr>
+    <tr><td class="kr">ㄹ</td><td>r / l (r léger)</td><td class="kr">머리 (meo-ri)</td></tr>
+    <tr><td class="kr">ㅁ</td><td>m</td><td class="kr">물 (moul)</td></tr>
+    <tr><td class="kr">ㅂ</td><td>b / p</td><td class="kr">바다 (ba-da)</td></tr>
+    <tr><td class="kr">ㅅ</td><td>s</td><td class="kr">사랑 (sa-rang)</td></tr>
+    <tr><td class="kr">ㅇ</td><td>muet au début, « ng » à la fin</td><td class="kr">강 (gang)</td></tr>
+    <tr><td class="kr">ㅈ</td><td>j (« jazz »)</td><td class="kr">주다 (jou-da)</td></tr>
+    <tr><td class="kr">ㅎ</td><td>h</td><td class="kr">하 (ha)</td></tr></table>
+    <p>Les versions <b>soufflées</b> ajoutent un trait : <span class="kr">ㅋ</span> (k), <span class="kr">ㅌ</span> (t), <span class="kr">ㅍ</span> (p), <span class="kr">ㅊ</span> (tch).</p>
+    <div class="ko-note">Il n'y a pas de « f » : on le remplace par <span class="kr">ㅍ</span>. Café = <span class="kr">카페</span>, France = <span class="kr">프랑스</span>.</div>` },
+  { id: 'batchim', icon: '⬇️', titre: 'Les consonnes finales (받침)', sous: 'La lettre du bas', html: `
+    <p>Une consonne placée en bas du bloc (le <span class="kr">받침</span>, batchim) se prononce à la fin de la syllabe.</p>
+    <table class="ko-tbl"><tr><th>En bas</th><th>Son</th><th>Exemple</th></tr>
+    <tr><td class="kr">ㄴ</td><td>n</td><td class="kr">안 (an)</td></tr>
+    <tr><td class="kr">ㅁ</td><td>m</td><td class="kr">밤 (bam)</td></tr>
+    <tr><td class="kr">ㅇ</td><td>ng</td><td class="kr">강 (gang)</td></tr>
+    <tr><td class="kr">ㄹ</td><td>l</td><td class="kr">물 (moul)</td></tr>
+    <tr><td class="kr">ㄱ</td><td>k discret</td><td class="kr">한국 (han-gouk)</td></tr>
+    <tr><td class="kr">ㅂ</td><td>p discret</td><td class="kr">밥 (bap)</td></tr></table>
+    <div class="ko-note">Quand la syllabe suivante commence par <span class="kr">ㅇ</span> (muet), la finale « glisse » dessus : <span class="kr">밥을</span> se dit ba-beul, <span class="kr">있어요</span> se dit i-sseo-yo.</div>` },
+  { id: 'presenter', icon: '🙋', titre: 'Se présenter', sous: 'Quatre phrases polies', html: `
+    <table class="ko-tbl"><tr><th>Coréen</th><th>Sens</th></tr>
+    <tr><td class="kr">안녕하세요</td><td>Bonjour</td></tr>
+    <tr><td class="kr">저는 클레멍스예요</td><td>Je suis Clémence</td></tr>
+    <tr><td class="kr">저는 프랑스 사람이에요</td><td>Je suis française</td></tr>
+    <tr><td class="kr">만나서 반갑습니다</td><td>Enchantée</td></tr></table>
+    <p><span class="kr">저</span> = je, moi (poli) + <span class="kr">는</span> (particule du thème) → « moi, je… ». <span class="kr">사람</span> = personne, donc <span class="kr">프랑스 사람</span> = « personne de France ».</p>
+    <div class="ko-note"><span class="kr">예요</span> / <span class="kr">이에요</span> = « être » (poli). <span class="kr">예요</span> après une voyelle, <span class="kr">이에요</span> après une consonne.</div>
+    <p>Conseil : reste sur le poli tant que tu débutes, il ne sonne jamais déplacé.</p>` },
+  { id: 'chiffres', icon: '🔢', titre: 'Les chiffres', sous: 'Deux systèmes', html: `
+    <p>Il existe <b>deux façons</b> de compter. On écrit 1, 2, 3 comme en français.</p>
+    <table class="ko-tbl"><tr><th>Chiffre</th><th>Sino-coréen</th><th>Natif</th></tr>
+    <tr><td>1</td><td class="kr">일 (il)</td><td class="kr">하나 (ha-na)</td></tr>
+    <tr><td>2</td><td class="kr">이 (i)</td><td class="kr">둘 (doul)</td></tr>
+    <tr><td>3</td><td class="kr">삼 (sam)</td><td class="kr">셋 (sét)</td></tr>
+    <tr><td>4</td><td class="kr">사 (sa)</td><td class="kr">넷 (nét)</td></tr>
+    <tr><td>5</td><td class="kr">오 (o)</td><td class="kr">다섯 (da-seot)</td></tr>
+    <tr><td>10</td><td class="kr">십 (sip)</td><td class="kr">열 (yeol)</td></tr></table>
+    <div class="ko-note"><b>Sino-coréen</b> : dates, prix, minutes, numéros. <b>Natif</b> : âge, quantités, heures. On assemble : 11 = <span class="kr">십일</span>, 25 = <span class="kr">이십오</span>.</div>
+    <p>Priorité : apprends d'abord le sino-coréen de 1 à 10.</p>` },
+  { id: 'jours', icon: '📅', titre: 'Les jours de la semaine', sous: 'Tous en 요일', html: `
+    <p>Tous finissent par <span class="kr">요일</span> (yo-il, « jour ») : seule la première syllabe change, et c'est un élément.</p>
+    <table class="ko-tbl"><tr><th>Coréen</th><th>Jour</th><th>Élément</th></tr>
+    <tr><td class="kr">월요일</td><td>lundi</td><td>lune</td></tr>
+    <tr><td class="kr">화요일</td><td>mardi</td><td>feu</td></tr>
+    <tr><td class="kr">수요일</td><td>mercredi</td><td>eau</td></tr>
+    <tr><td class="kr">목요일</td><td>jeudi</td><td>bois</td></tr>
+    <tr><td class="kr">금요일</td><td>vendredi</td><td>or</td></tr>
+    <tr><td class="kr">토요일</td><td>samedi</td><td>terre</td></tr>
+    <tr><td class="kr">일요일</td><td>dimanche</td><td>soleil</td></tr></table>
+    <div class="ko-note">Astuce : l'ordre des éléments est lune, feu, eau, bois, or, terre, soleil.</div>` },
+  { id: 'particules', icon: '🏷️', titre: 'Ordre des mots & particules', sous: 'Le verbe à la fin', html: `
+    <p>Règle d'or : <b>en coréen, le verbe est toujours à la fin</b>. Tout ce qui précède (sujet, lieu, objet) prépare le verbe.</p>
+    <p>Comme l'ordre ne suffit pas, on colle une <b>particule</b> après chaque mot : une étiquette qui annonce son rôle. Beaucoup ont deux formes selon la dernière lettre (voyelle / consonne).</p>
+    <table class="ko-tbl"><tr><th>Rôle</th><th>Voyelle</th><th>Consonne</th><th>Sens</th></tr>
+    <tr><td>Thème</td><td class="kr">는</td><td class="kr">은</td><td>« quant à… »</td></tr>
+    <tr><td>Sujet</td><td class="kr">가</td><td class="kr">이</td><td>qui fait l'action</td></tr>
+    <tr><td>Objet</td><td class="kr">를</td><td class="kr">을</td><td>ce qui subit l'action</td></tr>
+    <tr><td>Lieu / temps</td><td class="kr">에</td><td class="kr">에</td><td>où l'on est / va, quand</td></tr>
+    <tr><td>Lieu d'action</td><td class="kr">에서</td><td class="kr">에서</td><td>où l'action se déroule</td></tr>
+    <tr><td>Aussi</td><td class="kr">도</td><td class="kr">도</td><td>aussi, non plus</td></tr></table>
+    <div class="ko-note"><span class="kr">에</span> = on est / on va (<span class="kr">집에 가요</span>). <span class="kr">에서</span> = on y fait une action (<span class="kr">집에서 먹어요</span>).</div>
+    <p>Exemple : <span class="kr">저는 밥을 먹어요</span> → moi (thème) · riz (objet) · mange. « Je mange du riz. »</p>` },
+  { id: 'pronoms', icon: '👤', titre: 'Les pronoms', sous: 'Le verbe ne change pas', html: `
+    <p>Le verbe ne change jamais selon la personne. On précise qui agit avec un pronom au début, quand le contexte ne suffit pas (souvent on l'omet).</p>
+    <table class="ko-tbl"><tr><th>Pronom</th><th>Lecture</th><th>Sens</th></tr>
+    <tr><td class="kr">저</td><td>jeo</td><td>je, moi (poli)</td></tr>
+    <tr><td class="kr">나</td><td>na</td><td>je, moi (familier)</td></tr>
+    <tr><td class="kr">너</td><td>neo</td><td>tu, toi (familier)</td></tr>
+    <tr><td class="kr">우리</td><td>ou-ri</td><td>nous</td></tr>
+    <tr><td class="kr">그 사람</td><td>geu sa-ram</td><td>il / elle (« cette personne »)</td></tr></table>
+    <div class="ko-note">On évite de dire <span class="kr">너</span> (tu) à une personne qu'on respecte : on utilise son titre ou son prénom + suffixe (comme dans les dramas).</div>` },
+  { id: 'present', icon: '🗣️', titre: 'Le présent poli', sous: '-아요 / -어요', html: `
+    <p>La forme du quotidien. En 3 étapes :</p>
+    <ul><li>Prends le verbe du dictionnaire (il finit toujours par <span class="kr">다</span>). Ex. <span class="kr">먹다</span>.</li>
+    <li>Enlève le <span class="kr">다</span> → il reste le radical (<span class="kr">먹</span>).</li>
+    <li>Dernière voyelle du radical <span class="kr">ㅏ</span> ou <span class="kr">ㅗ</span> → ajoute <span class="kr">-아요</span> ; sinon → <span class="kr">-어요</span>.</li></ul>
+    <table class="ko-tbl"><tr><th>Verbe</th><th>Présent poli</th><th>Sens</th></tr>
+    <tr><td class="kr">먹다</td><td class="kr">먹어요</td><td>manger</td></tr>
+    <tr><td class="kr">받다</td><td class="kr">받아요</td><td>recevoir</td></tr>
+    <tr><td class="kr">가다</td><td class="kr">가요</td><td>aller</td></tr>
+    <tr><td class="kr">하다</td><td class="kr">해요</td><td>faire</td></tr></table>
+    <div class="ko-note">Les verbes en <span class="kr">하다</span> (faire) font toujours <span class="kr">해요</span> : <span class="kr">공부하다 → 공부해요</span>, <span class="kr">일하다 → 일해요</span>.</div>` },
+  { id: 'temps', icon: '⏳', titre: 'Passé & futur', sous: 'Trois temps', html: `
+    <p>Le temps se marque sur le verbe, jamais sur la personne.</p>
+    <table class="ko-tbl"><tr><th>Temps</th><th>Forme (먹다)</th><th>Sens</th></tr>
+    <tr><td>Présent</td><td class="kr">먹어요</td><td>je mange</td></tr>
+    <tr><td>Passé</td><td class="kr">먹었어요</td><td>j'ai mangé</td></tr>
+    <tr><td>Futur</td><td class="kr">먹을 거예요</td><td>je vais manger</td></tr></table>
+    <p>Le <b>passé</b> reprend la voyelle du présent et ajoute <span class="kr">-ㅆ어요</span> : <span class="kr">가요 → 갔어요</span>, <span class="kr">마셔요 → 마셨어요</span>.</p>
+    <div class="ko-note">Le <b>futur</b> ajoute <span class="kr">-(으)ㄹ 거예요</span> au radical : <span class="kr">가다 → 갈 거예요</span>.</div>` },
+  { id: 'negation', icon: '🚫', titre: 'La négation', sous: '안 et 아니에요', html: `
+    <p>Pour « ne… pas » devant un <b>verbe d'action</b>, on met <span class="kr">안</span> juste devant (avec un espace) : <span class="kr">먹어요 → 안 먹어요</span>.</p>
+    <div class="ko-note">Les verbes en <span class="kr">하다</span> coupent : <span class="kr">공부해요 → 공부 안 해요</span>, <span class="kr">일해요 → 일 안 해요</span>.</div>
+    <p>Pour nier un <b>nom + 이에요/예요</b>, on utilise <span class="kr">아니에요</span> (« ce n'est pas ») : le nom prend <span class="kr">이</span> (après consonne) ou <span class="kr">가</span> (après voyelle).</p>
+    <table class="ko-tbl"><tr><th>Affirmatif</th><th>Négatif</th></tr>
+    <tr><td class="kr">저는 학생이에요</td><td class="kr">저는 학생이 아니에요</td></tr>
+    <tr><td class="kr">그건 커피예요</td><td class="kr">그건 커피가 아니에요</td></tr></table>
+    <p>Oui = <span class="kr">네</span>, non (poli) = <span class="kr">아니요</span>.</p>` },
+  { id: 'questions', icon: '❓', titre: 'Poser des questions', sous: 'La voix monte', html: `
+    <p>Question oui / non : on ne change rien, on ajoute juste un <b>?</b> et la voix monte à la fin. <span class="kr">커피를 마셔요?</span> = « tu bois du café ? »</p>
+    <p>Pour répondre : <span class="kr">네</span> ou <span class="kr">아니요</span>, puis on reprend le verbe (au négatif si c'est non).</p>
+    <p><b>Mots interrogatifs</b> : ils se mettent à la place de la réponse, l'ordre ne bouge pas.</p>
+    <table class="ko-tbl"><tr><th>Mot</th><th>Sens</th><th>Phrase utile</th></tr>
+    <tr><td class="kr">뭐</td><td>quoi</td><td class="kr">이게 뭐예요? (c'est quoi ?)</td></tr>
+    <tr><td class="kr">어디</td><td>où</td><td class="kr">어디에 가요? (tu vas où ?)</td></tr>
+    <tr><td class="kr">누구</td><td>qui</td><td class="kr">누구예요? (c'est qui ?)</td></tr>
+    <tr><td class="kr">언제</td><td>quand</td><td class="kr">언제 가요? (tu y vas quand ?)</td></tr>
+    <tr><td class="kr">왜</td><td>pourquoi</td><td class="kr">왜요? (pourquoi ?)</td></tr>
+    <tr><td class="kr">얼마</td><td>combien</td><td class="kr">얼마예요? (c'est combien ?)</td></tr></table>` },
+  { id: 'emprunts', icon: '🔤', titre: "Les mots d'emprunt", sous: 'Devine avec l\'anglais', html: `
+    <p>Les mots d'emprunt (<span class="kr">외래어</span>) viennent surtout de l'anglais. Si tu connais le mot anglais, tu devines souvent le coréen.</p>
+    <ul><li>Un <span class="kr">ㅡ</span> (eu) est ajouté après une consonne finale difficile : night → <span class="kr">나이트</span>.</li>
+    <li>Le P anglais s'écrit <span class="kr">ㅍ</span>, le K s'écrit <span class="kr">ㅋ</span> : coffee → <span class="kr">커피</span>, cake → <span class="kr">케이크</span>.</li>
+    <li>R et L s'écrivent tous les deux <span class="kr">ㄹ</span>.</li></ul>
+    <table class="ko-tbl"><tr><th>Coréen</th><th>Vient de</th><th>Sens</th></tr>
+    <tr><td class="kr">택시</td><td>taxi</td><td>taxi</td></tr>
+    <tr><td class="kr">커피</td><td>coffee</td><td>café</td></tr>
+    <tr><td class="kr">컴퓨터</td><td>computer</td><td>ordinateur</td></tr>
+    <tr><td class="kr">핸드폰</td><td>hand + phone</td><td>téléphone portable</td></tr></table>
+    <div class="ko-note">Faux amis (« konglish ») : <span class="kr">화이팅</span> (fighting) = « courage ! », <span class="kr">서비스</span> (service) = cadeau offert par le commerçant.</div>` },
+];
+
+/* ---- Rendu de l'espace ---- */
+function koTabBtn(id, label, ico) {
+  const k = koData();
+  return `<button class="ko-tab ${k.tab === id ? 'on' : ''}" onclick="koSetTab('${id}')">${ico} ${label}</button>`;
+}
+function koReviserHtml() {
+  const k = koData();
+  // session en cours avec des cartes
+  if (koSession && koSession.queue.length) {
+    const c = KO_VOCAB.find(x => x.ko === koSession.queue[0]);
+    const remaining = koSession.queue.length;
+    const top = `<div class="ko-sess-top"><span>${koSession.done} réussie${koSession.done > 1 ? 's' : ''} · ${remaining} en file</span><button class="ko-stop" onclick="koStop()">Terminer</button></div>`;
+    let card;
+    if (!koSession.flipped) {
+      const front = k.dir === 'kofr' ? c.ko : c.fr;
+      card = `<div class="ko-card" onclick="koFlip()">
+        <div class="ko-card-cat">${KO_CATS[c.cat].e} ${esc(KO_CATS[c.cat].l)}</div>
+        <div class="ko-card-front ${k.dir === 'kofr' ? 'kr' : ''}">${esc(front)}</div>
+        <div class="ko-card-hint">Touche la carte pour la retourner</div>
+      </div>`;
+    } else {
+      card = `<div class="ko-card flipped">
+        <div class="ko-card-cat">${KO_CATS[c.cat].e} ${esc(KO_CATS[c.cat].l)}</div>
+        <div class="ko-card-kr">${esc(c.ko)}</div>
+        <div class="ko-card-ro">${esc(c.ro)}</div>
+        <div class="ko-card-fr">${esc(c.fr)}</div>
+        ${c.note ? `<div class="ko-card-note">présent poli : <b>${esc(c.note)}</b></div>` : ''}
+        <div class="ko-judge"><button class="ko-j again" onclick="koJudge(false)">↻ À revoir</button><button class="ko-j ok" onclick="koJudge(true)">✓ Je savais</button></div>
+      </div>`;
+    }
+    return top + card;
+  }
+  // session terminée
+  if (koSession) {
+    return `<div class="ko-finish"><div class="ko-finish-big">🎉</div>
+      <div class="ko-start-sub">Session terminée !</div>
+      <div class="ko-start-meta">${koSession.done} carte${koSession.done > 1 ? 's' : ''} réussie${koSession.done > 1 ? 's' : ''}.</div>
+      <button class="ko-go" onclick="koStop()">Revenir</button></div>`;
+  }
+  // écran de démarrage
+  const pool = koDue(k.cat);
+  let newN = 0, dueN = 0;
+  pool.forEach(c => { if (!k.srs[c.ko]) newN++; else dueN++; });
+  const chips = ['all', ...Object.keys(KO_CATS)].map(cx => {
+    const n = koDue(cx).length;
+    const lbl = cx === 'all' ? 'Tout' : KO_CATS[cx].e + ' ' + KO_CATS[cx].l;
+    return `<button class="ko-chip ${k.cat === cx ? 'on' : ''}" onclick="koSetCat('${cx}')">${lbl}${n ? `<span class="ko-chip-n">${n}</span>` : ''}</button>`;
+  }).join('');
+  const start = `<div class="ko-start">
+    <div class="ko-start-big">${pool.length}</div>
+    <div class="ko-start-sub">carte${pool.length > 1 ? 's' : ''} à travailler${k.cat === 'all' ? '' : ' · ' + esc(KO_CATS[k.cat].l)}</div>
+    <div class="ko-start-meta">${dueN} à revoir · ${newN} nouvelle${newN > 1 ? 's' : ''}</div>
+    ${pool.length ? `<button class="ko-go" onclick="koStart()">Commencer la révision</button>` : `<div class="ko-done-msg">🎉 Tout est à jour dans cette catégorie ! Reviens demain, ou choisis-en une autre.</div>`}
+    <div class="ko-dir-row">Sens :
+      <button class="ko-dir ${k.dir === 'kofr' ? 'on' : ''}" onclick="koSetDir('kofr')">한국어 → Français</button>
+      <button class="ko-dir ${k.dir === 'frko' ? 'on' : ''}" onclick="koSetDir('frko')">Français → 한국어</button>
+    </div>
+  </div>`;
+  return `<div class="ko-toolbar">${chips}</div>${start}`;
+}
+function koApprendreHtml() {
+  const k = koData();
+  if (k.openLesson) {
+    const l = KO_LESSONS.find(x => x.id === k.openLesson);
+    if (l) return `<div class="ko-les-open">
+      <button class="ko-back" onclick="koCloseLesson()">← Toutes les leçons</button>
+      <div class="ko-les-h">${l.icon} ${esc(l.titre)}</div>
+      <div class="ko-les-body">${l.html}</div>
+      <div class="ko-les-foot"><button class="ko-back" onclick="koCloseLesson()">← Retour aux leçons</button></div>
+    </div>`;
+  }
+  return `<div class="ko-les-grid">${KO_LESSONS.map((l, i) => {
+    const seen = k.lessonsSeen.includes(l.id);
+    return `<button class="ko-les-card ${seen ? 'seen' : ''}" onclick="koOpenLesson('${l.id}')">
+      <span class="ko-les-ico">${l.icon}</span>
+      <span class="ko-les-num">Leçon ${i + 1}</span>
+      <span class="ko-les-title">${esc(l.titre)}</span>
+      <span class="ko-les-sub">${esc(l.sous)}</span>
+      ${seen ? '<span class="ko-les-check">✓</span>' : ''}
+    </button>`;
+  }).join('')}</div>`;
+}
+function koProgressionHtml() {
+  const k = koData(), today = ymd(new Date());
+  const total = KO_VOCAB.length;
+  const known = KO_VOCAB.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 3; }).length;
+  const mastered = KO_VOCAB.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 5; }).length;
+  const streak = koStreak();
+  const todayN = k.studied[today] || 0;
+  const goal = k.dailyGoal;
+  const goalPct = Math.min(100, Math.round(todayN / goal * 100));
+  const stats = `<div class="ko-stats">
+    <div class="ko-stat"><div class="ko-stat-big">🔥 ${streak}</div><div class="ko-stat-lbl">jour${streak > 1 ? 's' : ''} d'affilée</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${known}<span style="font-size:18px;color:var(--text-faint)">/${total}</span></div><div class="ko-stat-lbl">mots connus</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${mastered}</div><div class="ko-stat-lbl">mots maîtrisés</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${k.lessonsSeen.length}<span style="font-size:18px;color:var(--text-faint)">/${KO_LESSONS.length}</span></div><div class="ko-stat-lbl">leçons lues</div></div>
+  </div>`;
+  const goalBox = `<div class="ko-goal">
+    <div class="ko-goal-top">
+      <span>Objectif du jour : <b>${todayN} / ${goal}</b> carte${goal > 1 ? 's' : ''}</span>
+      <span style="flex:1"></span>
+      <button class="ko-step" onclick="koSetGoal(-5)" title="Baisser l'objectif">−</button>
+      <button class="ko-step" onclick="koSetGoal(5)" title="Augmenter l'objectif">+</button>
+    </div>
+    <div class="ko-bar"><div class="ko-bar-fill" style="width:${goalPct}%"></div></div>
+    ${todayN >= goal ? '<div style="margin-top:10px;font-size:13px;color:#6f9e78">✓ Objectif atteint, bravo !</div>' : ''}
+  </div>`;
+  const catRows = Object.keys(KO_CATS).map(cat => {
+    const cards = KO_VOCAB.filter(c => c.cat === cat);
+    const kn = cards.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 3; }).length;
+    const pct = cards.length ? Math.round(kn / cards.length * 100) : 0;
+    return `<div class="ko-cat-row"><span class="ko-cat-name">${KO_CATS[cat].e} ${esc(KO_CATS[cat].l)}</span><span class="ko-bar"><span class="ko-bar-fill" style="width:${pct}%"></span></span><span class="ko-cat-n">${kn}/${cards.length}</span></div>`;
+  }).join('');
+  const catBox = `<div class="ko-cat-prog"><h4>Par thème</h4>${catRows}</div>`;
+  return stats + goalBox + catBox;
+}
+function renderKoreanSpace() {
+  const k = koData();
+  const head = `<div class="space-head"><span class="space-title">Coréen · 한국어</span><span style="flex:1"></span></div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
+  let body;
+  if (k.tab === 'apprendre') body = koApprendreHtml();
+  else if (k.tab === 'progression') body = koProgressionHtml();
+  else body = koReviserHtml();
+  canvas.innerHTML = `<div class="space wide">${head}${tabs}<div class="ko-body">${body}</div></div>`;
+}
+window.renderKoreanSpace = renderKoreanSpace;
 
 function toggleNoteFav(id, ev) {
   if (ev) ev.stopPropagation();
@@ -29411,7 +30017,7 @@ $('miniNext').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), 
    — la petite flèche (ou le compteur) replie / déplie la liste sur place ;
    — le NOM ouvre l'espace de travail plein cadre correspondant.
    Les sections sans espace dédié (Agendas) gardent l'ancien comportement partout. */
-const SECTION_SPACE = { home: 'home', tasks: 'tasks', projects: 'projects', notes: 'notes', crm: 'crm', health: 'health', habits: 'habits', bilan: 'bilan', mail: 'mail', objectives: 'objectives', timeclock: 'timeclock' };
+const SECTION_SPACE = { home: 'home', tasks: 'tasks', projects: 'projects', notes: 'notes', crm: 'crm', health: 'health', habits: 'habits', bilan: 'bilan', mail: 'mail', objectives: 'objectives', timeclock: 'timeclock', korean: 'korean' };
 $$('.nav-item').forEach(btn => {
   btn.onclick = e => {
     if (e.target.closest('.nav-add')) return;
