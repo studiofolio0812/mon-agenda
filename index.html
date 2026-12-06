@@ -2147,6 +2147,40 @@
   .ko-ex-expl { margin-top: 8px; font-size: 13px; color: var(--text-soft); }
   .ko-ex-reveal-all { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 7px 14px; font-size: 13px; cursor: pointer; margin-right: 10px; }
   .ko-ex-reveal-all:hover { border-color: var(--accent); color: var(--accent); }
+  /* ---- Marquage leçons (lue / assimilée / à réviser) ---- */
+  .ko-les-card.st-read { border-color: #9fc4a6; }
+  .ko-les-card.st-mastered { border-color: #cdb15a; }
+  .ko-les-card.st-review { border-color: #dca968; }
+  .ko-les-badge { display: inline-block; align-self: flex-start; margin-top: 7px; font-size: 11px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 2px 9px; }
+  .ko-les-badge.read { background: #e5f3e8; color: #37613f; }
+  .ko-les-badge.mastered { background: #f7f0da; color: #8a6d1a; }
+  .ko-les-badge.review { background: #fbecd9; color: #9a5a1e; }
+  .ko-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 2px 0 16px; font-size: 12.5px; color: var(--text-soft); }
+  .ko-legend .ko-les-badge { margin-top: 0; align-self: auto; }
+  /* bandeau « à revoir en priorité » */
+  .ko-sugg { background: #fbecd9; border: 1px solid #ecc89a; border-radius: var(--radius-md); padding: 12px 15px; margin-bottom: 18px; }
+  .ko-sugg-t { font-size: 13.5px; font-weight: 700; color: #9a5a1e; margin-bottom: 7px; }
+  .ko-sugg-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ko-sugg-link { border: 1px solid #ecc89a; background: var(--surface); color: #9a5a1e; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+  .ko-sugg-link:hover { background: #fff; border-color: #dca968; }
+  /* vue leçon ouverte : chip de statut, rappel, actions */
+  .ko-st-chip { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 11px; margin-bottom: 10px; }
+  .ko-st-chip.read { background: #e5f3e8; color: #37613f; }
+  .ko-st-chip.mastered { background: #f7f0da; color: #8a6d1a; }
+  .ko-st-chip.review { background: #fbecd9; color: #9a5a1e; }
+  .ko-st-chip.new { background: var(--bg-soft); color: var(--text-faint); }
+  .ko-les-nudge { font-size: 13.5px; color: #9a5a1e; background: #fbecd9; border-radius: var(--radius-sm); padding: 9px 12px; margin: 10px 0; }
+  .ko-les-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .ko-les-act { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 8px 15px; font-size: 13.5px; cursor: pointer; }
+  .ko-les-act:hover { border-color: var(--accent); color: var(--accent); }
+  /* toolbar flashcards par thème */
+  .ko-toolbar-head { font-size: 13.5px; color: var(--text-soft); margin-bottom: 10px; }
+  /* auto-évaluation des exercices « reveal » */
+  .ko-ex-self { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-soft); }
+  .ko-ex-self-b { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  .ko-ex-self-b:hover { border-color: var(--accent); }
+  .ko-ex-self-b.good.on { background: #e5f3e8; border-color: #9fc4a6; color: #37613f; }
+  .ko-ex-self-b.bad.on { background: #fbecd9; border-color: #dca968; color: #9a5a1e; }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22403,6 +22437,7 @@ function koData() {
   if (typeof k.dailyGoal !== 'number') k.dailyGoal = 10;
   if (!Array.isArray(k.lessonsSeen)) k.lessonsSeen = [];
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
+  if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
   if (k.tab !== 'apprendre' && k.tab !== 'progression' && k.tab !== 'exercices') k.tab = 'reviser';
   if (typeof k.cat !== 'string') k.cat = 'all';
@@ -22450,7 +22485,7 @@ function koJudge(known) {
   const ko = koSession.queue[0];
   const s = k.srs[ko] || { box: 0, due: today };
   if (known) s.box = Math.min(5, (s.box || 0) + 1);
-  else s.box = 1;
+  else { s.box = 1; s.fails = (s.fails || 0) + 1; } // compteur d'échecs pour repérer les thèmes ratés
   s.due = koAddDays(today, KO_INT[s.box]);
   k.srs[ko] = s;
   koSession.queue.shift();
@@ -22486,8 +22521,87 @@ function koCloseExo() { koExo = null; render(); }
 window.koCloseExo = koCloseExo;
 function koReveal(key) { if (koExo) { koExo.shown[key] = true; render(); } }
 window.koReveal = koReveal;
-function koPick(key, idx) { if (koExo) { koExo.picks[key] = idx; render(); } }
+function koPick(key, idx) {
+  if (!koExo) return;
+  koExo.picks[key] = idx;
+  const ex = KO_EXOS.find(x => x.id === koExo.id);
+  const m = key.match(/g(\d+)i(\d+)/);
+  if (ex && m) {
+    const it = ex.groups[+m[1]].items[+m[2]];
+    const k = koData();
+    (k.exoGrades[koExo.id] = k.exoGrades[koExo.id] || {})[key] = (idx === it.correct);
+    save();
+  }
+  render();
+}
 window.koPick = koPick;
+// auto-évaluation sur une correction dévoilée (les exos de traduction ne sont pas auto-corrigeables)
+function koExoGrade(key, good) {
+  if (!koExo) return;
+  const k = koData();
+  (k.exoGrades[koExo.id] = k.exoGrades[koExo.id] || {})[key] = !!good;
+  koExo.graded = koExo.graded || {};
+  koExo.graded[key] = !!good;
+  save(); render();
+}
+window.koExoGrade = koExoGrade;
+// passer d'une leçon à sa révision / ses exercices
+function koGoReview(cat) { const k = koData(); k.cat = cat || 'all'; k.tab = 'reviser'; k.openLesson = null; koSession = null; save(); render(); }
+window.koGoReview = koGoReview;
+function koGoExo(id) { const k = koData(); k.tab = 'exercices'; k.openLesson = null; save(); koOpenExo(id); }
+window.koGoExo = koGoExo;
+// score d'une fiche d'exercices : { good, bad, total } d'après les réponses enregistrées
+function koExoScore(id) {
+  const g = (koData().exoGrades || {})[id] || {};
+  let good = 0, bad = 0;
+  Object.keys(g).forEach(k => { if (g[k]) good++; else bad++; });
+  return { good, bad, total: good + bad };
+}
+// liaison leçon ↔ cartes (cats) et fiche d'exercices (exo), pour calculer l'assimilation
+const KO_LES_LINK = {
+  presenter: { cats: ['expr', 'gens'], exo: 'ex1' },
+  chiffres:  { cats: ['chiffres'] },
+  jours:     { cats: ['jours'] },
+  pronoms:   { cats: ['gens'], exo: 'ex2' },
+  present:   { cats: ['verbes'], exo: 'ex3' },
+  temps:     { cats: ['verbes'], exo: 'ex5' },
+  questions: { cats: ['quest'], exo: 'ex4' },
+  emprunts:  { cats: ['emprunt'] },
+  avoir:     { exo: 'ex6' },
+  liaison:   { cats: ['liaison'], exo: 'ex6' },
+  relier:    { exo: 'ex8' },
+  vouloir:   { cats: ['famille', 'emotions', 'resto'], exo: 'ex7' },
+  adjectifs: { cats: ['adjectifs'], exo: 'ex9' },
+  pouvoir:   { exo: 'ex10' },
+  irregul:   { exo: 'ex11' },
+  niveaux:   { exo: 'ex12' },
+  dramas:    { cats: ['dramas'], exo: 'ex13' },
+};
+// statut d'une leçon : 'new' | 'read' | 'mastered' | 'review'
+function koLessonStatus(id) {
+  const k = koData();
+  if (!k.lessonsSeen.includes(id)) return 'new';
+  const link = KO_LES_LINK[id] || {};
+  const cats = link.cats || [];
+  const cards = cats.length ? KO_VOCAB.filter(c => cats.includes(c.cat)) : [];
+  let known = 0, fragile = 0;
+  cards.forEach(c => {
+    const s = k.srs[c.ko];
+    if (s) {
+      if (s.box >= 3) known++;
+      if ((s.box || 0) <= 1 && (s.fails || 0) >= 2) fragile++; // raté de façon récurrente
+    }
+  });
+  const frac = cards.length ? known / cards.length : null;
+  const sc = link.exo ? koExoScore(link.exo) : { good: 0, bad: 0, total: 0 };
+  const exoWeak = sc.total >= 3 && sc.bad > sc.good;       // plus d'erreurs que de réussites
+  const exoStrong = sc.total >= 3 && sc.good >= sc.bad * 3; // très majoritairement juste
+  // priorité : à réviser s'impose dès qu'il y a des échecs répétés
+  if (fragile >= 2 || exoWeak) return 'review';
+  const vocabStrong = frac != null && cards.length >= 3 && frac >= 0.8;
+  if (vocabStrong || exoStrong) return 'mastered';
+  return 'read';
+}
 function koRevealAll() {
   if (!koExo) return;
   const ex = KO_EXOS.find(x => x.id === koExo.id); if (!ex) return;
@@ -22750,6 +22864,139 @@ const KO_LESSONS = [
    type 'qcm'  : choix multiples (choices au niveau du groupe), item = {q, correct, a?}
    type 'reveal': on réfléchit puis on dévoile la correction, item = {q, a} */
 const KO_EXOS = [
+  { id: 'ex1', icon: '🔤', titre: 'Hangeul & premiers mots', sous: 'Cahier 1', groups: [
+    { c: 'A. Lis ces lettres', type: 'reveal', items: [
+      { q: 'ㅈ', a: 'j' },
+      { q: 'ㅕ', a: 'yeo' },
+      { q: 'ㅎ', a: 'h' },
+      { q: 'ㅠ', a: 'you' },
+      { q: 'ㅌ', a: 't (soufflé)' },
+      { q: 'ㅐ', a: 'è' },
+      { q: 'ㄹ', a: 'r / l' },
+      { q: 'ㅓ', a: 'eo' },
+    ]},
+    { c: 'B. Lis ces mots', type: 'reveal', items: [
+      { q: '사랑', a: 'sa-rang (amour)' },
+      { q: '금요일', a: 'geum-yo-il (vendredi)' },
+      { q: '친구', a: 'tchin-gou (ami)' },
+      { q: '여우', a: 'yeo-ou (renard)' },
+      { q: '행복해요', a: 'haeng-bok-hae-yo (je suis heureuse)' },
+      { q: '마셔요', a: 'ma-syeo-yo (je bois)' },
+    ]},
+    { c: 'C. Dis en chiffres sino-coréens', type: 'reveal', items: [
+      { q: '3', a: '삼' },
+      { q: '7', a: '칠' },
+      { q: '10', a: '십' },
+      { q: '12', a: '십이' },
+      { q: '25', a: '이십오' },
+    ]},
+    { c: 'D. Présente-toi', type: 'reveal', items: [
+      { q: 'Écris de mémoire tes 4 phrases de présentation, en coréen.', nog: true, a: "Par exemple : 안녕하세요 · 저는 [ton prénom]예요 · 저는 프랑스 사람이에요 · 만나서 반갑습니다." },
+    ]},
+  ]},
+  { id: 'ex2', icon: '🧩', titre: 'Particules & pronoms', sous: 'Cahier 2', groups: [
+    { c: "A. Objet : 를 ou 을 ?", type: 'qcm', choices: ['를', '을'], items: [
+      { q: '커피 ___ 마셔요', fr: 'Je bois du café.', correct: 0 },
+      { q: '밥 ___ 먹어요', fr: 'Je mange du riz.', correct: 1 },
+    ]},
+    { c: 'B. Lieu : 에 ou 에서 ?', type: 'qcm', choices: ['에', '에서'], items: [
+      { q: '카페 ___ 공부해요', fr: "J'étudie au café (action sur place).", correct: 1 },
+      { q: '학교 ___ 가요', fr: "Je vais à l'école (destination).", correct: 0 },
+    ]},
+    { c: 'C. Sujet / thème : choisis la bonne particule', type: 'reveal', items: [
+      { q: '고양이 (는 / 은) 자요', fr: 'Le chat dort.', a: '고양이는 자요 (고양이 finit par une voyelle → 는).' },
+      { q: '책 (가 / 이) 있어요', fr: 'Il y a un livre.', a: '책이 있어요 (책 finit par ㄱ → 이).' },
+    ]},
+    { c: 'D. Quel rôle ?', type: 'qcm', choices: ['Sujet', 'Objet', 'Lieu'], items: [
+      { q: '물을', correct: 1 },
+      { q: '친구가', correct: 0 },
+      { q: '집에', correct: 2 },
+      { q: '저는', correct: 0 },
+    ]},
+    { c: 'E. Vrai ou faux ?', type: 'qcm', choices: ['Vrai', 'Faux'], items: [
+      { q: 'En coréen, le verbe est toujours à la fin de la phrase.', correct: 0 },
+      { q: 'La particule se sépare du mot par un espace.', correct: 1 },
+      { q: 'On peut omettre le pronom si le contexte est clair.', correct: 0 },
+      { q: "On dit « tu » (너) à une personne qu'on respecte.", correct: 1 },
+    ]},
+  ]},
+  { id: 'ex3', icon: '🔍', titre: 'Présent poli & analyse', sous: 'Cahier 3', groups: [
+    { c: 'A. Conjugue au présent poli', type: 'reveal', items: [
+      { q: '받다 (recevoir)', a: '받아요' },
+      { q: '읽다 (lire)', a: '읽어요' },
+      { q: "앉다 (s'asseoir)", a: '앉아요' },
+      { q: '살다 (vivre)', a: '살아요' },
+      { q: '놀다 (jouer)', a: '놀아요' },
+    ]},
+    { c: 'B. Que veut dire la phrase ?', type: 'reveal', items: [
+      { q: '언니가 책을 읽어요', a: 'Ma grande sœur lit un livre.' },
+      { q: '저는 학교에 가요', a: "Je vais à l'école." },
+      { q: '동생도 우유를 마셔요', a: 'Mon petit frère / ma petite sœur aussi boit du lait.' },
+      { q: '저는 집에서 밥을 먹어요', a: 'Je mange du riz à la maison.' },
+    ]},
+    { c: "C. Remets dans l'ordre", type: 'reveal', items: [
+      { q: '먹어요 / 저는 / 빵을', a: '저는 빵을 먹어요.' },
+      { q: '봐요 / 드라마를 / 언니는', a: '언니는 드라마를 봐요.' },
+    ]},
+    { c: 'D. Traduis en coréen', type: 'reveal', items: [
+      { q: "Je bois de l'eau.", a: '저는 물을 마셔요.' },
+      { q: "Moi aussi, j'aime le café.", a: '저도 커피를 좋아해요.' },
+      { q: 'Je lis à la maison.', a: '저는 집에서 읽어요.' },
+      { q: "J'étudie.", a: '공부해요.' },
+    ]},
+  ]},
+  { id: 'ex4', icon: '❓', titre: 'Négation & questions', sous: 'Cahier 4', groups: [
+    { c: 'A. Mets à la forme négative', type: 'reveal', items: [
+      { q: '빵을 먹어요 (je mange du pain)', a: '빵을 안 먹어요.' },
+      { q: '친구를 만나요 (je rencontre un ami)', a: '친구를 안 만나요.' },
+      { q: "저는 사랑해요 (j'aime, d'amour)", a: '저는 사랑 안 해요 (verbe en 하다 → 안 au milieu).' },
+      { q: '이건 책이에요 (ceci est un livre)', a: '이건 책이 아니에요 (책 finit par ㄱ → 이).' },
+      { q: '저는 가수예요 (je suis chanteuse)', a: '저는 가수가 아니에요 (가수 finit par une voyelle → 가).' },
+    ]},
+    { c: 'B. Réponds', type: 'reveal', items: [
+      { q: '우유를 마셔요? → réponds non', a: '아니요, 우유를 안 마셔요.' },
+      { q: '프랑스 사람이에요? → réponds oui', a: '네, 프랑스 사람이에요.' },
+      { q: '공부해요? → réponds non', a: '아니요, 공부 안 해요.' },
+    ]},
+    { c: 'C. Pose la question qui correspond', type: 'reveal', items: [
+      { q: "빵을 먹어요 → demande « qu'est-ce que tu manges ? »", a: '뭐 먹어요?' },
+      { q: '카페에 가요 → demande « où vas-tu ? »', a: '어디에 가요?' },
+      { q: "집에서 공부해요 → demande « où est-ce que tu étudies ? »", a: '어디에서 공부해요?' },
+    ]},
+    { c: 'D. Traduis en coréen', type: 'reveal', items: [
+      { q: "C'est quoi, ça ?", a: '이게 뭐예요?' },
+      { q: "C'est combien ?", a: '얼마예요?' },
+      { q: "C'est qui ?", a: '누구예요?' },
+      { q: 'Pourquoi tu ne manges pas ?', a: '왜 안 먹어요?' },
+    ]},
+  ]},
+  { id: 'ex5', icon: '⏳', titre: 'Passé & futur', sous: 'Cahier 5', groups: [
+    { c: 'A. Mets au passé', type: 'reveal', items: [
+      { q: '만나요 (je rencontre)', a: '만났어요' },
+      { q: "앉아요 (je m'assois)", a: '앉았어요' },
+      { q: '줘요 (je donne)', a: '줬어요' },
+      { q: '일해요 (je travaille)', a: '일했어요' },
+      { q: '자요 (je dors)', a: '잤어요' },
+    ]},
+    { c: 'B. Mets au futur', type: 'reveal', items: [
+      { q: '오다 (venir)', a: '올 거예요' },
+      { q: '읽다 (lire)', a: '읽을 거예요' },
+      { q: '만나다 (rencontrer)', a: '만날 거예요' },
+      { q: '일하다 (travailler)', a: '일할 거예요' },
+      { q: '놀다 (jouer)', a: '놀 거예요' },
+    ]},
+    { c: 'C. Mets à la forme négative', type: 'reveal', items: [
+      { q: "어제 공부했어요 (hier, j'ai étudié)", a: '어제 공부 안 했어요.' },
+      { q: "내일 학교에 갈 거예요 (demain, je vais aller à l'école)", a: '내일 학교에 안 갈 거예요.' },
+      { q: "밥을 먹었어요 (j'ai mangé)", a: '밥을 안 먹었어요.' },
+    ]},
+    { c: 'D. Traduis en coréen', type: 'reveal', items: [
+      { q: 'Tu as mangé ?', a: '밥 먹었어요?' },
+      { q: "Qu'est-ce que tu as fait hier ?", a: '어제 뭐 했어요?' },
+      { q: 'Ce week-end, je vais rencontrer un ami.', a: '주말에 친구를 만날 거예요.' },
+      { q: 'Aujourd\'hui, je ne bois pas de café.', a: '오늘 커피를 안 마셔요.' },
+    ]},
+  ]},
   { id: 'ex6', icon: '🔗', titre: 'Avoir & relier', sous: 'Cahier 6', groups: [
     { c: 'A. Choisis le bon mot', type: 'qcm', choices: ['그리고', '그래서', '하지만'], items: [
       { q: '배가 고파요. ___ 밥을 먹어요.', fr: "J'ai faim. Donc je mange.", correct: 1 },
@@ -22932,7 +23179,7 @@ const KO_EXOS = [
       { q: '사장님, 회의 시작하겠습니다.', a: 'Formel — un employé à son patron.' },
     ]},
     { c: 'D. Écoute active', type: 'reveal', items: [
-      { q: 'Choisis une scène de ton drama du moment, applique la méthode (FR, puis KR, puis sans sous-titres, puis shadowing) et note trois phrases.', a: 'Pas de correction unique : c\'est un exercice à faire. Note pour chaque phrase le coréen, la lecture, la traduction, et souligne le verbe final.' },
+      { q: 'Choisis une scène de ton drama du moment, applique la méthode (FR, puis KR, puis sans sous-titres, puis shadowing) et note trois phrases.', nog: true, a: 'Pas de correction unique : c\'est un exercice à faire. Note pour chaque phrase le coréen, la lecture, la traduction, et souligne le verbe final.' },
     ]},
   ]},
 ];
@@ -22982,9 +23229,10 @@ function koReviserHtml() {
   pool.forEach(c => { if (!k.srs[c.ko]) newN++; else dueN++; });
   const chips = ['all', ...Object.keys(KO_CATS)].map(cx => {
     const n = koDue(cx).length;
-    const lbl = cx === 'all' ? 'Tout' : KO_CATS[cx].e + ' ' + KO_CATS[cx].l;
+    const lbl = cx === 'all' ? '🎲 Tout mélangé' : KO_CATS[cx].e + ' ' + KO_CATS[cx].l;
     return `<button class="ko-chip ${k.cat === cx ? 'on' : ''}" onclick="koSetCat('${cx}')">${lbl}${n ? `<span class="ko-chip-n">${n}</span>` : ''}</button>`;
   }).join('');
+  const chipHead = `<div class="ko-toolbar-head">Choisis un thème, ou « Tout mélangé » pour réviser tout en vrac :</div>`;
   const start = `<div class="ko-start">
     <div class="ko-start-big">${pool.length}</div>
     <div class="ko-start-sub">carte${pool.length > 1 ? 's' : ''} à travailler${k.cat === 'all' ? '' : ' · ' + esc(KO_CATS[k.cat].l)}</div>
@@ -22995,29 +23243,52 @@ function koReviserHtml() {
       <button class="ko-dir ${k.dir === 'frko' ? 'on' : ''}" onclick="koSetDir('frko')">Français → 한국어</button>
     </div>
   </div>`;
-  return `<div class="ko-toolbar">${chips}</div>${start}`;
+  return `${chipHead}<div class="ko-toolbar">${chips}</div>${start}`;
 }
+const KO_ST_LBL = { read: '✓ Lue', mastered: '★ Assimilée', review: '↻ À réviser' };
 function koApprendreHtml() {
   const k = koData();
   if (k.openLesson) {
     const l = KO_LESSONS.find(x => x.id === k.openLesson);
-    if (l) return `<div class="ko-les-open">
+    if (l) {
+      const st = koLessonStatus(l.id);
+      const link = KO_LES_LINK[l.id] || {};
+      const chip = st !== 'new' ? `<span class="ko-les-badge ${st}">${KO_ST_LBL[st]}</span>` : '';
+      const actions = [];
+      if (link.cats && link.cats.length) {
+        const cat = link.cats[0];
+        actions.push(`<button class="ko-les-act" onclick="koGoReview('${cat}')">🃏 Réviser ce thème</button>`);
+      }
+      if (link.exo) actions.push(`<button class="ko-les-act" onclick="koGoExo('${link.exo}')">✏️ Faire les exercices</button>`);
+      const nudge = st === 'review' ? `<div class="ko-les-nudge">Tu butes encore sur ce thème : un petit tour de révision t'aidera à l'ancrer.</div>` : '';
+      return `<div class="ko-les-open">
       <button class="ko-back" onclick="koCloseLesson()">← Toutes les leçons</button>
-      <div class="ko-les-h">${l.icon} ${esc(l.titre)}</div>
+      <div class="ko-les-h">${l.icon} ${esc(l.titre)} ${chip}</div>
+      ${nudge}
       <div class="ko-les-body">${l.html}</div>
+      ${actions.length ? `<div class="ko-les-actions">${actions.join('')}</div>` : ''}
       <div class="ko-les-foot"><button class="ko-back" onclick="koCloseLesson()">← Retour aux leçons</button></div>
     </div>`;
+    }
   }
-  return `<div class="ko-les-grid">${KO_LESSONS.map((l, i) => {
-    const seen = k.lessonsSeen.includes(l.id);
-    return `<button class="ko-les-card ${seen ? 'seen' : ''}" onclick="koOpenLesson('${l.id}')">
+  const statuses = KO_LESSONS.map(l => koLessonStatus(l.id));
+  const toReview = KO_LESSONS.filter((l, i) => statuses[i] === 'review');
+  const banner = toReview.length
+    ? `<div class="ko-sugg">🔁 <b>À revoir en priorité :</b> ${toReview.map(l => `<button class="ko-sugg-link" onclick="koOpenLesson('${l.id}')">${esc(l.titre)}</button>`).join(' · ')}</div>`
+    : '';
+  const legend = `<div class="ko-legend"><span class="ko-les-badge read">✓ Lue</span><span class="ko-les-badge mastered">★ Assimilée</span><span class="ko-les-badge review">↻ À réviser</span></div>`;
+  const grid = `<div class="ko-les-grid">${KO_LESSONS.map((l, i) => {
+    const st = statuses[i];
+    const badge = st !== 'new' ? `<span class="ko-les-badge ${st}">${KO_ST_LBL[st]}</span>` : '';
+    return `<button class="ko-les-card st-${st}" onclick="koOpenLesson('${l.id}')">
       <span class="ko-les-ico">${l.icon}</span>
       <span class="ko-les-num">Leçon ${i + 1}</span>
       <span class="ko-les-title">${esc(l.titre)}</span>
       <span class="ko-les-sub">${esc(l.sous)}</span>
-      ${seen ? '<span class="ko-les-check">✓</span>' : ''}
+      ${badge}
     </button>`;
   }).join('')}</div>`;
+  return banner + legend + grid;
 }
 function koExercicesHtml() {
   const k = koData();
@@ -23047,9 +23318,20 @@ function koExercicesHtml() {
             return `<div class="ko-ex-item">${qLine}${frLine}<div class="ko-ex-choices">${btns}</div>${fb}</div>`;
           }
           const shown = koExo.shown[key];
-          const rev = shown
-            ? `<div class="ko-ex-answer"><span class="ko-ex-tag">Correction</span> ${/[가-힣]/.test(it.a) ? `<span class="kr">${esc(it.a)}</span>` : esc(it.a)}</div>`
-            : `<button class="ko-ex-reveal-btn" onclick="koReveal('${key}')">Voir la correction</button>`;
+          let rev;
+          if (shown) {
+            const ans = `<div class="ko-ex-answer"><span class="ko-ex-tag">Correction</span> ${/[가-힣]/.test(it.a) ? `<span class="kr">${esc(it.a)}</span>` : esc(it.a)}</div>`;
+            let self = '';
+            if (!it.nog) {
+              const cur = (koExo.graded && key in koExo.graded) ? koExo.graded[key] : (k.exoGrades[ex.id] || {})[key];
+              self = `<div class="ko-ex-self">Tu avais juste ?
+                <button class="ko-ex-self-b${cur === true ? ' good on' : ''}" onclick="koExoGrade('${key}',true)">✓ Oui</button>
+                <button class="ko-ex-self-b${cur === false ? ' bad on' : ''}" onclick="koExoGrade('${key}',false)">↻ Pas tout à fait</button></div>`;
+            }
+            rev = ans + self;
+          } else {
+            rev = `<button class="ko-ex-reveal-btn" onclick="koReveal('${key}')">Voir la correction</button>`;
+          }
           return `<div class="ko-ex-item">${qLine}${frLine}${rev}</div>`;
         }).join('');
         return `<div class="ko-ex-group"><div class="ko-ex-consigne">${esc(g.c)}</div>${items}</div>`;
@@ -23066,12 +23348,16 @@ function koExercicesHtml() {
   return `<div class="ko-les-grid">${KO_EXOS.map(ex => {
     const seen = k.exosSeen.includes(ex.id);
     const n = ex.groups.reduce((s, g) => s + g.items.length, 0);
-    return `<button class="ko-les-card ${seen ? 'seen' : ''}" onclick="koOpenExo('${ex.id}')">
+    const sc = koExoScore(ex.id);
+    let st = seen ? 'read' : 'new', badge = seen ? '<span class="ko-les-badge read">✓ Ouvert</span>' : '';
+    if (sc.total >= 3 && sc.bad > sc.good) { st = 'review'; badge = '<span class="ko-les-badge review">↻ À retravailler</span>'; }
+    else if (sc.total >= 3 && sc.good >= sc.bad * 3) { st = 'mastered'; badge = '<span class="ko-les-badge mastered">★ Réussi</span>'; }
+    return `<button class="ko-les-card st-${st}" onclick="koOpenExo('${ex.id}')">
       <span class="ko-les-ico">${ex.icon}</span>
       <span class="ko-les-num">${esc(ex.sous)}</span>
       <span class="ko-les-title">${esc(ex.titre)}</span>
-      <span class="ko-les-sub">${n} questions</span>
-      ${seen ? '<span class="ko-les-check">✓</span>' : ''}
+      <span class="ko-les-sub">${n} questions${sc.total ? ` · ${sc.good}/${sc.total} ✓` : ''}</span>
+      ${badge}
     </button>`;
   }).join('')}</div>`;
 }
