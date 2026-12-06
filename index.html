@@ -1206,6 +1206,18 @@
   .astro-week:first-of-type { border-top: none; }
   .astro-week b { color: var(--text); font-weight: 600; }
   .astro-week-day { color: var(--accent); font-weight: 600; text-transform: capitalize; }
+  /* widget Horoscope des 12 signes (radio, simple, change chaque jour) */
+  .zod-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .zod-select { flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 8px; font-size: 13px; font-weight: 600; background: var(--surface); color: var(--text); cursor: pointer; }
+  .zod-date { flex: 1; text-align: right; font-size: 11.5px; color: var(--text-faint); }
+  .zod-gen { font-size: 13px; line-height: 1.5; color: var(--text); background: var(--bg-soft); border-radius: var(--radius-sm); padding: 9px 11px; margin-bottom: 6px; }
+  .zod-facet { display: flex; align-items: flex-start; gap: 9px; padding: 7px 2px; border-top: 1px solid var(--border); }
+  .zod-facet:first-of-type { border-top: none; }
+  .zod-facet-ico { flex: 0 0 auto; font-size: 15px; line-height: 1.3; }
+  .zod-facet-main { flex: 1; min-width: 0; }
+  .zod-facet-lbl { font-size: 12px; font-weight: 600; color: var(--text); }
+  .zod-stars { font-size: 11px; color: #d8a657; letter-spacing: 1px; margin-left: 6px; }
+  .zod-facet-txt { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin-top: 2px; }
   .hw-crm-none { font-size: 13px; color: var(--text-soft); line-height: 1.5; padding: 6px 2px; }
   .hw-crm-none span { font-size: 11.5px; color: var(--text-faint); }
   /* conteneur des relances sur l'accueil mobile */
@@ -15857,7 +15869,7 @@ function dwCard(key, opts) {
 }
 function dayAsideHtml() {
   const c = homeCfg();
-  const dailyKeys = c.order.filter(k => k === 'horoscope' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
+  const dailyKeys = c.order.filter(k => k === 'horoscope' || k === 'zodiac' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
   const keys = dailyKeys.filter(k => !c.hidden.includes(k));
   const hiddenDaily = dailyKeys.filter(k => c.hidden.includes(k));
   const today = new Date();
@@ -16391,9 +16403,10 @@ const HOME_WIDGETS = {
   notes:    { label: 'Notes récentes',            body: () => hwNotes() },
   bilan:    { label: 'Bilan express',             body: () => hwBilan() },
   horoscope:{ label: 'Horoscope du jour',         body: () => hwAstro() },
+  zodiac:   { label: 'Horoscope des signes',      body: () => hwZodiac() },
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
 };
-const HOME_ORDER_DEFAUT = ['focus', 'projects', 'crm', 'habits', 'horoscope', 'humandesign', 'health', 'notes', 'bilan'];
+const HOME_ORDER_DEFAUT = ['focus', 'projects', 'crm', 'habits', 'horoscope', 'zodiac', 'humandesign', 'health', 'notes', 'bilan'];
 // largeurs (px) des colonnes du Focus du jour — ajustables à la souris, mémorisées dans state.home.cols
 const HOME_COLS_DEFAUT = { projet: 152, agenda: 132, prio: 102, due: 96 };
 const HOME_COL_MIN = 62, HOME_COL_MAX = 340;
@@ -17068,6 +17081,127 @@ function hwAstro() {
   return html;
 }
 
+/* ============================================================
+   HOROSCOPE DES 12 SIGNES — version « radio », simple et changeante chaque jour,
+   EN PLUS de l'horoscope complet calculé (hwAstro, widget 'horoscope') qu'on ne
+   touche pas. Contenu tiré de banques de phrases maison (non copyright), choisi de
+   façon déterministe par (date + signe) → même horoscope toute la journée, nouveau
+   chaque jour, hors-ligne. Note en étoiles par domaine pour le côté « radio ».
+   ============================================================ */
+const ZOD_GEN = [
+  "Une journée fluide où les choses se mettent en place sans forcer.",
+  "Le vent tourne en ta faveur : reste attentive aux petits signes.",
+  "Rien d'extraordinaire au programme, mais une belle stabilité.",
+  "Une énergie de renouveau t'accompagne dès le matin.",
+  "Journée idéale pour avancer sur ce que tu repousses depuis un moment.",
+  "Le ciel t'invite à ralentir et à savourer l'instant.",
+  "Des rencontres ou des échanges pourraient colorer ta journée.",
+  "Tu avances sur un bon rythme, fais-toi confiance.",
+  "Une petite surprise agréable n'est pas à exclure.",
+  "Journée propice à la réflexion et aux décisions posées.",
+  "L'ambiance est légère : profites-en pour t'alléger l'esprit.",
+  "Tu rayonnes aujourd'hui, les autres le remarquent.",
+  "Une journée pour clarifier ce qui compte vraiment.",
+  "Garde ton cap : les efforts récents commencent à payer.",
+];
+const ZOD_LOVE = [
+  "Un élan de tendresse rapproche les cœurs.",
+  "Célibataire, une attirance inattendue pourrait pointer.",
+  "En couple, un moment de complicité réchauffe la relation.",
+  "C'est le jour d'oser dire ce que tu ressens.",
+  "Laisse un peu d'espace : la douceur reviendra d'elle-même.",
+  "Les échanges sincères renforcent tes liens.",
+  "Une conversation importante pourrait tout éclaircir.",
+  "Ton charme opère, savoure-le sans calcul.",
+  "Privilégie l'écoute plutôt que les grands discours.",
+  "Un vieux malentendu se dissipe enfin.",
+  "Prends soin de toi avant de prendre soin des autres.",
+  "Un geste simple vaudra mieux que de longues promesses.",
+  "La patience sera ta meilleure alliée côté cœur.",
+  "Laisse la spontanéité guider tes élans affectifs.",
+];
+const ZOD_WORK = [
+  "Tes idées trouvent un écho favorable.",
+  "Un projet en suspens repart du bon pied.",
+  "Concentre-toi sur l'essentiel, le reste suivra.",
+  "Une opportunité discrète mérite toute ton attention.",
+  "Le travail d'équipe te porte aujourd'hui.",
+  "Évite de trop en faire : la qualité prime sur la quantité.",
+  "Ta rigueur est remarquée, continue ainsi.",
+  "Un imprévu se transforme en occasion à saisir.",
+  "Bon moment pour poser les bases d'un nouveau chantier.",
+  "Fais confiance à ton intuition pour trancher.",
+  "Une reconnaissance pourrait venir récompenser tes efforts.",
+  "Organise ta journée tôt, tu gagneras en sérénité.",
+  "Ose proposer ton idée : elle est plus solide que tu ne crois.",
+  "Un pas après l'autre, tu progresses sûrement.",
+];
+const ZOD_ENERGY = [
+  "Tu débordes de vitalité, canalise-la vers tes priorités.",
+  "Un peu de fatigue : accorde-toi de vraies pauses.",
+  "Ton corps réclame du mouvement, bouge un peu.",
+  "Belle énergie du matin, profite-en pour démarrer fort.",
+  "Pense à t'hydrater et à souffler entre deux efforts.",
+  "Ta forme est au rendez-vous, ose en profiter.",
+  "Écoute tes limites, inutile de tout mener de front.",
+  "Une marche au grand air te ferait le plus grand bien.",
+  "Ton tonus remonte en douceur au fil de la journée.",
+  "Recharge-toi avec ce qui t'apaise vraiment.",
+  "Évite les excès ce soir pour préserver ton sommeil.",
+  "Une respiration lente suffit à retrouver ton calme.",
+  "Ton énergie est contagieuse, partage-la.",
+  "Ménage-toi une parenthèse rien que pour toi.",
+];
+const ZOD_MOOD = [
+  "Un moral au beau fixe, savoure cette légèreté.",
+  "Quelques nuages passagers, rien que le sourire ne dissipe.",
+  "Tu vois les choses avec recul et sérénité.",
+  "Belle humeur communicative aujourd'hui.",
+  "Accueille tes émotions sans te juger.",
+  "Un rien pourrait te toucher : entoure-toi de douceur.",
+  "Ton optimisme ouvre de jolies portes.",
+  "Journée parfaite pour une petite joie simple.",
+  "Laisse de côté ce qui pèse, allège ton esprit.",
+  "Ta sensibilité est une force, assume-la.",
+  "Un fou rire pourrait bien pointer le bout de son nez.",
+  "Offre-toi un plaisir qui te ressemble.",
+  "Ta bonne humeur sera ton meilleur porte-bonheur.",
+  "Reste douce avec toi-même, tu fais de ton mieux.",
+];
+const ZOD_FACETS = [
+  { key: 'amour',   lbl: 'Amour',   ico: '💗', pool: ZOD_LOVE },
+  { key: 'travail', lbl: 'Travail', ico: '💼', pool: ZOD_WORK },
+  { key: 'energie', lbl: 'Énergie', ico: '⚡', pool: ZOD_ENERGY },
+  { key: 'humeur',  lbl: 'Humeur',  ico: '🌈', pool: ZOD_MOOD },
+];
+const ZOD_SIGN_DEFAULT = 'Sagittaire';   // son signe solaire
+function zodiacSign() { return ASTRO_SIGNS.includes(state.zodiacSign) ? state.zodiacSign : ZOD_SIGN_DEFAULT; }
+function zodiacSetSign(s) { if (ASTRO_SIGNS.includes(s)) { state.zodiacSign = s; save(); render(); } }
+window.zodiacSetSign = zodiacSetSign;
+// hash déterministe (FNV-1a) + générateur pseudo-aléatoire (mulberry32), sans eval
+function zHash(str) { let h = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function zRng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const zStars = n => { n = Math.max(1, Math.min(5, n)); return '★'.repeat(n) + '☆'.repeat(5 - n); };
+function hwZodiac() {
+  const sign = zodiacSign();
+  const dk = ymd(new Date());
+  const d = new Date();
+  let dateTxt = `${DOW_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  dateTxt = dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1);
+  const gen = ZOD_GEN[Math.floor(zRng(zHash(dk + '|' + sign + '|gen'))() * ZOD_GEN.length)];
+  let html = `<div class="zod-widget">`;
+  html += `<div class="zod-top"><select class="zod-select" onchange="zodiacSetSign(this.value)">${ASTRO_SIGNS.map(s => `<option value="${s}" ${s === sign ? 'selected' : ''}>${s}</option>`).join('')}</select><span class="zod-date">${esc(dateTxt)}</span></div>`;
+  html += `<div class="zod-gen">${esc(gen)}</div>`;
+  ZOD_FACETS.forEach(f => {
+    const r = zRng(zHash(dk + '|' + sign + '|' + f.key));
+    const txt = f.pool[Math.floor(r() * f.pool.length)];
+    const stars = 2 + Math.floor(r() * 4);   // 2 à 5 étoiles
+    html += `<div class="zod-facet"><span class="zod-facet-ico">${f.ico}</span><div class="zod-facet-main"><span class="zod-facet-lbl">${f.lbl}</span><span class="zod-stars">${zStars(stars)}</span><div class="zod-facet-txt">${esc(txt)}</div></div></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
 /* ajout / retrait des widgets quotidiens personnalisés (clé de widget = 'feed:<id>') */
 function homeAddFeed(label) {
   label = String(label || '').trim(); if (!label) return;
@@ -17177,7 +17311,7 @@ function renderHomeSpace() {
    ============================================================ */
 function renderDailySpace() {
   const c = homeCfg();
-  const keys = c.order.filter(k => k === 'horoscope' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
+  const keys = c.order.filter(k => k === 'horoscope' || k === 'zodiac' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
   const today = new Date();
   const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
   let html = `<div class="space daily-space">
