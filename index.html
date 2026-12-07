@@ -2241,6 +2241,38 @@
   .ko-q-bad { color: #8a4040; margin-bottom: 4px; }
   .ko-q-good { color: #37613f; }
   .ko-lec-foot { margin-top: 22px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  /* ---- Flashcards du cours : boîtes Leitner ---- */
+  .ko-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; max-width: 520px; margin: 22px auto 0; }
+  .ko-bx { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 4px; text-align: center; box-shadow: var(--shadow-sm); }
+  .ko-bx b { display: block; font-size: 22px; font-weight: 800; color: var(--text); line-height: 1; }
+  .ko-bx span { display: block; font-size: 10.5px; color: var(--text-faint); margin-top: 4px; }
+  .ko-bx.top { background: #e5f3e8; border-color: #9fc4a6; }
+  .ko-bx.top b { color: #37613f; }
+  @media (max-width: 560px) { .ko-bx span { font-size: 9.5px; } }
+  /* ---- Mode Train ---- */
+  .ko-train { max-width: 560px; margin: 0 auto; }
+  .ko-train-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-soft); margin-top: 6px; }
+  .ko-train-q { font-size: 19px; font-weight: 600; color: var(--text); line-height: 1.4; margin: 6px 0 4px; }
+  .ko-train-audio { margin: 10px 0 0; }
+  .ko-train-choix { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .ko-qc.big { width: 100%; text-align: left; padding: 15px 18px; font-size: 18px; border-radius: var(--radius-md); }
+  /* ---- Progression du cours : grille des semaines + objectifs ---- */
+  .ko-weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 5px; margin: 18px 0 8px; }
+  .ko-wk { aspect-ratio: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-soft); color: var(--text-faint); font-size: 11px; font-weight: 600; cursor: default; display: flex; align-items: center; justify-content: center; }
+  .ko-wk[onclick] { cursor: pointer; }
+  .ko-wk[onclick]:hover { border-color: var(--accent); }
+  .ko-wk.d { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .ko-wk.f { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ko-wk.plan { opacity: .5; }
+  .ko-wk-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--text-soft); margin-bottom: 20px; }
+  .ko-wk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ko-wk-legend .ko-wk { width: 16px; height: 16px; aspect-ratio: auto; flex: none; }
+  .ko-obj { margin-top: 6px; }
+  .ko-obj h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); margin-bottom: 10px; }
+  .ko-obj-wk { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 12px 15px; margin-bottom: 10px; }
+  .ko-obj-wk-t { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .ko-chk { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 14px; color: var(--text); cursor: pointer; }
+  .ko-chk input { width: 18px; height: 18px; flex: none; margin-top: 1px; accent-color: var(--accent); cursor: pointer; }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22499,7 +22531,7 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  const koTabs = ['cours', 'train', 'reviser', 'apprendre', 'exercices', 'progression'];
+  const koTabs = ['cours', 'cartes', 'train', 'reviser', 'apprendre', 'exercices', 'progression'];
   if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
   // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
@@ -22509,6 +22541,9 @@ function koData() {
   if (!kc.cartes || typeof kc.cartes !== 'object') kc.cartes = {};   // { idMot: { box, due, fails } }
   if (!kc.objectifs || typeof kc.objectifs !== 'object') kc.objectifs = {}; // { 'semaine-index': true }
   if (!kc.quiz || typeof kc.quiz !== 'object') kc.quiz = {};         // { idLecon: { qIndex: choiceIndex } }
+  if (!Array.isArray(kc.vus)) kc.vus = [];                           // leçons du cours ouvertes au moins une fois
+  if (typeof kc.pack !== 'string') kc.pack = 'mes';                  // paquet de flashcards actif
+  if (kc.dir !== 'frko' && kc.dir !== 'kofr') kc.dir = 'kofr';       // sens des flashcards du cours
   return k;
 }
 function koAddDays(dStr, n) { const dt = parseYmd(dStr); dt.setDate(dt.getDate() + n); return ymd(dt); }
@@ -23430,39 +23465,48 @@ function koExercicesHtml() {
   }).join('')}</div>`;
 }
 function koProgressionHtml() {
-  const k = koData(), today = ymd(new Date());
-  const total = KO_VOCAB.length;
-  const known = KO_VOCAB.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 3; }).length;
-  const mastered = KO_VOCAB.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 5; }).length;
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const k = koData(), kc = koCData();
   const streak = koStreak();
-  const todayN = k.studied[today] || 0;
-  const goal = k.dailyGoal;
-  const goalPct = Math.min(100, Math.round(todayN / goal * 100));
+  const totalLec = (COURS.lecons || []).length;
+  const doneLec = Object.values(kc.lecons).filter(l => l && l.done).length;
+  const cards = koVocabList();
+  const started = cards.filter(c => kc.cartes[c.id]).length;
+  const mastered = cards.filter(c => { const s = kc.cartes[c.id]; return s && s.box >= 5; }).length;
   const stats = `<div class="ko-stats">
     <div class="ko-stat"><div class="ko-stat-big">🔥 ${streak}</div><div class="ko-stat-lbl">jour${streak > 1 ? 's' : ''} d'affilée</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${known}<span style="font-size:18px;color:var(--text-faint)">/${total}</span></div><div class="ko-stat-lbl">mots connus</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${mastered}</div><div class="ko-stat-lbl">mots maîtrisés</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${k.lessonsSeen.length}<span style="font-size:18px;color:var(--text-faint)">/${KO_LESSONS.length}</span></div><div class="ko-stat-lbl">leçons lues</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${k.exosSeen.length}<span style="font-size:18px;color:var(--text-faint)">/${KO_EXOS.length}</span></div><div class="ko-stat-lbl">exercices ouverts</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${doneLec}<span style="font-size:18px;color:var(--text-faint)">/${totalLec}</span></div><div class="ko-stat-lbl">leçons terminées</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${mastered}<span style="font-size:18px;color:var(--text-faint)">/${cards.length}</span></div><div class="ko-stat-lbl">mots maîtrisés</div></div>
+    <div class="ko-stat"><div class="ko-stat-big">${started}</div><div class="ko-stat-lbl">mots déjà travaillés</div></div>
   </div>`;
-  const goalBox = `<div class="ko-goal">
-    <div class="ko-goal-top">
-      <span>Objectif du jour : <b>${todayN} / ${goal}</b> carte${goal > 1 ? 's' : ''}</span>
-      <span style="flex:1"></span>
-      <button class="ko-step" onclick="koSetGoal(-5)" title="Baisser l'objectif">−</button>
-      <button class="ko-step" onclick="koSetGoal(5)" title="Augmenter l'objectif">+</button>
-    </div>
-    <div class="ko-bar"><div class="ko-bar-fill" style="width:${goalPct}%"></div></div>
-    ${todayN >= goal ? '<div style="margin-top:10px;font-size:13px;color:#6f9e78">✓ Objectif atteint, bravo !</div>' : ''}
-  </div>`;
-  const catRows = Object.keys(KO_CATS).map(cat => {
-    const cards = KO_VOCAB.filter(c => c.cat === cat);
-    const kn = cards.filter(c => { const s = k.srs[c.ko]; return s && s.box >= 3; }).length;
-    const pct = cards.length ? Math.round(kn / cards.length * 100) : 0;
-    return `<div class="ko-cat-row"><span class="ko-cat-name">${KO_CATS[cat].e} ${esc(KO_CATS[cat].l)}</span><span class="ko-bar"><span class="ko-bar-fill" style="width:${pct}%"></span></span><span class="ko-cat-n">${kn}/${cards.length}</span></div>`;
-  }).join('');
-  const catBox = `<div class="ko-cat-prog"><h4>Par thème</h4>${catRows}</div>`;
-  return stats + goalBox + catBox;
+  const pct = totalLec ? Math.round(doneLec / totalLec * 100) : 0;
+  const bar = `<div class="ko-cours-intro"><div class="ko-cours-barlbl" style="margin:0 0 8px">Avancement du parcours : <b>${pct}%</b></div>
+    <div class="ko-cours-bar"><div class="ko-cours-barfill" style="width:${pct}%"></div></div></div>`;
+  // grille des 78 semaines : pleine si toutes ses leçons détaillées sont finies, partielle si certaines
+  const grid = `<div class="ko-weeks">${(COURS.semaines || []).map(w => {
+    let cls = 'ko-wk', tip = `Semaine ${w.n} · ${w.titre}`, open = '';
+    if (w.statut === 'detaille') {
+      const lecs = (w.lecons || []).map(id => koLecon(id)).filter(Boolean);
+      const dn = lecs.filter(l => { const p = kc.lecons[l.id]; return p && p.done; }).length;
+      if (lecs.length && dn >= lecs.length) cls += ' f';
+      else if (dn > 0) cls += ' d';
+      tip += ` — ${dn}/${lecs.length} fini`;
+      const first = (w.lecons || [])[0];
+      if (first) open = ` onclick="koGoLecon('${first}')"`;
+    } else { cls += ' plan'; tip += ' · à venir'; }
+    return `<button class="${cls}" title="${esc(tip)}"${open}>${w.n}</button>`;
+  }).join('')}</div>
+  <div class="ko-wk-legend"><span><span class="ko-wk f"></span> terminée</span><span><span class="ko-wk d"></span> en cours</span><span><span class="ko-wk plan"></span> à venir</span></div>`;
+  // objectifs cochables des semaines détaillées
+  const objWeeks = (COURS.semaines || []).filter(w => w.statut === 'detaille' && (w.objectifs || []).length);
+  const obj = `<div class="ko-obj"><h4>Mes objectifs, semaine par semaine</h4>${objWeeks.map(w => {
+    const items = (w.objectifs || []).map((o, i) => {
+      const key = w.n + '-' + i, on = !!kc.objectifs[key];
+      return `<label class="ko-chk"><input type="checkbox" ${on ? 'checked' : ''} onchange="koToggleObj(${w.n},${i})"><span>${esc(o)}</span></label>`;
+    }).join('');
+    return `<div class="ko-obj-wk"><div class="ko-obj-wk-t">Semaine ${w.n} · ${esc(w.titre)}</div>${items}</div>`;
+  }).join('')}</div>`;
+  return stats + bar + grid + obj;
 }
 /* ===== Cours de coréen piloté par cours-coreen.json =====
    Source de contenu en lecture seule (jamais modifiée à la main), remplaçable
@@ -23510,7 +23554,7 @@ function koCData() { return koData().cours; }
 function koLecon(id) { return COURS ? (COURS.lecons || []).find(l => l.id === id) : null; }
 function koShowRom() { const kc = koCData(); return kc.showRom !== false; }
 window.koToggleRom = function () { const kc = koCData(); kc.showRom = !koShowRom(); save(); render(); };
-function koOpenLecon(id) { const k = koData(); k.openLecon = id; save(); render(); const el = $('canvas'); if (el) el.scrollTop = 0; }
+function koOpenLecon(id) { const k = koData(); k.openLecon = id; const kc = k.cours; if (!kc.vus.includes(id)) kc.vus.push(id); save(); render(); const el = $('canvas'); if (el) el.scrollTop = 0; }
 window.koOpenLecon = koOpenLecon;
 window.koCloseLecon = function () { const k = koData(); k.openLecon = null; save(); render(); };
 window.koRevealHistoire = function () { const kc = koCData(); kc._histoire = true; save(); render(); };
@@ -23624,12 +23668,229 @@ function koCoursHtml() {
   if (k.openLecon) { const lec = koLecon(k.openLecon); if (lec) return koLeconHtml(lec); }
   return koParcoursHtml();
 }
+// ouvrir une leçon depuis une autre onglet (progression) : bascule vers « Cours »
+window.koGoLecon = function (id) { const k = koData(); k.tab = 'cours'; koOpenLecon(id); };
+window.koToggleObj = function (n, i) { const kc = koCData(); const key = n + '-' + i; if (kc.objectifs[key]) delete kc.objectifs[key]; else kc.objectifs[key] = true; save(); render(); };
+
+/* ===== Flashcards du cours (répétition espacée Leitner, sur le vocabulaire du JSON) =====
+   On exclut les entrées de grammaire (barres, tirets, tildes, parenthèses dans le ko).
+   Progression des cartes dans state.korean.cours.cartes[idMot] = { box, due, fails }. */
+function koIsGram(v) { return /[\/\-~()]/.test(v.ko); }
+function koVocabList() { return COURS ? (COURS.vocabulaire || []).filter(v => v.id && v.ko && !koIsGram(v)) : []; }
+// leçons du cours déjà rencontrées (ouvertes, en cours de quiz, ou terminées)
+function koSeenLecons() {
+  const kc = koCData();
+  const s = new Set(kc.vus || []);
+  Object.keys(kc.lecons || {}).forEach(id => s.add(id));
+  Object.keys(kc.quiz || {}).forEach(id => s.add(id));
+  return s;
+}
+// définition des paquets de cartes disponibles
+function koPacks() {
+  const seen = koSeenLecons();
+  const packs = [{ id: 'mes', label: '📘 Mes leçons', filter: v => (v.lecons || []).some(id => seen.has(id)) }];
+  (COURS.situations || []).forEach(s => packs.push({ id: 'sit:' + s.id, label: esc(s.titre), filter: v => v.situation === s.id }));
+  packs.push({ id: 'tout', label: '🎲 Tout le vocabulaire', filter: () => true });
+  return packs;
+}
+function koPackById(id) { return koPacks().find(p => p.id === id) || koPacks()[0]; }
+function koCardsIn(packId) { const p = koPackById(packId); return koVocabList().filter(p.filter); }
+// cartes « dues » aujourd'hui dans un paquet (jamais vues, ou date de révision passée)
+function koCardDue(packId) {
+  const kc = koCData(), today = ymd(new Date());
+  return koCardsIn(packId).filter(v => { const s = kc.cartes[v.id]; return !s || !s.due || s.due <= today; });
+}
+let koCards = null; // session de flashcards en cours (non sauvegardée)
+window.koSetPack = function (id) { const kc = koCData(); kc.pack = id; koCards = null; save(); render(); };
+window.koSetCardDir = function (d) { const kc = koCData(); kc.dir = d; save(); render(); };
+window.koCardsStart = function () {
+  const kc = koCData();
+  const q = koCardDue(kc.pack).map(v => v.id);
+  for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; }
+  koCards = { queue: q.slice(0, 25), flipped: false, done: 0 };
+  render();
+};
+window.koCardFlip = function () { if (koCards) { koCards.flipped = true; render(); } };
+window.koCardStop = function () { koCards = null; render(); };
+window.koCardJudge = function (known) {
+  if (!koCards || !koCards.queue.length) return;
+  const kc = koCData(), today = ymd(new Date());
+  const id = koCards.queue[0];
+  const s = kc.cartes[id] || { box: 0 };
+  if (known) s.box = Math.min(5, (s.box || 0) + 1);
+  else { s.box = 1; s.fails = (s.fails || 0) + 1; }
+  s.due = koAddDays(today, KO_INT[s.box]);
+  kc.cartes[id] = s;
+  koCards.queue.shift();
+  if (known) { koCards.done++; koData().studied[today] = (koData().studied[today] || 0) + 1; }
+  else koCards.queue.push(id); // à revoir dans la même session
+  koCards.flipped = false;
+  save(); render();
+};
+function koCartesHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const kc = koCData();
+  // session en cours
+  if (koCards && koCards.queue.length) {
+    const v = koVocabList().find(x => x.id === koCards.queue[0]);
+    if (!v) { koCards.queue.shift(); return koCartesHtml(); }
+    const sit = (COURS.situations || []).find(s => s.id === v.situation);
+    const top = `<div class="ko-sess-top"><span>${koCards.done} su${koCards.done > 1 ? 'es' : ''} · ${koCards.queue.length} en file</span><button class="ko-stop" onclick="koCardStop()">Terminer</button></div>`;
+    let card;
+    if (!koCards.flipped) {
+      const front = kc.dir === 'kofr' ? v.ko : v.fr;
+      card = `<div class="ko-card" onclick="koCardFlip()">
+        <div class="ko-card-cat">${sit ? esc(sit.titre) : ''}</div>
+        <div class="ko-card-front ${kc.dir === 'kofr' ? 'kr' : ''}">${esc(front)}</div>
+        <div class="ko-card-hint">Touche la carte pour la retourner</div>
+      </div>`;
+    } else {
+      card = `<div class="ko-card flipped">
+        <div class="ko-card-cat">${sit ? esc(sit.titre) : ''}</div>
+        <div class="ko-card-kr">${esc(v.ko)} <button class="ko-say" title="Écouter" onclick="event.stopPropagation();koSpeak('${esc(v.ko).replace(/'/g, "\\'")}')">🔊</button></div>
+        ${v.rom ? `<div class="ko-card-ro">${esc(v.rom)}${v.pron ? ' ' + esc(v.pron) : ''}</div>` : ''}
+        <div class="ko-card-fr">${esc(v.fr)}</div>
+        ${v.astuce ? `<div class="ko-card-note">${esc(v.astuce)}</div>` : ''}
+        <div class="ko-judge"><button class="ko-j again" onclick="koCardJudge(false)">↻ À revoir</button><button class="ko-j ok" onclick="koCardJudge(true)">✓ Je savais</button></div>
+      </div>`;
+    }
+    return top + card;
+  }
+  if (koCards) {
+    return `<div class="ko-finish"><div class="ko-finish-big">🎉</div>
+      <div class="ko-start-sub">Session terminée !</div>
+      <div class="ko-start-meta">${koCards.done} carte${koCards.done > 1 ? 's' : ''} revue${koCards.done > 1 ? 's' : ''}.</div>
+      <button class="ko-go" onclick="koCardStop()">Revenir</button></div>`;
+  }
+  // écran de démarrage : choix du paquet + boîtes Leitner
+  const packs = koPacks();
+  if (!packs.find(p => p.id === kc.pack)) kc.pack = 'mes';
+  const chips = packs.map(p => {
+    const n = koCardDue(p.id).length;
+    return `<button class="ko-chip ${kc.pack === p.id ? 'on' : ''}" onclick="koSetPack('${p.id}')">${p.label}${n ? `<span class="ko-chip-n">${n}</span>` : ''}</button>`;
+  }).join('');
+  const pool = koCardsIn(kc.pack);
+  const due = koCardDue(kc.pack);
+  let newN = 0, dueN = 0;
+  due.forEach(v => { if (!kc.cartes[v.id]) newN++; else dueN++; });
+  // répartition Leitner sur tout le vocabulaire travaillé
+  const boxes = [0, 0, 0, 0, 0, 0];
+  koVocabList().forEach(v => { const s = kc.cartes[v.id]; if (s) boxes[Math.min(5, s.box || 0)]++; });
+  const boxLbl = ['Nouvelle', '1 j', '2 j', '4 j', '8 j', 'Acquis'];
+  const boxHtml = `<div class="ko-boxes">${boxes.map((n, i) => `<div class="ko-bx${i === 5 ? ' top' : ''}"><b>${n}</b><span>${boxLbl[i]}</span></div>`).join('')}</div>`;
+  const empty = kc.pack === 'mes' && pool.length === 0;
+  const start = `<div class="ko-start">
+    <div class="ko-start-big">${due.length}</div>
+    <div class="ko-start-sub">carte${due.length > 1 ? 's' : ''} à travailler</div>
+    <div class="ko-start-meta">${dueN} à revoir · ${newN} nouvelle${newN > 1 ? 's' : ''}</div>
+    ${empty
+      ? `<div class="ko-done-msg">Ouvre d'abord quelques leçons dans l'onglet <b>Cours</b> : leur vocabulaire viendra se ranger ici. En attendant, choisis un thème ci-dessus.</div>`
+      : (due.length ? `<button class="ko-go" onclick="koCardsStart()">Commencer</button>` : `<div class="ko-done-msg">🎉 Rien à revoir dans ce paquet aujourd'hui. Reviens demain, ou choisis-en un autre.</div>`)}
+    <div class="ko-dir-row">Sens :
+      <button class="ko-dir ${kc.dir === 'kofr' ? 'on' : ''}" onclick="koSetCardDir('kofr')">한국어 → Français</button>
+      <button class="ko-dir ${kc.dir === 'frko' ? 'on' : ''}" onclick="koSetCardDir('frko')">Français → 한국어</button>
+    </div>
+  </div>`;
+  return `<div class="ko-toolbar-head">Choisis un paquet à réviser :</div><div class="ko-toolbar">${chips}</div>${start}${boxHtml}`;
+}
+
+/* ===== Mode Train (le matin) : une série de 10 questions, un écran par question =====
+   Les questions viennent des petits tests des leçons (de belles questions déjà écrites,
+   avec explication). Option « sans le son » : on retire les questions d'écoute (audio). */
+function koTrainPool(sansSon) {
+  if (!COURS) return [];
+  const seen = koSeenLecons();
+  const build = onlySeen => {
+    const out = [];
+    (COURS.lecons || []).forEach(l => {
+      if (onlySeen && !seen.has(l.id)) return;
+      (l.quiz || []).forEach((q, qi) => { if (sansSon && q.audio) return; out.push({ lecId: l.id, qi }); });
+    });
+    return out;
+  };
+  let pool = build(true);
+  if (pool.length < 10) pool = build(false); // pas encore assez de leçons vues : on pioche dans tout
+  return pool;
+}
+let koTrain = null; // { items:[{lecId,qi}], i, picked, score }
+window.koTrainToggleSon = function () { const kc = koCData(); kc.trainSansSon = !kc.trainSansSon; save(); render(); };
+window.koTrainStart = function () {
+  const kc = koCData();
+  const pool = koTrainPool(!!kc.trainSansSon);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  koTrain = { items: pool.slice(0, 10), i: 0, picked: null, score: 0 };
+  render();
+};
+window.koTrainStop = function () { koTrain = null; render(); };
+window.koTrainPick = function (ci) {
+  if (!koTrain || koTrain.picked != null) return;
+  const it = koTrain.items[koTrain.i]; const lec = koLecon(it.lecId); if (!lec) return;
+  const q = lec.quiz[it.qi]; koTrain.picked = ci;
+  if (q.choix[ci] && q.choix[ci].ok) { koTrain.score++; const today = ymd(new Date()); koData().studied[today] = (koData().studied[today] || 0) + 1; save(); }
+  render();
+};
+window.koTrainNext = function () {
+  if (!koTrain) return;
+  koTrain.picked = null; koTrain.i++;
+  render();
+};
+function koTrainHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const kc = koCData();
+  // démarrage
+  if (!koTrain) {
+    const n = koTrainPool(!!kc.trainSansSon).length;
+    return `<div class="ko-start">
+      <div class="ko-start-big">🚆</div>
+      <div class="ko-start-sub">Mode Train</div>
+      <div class="ko-start-meta">10 questions rapides, une par écran. Parfait le matin, dans les transports.</div>
+      <label class="ko-chk" style="justify-content:center;margin:16px 0 4px"><input type="checkbox" ${kc.trainSansSon ? 'checked' : ''} onchange="koTrainToggleSon()"><span>Sans le son (je retire les questions d'écoute)</span></label>
+      ${n ? `<button class="ko-go" onclick="koTrainStart()">Commencer</button>` : `<div class="ko-done-msg">Aucune question disponible pour l'instant.</div>`}
+    </div>`;
+  }
+  // résultat
+  if (koTrain.i >= koTrain.items.length) {
+    const s = koTrain.score, t = koTrain.items.length;
+    const msg = s === t ? 'Sans faute, bravo !' : s >= t * 0.7 ? 'Belle série !' : s >= t * 0.4 ? 'Ça rentre, continue.' : 'Pas grave, demain ça ira mieux.';
+    return `<div class="ko-finish"><div class="ko-finish-big">${s === t ? '🏆' : '🎉'}</div>
+      <div class="ko-start-sub">${s} / ${t}</div>
+      <div class="ko-start-meta">${msg}</div>
+      <div class="ko-judge" style="justify-content:center"><button class="ko-j ok" onclick="koTrainStart()">↻ Une autre série</button><button class="ko-j again" style="background:var(--text-faint)" onclick="koTrainStop()">Terminer</button></div>
+    </div>`;
+  }
+  // question en cours
+  const it = koTrain.items[koTrain.i]; const lec = koLecon(it.lecId);
+  if (!lec || !lec.quiz[it.qi]) { koTrain.i++; return koTrainHtml(); }
+  const q = lec.quiz[it.qi]; const picked = koTrain.picked;
+  const prog = Math.round((koTrain.i) / koTrain.items.length * 100);
+  const top = `<div class="ko-train-top"><span>Question ${koTrain.i + 1} / ${koTrain.items.length}</span><span>${koTrain.score} ✓</span></div>
+    <div class="ko-bar" style="margin:8px 0 18px"><div class="ko-bar-fill" style="width:${prog}%"></div></div>`;
+  const audio = q.audio ? `<div class="ko-train-audio"><button class="ko-les-act" onclick="koSpeak('${esc(q.audio).replace(/'/g, "\\'")}')">🔊 Réécouter</button></div>` : '';
+  const choix = q.choix.map((c, ci) => {
+    let cls = 'ko-qc big';
+    if (picked != null) { if (c.ok) cls += ' good'; else if (ci === picked) cls += ' bad'; }
+    return `<button class="${cls}" ${picked != null ? 'disabled' : ''} onclick="koTrainPick(${ci})">${koKr(c.t)}</button>`;
+  }).join('');
+  let foot = '';
+  if (picked != null) {
+    const chosen = q.choix[picked], correct = q.choix.find(c => c.ok);
+    foot = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">✗ ${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">✓ ${esc((correct || {}).pq || '')}</div></div>
+      <button class="ko-go" style="margin-top:14px" onclick="koTrainNext()">${koTrain.i + 1 >= koTrain.items.length ? 'Voir le résultat' : 'Question suivante →'}</button>`;
+  }
+  return `<div class="ko-train"><div class="ko-sess-top" style="max-width:none"><span></span><button class="ko-stop" onclick="koTrainStop()">Arrêter</button></div>
+    ${top}
+    <div class="ko-train-q">${esc(q.q)}</div>${audio}
+    <div class="ko-train-choix">${choix}</div>
+    ${foot}</div>`;
+}
 function renderKoreanSpace() {
   const k = koData();
   const head = `<div class="space-head"><span class="space-title">Coréen · 한국어</span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', '📘')}${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', '📘')}${koTabBtn('cartes', 'Cartes', '🎴')}${koTabBtn('train', 'Train', '🚆')}${koTabBtn('progression', 'Progression', '📈')}${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}</div>`;
   let body;
   if (k.tab === 'cours') body = koCoursHtml();
+  else if (k.tab === 'cartes') body = koCartesHtml();
+  else if (k.tab === 'train') body = koTrainHtml();
   else if (k.tab === 'apprendre') body = koApprendreHtml();
   else if (k.tab === 'exercices') body = koExercicesHtml();
   else if (k.tab === 'progression') body = koProgressionHtml();
