@@ -2181,6 +2181,66 @@
   .ko-ex-self-b:hover { border-color: var(--accent); }
   .ko-ex-self-b.good.on { background: #e5f3e8; border-color: #9fc4a6; color: #37613f; }
   .ko-ex-self-b.bad.on { background: #fbecd9; border-color: #dca968; color: #9a5a1e; }
+  /* ---- Cours de coréen (piloté par cours-coreen.json) ---- */
+  .ko-cours-load { padding: 40px; text-align: center; color: var(--text-faint); font-size: 14px; }
+  .ko-cours-intro { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+  .ko-cours-titre { font-size: 18px; font-weight: 700; color: var(--text); }
+  .ko-cours-meta { font-size: 12.5px; color: var(--text-faint); margin: 3px 0 10px; }
+  .ko-cours-bar { height: 8px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+  .ko-cours-barfill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }
+  .ko-cours-barlbl { font-size: 12px; color: var(--text-soft); margin-top: 6px; }
+  .ko-phase { margin-bottom: 22px; }
+  .ko-phase-head { font-size: 15px; color: var(--text); margin-bottom: 10px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ko-phase-niv { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 9px; }
+  .ko-phase-desc { font-size: 12.5px; color: var(--text-faint); font-weight: 400; }
+  .ko-week { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 13px; margin: 8px 0; box-shadow: var(--shadow-sm); }
+  .ko-week.plan { opacity: .62; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .ko-week-top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .ko-week-n { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-faint); }
+  .ko-week-t { font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .ko-week-soon { font-size: 11px; color: var(--text-faint); font-style: italic; }
+  .ko-week-sit { font-size: 12.5px; color: var(--text-soft); margin: 2px 0 8px; }
+  .ko-week-days { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ko-daydot { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-soft); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .ko-daydot:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-daydot.done { background: #e5f3e8; border-color: #9fc4a6; color: #37613f; }
+  /* leçon ouverte */
+  .ko-lec-toolbar { display: flex; justify-content: flex-end; margin: 8px 0; }
+  .ko-rom-toggle { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
+  .ko-rom-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-lec-head { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 8px; }
+  .ko-lec-sem { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); }
+  .ko-lec-mot { font-size: 40px; font-weight: 700; color: var(--text); margin: 6px 0; }
+  .ko-lec-titre { font-size: 21px; font-weight: 700; color: var(--text); margin: 4px 0; }
+  .ko-lec-obj { font-size: 14px; color: var(--text-soft); }
+  .ko-sec { margin: 20px 0; }
+  .ko-sec h3 { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+  .ko-sec-intro { font-size: 13.5px; color: var(--text-soft); margin-bottom: 10px; }
+  .ko-sec-fr { font-size: 13.5px; color: var(--text-soft); font-style: italic; }
+  .ko-sec.ko-drama { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .ko-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 7px 0; border-bottom: 1px solid var(--border-soft, #efe9e0); }
+  .ko-line-ko { font-size: 17px; color: var(--text); font-weight: 500; }
+  .ko-line .ko-rom { font-size: 13px; color: var(--text-faint); }
+  .ko-line .ko-fr { font-size: 13.5px; color: var(--text-soft); }
+  .ko-who { font-size: 11px; font-weight: 700; color: var(--accent); min-width: 58px; }
+  .ko-say { border: none; background: transparent; cursor: pointer; font-size: 14px; padding: 0 2px; opacity: .6; }
+  .ko-say:hover { opacity: 1; }
+  .ko-mot { padding: 4px 0; }
+  .ko-astuce { font-size: 12.5px; color: var(--text-soft); font-style: italic; margin: 2px 0 6px; }
+  .ko-ul { margin: 6px 0; padding-left: 20px; }
+  .ko-ul li { font-size: 14px; color: var(--text); margin: 5px 0; line-height: 1.5; }
+  .ko-q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 10px 0; box-shadow: var(--shadow-sm); }
+  .ko-q-q { font-size: 14.5px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .ko-qc-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .ko-qc { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: 8px 15px; font-size: 16px; cursor: pointer; color: var(--text); }
+  .ko-qc:hover:not([disabled]) { border-color: var(--accent); }
+  .ko-qc[disabled] { cursor: default; }
+  .ko-qc.good { background: #e5f3e8; border-color: #9fc4a6; color: #37613f; }
+  .ko-qc.bad { background: #f6e4e4; border-color: #d8a7a7; color: #8a4040; }
+  .ko-qexpl { margin-top: 9px; font-size: 13px; }
+  .ko-q-bad { color: #8a4040; margin-bottom: 4px; }
+  .ko-q-good { color: #37613f; }
+  .ko-lec-foot { margin-top: 22px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22439,8 +22499,16 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  if (k.tab !== 'apprendre' && k.tab !== 'progression' && k.tab !== 'exercices') k.tab = 'reviser';
+  const koTabs = ['cours', 'train', 'reviser', 'apprendre', 'exercices', 'progression'];
+  if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
+  // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
+  if (!k.cours || typeof k.cours !== 'object') k.cours = {};
+  const kc = k.cours;
+  if (!kc.lecons || typeof kc.lecons !== 'object') kc.lecons = {};   // { idLecon: { done, score, total } }
+  if (!kc.cartes || typeof kc.cartes !== 'object') kc.cartes = {};   // { idMot: { box, due, fails } }
+  if (!kc.objectifs || typeof kc.objectifs !== 'object') kc.objectifs = {}; // { 'semaine-index': true }
+  if (!kc.quiz || typeof kc.quiz !== 'object') kc.quiz = {};         // { idLecon: { qIndex: choiceIndex } }
   return k;
 }
 function koAddDays(dStr, n) { const dt = parseYmd(dStr); dt.setDate(dt.getDate() + n); return ymd(dt); }
@@ -23396,12 +23464,173 @@ function koProgressionHtml() {
   const catBox = `<div class="ko-cat-prog"><h4>Par thème</h4>${catRows}</div>`;
   return stats + goalBox + catBox;
 }
+/* ===== Cours de coréen piloté par cours-coreen.json =====
+   Source de contenu en lecture seule (jamais modifiée à la main), remplaçable
+   par une version plus récente. La progression vit à part, dans state.korean.cours,
+   reliée aux id (leçons, mots, questions). */
+let COURS = null;         // contenu chargé
+let COURS_ERR = null;     // problèmes de validation ou de chargement
+let COURS_LOADING = false;
+function koKr(s) { s = s == null ? '' : String(s); return /[가-힣]/.test(s) ? `<span class="kr">${esc(s)}</span>` : esc(s); }
+function koSpeak(text) { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+window.koSpeak = koSpeak;
+// validateur : au chargement, on vérifie l'intégrité annoncée dans le guide
+function validateCours(d) {
+  const pb = [];
+  if (!d || typeof d !== 'object') return 'JSON invalide.';
+  ['meta', 'phases', 'semaines', 'lecons', 'vocabulaire', 'hangeul'].forEach(k => { if (!d[k]) pb.push('clé manquante : ' + k); });
+  const vocIds = new Set((d.vocabulaire || []).map(v => v.id));
+  (d.lecons || []).forEach(l => {
+    (l.quiz || []).forEach((q, i) => { const n = (q.choix || []).filter(c => c.ok).length; if (n !== 1) pb.push(`${l.id}-q${i} : ${n} bonne(s) réponse(s)`); });
+    (l.mots || []).forEach(m => { const id = typeof m === 'string' ? m : m.id; if (id && !vocIds.has(id)) pb.push(`${l.id} : mot « ${id} » absent du vocabulaire`); });
+  });
+  return pb.length ? pb.slice(0, 15).join(' · ') : null;
+}
+async function loadCours() {
+  if (COURS_LOADING) return;
+  COURS_LOADING = true;
+  const paths = ['cours-coreen.json', 'mon-agenda-en-ligne/cours-coreen.json', './cours-coreen.json'];
+  for (const p of paths) {
+    try {
+      const r = await fetch(p, { cache: 'no-store' });
+      if (!r.ok) continue;
+      const d = await r.json();
+      COURS = d; COURS_ERR = validateCours(d);
+      COURS_LOADING = false;
+      if (state.view === 'korean') render();
+      return;
+    } catch (e) {}
+  }
+  COURS_LOADING = false;
+  COURS_ERR = 'Fichier cours-coreen.json introuvable (place-le à côté de l\'application).';
+  if (state.view === 'korean') render();
+}
+window.koReloadCours = function () { COURS = null; COURS_ERR = null; loadCours(); };
+function koCData() { return koData().cours; }
+function koLecon(id) { return COURS ? (COURS.lecons || []).find(l => l.id === id) : null; }
+function koShowRom() { const kc = koCData(); return kc.showRom !== false; }
+window.koToggleRom = function () { const kc = koCData(); kc.showRom = !koShowRom(); save(); render(); };
+function koOpenLecon(id) { const k = koData(); k.openLecon = id; save(); render(); const el = $('canvas'); if (el) el.scrollTop = 0; }
+window.koOpenLecon = koOpenLecon;
+window.koCloseLecon = function () { const k = koData(); k.openLecon = null; save(); render(); };
+window.koRevealHistoire = function () { const kc = koCData(); kc._histoire = true; save(); render(); };
+// quiz d'une leçon du cours
+window.koCQuiz = function (lecId, qi, ci) {
+  const kc = koCData();
+  (kc.quiz[lecId] = kc.quiz[lecId] || {})[qi] = ci;
+  const lec = koLecon(lecId);
+  if (lec) {
+    const ans = kc.quiz[lecId], total = (lec.quiz || []).length;
+    if (Object.keys(ans).length >= total) {
+      let good = 0;
+      (lec.quiz || []).forEach((q, i) => { const c = q.choix[ans[i]]; if (c && c.ok) good++; });
+      kc.lecons[lecId] = { done: true, score: good, total };
+    }
+  }
+  save(); render();
+};
+window.koMarkLeconDone = function (lecId) {
+  const kc = koCData(); const lec = koLecon(lecId); if (!lec) return;
+  const prev = kc.lecons[lecId] || {};
+  kc.lecons[lecId] = { done: true, score: prev.score || 0, total: prev.total || (lec.quiz || []).length };
+  save(); render();
+};
+// --- rendu : une ligne ko / rom / fr avec bouton audio ---
+function koLine(ko, rom, fr, opt) {
+  opt = opt || {};
+  const rb = ko ? `<button class="ko-say" title="Écouter" onclick="koSpeak('${esc(String(ko)).replace(/'/g, "\\'")}')">🔊</button>` : '';
+  const romHtml = (rom && koShowRom()) ? `<span class="ko-rom">${esc(rom)}</span>` : '';
+  const frHtml = fr ? `<span class="ko-fr">${esc(fr)}</span>` : '';
+  const who = opt.qui ? `<span class="ko-who">${esc(opt.qui)}</span>` : '';
+  return `<div class="ko-line">${who}<span class="ko-line-ko">${koKr(ko)}${rb}</span>${romHtml}${frHtml}</div>`;
+}
+function koLeconHtml(lec) {
+  const kc = koCData();
+  const back = `<button class="ko-back" onclick="koCloseLecon()">← Retour au parcours</button>`;
+  const romBtn = `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>`;
+  const head = `<div class="ko-lec-head"><div class="ko-lec-sem">Semaine ${lec.semaine} · ${lec.bilan ? 'Bilan' : 'Jour ' + lec.jour} · ${lec.duree} min</div>
+    <div class="ko-lec-mot">${koKr(lec.mot_cle || '')}</div>
+    <h2 class="ko-lec-titre">${esc(lec.titre)}</h2>
+    <div class="ko-lec-obj">${esc(lec.objectif || '')}</div></div>`;
+  const sec = [];
+  if (lec.histoire) {
+    const h = lec.histoire;
+    const shown = kc._histoire;
+    const lignes = shown ? h.lignes.map(l => koLine(l.ko, l.rom, l.fr, { qui: l.qui })).join('') : `<button class="ko-les-act" onclick="koRevealHistoire()">Afficher le dialogue</button>`;
+    sec.push(`<section class="ko-sec"><h3>👂 Écoute d'abord</h3><p class="ko-sec-intro">${esc(h.intro)}</p>${lignes}</section>`);
+  }
+  if (lec.revoir) sec.push(`<section class="ko-sec"><h3>🔁 À revoir</h3><ul class="ko-ul">${lec.revoir.map(r => `<li>${koKr(r)}</li>`).join('')}</ul></section>`);
+  if (lec.mots && lec.mots.length) sec.push(`<section class="ko-sec"><h3>📝 Les mots</h3>${lec.mots.map(m => `<div class="ko-mot">${koLine(m.ko, m.rom, m.fr)}${m.astuce ? `<div class="ko-astuce">${esc(m.astuce)}</div>` : ''}</div>`).join('')}</section>`);
+  if (lec.prononciation && lec.prononciation.length) sec.push(`<section class="ko-sec"><h3>🗣️ Prononciation</h3><ul class="ko-ul">${lec.prononciation.map(p => `<li>${koKr(p)}</li>`).join('')}</ul></section>`);
+  if (lec.regle) { const r = lec.regle; sec.push(`<section class="ko-sec"><h3>📐 La règle : ${esc(r.titre)}</h3><p>${koKr(r.texte)}</p>${r.fr ? `<p class="ko-sec-fr">${esc(r.fr)}</p>` : ''}${(r.exemples || []).map(e => koLine(e.ko, e.rom, e.fr)).join('')}</section>`); }
+  if (lec.lecture) sec.push(`<section class="ko-sec"><h3>📖 Lecture</h3><p class="ko-sec-intro">${esc(lec.lecture.consigne || '')}</p>${(lec.lecture.items || []).map(it => koLine(it.ko, it.rom, it.fr)).join('')}</section>`);
+  if (lec.ecriture) sec.push(`<section class="ko-sec"><h3>✍️ Écriture</h3><p>${koKr(lec.ecriture)}</p></section>`);
+  if (lec.parler) sec.push(`<section class="ko-sec"><h3>🎙️ Parler</h3><p>${koKr(lec.parler)}</p></section>`);
+  if (lec.drama) { const d = lec.drama; sec.push(`<section class="ko-sec ko-drama"><h3>🎬 Dans les dramas</h3>${koLine(d.ko, d.rom, d.fr)}${d.note ? `<div class="ko-astuce">${esc(d.note)}</div>` : ''}</section>`); }
+  if (lec.quiz && lec.quiz.length) {
+    const ans = kc.quiz[lec.id] || {};
+    const qs = lec.quiz.map((q, qi) => {
+      const picked = ans[qi];
+      const audio = q.audio ? `<button class="ko-les-act" onclick="koSpeak('${esc(q.audio).replace(/'/g, "\\'")}')">🔊 Écouter</button>` : '';
+      const choix = q.choix.map((c, ci) => {
+        let cls = 'ko-qc';
+        if (picked != null) { if (c.ok) cls += ' good'; else if (ci === picked) cls += ' bad'; }
+        return `<button class="${cls}" ${picked != null ? 'disabled' : ''} onclick="koCQuiz('${lec.id}',${qi},${ci})">${koKr(c.t)}</button>`;
+      }).join('');
+      let expl = '';
+      if (picked != null) {
+        const chosen = q.choix[picked], correct = q.choix.find(c => c.ok);
+        expl = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">✗ ${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">✓ ${esc((correct || {}).pq || '')}</div></div>`;
+      }
+      return `<div class="ko-q"><div class="ko-q-q">${esc(q.q)}</div>${audio}<div class="ko-qc-row">${choix}</div>${expl}</div>`;
+    }).join('');
+    sec.push(`<section class="ko-sec"><h3>✅ Petit test</h3>${qs}</section>`);
+  }
+  const prog = kc.lecons[lec.id];
+  const foot = `<div class="ko-lec-foot">${prog && prog.done ? `<span class="ko-les-badge mastered">★ Terminée${prog.total ? ` · ${prog.score}/${prog.total}` : ''}</span>` : `<button class="ko-les-act" onclick="koMarkLeconDone('${lec.id}')">Marquer comme terminée</button>`} <button class="ko-back" onclick="koCloseLecon()">← Retour</button></div>`;
+  return `<div class="ko-les-open">${back}<div class="ko-lec-toolbar">${romBtn}</div>${head}${sec.join('')}${foot}</div>`;
+}
+function koParcoursHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const kc = koCData();
+  const err = COURS_ERR ? `<div class="ko-sugg"><div class="ko-sugg-t">⚠️ Le fichier du cours a des points à vérifier :</div><div style="font-size:12.5px">${esc(COURS_ERR)}</div></div>` : '';
+  const m = COURS.meta || {};
+  const doneCount = Object.values(kc.lecons).filter(l => l && l.done).length;
+  const totalLec = (COURS.lecons || []).length;
+  const intro = `<div class="ko-cours-intro"><div class="ko-cours-titre">${esc(m.titre || 'Cours de coréen')}</div>
+    <div class="ko-cours-meta">v${esc(m.version || '')} · ${esc(m.rythme || '')}</div>
+    <div class="ko-cours-bar"><div class="ko-cours-barfill" style="width:${totalLec ? Math.round(doneCount / totalLec * 100) : 0}%"></div></div>
+    <div class="ko-cours-barlbl">${doneCount} / ${totalLec} leçons terminées</div></div>`;
+  const phases = (COURS.phases || []).map(ph => {
+    const weeks = (COURS.semaines || []).filter(s => s.phase === ph.id);
+    const weekHtml = weeks.map(w => {
+      if (w.statut !== 'detaille') return `<div class="ko-week plan"><span class="ko-week-n">Semaine ${w.n}</span> <span class="ko-week-t">${esc(w.titre)}</span> <span class="ko-week-soon">à venir</span></div>`;
+      const lecs = (w.lecons || []).map(id => koLecon(id)).filter(Boolean);
+      const dots = lecs.map(l => {
+        const p = kc.lecons[l.id];
+        const st = p && p.done ? 'done' : '';
+        const lbl = l.bilan ? 'B' : l.jour;
+        return `<button class="ko-daydot ${st}" title="${esc(l.titre)}" onclick="koOpenLecon('${l.id}')">${lbl}</button>`;
+      }).join('');
+      return `<div class="ko-week"><div class="ko-week-top"><span class="ko-week-n">Semaine ${w.n}</span> <span class="ko-week-t">${esc(w.titre)}</span></div>
+        <div class="ko-week-sit">${esc(w.situation || '')}</div><div class="ko-week-days">${dots}</div></div>`;
+    }).join('');
+    return `<section class="ko-phase"><div class="ko-phase-head"><span class="ko-phase-niv">${esc(ph.niveau)}</span> <b>${esc(ph.titre)}</b> <span class="ko-phase-desc">${esc(ph.description || '')}</span></div>${weekHtml}</section>`;
+  }).join('');
+  return `${err}${intro}${phases}`;
+}
+function koCoursHtml() {
+  const k = koData();
+  if (k.openLecon) { const lec = koLecon(k.openLecon); if (lec) return koLeconHtml(lec); }
+  return koParcoursHtml();
+}
 function renderKoreanSpace() {
   const k = koData();
   const head = `<div class="space-head"><span class="space-title">Coréen · 한국어</span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', '📘')}${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}${koTabBtn('progression', 'Progression', '📈')}</div>`;
   let body;
-  if (k.tab === 'apprendre') body = koApprendreHtml();
+  if (k.tab === 'cours') body = koCoursHtml();
+  else if (k.tab === 'apprendre') body = koApprendreHtml();
   else if (k.tab === 'exercices') body = koExercicesHtml();
   else if (k.tab === 'progression') body = koProgressionHtml();
   else body = koReviserHtml();
