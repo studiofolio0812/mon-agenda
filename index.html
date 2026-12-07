@@ -2273,6 +2273,99 @@
   .ko-obj-wk-t { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
   .ko-chk { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 14px; color: var(--text); cursor: pointer; }
   .ko-chk input { width: 18px; height: 18px; flex: none; margin-top: 1px; accent-color: var(--accent); cursor: pointer; }
+  /* ---- Coréen : présentation éditoriale (titres serif, étapes, cartes, icônes sobres) ---- */
+  .space-title-sub { font-size: 15px; font-weight: 400; color: var(--text-faint); margin-left: 8px; }
+  .ko-body { --ko-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, "Times New Roman", serif; }
+  .ko-h1 { font-family: var(--ko-serif); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.01em; color: var(--text); margin: 0 0 8px; font-weight: 700; }
+  .ko-h2 { font-family: var(--ko-serif); font-size: 22px; font-weight: 700; color: var(--text); margin: 22px 0 12px; }
+  .ko-hero { margin-bottom: 22px; }
+  .ko-intro { font-size: 15px; color: var(--text-soft); line-height: 1.55; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin: 10px 0 0; max-width: 760px; }
+  .ko-prog-line { display: flex; align-items: center; gap: 12px; margin-top: 16px; max-width: 760px; }
+  .ko-prog-pct { font-size: 13px; color: var(--text-soft); white-space: nowrap; }
+  .kico { vertical-align: -0.15em; flex: none; }
+  .ko-tab { display: inline-flex; align-items: center; gap: 7px; }
+  .ko-tab .kico { opacity: .85; }
+  .ko-tabs-sep { width: 1px; align-self: stretch; background: var(--border); margin: 3px 4px; }
+  .ko-tab.legacy { opacity: .72; font-size: 13px; }
+  .ko-tab.legacy .kico { opacity: .6; }
+  /* leçon : hero + étapes numérotées */
+  .ko-lec-hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 40px); align-items: start; border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 4px; }
+  .ko-lec-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-faint); margin-bottom: 6px; }
+  .ko-lec-hero .ko-h1 { font-size: clamp(23px, 2.8vw, 34px); }
+  .ko-lec-hero-cap { font-size: 12px; color: var(--text-faint); text-align: center; margin-top: 10px; line-height: 1.4; }
+  .ko-lstep { display: grid; grid-template-columns: 150px 1fr; gap: 22px; border-top: 1px solid var(--border); padding: 24px 0; }
+  .ko-lstep-n { font-family: var(--ko-serif); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; display: block; }
+  .ko-lstep-lbl { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--text); margin-top: 6px; }
+  .ko-lstep-hint { display: block; font-size: 12px; color: var(--text-faint); margin-top: 5px; line-height: 1.4; }
+  .ko-lstep-body { min-width: 0; }
+  .ko-lstep-intro { font-size: 14px; color: var(--text-soft); margin: 0 0 12px; }
+  .ko-dlg { display: grid; gap: 8px; }
+  .ko-rule { background: var(--bg-soft); border-radius: var(--radius-md); padding: 14px 16px; }
+  .ko-rule p { margin: 0 0 8px; }
+  .ko-rule-fr { font-size: 13.5px; color: var(--text-soft); font-style: italic; }
+  .ko-drama-box { background: var(--accent-soft); border-radius: var(--radius-md); padding: 12px 15px; }
+  .ko-q-audio { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 13px; color: var(--text-soft); }
+  @media (max-width: 760px) { .ko-lec-hero { grid-template-columns: 1fr; } .ko-lstep { grid-template-columns: 1fr; gap: 10px; } .ko-lstep-side { display: flex; align-items: baseline; gap: 10px; } .ko-lstep-n { font-size: 26px; } .ko-lstep-hint { display: none; } }
+  /* carte mot-clé façon papier quadrillé (원고지), gris chaud */
+  .ko-grid-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 18px 14px; box-shadow: var(--shadow-sm); }
+  .ko-cells { display: flex; justify-content: center; gap: 0; }
+  .ko-cell { width: clamp(60px, 9vw, 102px); border: 1.5px solid var(--border); margin-left: -1.5px; display: grid; grid-template-rows: auto auto; }
+  .ko-cell:first-child { margin-left: 0; }
+  .ko-cell b { font-family: var(--ko-serif); font-weight: 700; font-size: clamp(38px, 6.2vw, 66px); line-height: 1.3; text-align: center; color: var(--text); }
+  .ko-cell i { font-style: normal; font-size: 12px; text-align: center; color: var(--accent); border-top: 1.5px solid var(--border); padding: 4px 0; letter-spacing: .05em; background: var(--bg-soft); }
+  .ko-grid-say { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+  .ko-grid-ro { font-size: 16px; color: var(--text-soft); }
+  .ko-grid-fr { text-align: center; font-size: 13px; color: var(--text-faint); margin-top: 2px; }
+  /* grille Hangeul */
+  .ko-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px) { .ko-two { grid-template-columns: 1fr; } }
+  .ko-glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+  .ko-glyph { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 10px 6px; text-align: center; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .ko-glyph:hover { border-color: var(--accent); }
+  .ko-glyph b { display: block; font-family: var(--ko-serif); font-size: 32px; font-weight: 700; color: var(--text); line-height: 1.1; }
+  .ko-glyph small { display: block; font-size: 11.5px; color: var(--text-faint); margin-top: 3px; line-height: 1.3; }
+  /* cartes de vocabulaire */
+  .ko-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: 0 12px; max-width: 380px; margin-bottom: 16px; }
+  .ko-search .kico { color: var(--text-faint); }
+  .ko-search input { border: none; background: transparent; outline: none; padding: 10px 0; font-size: 14px; color: var(--text); width: 100%; }
+  .ko-vcount { font-size: 12.5px; color: var(--text-faint); margin-bottom: 10px; }
+  .ko-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 12px; }
+  .ko-vcard { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); padding: 13px 14px; display: flex; flex-direction: column; gap: 3px; }
+  .ko-vcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .ko-vcard-ko { font-size: 22px; font-weight: 600; color: var(--text); }
+  .ko-vcard-ro { font-size: 13px; color: var(--accent); }
+  .ko-vcard-fr { font-size: 15px; color: var(--text); }
+  .ko-vcard-tip { font-size: 12.5px; color: var(--text-soft); border-top: 1px dashed var(--border); padding-top: 7px; margin-top: 4px; }
+  .ko-vcard-ex { font-size: 13px; color: var(--text-soft); }
+  /* barre de réglage voix */
+  .ko-voicebar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-soft); background: var(--bg-soft); border-radius: var(--radius-md); padding: 7px 12px; margin-bottom: 16px; }
+  .ko-voicebar .kico { color: var(--text-faint); }
+  .ko-voicebar-lbl { font-weight: 600; color: var(--text-soft); }
+  .ko-vrate { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; cursor: pointer; }
+  .ko-vrate.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .ko-vonline { display: flex; align-items: center; gap: 6px; margin-left: auto; cursor: pointer; }
+  .ko-vonline input { width: 15px; height: 15px; accent-color: var(--accent); }
+  /* tableau des progrès, semaine par semaine */
+  .ko-wtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .ko-wtable th { text-align: left; font-weight: 500; color: var(--text-faint); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  .ko-wtable td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .ko-wrow { cursor: pointer; }
+  .ko-wrow:hover td { background: var(--bg-soft); }
+  .ko-wrow-t { color: var(--text); }
+  .ko-wrow-n { color: var(--text-soft); white-space: nowrap; font-size: 13px; }
+  .ko-wrow-bar { width: 40%; }
+  .ko-wrow-sc { text-align: right; color: var(--text-soft); font-size: 13px; white-space: nowrap; }
+  .ko-wtable-note { font-size: 12px; color: var(--text-faint); margin-top: 10px; }
+  /* stats serif + icônes de clôture */
+  .ko-stat-big { font-family: var(--ko-serif); display: flex; align-items: baseline; gap: 4px; justify-content: center; }
+  .ko-stat-sm { font-size: 17px; color: var(--text-faint); }
+  .ko-stat-ico { color: var(--accent); display: inline-flex; align-self: center; }
+  .ko-finish-ico { color: var(--accent); display: flex; justify-content: center; margin-bottom: 6px; }
+  .ko-finish-score { font-family: var(--ko-serif); font-size: 30px; font-weight: 700; color: var(--text); }
+  .ko-start-ico { color: var(--accent); display: flex; justify-content: center; margin-bottom: 8px; }
+  .ko-say .kico { vertical-align: -0.2em; }
+  .ko-go.sm { padding: 9px 16px; font-size: 13.5px; margin-top: 0; }
+  .ko-j .kico { vertical-align: -0.18em; }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22531,7 +22624,7 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  const koTabs = ['cours', 'cartes', 'train', 'reviser', 'apprendre', 'exercices', 'progression'];
+  const koTabs = ['cours', 'hangeul', 'vocab', 'cartes', 'train', 'progression', 'reviser', 'apprendre', 'exercices'];
   if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
   // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
@@ -22544,6 +22637,10 @@ function koData() {
   if (!Array.isArray(kc.vus)) kc.vus = [];                           // leçons du cours ouvertes au moins une fois
   if (typeof kc.pack !== 'string') kc.pack = 'mes';                  // paquet de flashcards actif
   if (kc.dir !== 'frko' && kc.dir !== 'kofr') kc.dir = 'kofr';       // sens des flashcards du cours
+  if (typeof kc.voiceRate !== 'string') kc.voiceRate = 'posee';      // vitesse d'écoute : lente / posee / normale
+  if (typeof kc.voiceOnline !== 'boolean') kc.voiceOnline = true;    // autoriser les voix en ligne (plus naturelles)
+  if (typeof kc.vocCat !== 'string') kc.vocCat = 'all';              // filtre de l'onglet Vocabulaire
+  if (typeof kc.vocQ !== 'string') kc.vocQ = '';                     // recherche de l'onglet Vocabulaire
   return k;
 }
 function koAddDays(dStr, n) { const dt = parseYmd(dStr); dt.setDate(dt.getDate() + n); return ymd(dt); }
@@ -23288,9 +23385,9 @@ const KO_EXOS = [
 ];
 
 /* ---- Rendu de l'espace ---- */
-function koTabBtn(id, label, ico) {
+function koTabBtn(id, label, ico, legacy) {
   const k = koData();
-  return `<button class="ko-tab ${k.tab === id ? 'on' : ''}" onclick="koSetTab('${id}')">${ico} ${label}</button>`;
+  return `<button class="ko-tab ${k.tab === id ? 'on' : ''} ${legacy ? 'legacy' : ''}" onclick="koSetTab('${id}')">${kico(ico, 15)}<span>${label}</span></button>`;
 }
 function koReviserHtml() {
   const k = koData();
@@ -23466,47 +23563,55 @@ function koExercicesHtml() {
 }
 function koProgressionHtml() {
   if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
-  const k = koData(), kc = koCData();
+  const kc = koCData();
   const streak = koStreak();
   const totalLec = (COURS.lecons || []).length;
-  const doneLec = Object.values(kc.lecons).filter(l => l && l.done).length;
+  const doneArr = Object.values(kc.lecons).filter(l => l && l.done);
+  const doneLec = doneArr.length;
   const cards = koVocabList();
   const started = cards.filter(c => kc.cartes[c.id]).length;
   const mastered = cards.filter(c => { const s = kc.cartes[c.id]; return s && s.box >= 5; }).length;
+  // réussite moyenne aux tests (sur les leçons terminées qui avaient un test)
+  const scored = doneArr.filter(l => l.total);
+  const avg = scored.length ? Math.round(scored.reduce((s, l) => s + l.score / l.total, 0) / scored.length * 100) : null;
+  const tile = (big, sub, sm) => `<div class="ko-stat"><div class="ko-stat-big">${big}${sm ? `<span class="ko-stat-sm">${sm}</span>` : ''}</div><div class="ko-stat-lbl">${sub}</div></div>`;
   const stats = `<div class="ko-stats">
-    <div class="ko-stat"><div class="ko-stat-big">🔥 ${streak}</div><div class="ko-stat-lbl">jour${streak > 1 ? 's' : ''} d'affilée</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${doneLec}<span style="font-size:18px;color:var(--text-faint)">/${totalLec}</span></div><div class="ko-stat-lbl">leçons terminées</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${mastered}<span style="font-size:18px;color:var(--text-faint)">/${cards.length}</span></div><div class="ko-stat-lbl">mots maîtrisés</div></div>
-    <div class="ko-stat"><div class="ko-stat-big">${started}</div><div class="ko-stat-lbl">mots déjà travaillés</div></div>
+    ${tile(`<span class="ko-stat-ico">${kico('streak', 26)}</span>${streak}`, `jour${streak > 1 ? 's' : ''} d'affilée`)}
+    ${tile(doneLec, 'leçons terminées', '/' + totalLec)}
+    ${tile(avg == null ? '—' : avg + '%', 'réussite moyenne aux tests')}
+    ${tile(mastered, 'mots acquis (boîte 5)', '/' + cards.length)}
+    ${tile(started, 'mots déjà révisés')}
   </div>`;
-  const pct = totalLec ? Math.round(doneLec / totalLec * 100) : 0;
-  const bar = `<div class="ko-cours-intro"><div class="ko-cours-barlbl" style="margin:0 0 8px">Avancement du parcours : <b>${pct}%</b></div>
-    <div class="ko-cours-bar"><div class="ko-cours-barfill" style="width:${pct}%"></div></div></div>`;
-  // grille des 78 semaines : pleine si toutes ses leçons détaillées sont finies, partielle si certaines
-  const grid = `<div class="ko-weeks">${(COURS.semaines || []).map(w => {
-    let cls = 'ko-wk', tip = `Semaine ${w.n} · ${w.titre}`, open = '';
-    if (w.statut === 'detaille') {
-      const lecs = (w.lecons || []).map(id => koLecon(id)).filter(Boolean);
-      const dn = lecs.filter(l => { const p = kc.lecons[l.id]; return p && p.done; }).length;
-      if (lecs.length && dn >= lecs.length) cls += ' f';
-      else if (dn > 0) cls += ' d';
-      tip += ` — ${dn}/${lecs.length} fini`;
-      const first = (w.lecons || [])[0];
-      if (first) open = ` onclick="koGoLecon('${first}')"`;
-    } else { cls += ' plan'; tip += ' · à venir'; }
-    return `<button class="${cls}" title="${esc(tip)}"${open}>${w.n}</button>`;
-  }).join('')}</div>
-  <div class="ko-wk-legend"><span><span class="ko-wk f"></span> terminée</span><span><span class="ko-wk d"></span> en cours</span><span><span class="ko-wk plan"></span> à venir</span></div>`;
+  // tableau semaine par semaine (les 10 semaines détaillées), façon méthode
+  const detail = (COURS.semaines || []).filter(w => w.statut === 'detaille');
+  const rows = detail.map(w => {
+    const lecs = (w.lecons || []).map(id => koLecon(id)).filter(Boolean);
+    const dn = lecs.filter(l => { const p = kc.lecons[l.id]; return p && p.done; }).length;
+    const pct = lecs.length ? Math.round(dn / lecs.length * 100) : 0;
+    const sc = lecs.map(l => kc.lecons[l.id]).filter(p => p && p.done && p.total);
+    const tavg = sc.length ? Math.round(sc.reduce((s, p) => s + p.score / p.total, 0) / sc.length * 100) + '%' : '–';
+    const first = (w.lecons || [])[0];
+    return `<tr class="ko-wrow" ${first ? `onclick="koGoLecon('${first}')"` : ''}>
+      <td class="ko-wrow-t"><b>${w.n}.</b> ${esc(w.titre)}</td>
+      <td class="ko-wrow-n">${dn}/${lecs.length}</td>
+      <td class="ko-wrow-bar"><div class="ko-bar" style="margin:0"><div class="ko-bar-fill" style="width:${pct}%"></div></div></td>
+      <td class="ko-wrow-sc">${tavg}</td></tr>`;
+  }).join('');
+  const table = `<section><h2 class="ko-h2">Semaine par semaine</h2>
+    <table class="ko-wtable"><thead><tr><th>Semaine</th><th>Leçons</th><th>Avancement</th><th>Test</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="ko-wtable-note">Les semaines 11 à ${(COURS.semaines || []).length} s'ajouteront ici au fil de leur écriture.</p></section>`;
   // objectifs cochables des semaines détaillées
-  const objWeeks = (COURS.semaines || []).filter(w => w.statut === 'detaille' && (w.objectifs || []).length);
-  const obj = `<div class="ko-obj"><h4>Mes objectifs, semaine par semaine</h4>${objWeeks.map(w => {
+  const objWeeks = detail.filter(w => (w.objectifs || []).length);
+  const obj = `<section class="ko-obj"><h2 class="ko-h2">Mes objectifs, semaine par semaine</h2>${objWeeks.map(w => {
     const items = (w.objectifs || []).map((o, i) => {
       const key = w.n + '-' + i, on = !!kc.objectifs[key];
       return `<label class="ko-chk"><input type="checkbox" ${on ? 'checked' : ''} onchange="koToggleObj(${w.n},${i})"><span>${esc(o)}</span></label>`;
     }).join('');
     return `<div class="ko-obj-wk"><div class="ko-obj-wk-t">Semaine ${w.n} · ${esc(w.titre)}</div>${items}</div>`;
-  }).join('')}</div>`;
-  return stats + bar + grid + obj;
+  }).join('')}</section>`;
+  const hero = `<header class="ko-hero"><h1 class="ko-h1">Tes progrès</h1>
+    <p class="ko-intro">Tout est enregistré dans ce navigateur, sur cet appareil.</p></header>`;
+  return hero + stats + table + obj;
 }
 /* ===== Cours de coréen piloté par cours-coreen.json =====
    Source de contenu en lecture seule (jamais modifiée à la main), remplaçable
@@ -23516,8 +23621,107 @@ let COURS = null;         // contenu chargé
 let COURS_ERR = null;     // problèmes de validation ou de chargement
 let COURS_LOADING = false;
 function koKr(s) { s = s == null ? '' : String(s); return /[가-힣]/.test(s) ? `<span class="kr">${esc(s)}</span>` : esc(s); }
-function koSpeak(text) { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+/* --- Écoute : on vise la meilleure voix coréenne de l'appareil ---
+   Les voix neuronales (« Natural »/« Online »/Google) sonnent bien plus naturel que
+   la voix locale basique (ex. Microsoft Heami). Si « voix en ligne » est autorisée,
+   on les prend quand elles existent (le navigateur envoie alors le mot à prononcer au
+   service de voix — jamais de données perso). Sinon on reste sur une voix hors ligne. */
+let KO_VOICES = null;
+function koLoadVoices() { try { KO_VOICES = (window.speechSynthesis && speechSynthesis.getVoices()) || []; } catch (e) { KO_VOICES = []; } }
+try { koLoadVoices(); if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', koLoadVoices); } catch (e) {}
+function koPickVoice(online) {
+  if (!KO_VOICES || !KO_VOICES.length) koLoadVoices();
+  let ko = (KO_VOICES || []).filter(v => /^ko([-_]|$)/i.test(v.lang));
+  if (!online) { const off = ko.filter(v => v.localService); if (off.length) ko = off; }
+  if (!ko.length) return null;
+  const score = v => { const n = (v.name || '').toLowerCase(); let s = 0;
+    if (/natural|neural/.test(n)) s += 50; if (/online/.test(n)) s += 30; if (/google/.test(n)) s += 25;
+    if (/yuna|sora|sunhi|sun hi|injoon|jimin/.test(n)) s += 8; if (!v.localService) s += 10; return s; };
+  return ko.slice().sort((a, b) => score(b) - score(a))[0] || null;
+}
+const KO_RATES = { lente: 0.72, posee: 0.86, normale: 1 };
+function koSpeak(text) {
+  try {
+    const kc = koCData();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'ko-KR';
+    const v = koPickVoice(kc.voiceOnline !== false);
+    if (v) u.voice = v;
+    u.rate = KO_RATES[kc.voiceRate] || KO_RATES.posee;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
 window.koSpeak = koSpeak;
+window.koSetVoiceRate = function (r) { const kc = koCData(); kc.voiceRate = r; save(); render(); };
+window.koToggleVoiceOnline = function () { const kc = koCData(); kc.voiceOnline = kc.voiceOnline === false; save(); render(); };
+// barre de réglage de la voix, réutilisée en tête des onglets qui font écouter
+function koVoiceBar() {
+  const kc = koCData();
+  const rates = [['lente', 'Lente'], ['posee', 'Posée'], ['normale', 'Normale']];
+  const btns = rates.map(([v, l]) => `<button class="ko-vrate ${kc.voiceRate === v ? 'on' : ''}" onclick="koSetVoiceRate('${v}')">${l}</button>`).join('');
+  return `<div class="ko-voicebar">${kico('sound', 15)}<span class="ko-voicebar-lbl">Voix</span>${btns}
+    <label class="ko-vonline" title="Les voix en ligne sont plus naturelles mais nécessitent internet. Le navigateur envoie seulement le mot à prononcer.">
+      <input type="checkbox" ${kc.voiceOnline !== false ? 'checked' : ''} onchange="koToggleVoiceOnline()"><span>Voix la plus naturelle</span></label></div>`;
+}
+
+/* --- Icônes sobres (traits, pas d'emoji), au style maison (viewBox 24, stroke currentColor) --- */
+const KICON = {
+  cours: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15.5H5.5A1.5 1.5 0 0 0 4 21z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15.5h5.5A1.5 1.5 0 0 1 20 21z"/>',
+  hangeul: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9 8v8"/><path d="M9 12h3.5"/><path d="M15.5 7v10"/>',
+  vocab: '<circle cx="5" cy="7" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17" r="1"/><path d="M9 7h11"/><path d="M9 12h11"/><path d="M9 17h8"/>',
+  cartes: '<rect x="3.5" y="7" width="15" height="12" rx="2"/><path d="M15 3.5l4.5 1.6-1.5 4.2"/><path d="M19 5.3A7 7 0 0 0 8 7"/>',
+  train: '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5"/><path d="M10 2.5h4"/><path d="M18.5 7l1.5-1.5"/>',
+  progress: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 17v-4"/><path d="M12.5 17V9"/><path d="M17 17v-6"/>',
+  reviser: '<path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="M3.5 13 12 17.5 20.5 13"/>',
+  apprendre: '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7.5 10.2v4.3c0 1.2 2.2 2 4.5 2s4.5-.8 4.5-2v-4.3"/><path d="M21 8.5v5"/>',
+  exercices: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  ecoute: '<path d="M5 13.5v-1a7 7 0 0 1 14 0v1"/><rect x="3" y="13" width="4" height="6.5" rx="1.4"/><rect x="17" y="13" width="4" height="6.5" rx="1.4"/>',
+  mots: '<circle cx="5" cy="7" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17" r="1"/><path d="M9 7h11"/><path d="M9 12h11"/><path d="M9 17h8"/>',
+  prononce: '<path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4.5v15"/><path d="M16 8v8"/><path d="M20 10.5v3"/>',
+  regle: '<path d="M4.5 19.5h15L4.5 4.5z"/><path d="M8.5 15.5h2.5"/><path d="M8.5 11.5h6"/>',
+  lecture: '<path d="M12 6.5c-1.6-1.1-4-1.6-6-1.6-1 0-1.5.2-1.5.2v12.4s.6-.2 1.5-.2c2 0 4.4.5 6 1.6z"/><path d="M12 6.5c1.6-1.1 4-1.6 6-1.6 1 0 1.5.2 1.5.2v12.4s-.5-.2-1.5-.2c-2 0-4.4.5-6 1.6z"/>',
+  ecriture: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  parler: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0"/><path d="M12 17.5v3"/>',
+  drama: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14"/><path d="M16.5 5v14"/>',
+  test: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12l3 3 5-6"/>',
+  revoir: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 3.5V8h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20.5V16h4.5"/>',
+  sound: '<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/>',
+  streak: '<path d="M13 3c.6 2.7-1.6 3.9-1.6 6.3a1.9 1.9 0 0 0 3.7.4c1.4 1.3 2.4 3 2.4 5.1a5.5 5.5 0 0 1-11 0C6.5 9 11 8 13 3z"/>',
+  star: '<path d="M12 4l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 15.8 7.2 18.2l.9-5.1L4.3 9.5l5.2-.8z"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  check: '<path d="M5 12.5l4 4L19 6.5"/>',
+  back: '<path d="M14 6l-6 6 6 6"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/>'
+};
+function kico(name, size, cls) { size = size || 16; const p = KICON[name] || ''; return `<svg class="kico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
+window.kico = kico;
+// bouton « écouter » compact (icône sobre), réutilisé partout
+function koSayBtn(text, stop) { return `<button class="ko-say" title="Écouter" onclick="${stop ? 'event.stopPropagation();' : ''}koSpeak('${esc(String(text)).replace(/'/g, "\\'")}')">${kico('sound', 16)}</button>`; }
+// décomposition d'une syllabe hangul en jamo (pour la carte « mot-clé » façon cahier)
+function koDecompose(word) {
+  const L = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const V = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+  const T = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const out = [];
+  for (const ch of String(word)) {
+    const c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) { const s = c - 0xAC00; out.push({ syl: ch, cho: L[Math.floor(s / 588)], jung: V[Math.floor((s % 588) / 28)], jong: T[s % 28] }); }
+    else if (ch.trim()) out.push({ syl: ch, raw: true });
+  }
+  return out;
+}
+// carte « mot-clé » en cases façon papier quadrillé (원고지), en gris chaud
+function koGridCard(word, rom, fr) {
+  const cells = koDecompose(word).map(d => {
+    const parts = d.raw ? '' : `<i>${esc(d.cho)}&nbsp;${esc(d.jung)}${d.jong ? '&nbsp;' + esc(d.jong) : ''}</i>`;
+    return `<div class="ko-cell"><b>${esc(d.syl)}</b>${parts}</div>`;
+  }).join('');
+  return `<div class="ko-grid-card"><div class="ko-cells">${cells}</div>
+    <div class="ko-grid-say">${koSayBtn(word)}<span class="ko-grid-ro">${esc(rom || '')}</span></div>
+    ${fr ? `<div class="ko-grid-fr">${esc(fr)}</div>` : ''}</div>`;
+}
 // validateur : au chargement, on vérifie l'intégrité annoncée dans le guide
 function validateCours(d) {
   const pb = [];
@@ -23582,40 +23786,52 @@ window.koMarkLeconDone = function (lecId) {
 // --- rendu : une ligne ko / rom / fr avec bouton audio ---
 function koLine(ko, rom, fr, opt) {
   opt = opt || {};
-  const rb = ko ? `<button class="ko-say" title="Écouter" onclick="koSpeak('${esc(String(ko)).replace(/'/g, "\\'")}')">🔊</button>` : '';
+  const rb = ko ? koSayBtn(ko) : '';
   const romHtml = (rom && koShowRom()) ? `<span class="ko-rom">${esc(rom)}</span>` : '';
   const frHtml = fr ? `<span class="ko-fr">${esc(fr)}</span>` : '';
   const who = opt.qui ? `<span class="ko-who">${esc(opt.qui)}</span>` : '';
   return `<div class="ko-line">${who}<span class="ko-line-ko">${koKr(ko)}${rb}</span>${romHtml}${frHtml}</div>`;
 }
+// une étape de leçon : gros chiffre + libellé à gauche, contenu à droite (façon méthode)
+function koStep(n, icon, label, hint, body, extraCls) {
+  return `<section class="ko-lstep ${extraCls || ''}"><div class="ko-lstep-side">
+      <span class="ko-lstep-n">${n}</span>
+      <span class="ko-lstep-lbl">${kico(icon, 16)} ${esc(label)}</span>
+      ${hint ? `<span class="ko-lstep-hint">${esc(hint)}</span>` : ''}
+    </div><div class="ko-lstep-body">${body}</div></section>`;
+}
 function koLeconHtml(lec) {
   const kc = koCData();
-  const back = `<button class="ko-back" onclick="koCloseLecon()">← Retour au parcours</button>`;
+  const back = `<button class="ko-back" onclick="koCloseLecon()">${kico('back', 15)} Retour au parcours</button>`;
   const romBtn = `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>`;
-  const head = `<div class="ko-lec-head"><div class="ko-lec-sem">Semaine ${lec.semaine} · ${lec.bilan ? 'Bilan' : 'Jour ' + lec.jour} · ${lec.duree} min</div>
-    <div class="ko-lec-mot">${koKr(lec.mot_cle || '')}</div>
-    <h2 class="ko-lec-titre">${esc(lec.titre)}</h2>
-    <div class="ko-lec-obj">${esc(lec.objectif || '')}</div></div>`;
-  const sec = [];
+  const sem = (COURS.semaines || []).find(s => (s.lecons || []).includes(lec.id));
+  const head = `<header class="ko-lec-hero">
+      <div class="ko-lec-hero-txt">
+        <div class="ko-lec-kicker">Semaine ${lec.semaine} · ${lec.bilan ? 'Bilan' : 'Jour ' + lec.jour}${lec.duree ? ' · ' + lec.duree + ' min' : ''}${sem ? ' · ' + esc(sem.situation || '') : ''}</div>
+        <h1 class="ko-h1">${koKr(lec.titre)}</h1>
+        ${lec.objectif ? `<p class="ko-intro">${esc(lec.objectif)}</p>` : ''}
+      </div>
+      ${lec.mot_cle ? `<div class="ko-lec-hero-card">${koGridCard(lec.mot_cle)}<div class="ko-lec-hero-cap">Le mot-clé de la leçon. Chaque case est une syllabe ; en dessous, les lettres qui la composent.</div></div>` : ''}
+    </header>`;
+  const sec = []; let n = 0;
   if (lec.histoire) {
     const h = lec.histoire;
-    const shown = kc._histoire;
-    const lignes = shown ? h.lignes.map(l => koLine(l.ko, l.rom, l.fr, { qui: l.qui })).join('') : `<button class="ko-les-act" onclick="koRevealHistoire()">Afficher le dialogue</button>`;
-    sec.push(`<section class="ko-sec"><h3>👂 Écoute d'abord</h3><p class="ko-sec-intro">${esc(h.intro)}</p>${lignes}</section>`);
+    const lignes = kc._histoire ? `<div class="ko-dlg">${h.lignes.map(l => koLine(l.ko, l.rom, l.fr, { qui: l.qui })).join('')}</div>` : `<button class="ko-les-act" onclick="koRevealHistoire()">Afficher le dialogue</button>`;
+    sec.push(koStep(++n, 'ecoute', 'Écoute', "D'abord les oreilles, comme un enfant. Texte caché au début.", `<p class="ko-lstep-intro">${esc(h.intro)}</p>${lignes}`));
   }
-  if (lec.revoir) sec.push(`<section class="ko-sec"><h3>🔁 À revoir</h3><ul class="ko-ul">${lec.revoir.map(r => `<li>${koKr(r)}</li>`).join('')}</ul></section>`);
-  if (lec.mots && lec.mots.length) sec.push(`<section class="ko-sec"><h3>📝 Les mots</h3>${lec.mots.map(m => `<div class="ko-mot">${koLine(m.ko, m.rom, m.fr)}${m.astuce ? `<div class="ko-astuce">${esc(m.astuce)}</div>` : ''}</div>`).join('')}</section>`);
-  if (lec.prononciation && lec.prononciation.length) sec.push(`<section class="ko-sec"><h3>🗣️ Prononciation</h3><ul class="ko-ul">${lec.prononciation.map(p => `<li>${koKr(p)}</li>`).join('')}</ul></section>`);
-  if (lec.regle) { const r = lec.regle; sec.push(`<section class="ko-sec"><h3>📐 La règle : ${esc(r.titre)}</h3><p>${koKr(r.texte)}</p>${r.fr ? `<p class="ko-sec-fr">${esc(r.fr)}</p>` : ''}${(r.exemples || []).map(e => koLine(e.ko, e.rom, e.fr)).join('')}</section>`); }
-  if (lec.lecture) sec.push(`<section class="ko-sec"><h3>📖 Lecture</h3><p class="ko-sec-intro">${esc(lec.lecture.consigne || '')}</p>${(lec.lecture.items || []).map(it => koLine(it.ko, it.rom, it.fr)).join('')}</section>`);
-  if (lec.ecriture) sec.push(`<section class="ko-sec"><h3>✍️ Écriture</h3><p>${koKr(lec.ecriture)}</p></section>`);
-  if (lec.parler) sec.push(`<section class="ko-sec"><h3>🎙️ Parler</h3><p>${koKr(lec.parler)}</p></section>`);
-  if (lec.drama) { const d = lec.drama; sec.push(`<section class="ko-sec ko-drama"><h3>🎬 Dans les dramas</h3>${koLine(d.ko, d.rom, d.fr)}${d.note ? `<div class="ko-astuce">${esc(d.note)}</div>` : ''}</section>`); }
+  if (lec.revoir) sec.push(koStep(++n, 'revoir', 'À revoir', 'Les points-clés de la semaine.', `<ul class="ko-ul">${lec.revoir.map(r => `<li>${koKr(r)}</li>`).join('')}</ul>`));
+  if (lec.mots && lec.mots.length) sec.push(koStep(++n, 'mots', 'Les mots', 'Touche pour écouter.', `<div class="ko-mots">${lec.mots.map(m => `<div class="ko-mot">${koLine(m.ko, m.rom, m.fr)}${m.astuce ? `<div class="ko-astuce">${esc(m.astuce)}</div>` : ''}</div>`).join('')}</div>`));
+  if (lec.prononciation && lec.prononciation.length) sec.push(koStep(++n, 'prononce', 'Prononciation', '', `<ul class="ko-ul">${lec.prononciation.map(p => `<li>${koKr(p)}</li>`).join('')}</ul>`));
+  if (lec.regle) { const r = lec.regle; sec.push(koStep(++n, 'regle', 'La règle', r.titre, `<div class="ko-rule"><p>${koKr(r.texte)}</p>${r.fr ? `<p class="ko-rule-fr">${esc(r.fr)}</p>` : ''}${(r.exemples || []).map(e => koLine(e.ko, e.rom, e.fr)).join('')}</div>`)); }
+  if (lec.lecture) sec.push(koStep(++n, 'lecture', 'Lecture', '', `<p class="ko-lstep-intro">${esc(lec.lecture.consigne || '')}</p>${(lec.lecture.items || []).map(it => koLine(it.ko, it.rom, it.fr)).join('')}`));
+  if (lec.ecriture) sec.push(koStep(++n, 'ecriture', 'Écriture', '', `<p>${koKr(lec.ecriture)}</p>`));
+  if (lec.parler) sec.push(koStep(++n, 'parler', 'Parler', '', `<p>${koKr(lec.parler)}</p>`));
+  if (lec.drama) { const d = lec.drama; sec.push(koStep(++n, 'drama', 'Dans les dramas', '', `<div class="ko-drama-box">${koLine(d.ko, d.rom, d.fr)}${d.note ? `<div class="ko-astuce">${esc(d.note)}</div>` : ''}</div>`, 'is-drama')); }
   if (lec.quiz && lec.quiz.length) {
     const ans = kc.quiz[lec.id] || {};
     const qs = lec.quiz.map((q, qi) => {
       const picked = ans[qi];
-      const audio = q.audio ? `<button class="ko-les-act" onclick="koSpeak('${esc(q.audio).replace(/'/g, "\\'")}')">🔊 Écouter</button>` : '';
+      const audio = q.audio ? `<div class="ko-q-audio">${koSayBtn(q.audio)}<span>Écoute</span></div>` : '';
       const choix = q.choix.map((c, ci) => {
         let cls = 'ko-qc';
         if (picked != null) { if (c.ok) cls += ' good'; else if (ci === picked) cls += ' bad'; }
@@ -23624,27 +23840,30 @@ function koLeconHtml(lec) {
       let expl = '';
       if (picked != null) {
         const chosen = q.choix[picked], correct = q.choix.find(c => c.ok);
-        expl = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">✗ ${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">✓ ${esc((correct || {}).pq || '')}</div></div>`;
+        expl = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">${esc((correct || {}).pq || '')}</div></div>`;
       }
       return `<div class="ko-q"><div class="ko-q-q">${esc(q.q)}</div>${audio}<div class="ko-qc-row">${choix}</div>${expl}</div>`;
     }).join('');
-    sec.push(`<section class="ko-sec"><h3>✅ Petit test</h3>${qs}</section>`);
+    sec.push(koStep(++n, 'test', 'Petit test', '', qs));
   }
   const prog = kc.lecons[lec.id];
-  const foot = `<div class="ko-lec-foot">${prog && prog.done ? `<span class="ko-les-badge mastered">★ Terminée${prog.total ? ` · ${prog.score}/${prog.total}` : ''}</span>` : `<button class="ko-les-act" onclick="koMarkLeconDone('${lec.id}')">Marquer comme terminée</button>`} <button class="ko-back" onclick="koCloseLecon()">← Retour</button></div>`;
-  return `<div class="ko-les-open">${back}<div class="ko-lec-toolbar">${romBtn}</div>${head}${sec.join('')}${foot}</div>`;
+  const foot = `<div class="ko-lec-foot">${prog && prog.done ? `<span class="ko-les-badge mastered">${kico('star', 14)} Terminée${prog.total ? ` · ${prog.score}/${prog.total}` : ''}</span>` : `<button class="ko-go sm" onclick="koMarkLeconDone('${lec.id}')">Marquer comme terminée</button>`} <button class="ko-back" onclick="koCloseLecon()">${kico('back', 15)} Retour</button></div>`;
+  return `<div class="ko-les-open">${back}${koVoiceBar()}<div class="ko-lec-toolbar">${romBtn}</div>${head}${sec.join('')}${foot}</div>`;
 }
 function koParcoursHtml() {
   if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
   const kc = koCData();
-  const err = COURS_ERR ? `<div class="ko-sugg"><div class="ko-sugg-t">⚠️ Le fichier du cours a des points à vérifier :</div><div style="font-size:12.5px">${esc(COURS_ERR)}</div></div>` : '';
+  const err = COURS_ERR ? `<div class="ko-sugg"><div class="ko-sugg-t">Le fichier du cours a des points à vérifier :</div><div style="font-size:12.5px">${esc(COURS_ERR)}</div></div>` : '';
   const m = COURS.meta || {};
   const doneCount = Object.values(kc.lecons).filter(l => l && l.done).length;
   const totalLec = (COURS.lecons || []).length;
-  const intro = `<div class="ko-cours-intro"><div class="ko-cours-titre">${esc(m.titre || 'Cours de coréen')}</div>
-    <div class="ko-cours-meta">v${esc(m.version || '')} · ${esc(m.rythme || '')}</div>
-    <div class="ko-cours-bar"><div class="ko-cours-barfill" style="width:${totalLec ? Math.round(doneCount / totalLec * 100) : 0}%"></div></div>
-    <div class="ko-cours-barlbl">${doneCount} / ${totalLec} leçons terminées</div></div>`;
+  const nbWeeks = (COURS.semaines || []).length;
+  const pct = totalLec ? Math.round(doneCount / totalLec * 100) : 0;
+  const hero = `<header class="ko-hero">
+      <h1 class="ko-h1">${nbWeeks} semaines, du hangeul au niveau avancé</h1>
+      <p class="ko-intro">${esc(m.rythme || '')} Les semaines 1 à 10 sont détaillées et prêtes ; les suivantes sont planifiées et s'écriront au fil de ta progression.</p>
+      <div class="ko-prog-line"><div class="ko-bar" style="flex:1;margin:0"><div class="ko-bar-fill" style="width:${pct}%"></div></div><span class="ko-prog-pct">${doneCount} / ${totalLec} leçons</span></div>
+    </header>`;
   const phases = (COURS.phases || []).map(ph => {
     const weeks = (COURS.semaines || []).filter(s => s.phase === ph.id);
     const weekHtml = weeks.map(w => {
@@ -23653,7 +23872,7 @@ function koParcoursHtml() {
       const dots = lecs.map(l => {
         const p = kc.lecons[l.id];
         const st = p && p.done ? 'done' : '';
-        const lbl = l.bilan ? 'B' : l.jour;
+        const lbl = l.bilan ? kico('check', 14) : l.jour;
         return `<button class="ko-daydot ${st}" title="${esc(l.titre)}" onclick="koOpenLecon('${l.id}')">${lbl}</button>`;
       }).join('');
       return `<div class="ko-week"><div class="ko-week-top"><span class="ko-week-n">Semaine ${w.n}</span> <span class="ko-week-t">${esc(w.titre)}</span></div>
@@ -23661,7 +23880,54 @@ function koParcoursHtml() {
     }).join('');
     return `<section class="ko-phase"><div class="ko-phase-head"><span class="ko-phase-niv">${esc(ph.niveau)}</span> <b>${esc(ph.titre)}</b> <span class="ko-phase-desc">${esc(ph.description || '')}</span></div>${weekHtml}</section>`;
   }).join('');
-  return `${err}${intro}${phases}`;
+  return `${err}${hero}${phases}`;
+}
+// ---- Onglet Hangeul : la table de l'alphabet (consonnes + voyelles) ----
+function koHangeulHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const H = COURS.hangeul || {};
+  const cons = H.consonnes || [], voy = H.voyelles || [];
+  const cell = (lettre, sub, tip) => `<button class="ko-glyph" title="${esc(tip || '')}" onclick="koSpeak('${esc(lettre).replace(/'/g, "\\'")}')"><b>${esc(lettre)}</b><small>${esc(sub || '')}</small></button>`;
+  const consHtml = cons.map(c => cell(c.lettre, (c.son || c.nom || '') + (c.exemple ? ' · ' + c.exemple : ''), c.astuce || c.nom)).join('');
+  const voyHtml = voy.map(v => cell(v.lettre, (v.rom || '') + (v.son ? ' · ' + v.son : ''), v.exemple)).join('');
+  return `${koVoiceBar()}
+    <header class="ko-hero"><h1 class="ko-h1">L'alphabet hangeul</h1>
+      <p class="ko-intro">${cons.length} consonnes, ${voy.length} voyelles. Touche une lettre pour l'entendre.</p></header>
+    <div class="ko-two">
+      <section><h2 class="ko-h2">Consonnes</h2><div class="ko-glyphs">${consHtml}</div></section>
+      <section><h2 class="ko-h2">Voyelles</h2><div class="ko-glyphs">${voyHtml}</div></section>
+    </div>`;
+}
+// ---- Onglet Vocabulaire : toutes les cartes, cherchables, par situation ----
+window.koSetVocCat = function (c) { const kc = koCData(); kc.vocCat = c; save(); render(); };
+window.koVocSearch = function (v) { const kc = koCData(); kc.vocQ = v || ''; const host = document.getElementById('koVocList'); if (host) host.innerHTML = koVocCardsHtml(); };
+function koVocCardsHtml() {
+  const kc = koCData();
+  const q = (kc.vocQ || '').trim().toLowerCase();
+  let list = (COURS.vocabulaire || []);
+  if (kc.vocCat !== 'all') list = list.filter(v => v.situation === kc.vocCat);
+  if (q) list = list.filter(v => (v.fr || '').toLowerCase().includes(q) || (v.ko || '').includes(q) || (v.rom || '').toLowerCase().includes(q));
+  const cards = list.map(v => `<div class="ko-vcard">
+      <div class="ko-vcard-top"><span class="ko-vcard-ko">${koKr(v.ko)}</span>${koSayBtn(v.ko)}</div>
+      ${v.rom ? `<div class="ko-vcard-ro">${esc(v.rom)}${v.pron ? ' ' + esc(v.pron) : ''}</div>` : ''}
+      <div class="ko-vcard-fr">${esc(v.fr)}</div>
+      ${v.astuce ? `<div class="ko-vcard-tip">${esc(v.astuce)}</div>` : ''}
+      ${v.exemple ? `<div class="ko-vcard-ex">${koKr(v.exemple)}</div>` : ''}
+    </div>`).join('');
+  return `<div class="ko-vcount">${list.length} résultat${list.length > 1 ? 's' : ''}</div><div class="ko-vgrid">${cards || '<div class="ko-done-msg">Aucun mot ne correspond.</div>'}</div>`;
+}
+function koVocabHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const kc = koCData();
+  const total = (COURS.vocabulaire || []).length;
+  const cats = [{ id: 'all', titre: 'Tout' }].concat(COURS.situations || []);
+  const chips = cats.map(c => `<button class="ko-chip ${kc.vocCat === c.id ? 'on' : ''}" onclick="koSetVocCat('${c.id}')">${esc(c.titre)}</button>`).join('');
+  return `${koVoiceBar()}
+    <header class="ko-hero"><h1 class="ko-h1">Vocabulaire par situation</h1>
+      <p class="ko-intro">${total} mots et expressions, avec astuce et audio. Les mots des leçons y sont aussi.</p></header>
+    <div class="ko-toolbar">${chips}</div>
+    <div class="ko-search">${kico('search', 16)}<input type="search" placeholder="Chercher (français, coréen, romanisation)" value="${esc(kc.vocQ || '')}" oninput="koVocSearch(this.value)"></div>
+    <div id="koVocList">${koVocCardsHtml()}</div>`;
 }
 function koCoursHtml() {
   const k = koData();
@@ -23688,9 +23954,9 @@ function koSeenLecons() {
 // définition des paquets de cartes disponibles
 function koPacks() {
   const seen = koSeenLecons();
-  const packs = [{ id: 'mes', label: '📘 Mes leçons', filter: v => (v.lecons || []).some(id => seen.has(id)) }];
+  const packs = [{ id: 'mes', label: 'Mes leçons', filter: v => (v.lecons || []).some(id => seen.has(id)) }];
   (COURS.situations || []).forEach(s => packs.push({ id: 'sit:' + s.id, label: esc(s.titre), filter: v => v.situation === s.id }));
-  packs.push({ id: 'tout', label: '🎲 Tout le vocabulaire', filter: () => true });
+  packs.push({ id: 'tout', label: 'Tout le vocabulaire', filter: () => true });
   return packs;
 }
 function koPackById(id) { return koPacks().find(p => p.id === id) || koPacks()[0]; }
@@ -23747,18 +24013,18 @@ function koCartesHtml() {
     } else {
       card = `<div class="ko-card flipped">
         <div class="ko-card-cat">${sit ? esc(sit.titre) : ''}</div>
-        <div class="ko-card-kr">${esc(v.ko)} <button class="ko-say" title="Écouter" onclick="event.stopPropagation();koSpeak('${esc(v.ko).replace(/'/g, "\\'")}')">🔊</button></div>
+        <div class="ko-card-kr">${esc(v.ko)} ${koSayBtn(v.ko, true)}</div>
         ${v.rom ? `<div class="ko-card-ro">${esc(v.rom)}${v.pron ? ' ' + esc(v.pron) : ''}</div>` : ''}
         <div class="ko-card-fr">${esc(v.fr)}</div>
         ${v.astuce ? `<div class="ko-card-note">${esc(v.astuce)}</div>` : ''}
-        <div class="ko-judge"><button class="ko-j again" onclick="koCardJudge(false)">↻ À revoir</button><button class="ko-j ok" onclick="koCardJudge(true)">✓ Je savais</button></div>
+        <div class="ko-judge"><button class="ko-j again" onclick="koCardJudge(false)">${kico('revoir', 15)} À revoir</button><button class="ko-j ok" onclick="koCardJudge(true)">${kico('check', 15)} Je savais</button></div>
       </div>`;
     }
     return top + card;
   }
   if (koCards) {
-    return `<div class="ko-finish"><div class="ko-finish-big">🎉</div>
-      <div class="ko-start-sub">Session terminée !</div>
+    return `<div class="ko-finish"><div class="ko-finish-ico">${kico('check', 38)}</div>
+      <div class="ko-start-sub">Session terminée</div>
       <div class="ko-start-meta">${koCards.done} carte${koCards.done > 1 ? 's' : ''} revue${koCards.done > 1 ? 's' : ''}.</div>
       <button class="ko-go" onclick="koCardStop()">Revenir</button></div>`;
   }
@@ -23785,13 +24051,15 @@ function koCartesHtml() {
     <div class="ko-start-meta">${dueN} à revoir · ${newN} nouvelle${newN > 1 ? 's' : ''}</div>
     ${empty
       ? `<div class="ko-done-msg">Ouvre d'abord quelques leçons dans l'onglet <b>Cours</b> : leur vocabulaire viendra se ranger ici. En attendant, choisis un thème ci-dessus.</div>`
-      : (due.length ? `<button class="ko-go" onclick="koCardsStart()">Commencer</button>` : `<div class="ko-done-msg">🎉 Rien à revoir dans ce paquet aujourd'hui. Reviens demain, ou choisis-en un autre.</div>`)}
+      : (due.length ? `<button class="ko-go" onclick="koCardsStart()">Commencer</button>` : `<div class="ko-done-msg">Rien à revoir dans ce paquet aujourd'hui. Reviens demain, ou choisis-en un autre.</div>`)}
     <div class="ko-dir-row">Sens :
       <button class="ko-dir ${kc.dir === 'kofr' ? 'on' : ''}" onclick="koSetCardDir('kofr')">한국어 → Français</button>
       <button class="ko-dir ${kc.dir === 'frko' ? 'on' : ''}" onclick="koSetCardDir('frko')">Français → 한국어</button>
     </div>
   </div>`;
-  return `<div class="ko-toolbar-head">Choisis un paquet à réviser :</div><div class="ko-toolbar">${chips}</div>${start}${boxHtml}`;
+  const hero = `<header class="ko-hero"><h1 class="ko-h1">Flashcards</h1>
+    <p class="ko-intro">Répétition espacée en 5 boîtes : une carte réussie monte d'une boîte et revient moins souvent ; une carte ratée retourne en boîte 1.</p></header>`;
+  return `${hero}${koVoiceBar()}<div class="ko-toolbar-head">Choisis un paquet à réviser :</div><div class="ko-toolbar">${chips}</div>${start}${boxHtml}`;
 }
 
 /* ===== Mode Train (le matin) : une série de 10 questions, un écran par question =====
@@ -23840,10 +24108,10 @@ function koTrainHtml() {
   // démarrage
   if (!koTrain) {
     const n = koTrainPool(!!kc.trainSansSon).length;
-    return `<div class="ko-start">
-      <div class="ko-start-big">🚆</div>
-      <div class="ko-start-sub">Mode Train</div>
-      <div class="ko-start-meta">10 questions rapides, une par écran. Parfait le matin, dans les transports.</div>
+    return `${koVoiceBar()}<header class="ko-hero"><h1 class="ko-h1">Mode Train</h1>
+      <p class="ko-intro">10 questions rapides, une par écran. Parfait le matin, dans les transports. Les explications apparaissent après chaque réponse.</p></header>
+      <div class="ko-start">
+      <div class="ko-start-ico">${kico('train', 40)}</div>
       <label class="ko-chk" style="justify-content:center;margin:16px 0 4px"><input type="checkbox" ${kc.trainSansSon ? 'checked' : ''} onchange="koTrainToggleSon()"><span>Sans le son (je retire les questions d'écoute)</span></label>
       ${n ? `<button class="ko-go" onclick="koTrainStart()">Commencer</button>` : `<div class="ko-done-msg">Aucune question disponible pour l'instant.</div>`}
     </div>`;
@@ -23851,11 +24119,11 @@ function koTrainHtml() {
   // résultat
   if (koTrain.i >= koTrain.items.length) {
     const s = koTrain.score, t = koTrain.items.length;
-    const msg = s === t ? 'Sans faute, bravo !' : s >= t * 0.7 ? 'Belle série !' : s >= t * 0.4 ? 'Ça rentre, continue.' : 'Pas grave, demain ça ira mieux.';
-    return `<div class="ko-finish"><div class="ko-finish-big">${s === t ? '🏆' : '🎉'}</div>
-      <div class="ko-start-sub">${s} / ${t}</div>
+    const msg = s === t ? 'Sans faute, bravo.' : s >= t * 0.7 ? 'Belle série.' : s >= t * 0.4 ? 'Ça rentre, continue.' : 'Pas grave, demain ça ira mieux.';
+    return `<div class="ko-finish"><div class="ko-finish-ico">${kico(s === t ? 'star' : 'check', 38)}</div>
+      <div class="ko-finish-score">${s} / ${t}</div>
       <div class="ko-start-meta">${msg}</div>
-      <div class="ko-judge" style="justify-content:center"><button class="ko-j ok" onclick="koTrainStart()">↻ Une autre série</button><button class="ko-j again" style="background:var(--text-faint)" onclick="koTrainStop()">Terminer</button></div>
+      <div class="ko-judge" style="justify-content:center"><button class="ko-j ok" onclick="koTrainStart()">${kico('revoir', 15)} Une autre série</button><button class="ko-j again" style="background:var(--text-faint)" onclick="koTrainStop()">Terminer</button></div>
     </div>`;
   }
   // question en cours
@@ -23863,9 +24131,9 @@ function koTrainHtml() {
   if (!lec || !lec.quiz[it.qi]) { koTrain.i++; return koTrainHtml(); }
   const q = lec.quiz[it.qi]; const picked = koTrain.picked;
   const prog = Math.round((koTrain.i) / koTrain.items.length * 100);
-  const top = `<div class="ko-train-top"><span>Question ${koTrain.i + 1} / ${koTrain.items.length}</span><span>${koTrain.score} ✓</span></div>
+  const top = `<div class="ko-train-top"><span>Question ${koTrain.i + 1} / ${koTrain.items.length}</span><span>${koTrain.score} ${kico('check', 13)}</span></div>
     <div class="ko-bar" style="margin:8px 0 18px"><div class="ko-bar-fill" style="width:${prog}%"></div></div>`;
-  const audio = q.audio ? `<div class="ko-train-audio"><button class="ko-les-act" onclick="koSpeak('${esc(q.audio).replace(/'/g, "\\'")}')">🔊 Réécouter</button></div>` : '';
+  const audio = q.audio ? `<div class="ko-train-audio">${koSayBtn(q.audio)}<span>Écoute</span></div>` : '';
   const choix = q.choix.map((c, ci) => {
     let cls = 'ko-qc big';
     if (picked != null) { if (c.ok) cls += ' good'; else if (ci === picked) cls += ' bad'; }
@@ -23874,8 +24142,8 @@ function koTrainHtml() {
   let foot = '';
   if (picked != null) {
     const chosen = q.choix[picked], correct = q.choix.find(c => c.ok);
-    foot = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">✗ ${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">✓ ${esc((correct || {}).pq || '')}</div></div>
-      <button class="ko-go" style="margin-top:14px" onclick="koTrainNext()">${koTrain.i + 1 >= koTrain.items.length ? 'Voir le résultat' : 'Question suivante →'}</button>`;
+    foot = `<div class="ko-qexpl">${chosen && !chosen.ok ? `<div class="ko-q-bad">${esc(chosen.pq || '')}</div>` : ''}<div class="ko-q-good">${esc((correct || {}).pq || '')}</div></div>
+      <button class="ko-go" style="margin-top:14px" onclick="koTrainNext()">${koTrain.i + 1 >= koTrain.items.length ? 'Voir le résultat' : 'Question suivante'}</button>`;
   }
   return `<div class="ko-train"><div class="ko-sess-top" style="max-width:none"><span></span><button class="ko-stop" onclick="koTrainStop()">Arrêter</button></div>
     ${top}
@@ -23885,10 +24153,12 @@ function koTrainHtml() {
 }
 function renderKoreanSpace() {
   const k = koData();
-  const head = `<div class="space-head"><span class="space-title">Coréen · 한국어</span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', '📘')}${koTabBtn('cartes', 'Cartes', '🎴')}${koTabBtn('train', 'Train', '🚆')}${koTabBtn('progression', 'Progression', '📈')}${koTabBtn('reviser', 'Réviser', '🃏')}${koTabBtn('apprendre', 'Apprendre', '📖')}${koTabBtn('exercices', 'Exercices', '✏️')}</div>`;
+  const head = `<div class="space-head"><span class="space-title">한국어 <span class="space-title-sub">Mon cours de coréen</span></span><span style="flex:1"></span></div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${koTabBtn('hangeul', 'Hangeul', 'hangeul')}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}<span class="ko-tabs-sep"></span>${koTabBtn('reviser', 'Réviser', 'reviser', true)}${koTabBtn('apprendre', 'Apprendre', 'apprendre', true)}${koTabBtn('exercices', 'Exercices', 'exercices', true)}</div>`;
   let body;
   if (k.tab === 'cours') body = koCoursHtml();
+  else if (k.tab === 'hangeul') body = koHangeulHtml();
+  else if (k.tab === 'vocab') body = koVocabHtml();
   else if (k.tab === 'cartes') body = koCartesHtml();
   else if (k.tab === 'train') body = koTrainHtml();
   else if (k.tab === 'apprendre') body = koApprendreHtml();
