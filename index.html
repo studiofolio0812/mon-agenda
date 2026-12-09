@@ -635,6 +635,18 @@
   .note-page-link .npl-title { border-bottom: 1px solid var(--border-strong); }
   .note-page-link.npl-missing { opacity: .55; font-style: italic; }
   .note-page-link .npl-ico { display: inline-flex; color: var(--text-soft); flex: none; }
+  /* bloc « fichier » joint (PDF ou autre) inséré dans une note */
+  .note-file { display: flex; align-items: center; gap: 10px; padding: 9px 11px; margin: 6px 0;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+    text-decoration: none; color: inherit; cursor: pointer; max-width: min(440px, 100%); }
+  .note-file:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .note-file .nf-ico { display: inline-flex; color: var(--text-soft); flex: none; }
+  .note-file .nf-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; flex: 1; }
+  .note-file .nf-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .note-file .nf-sub { font-size: 12px; color: var(--text-faint); }
+  .note-file .nf-dl { display: inline-flex; color: var(--text-faint); flex: none; }
+  .note-file:hover .nf-dl { color: var(--text-soft); }
+  .note-card-body .note-file { max-width: 100%; }
   /* bloc « base de données » inséré dans une note (vue liée) */
   .note-db { margin: 10px 0; border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; background: var(--surface); }
   /* en mode « en grand », le bloc déborde un peu de la colonne de texte pour montrer plus de propriétés
@@ -24612,6 +24624,7 @@ const SLASH_BLOCKS = [
   { k: 'toggle',  n: 'Menu dépliant',    h: 'Contenu repliable' },
   { k: 'table',   n: 'Tableau',          h: 'Tableau simple' },
   { k: 'img',     n: 'Image',            h: 'Photo depuis ton appareil' },
+  { k: 'file',    n: 'Fichier',          h: 'PDF ou autre document à joindre' },
   { k: 'page',    n: 'Page',             h: 'Sous-page dans la note' },
   { k: 'db',      n: 'Base de données',  h: 'Vue liée d’une table (tâches, projet…)' },
   { k: 'newdb',   n: 'Nouvelle base de données', h: 'Une base locale, propre à cette note' },
@@ -24758,6 +24771,19 @@ function applyBlock(kind) {
         });
         if (anchor && anchor.isConnected && !(anchor.textContent || '').trim()) anchor.remove();
         if (ref && !ref.nextElementSibling) { const p = document.createElement('p'); p.innerHTML = '<br>'; ref.after(p); }
+        noteAutosave();
+      });
+      break;
+    }
+    // fichier (PDF ou autre) : choisi sur l'appareil, envoyé en ligne (repli local si petit), inséré comme bloc-lien
+    case 'file': {
+      const anchor = blk;
+      pickFile(info => {
+        const chip = makeNoteFileChip(info);
+        let ref = anchor && anchor.isConnected ? anchor : null;
+        if (ref) ref.after(chip); else $('noteBody').appendChild(chip);
+        if (anchor && anchor.isConnected && !(anchor.textContent || '').trim()) anchor.remove();
+        if (!chip.nextElementSibling) { const p = document.createElement('p'); p.innerHTML = '<br>'; chip.after(p); }
         noteAutosave();
       });
       break;
@@ -28703,6 +28729,104 @@ function pickImages(cb) {
   };
   inp.click();
 }
+
+/* ---------- Fichiers joints dans une note (PDF ou autre) ----------
+   Même logique que les images : on tente d'ENVOYER le fichier dans Supabase Storage
+   (on ne garde qu'une URL, léger pour le local ET la synchro) ; repli AUTOMATIQUE en
+   base64 local uniquement si le fichier est petit (sinon le localStorage saute). */
+const FILE_INLINE_MAX = 1.3 * 1024 * 1024;   // au-delà, pas de repli local : il faut la synchro
+function blobToDataUrl(blob) {
+  return new Promise((res, rej) => {
+    const rd = new FileReader();
+    rd.onload = () => res(rd.result);
+    rd.onerror = rej;
+    rd.readAsDataURL(blob);
+  });
+}
+async function uploadFileBlob(blob, ext, contentType) {
+  const token = auth && await ensureToken();
+  if (!token || !auth || !auth.user_id) throw new Error('non connectée');
+  const safeExt = (ext || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'bin';
+  const path = `${auth.user_id}/${uid()}.${safeExt}`;
+  const r = await fetch(`${SUPA_URL}/storage/v1/object/${IMG_BUCKET}/${path}`, {
+    method: 'POST',
+    headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + token, 'Content-Type': contentType || 'application/octet-stream', 'cache-control': '31536000' },
+    body: blob,
+  });
+  if (!r.ok) throw new Error('storage ' + r.status);
+  return `${SUPA_URL}/storage/v1/object/public/${IMG_BUCKET}/${path}`;
+}
+// point d'entrée unique : tente l'upload → repli base64 si échec (et si le fichier est assez petit)
+async function fileToStored(file) {
+  const name = file.name || 'fichier';
+  const ext = name.includes('.') ? name.split('.').pop() : '';
+  const size = file.size || 0;
+  try {
+    const url = await uploadFileBlob(file, ext, file.type);
+    return { url, name, size, ext, inline: false };
+  } catch (e) {
+    if (size > FILE_INLINE_MAX) throw new Error('trop-gros');
+    return { url: await blobToDataUrl(file), name, size, ext, inline: true };
+  }
+}
+// sélecteur de fichier → fichier stocké (URL Supabase, ou base64 en repli)
+function pickFile(cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    try { cb(await fileToStored(f)); }
+    catch (e) {
+      if (e && e.message === 'trop-gros') alert('Ce fichier est trop lourd pour être gardé en local (plus de 1,3 Mo).\n\nConnecte-toi à la synchro (le petit nuage en haut) pour pouvoir le joindre : il sera alors stocké en ligne.');
+      else alert('Ce fichier n’a pas pu être ajouté.');
+    }
+  };
+  inp.click();
+}
+// petite icône selon le type (PDF, image, tableur, texte… sinon document générique), style maison
+function nbFileIcon(ext) {
+  const e = (ext || '').toLowerCase();
+  if (e === 'pdf') return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v4h4"/><path d="M8.5 16v-3.2h1a1 1 0 0 1 0 2h-1"/><path d="M12.6 16v-3.2h.7a1.6 1.6 0 0 1 0 3.2z"/><path d="M16.5 12.8h-1.4V16m0-1.6h1.1"/></svg>';
+  if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'svg'].includes(e)) return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l4.5-4.5a1.5 1.5 0 0 1 2 0L20 20"/></svg>';
+  if (['xls', 'xlsx', 'csv', 'numbers'].includes(e)) return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18M16 3v18"/></svg>';
+  if (['doc', 'docx', 'txt', 'rtf', 'pages', 'md'].includes(e)) return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v4h4"/><path d="M8.5 12h7M8.5 15h7M8.5 9h3"/></svg>';
+  if (['zip', 'rar', '7z', 'tar', 'gz'].includes(e)) return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v4h4"/><path d="M11 6h1M11 9h1M11 12h1M11 15h1"/></svg>';
+  return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M14 2v4h4"/></svg>';
+}
+function nbFileKind(ext) {
+  const e = (ext || '').toLowerCase();
+  if (!e) return 'Fichier';
+  if (e === 'pdf') return 'PDF';
+  return e.toUpperCase();
+}
+// construit le bloc-fichier (un <a> non éditable : survit tel quel à l'enregistrement de la note)
+function makeNoteFileChip(info) {
+  const a = document.createElement('a');
+  a.className = 'note-file'; a.contentEditable = 'false';
+  a.href = info.url; a.target = '_blank'; a.rel = 'noopener';
+  if (info.name) a.setAttribute('download', info.name);
+  a.dataset.name = info.name || 'fichier';
+  const sub = nbFileKind(info.ext) + (info.size ? ' · ' + gmailFmtSize(info.size) : '');
+  a.innerHTML = `<span class="nf-ico">${nbFileIcon(info.ext)}</span>`
+    + `<span class="nf-meta"><span class="nf-name">${esc(info.name || 'Fichier')}</span>`
+    + `<span class="nf-sub">${esc(sub)}</span></span>`
+    + `<span class="nf-dl" title="Ouvrir / télécharger"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span>`;
+  return a;
+}
+// ouverture d'un fichier joint : les data: (repli local) se téléchargent, les URL en ligne s'ouvrent
+function nbOpenFile(nf) {
+  const href = nf.getAttribute('href') || '';
+  if (!href) return;
+  if (href.startsWith('data:')) {
+    const a = document.createElement('a');
+    a.href = href; a.download = nf.dataset.name || 'fichier';
+    document.body.appendChild(a); a.click(); a.remove();
+  } else {
+    window.open(href, '_blank', 'noopener');
+  }
+}
+
 // migration : envoie toutes les images base64 existantes vers Supabase, remplace par des URLs
 async function migrateImagesToStorage() {
   if (!auth || !auth.user_id) { alert('Connecte-toi d’abord (synchro) pour envoyer tes images en ligne.'); return; }
@@ -31675,6 +31799,8 @@ $('noteBody').addEventListener('input', () => { noteAutosave(); nbBuildToc(); nb
 $('noteBody').addEventListener('click', e => {
   const pl = e.target.closest('.note-page-link');
   if (pl && Date.now() - nbDragJustEnded > 300) { e.preventDefault(); notePageOpen(pl.dataset.page); return; }
+  const nf = e.target.closest('.note-file');
+  if (nf && Date.now() - nbDragJustEnded > 300) { e.preventDefault(); nbOpenFile(nf); return; }
   if (e.target.closest('.note-todo li')) noteAutosave();
 });
 
