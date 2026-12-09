@@ -2797,6 +2797,14 @@
   .prop-row.no-grip { padding-left: 4px; }
   /* journal d'échanges CRM */
   .crm-log-add { margin: 2px 0 10px; }
+  /* bascule « sortir des relances » sur la fiche contact */
+  .crm-rel-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; font-size: 13px; color: var(--text-soft); }
+  .crm-rel-state { display: inline-flex; align-items: center; gap: 5px; }
+  .crm-rel-ctl.off .crm-rel-state { color: var(--text); font-weight: 500; }
+  .crm-rel-btn { margin-left: auto; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
+  .crm-rel-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+  .crm-rel-ctl.off .crm-rel-btn { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .crm-rel-note { margin: -4px 0 12px; }
   .crm-log-form { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin: 4px 0 12px; display: flex; flex-direction: column; gap: 8px; }
   .crm-log-form-row { display: flex; gap: 8px; }
   .crm-log-select, .crm-log-date { padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-size: 13px; font-family: var(--font-sans); }
@@ -17039,7 +17047,8 @@ function hwProjects() {
 function hwCrm() {
   const tid = state.crmTableId || peopleTableId();
   if (!tid) return hwEmpty('Pas encore de contacts.', 'Ouvrir le CRM', "openSpace('crm')");
-  const all = crmRecords();
+  // on exclut d'emblée les contacts sortis du système de relance
+  const all = crmRecords().filter(r => !r.crmNoRelance);
   // relances PROGRAMMÉES dues ou proches (≤ 7 j), prioritaires
   const prog = all.filter(r => { const n = crmFollowUpIn(r); return n !== null && n <= 7; }).sort((a, b) => crmFollowUpIn(a) - crmFollowUpIn(b));
   const dejaLa = new Set(prog.map(r => r.id));
@@ -20139,11 +20148,12 @@ function crmBandHtml(tid) {
   const all = crmRecords();
   const bdays = all.filter(r => crmBdayIn(r) <= 45).sort((a, b) => crmBdayIn(a) - crmBdayIn(b)).slice(0, 6);
   // relances PROGRAMMÉES (date « À relancer le » due sous 14 jours ou en retard), prioritaires
-  const programmees = all.filter(r => { const n = crmFollowUpIn(r); return n !== null && n <= 14; })
+  // (on écarte les contacts sortis du système de relance)
+  const programmees = all.filter(r => !r.crmNoRelance && (() => { const n = crmFollowUpIn(r); return n !== null && n <= 14; })())
     .sort((a, b) => crmFollowUpIn(a) - crmFollowUpIn(b));
   const dejaLa = new Set(programmees.map(r => r.id));
   // puis relances PASSIVES (pas de contact depuis 90 j), en excluant celles déjà programmées
-  const relancePassive = all.filter(r => !dejaLa.has(r.id) && crmSinceLast(r) >= 90)
+  const relancePassive = all.filter(r => !r.crmNoRelance && !dejaLa.has(r.id) && crmSinceLast(r) >= 90)
     .sort((a, b) => crmSinceLast(b) - crmSinceLast(a));
   const relance = programmees.concat(relancePassive).slice(0, 6);
   const row = (r, meta, urgent) => `<div class="crm-band-row" onclick="openPage('${tid}','${r.id}')">`
@@ -28626,6 +28636,18 @@ function crmToggleLogForm(coll, id, ev) {
 }
 window.crmToggleLogForm = crmToggleLogForm;
 
+// sortir un contact du système de relance (ou l'y remettre) : il n'apparaîtra plus
+// dans le widget « Relances du jour » ni dans le bandeau « À relancer » du CRM.
+function crmToggleRelance(coll, id, ev) {
+  if (ev) ev.stopPropagation();
+  const rec = crmRecFrom(coll, id); if (!rec) return;
+  rec.crmNoRelance = !rec.crmNoRelance;
+  save();
+  openPage(coll, id);
+  showToast(rec.crmNoRelance ? 'Contact retiré des relances' : 'Contact remis dans les relances');
+}
+window.crmToggleRelance = crmToggleRelance;
+
 function crmSaveInteraction(coll, id) {
   const rec = crmRecFrom(coll, id); if (!rec) return;
   const type = ($('crmLogType') || {}).value || 'note';
@@ -28676,7 +28698,13 @@ function crmLogSectionHtml(coll, rec) {
       <div class="crm-log-txt">${esc(l.text)}</div>
     </div>`).join('')}</div>`
     : `<div class="hint-txt">Aucun échange noté pour l'instant. Note un appel, un mail ou un rendez-vous — « Dernier contact » se mettra à jour tout seul.</div>`;
-  return `<div class="page-section-title">Échanges${log.length ? ` <span class="grp-n">· ${log.length}</span>` : ''}</div>${form}${list}`;
+  const exclu = !!rec.crmNoRelance;
+  const relCtl = `<div class="crm-rel-ctl ${exclu ? 'off' : ''}">
+      <span class="crm-rel-state">${exclu ? kico('cloche', 14) + ' Hors des relances' : 'Suivi des relances actif'}</span>
+      <button class="crm-rel-btn" onclick="crmToggleRelance('${coll}','${rec.id}',event)">${exclu ? 'Remettre dans les relances' : 'Ne plus relancer ce contact'}</button>
+    </div>`
+    + (exclu ? `<div class="hint-txt crm-rel-note">Ce contact n'apparaît plus dans « Relances du jour » ni dans le bandeau « À relancer ». Son « Dernier contact » continue d'être noté si tu as un échange ou un événement avec lui.</div>` : '');
+  return `<div class="page-section-title">Échanges${log.length ? ` <span class="grp-n">· ${log.length}</span>` : ''}</div>${relCtl}${form}${list}`;
 }
 
 // « Écrire un email » depuis une fiche : ouvre la composition dans l'app si Gmail est connecté, sinon le mail externe
