@@ -2576,9 +2576,13 @@
   .icon-grid button:hover { background: var(--surface-2); color: var(--text); }
   .icon-grid button.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   /* onglets thématiques du sélecteur d'icônes */
-  .ipk-cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; margin-bottom: 2px; scrollbar-width: thin; }
-  .ipk-cats::-webkit-scrollbar { height: 6px; }
-  .ipk-cats::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+  .ipk-catsw { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 2px; }
+  .ipk-arr { flex: 0 0 auto; width: 24px; height: 29px; display: grid; place-items: center; margin-top: 2px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-soft); cursor: pointer; font-size: 16px; line-height: 1; }
+  .ipk-arr:hover { background: var(--surface-2); color: var(--text); }
+  .ipk-catsw .ipk-cats { flex: 1; min-width: 0; margin-bottom: 0; }
+  .ipk-cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+  .ipk-cats::-webkit-scrollbar { height: 0; display: none; }
   .ipk-cat { flex: 0 0 auto; font-size: 12px; line-height: 1; padding: 6px 11px; border-radius: 999px;
     border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
   .ipk-cat:hover { background: var(--surface-2); color: var(--text); }
@@ -3108,7 +3112,7 @@
   .notes-hidden .hidden-chip svg { vertical-align: middle; }
   .note-ico-btn { font-size: 15px; }
   .icon-pick-pop { position: fixed; z-index: 4000; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 8px; width: 284px; max-height: 328px; overflow-y: auto; }
-  .icon-pick-pop .ipk-cats { position: sticky; top: -8px; background: var(--surface); padding-top: 8px; z-index: 1; margin: 0 0 6px; }
+  .icon-pick-pop .ipk-catsw { position: sticky; top: -8px; background: var(--surface); padding-top: 8px; z-index: 1; margin: 0 0 6px; }
   .icon-pick-pop .ipk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
   .icon-pick-pop .ipk-grid button { aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer; color: var(--text-soft); font-size: 15px; }
   .icon-pick-pop .ipk-grid button:hover { background: var(--surface-2); }
@@ -14683,6 +14687,7 @@ function migrateHiddenCols(s) {
 let storageWarned = false;
 function save() {
   try {
+    if (typeof crmSyncAllEvents === 'function') crmSyncAllEvents();   // Calendrier → CRM (« Dernier contact »)
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     storageWarned = false;
     cloudMarkDirty();          // synchro : signale un changement à envoyer
@@ -14946,6 +14951,7 @@ function initCloud() {
 }
 
 let state = load();
+crmSyncAllEvents();               // backfill « Dernier contact » depuis les événements existants
 if (colorsMigrated) save();       // persiste la migration de couleurs une bonne fois pour toutes
 let cursor = new Date();          // date de référence de la vue
 let taskFilter = 'active';
@@ -19996,6 +20002,31 @@ function ensureCrmSchema() {
   return tid;
 }
 const crmRecords = () => (state.customRecords[ensureCrmSchema()] || []);
+/* Connexion Calendrier → CRM : quand un contact est dans le champ « Personnes »
+   d'un événement, son « Dernier contact » suit la date de cet événement
+   (jamais en arrière, exactement comme un échange noté à la main). Pas de double
+   saisie. On n'utilise que les ids déjà mémorisés : si le CRM n'a jamais servi,
+   la fonction ne fait rien et ne crée aucune table. Renvoie true si ça a changé. */
+function crmSyncAllEvents() {
+  const prop = state.crmDateProp, tid = state.crmTableId;
+  if (!prop || !tid) return false;
+  const recs = (state.customRecords && state.customRecords[tid]) || [];
+  if (!recs.length) return false;
+  // date d'événement la plus récente pour chaque contact mentionné
+  const maxByPerson = {};
+  (state.events || []).forEach(e => {
+    if (!e || !e.date || !Array.isArray(e.people) || !e.people.length) return;
+    e.people.forEach(pid => { if (!maxByPerson[pid] || e.date > maxByPerson[pid]) maxByPerson[pid] = e.date; });
+  });
+  let changed = false;
+  recs.forEach(rec => {
+    const d = maxByPerson[rec.id]; if (!d) return;
+    if (!rec.props) rec.props = {};
+    const cur = String(rec.props[prop] || '');
+    if (!cur || d > cur) { rec.props[prop] = d; changed = true; }
+  });
+  return changed;
+}
 const crmStatutOf = rec => (rec.props || {})[state.crmStatutProp] || '';
 function crmStatutInfo(key) {
   const tid = ensureCrmSchema();
@@ -30423,6 +30454,8 @@ const ICON_LIB = {
   ecole:     '<path d="M12 4L2.5 8.5 12 13l9.5-4.5z"/><path d="M6 10.5V15c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-4.5"/><path d="M21.5 8.5v5"/>',
   kdrama:    '<rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M8.5 20.5l2-3M15.5 20.5l-2-3"/><path d="M12 14.4c-2.1-1.4-3.4-2.4-3.4-3.9A1.7 1.7 0 0 1 12 9a1.7 1.7 0 0 1 3.4 1.5c0 1.5-1.3 2.5-3.4 3.9z"/>',
   manette:   '<path d="M7.6 7h8.8a5 5 0 0 1 4.8 6.4l-1 3.6a2.2 2.2 0 0 1-4 .5L15 15H9l-1.2 2.5a2.2 2.2 0 0 1-4-.5l-1-3.6A5 5 0 0 1 7.6 7z"/><path d="M6.5 11h3M8 9.5v3"/><circle cx="15.5" cy="10.5" r=".95" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12.5" r=".95" fill="currentColor" stroke="none"/>',
+  skincare:  '<circle cx="12" cy="13.5" r="8"/><path d="M4.4 11.6a8 8 0 0 1 15.2 0c-2.2-1.1-4.8-1.7-7.6-1.7s-5.4.6-7.6 1.7z"/><path d="M12 2.8c1.2.6 1.2 2.2 0 2.8-1.2-.6-1.2-2.2 0-2.8z"/><circle cx="8.8" cy="14" r="1.8"/><circle cx="15.2" cy="14" r="1.8"/><circle cx="8.8" cy="14" r=".45" fill="currentColor" stroke="none"/><circle cx="15.2" cy="14" r=".45" fill="currentColor" stroke="none"/><path d="M9.8 17.8a3 3 0 0 0 4.4 0"/>',
+  sushi:     '<rect x="3.5" y="13" width="17" height="6.5" rx="3.25"/><path d="M5 12.5c1.6-3.4 4-5 7-5s4.5 1 6 2.8c.8 1 .4 2.2-1 2.2z"/><path d="M10 13v6.3M14 13v6.3"/>',
 };
 const ICON_NAMES = Object.keys(ICON_LIB);
 // ===== Catégories thématiques du sélecteur d'icônes =====
@@ -30430,11 +30463,11 @@ const ICON_CATS = [
   { id: 'reperes',   label: 'Repères',               names: ['etoile', 'coeur', 'drapeau', 'marque', 'epingle', 'cible', 'valide', 'loupe', 'cadeau', 'trophee', 'medaille', 'couronne', 'diamant', 'oeil', 'pouce', 'smiley'] },
   { id: 'perso',     label: 'Personnes',             names: ['personne', 'equipe', 'famille', 'patte'] },
   { id: 'travail',   label: 'Travail & études',      names: ['idee', 'crayon', 'livre', 'document', 'dossier', 'bloc', 'graphique', 'mallette', 'regle', 'calcul', 'etiquette', 'archive', 'plume', 'presentation', 'ecole'] },
-  { id: 'cuisine',   label: 'Cuisine & restaurant',  names: ['cafe', 'gateau', 'couverts', 'casserole', 'bol', 'verre'] },
+  { id: 'cuisine',   label: 'Cuisine & restaurant',  names: ['cafe', 'gateau', 'couverts', 'casserole', 'bol', 'verre', 'sushi'] },
   { id: 'transport', label: 'Transport & voyage',    names: ['voiture', 'train', 'bus', 'velo', 'avion', 'valise', 'carte', 'boussole', 'monde', 'fusee'] },
   { id: 'loisirs',   label: 'Loisirs & culture',     names: ['kdrama', 'clap', 'video', 'image', 'appareil', 'musique', 'micro', 'casque', 'manette', 'palette', 'pinceau', 'ciseaux'] },
   { id: 'maison',    label: 'Maison & objets',       names: ['maison', 'lit', 'plante', 'lave_linge', 'tshirt', 'cintre', 'balai', 'spray', 'cle', 'verrou', 'outils', 'corbeille'] },
-  { id: 'sante',     label: 'Santé & bien-être',     names: ['pouls', 'halteres', 'pilule', 'croix_med', 'stethoscope', 'thermometre', 'seringue', 'pansement', 'dent'] },
+  { id: 'sante',     label: 'Santé & bien-être',     names: ['pouls', 'halteres', 'pilule', 'croix_med', 'stethoscope', 'thermometre', 'seringue', 'pansement', 'dent', 'skincare'] },
   { id: 'nature',    label: 'Nature & météo',        names: ['soleil', 'lune', 'nuage', 'parapluie', 'eclair', 'goutte', 'flamme', 'montagne', 'arbre', 'fleur', 'feuille'] },
   { id: 'argent',    label: 'Argent & courses',      names: ['euro', 'billet', 'carte_b', 'panier', 'boutique', 'colis'] },
   { id: 'tech',      label: 'Tech & écrans',         names: ['ecran', 'portable', 'telephone', 'serveur', 'imprimante', 'wifi', 'batterie', 'code', 'reglages'] },
@@ -30452,9 +30485,19 @@ const ICON_CAT_OF = (() => {
 function iconCatsRowHtml(active) {
   active = active || 'all';
   const cats = [{ id: 'all', label: 'Tout' }].concat(ICON_CATS);
-  return '<div class="ipk-cats">' + cats.map(c =>
-    '<button type="button" class="ipk-cat' + (c.id === active ? ' on' : '') + '" onclick="icoPickCat(this,\'' + c.id + '\')">' + esc(c.label) + '</button>').join('') + '</div>';
+  return '<div class="ipk-catsw">'
+    + '<button type="button" class="ipk-arr ipk-arr-l" aria-label="Thématiques précédentes" onclick="icoScrollCats(this,-1)">‹</button>'
+    + '<div class="ipk-cats">' + cats.map(c =>
+        '<button type="button" class="ipk-cat' + (c.id === active ? ' on' : '') + '" onclick="icoPickCat(this,\'' + c.id + '\')">' + esc(c.label) + '</button>').join('') + '</div>'
+    + '<button type="button" class="ipk-arr ipk-arr-r" aria-label="Thématiques suivantes" onclick="icoScrollCats(this,1)">›</button>'
+    + '</div>';
 }
+// flèches de défilement des onglets (pour le tactile / quand il y a plus de thèmes que de largeur)
+function icoScrollCats(btn, dir) {
+  const cats = btn.parentElement.querySelector('.ipk-cats'); if (!cats) return;
+  cats.scrollBy({ left: dir * 180, behavior: 'smooth' });
+}
+window.icoScrollCats = icoScrollCats;
 // boutons d'icônes (fn = nom d'une fonction globale de sélection, ou null pour un pop délégué via data-ic)
 function iconPickBtns(current, fn, big) {
   const sz = big ? 20 : 18;
@@ -30464,14 +30507,15 @@ function iconPickBtns(current, fn, big) {
 }
 // changer d'onglet : on filtre la grille voisine par data-cat (le bouton « aucune » reste toujours visible)
 function icoPickCat(btn, cat) {
-  const row = btn.parentElement;
-  row.querySelectorAll('.ipk-cat').forEach(b => b.classList.toggle('on', b === btn));
-  const scope = row.parentElement;
+  const cats = btn.closest('.ipk-cats'); if (!cats) return;
+  cats.querySelectorAll('.ipk-cat').forEach(b => b.classList.toggle('on', b === btn));
+  const scope = (btn.closest('.ipk-catsw') || cats).parentElement; if (!scope) return;
   const grid = scope.querySelector('.icon-grid, .ipk-grid'); if (!grid) return;
   grid.querySelectorAll('button[data-ic]').forEach(b => {
     const show = cat === 'all' || b.getAttribute('data-cat') === cat || b.classList.contains('ipk-always');
     b.style.display = show ? '' : 'none';
   });
+  grid.scrollTop = 0;
 }
 window.icoPickCat = icoPickCat;
 // rend une icône de la bibliothèque, dans la couleur demandée
