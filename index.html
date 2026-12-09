@@ -23680,7 +23680,7 @@ function koPickVoice(online) {
     if (/yuna|sora|sunhi|sun hi|injoon|jimin/.test(n)) s += 8; if (!v.localService) s += 10; return s; };
   return ko.slice().sort((a, b) => score(b) - score(a))[0] || null;
 }
-const KO_RATES = { lente: 0.72, posee: 0.86, normale: 1 };
+const KO_RATES = { lente: 0.55, posee: 0.78, normale: 1.02 };
 function koSpeak(text) {
   try {
     const kc = koCData();
@@ -23693,13 +23693,13 @@ function koSpeak(text) {
   } catch (e) {}
 }
 window.koSpeak = koSpeak;
-window.koSetVoiceRate = function (r) { const kc = koCData(); kc.voiceRate = r; save(); render(); };
+window.koSetVoiceRate = function (r) { const kc = koCData(); kc.voiceRate = r; save(); render(); koSpeak('안녕하세요'); };   // aperçu immédiat de la nouvelle vitesse
 window.koToggleVoiceOnline = function () { const kc = koCData(); kc.voiceOnline = kc.voiceOnline === false; save(); render(); };
 // barre de réglage de la voix, réutilisée en tête des onglets qui font écouter
 function koVoiceBar() {
   const kc = koCData();
   const rates = [['lente', 'Lente'], ['posee', 'Posée'], ['normale', 'Normale']];
-  const btns = rates.map(([v, l]) => `<button class="ko-vrate ${kc.voiceRate === v ? 'on' : ''}" onclick="koSetVoiceRate('${v}')">${l}</button>`).join('');
+  const btns = rates.map(([v, l]) => `<button class="ko-vrate ${kc.voiceRate === v ? 'on' : ''}" title="Un aperçu se joue quand tu choisis" onclick="koSetVoiceRate('${v}')">${l}</button>`).join('');
   return `<div class="ko-voicebar">${kico('sound', 15)}<span class="ko-voicebar-lbl">Voix</span>${btns}
     <label class="ko-vonline" title="Les voix en ligne sont plus naturelles mais nécessitent internet. Le navigateur envoie seulement le mot à prononcer.">
       <input type="checkbox" ${kc.voiceOnline !== false ? 'checked' : ''} onchange="koToggleVoiceOnline()"><span>Voix la plus naturelle</span></label></div>`;
