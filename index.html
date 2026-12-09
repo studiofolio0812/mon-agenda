@@ -2575,6 +2575,15 @@
     border: 1px solid transparent; color: var(--text-soft); }
   .icon-grid button:hover { background: var(--surface-2); color: var(--text); }
   .icon-grid button.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  /* onglets thématiques du sélecteur d'icônes */
+  .ipk-cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; margin-bottom: 2px; scrollbar-width: thin; }
+  .ipk-cats::-webkit-scrollbar { height: 6px; }
+  .ipk-cats::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+  .ipk-cat { flex: 0 0 auto; font-size: 12px; line-height: 1; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
+  .ipk-cat:hover { background: var(--surface-2); color: var(--text); }
+  .ipk-cat.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  #iconPick .icon-grid { max-height: 320px; overflow-y: auto; padding-right: 2px; }
   /* pastille d'icône à côté d'un titre de page — cliquable pour changer */
   .page-ico-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-sm);
     color: var(--text-faint); flex: none; }
@@ -3099,6 +3108,7 @@
   .notes-hidden .hidden-chip svg { vertical-align: middle; }
   .note-ico-btn { font-size: 15px; }
   .icon-pick-pop { position: fixed; z-index: 4000; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 8px; width: 284px; max-height: 328px; overflow-y: auto; }
+  .icon-pick-pop .ipk-cats { position: sticky; top: -8px; background: var(--surface); padding-top: 8px; z-index: 1; margin: 0 0 6px; }
   .icon-pick-pop .ipk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
   .icon-pick-pop .ipk-grid button { aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 8px; background: none; cursor: pointer; color: var(--text-soft); font-size: 15px; }
   .icon-pick-pop .ipk-grid button:hover { background: var(--surface-2); }
@@ -4025,7 +4035,7 @@
   <div class="modal" style="max-width:420px;">
     <div class="modal-head"><h2>Choisir une icône</h2><button class="icon-btn" data-close>✕</button></div>
     <div class="modal-body">
-      <div class="icon-grid" id="iconGrid"></div>
+      <div id="iconPick"></div>
     </div>
     <div class="modal-foot">
       <button class="btn-ghost" id="iconClearBtn">Retirer l'icône</button>
@@ -4143,7 +4153,7 @@
         <button type="button" data-tab="icon">Icône</button>
       </div>
       <div id="folderColorTab"><div class="color-picker" id="folderColorPicker"></div></div>
-      <div id="folderIconTab" class="hidden"><div class="icon-grid folder-icon-grid" id="folderIconGrid"></div></div>
+      <div id="folderIconTab" class="hidden"><div id="folderIconGrid"></div></div>
       <label style="margin-top:14px">Image de couverture (facultative)</label>
       <div class="folder-cover-row">
         <button type="button" class="styled-select" id="folderCoverBtn" onclick="pickFolderCover()">Choisir une image…</button>
@@ -21433,8 +21443,8 @@ function openNoteIconPicker(anchor, current, cb) {
     pop = document.createElement('div'); pop.id = 'iconPickPop'; pop.className = 'icon-pick-pop hidden'; document.body.appendChild(pop);
     pop.addEventListener('click', ev => { const b = ev.target.closest('button[data-ic]'); if (!b) return; const cb2 = _iconPickCb; pop.classList.add('hidden'); _iconPickCb = null; _iconPickAnchor = null; if (cb2) cb2(b.dataset.ic); });
   }
-  pop.innerHTML = '<div class="ipk-grid"><button type="button" class="' + (!current ? 'sel' : '') + '" data-ic="" title="Aucune icône">\u2205</button>' +
-    ICON_NAMES.map(nm => '<button type="button" class="' + (nm === current ? 'sel' : '') + '" data-ic="' + nm + '" title="' + nm + '">' + iconSvg(nm, 18) + '</button>').join('') + '</div>';
+  pop.innerHTML = iconCatsRowHtml() + '<div class="ipk-grid"><button type="button" class="ipk-always' + (!current ? ' sel' : '') + '" data-ic="" data-cat="all" title="Aucune icône">\u2205</button>' +
+    iconPickBtns(current, null, false) + '</div>';
   const r = anchor.getBoundingClientRect();
   pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
   pop.style.top = (r.bottom + 6) + 'px';
@@ -26134,8 +26144,11 @@ window.pickFolderCover = pickFolderCover; window.clearFolderCover = clearFolderC
 function renderFolderColor() { $('folderColorPicker').innerHTML = paletteHtml(folderDraftColor, 'pickFolderColor', 'folder'); }
 window.pickFolderColor = c => { folderDraftColor = c; rememberColor(c); renderFolderColor(); renderFolderPreview(); };
 function renderFolderIconGrid() {
-  $('folderIconGrid').innerHTML = `<button type="button" class="${!folderDraftIcon ? 'sel' : ''}" title="Aucune" onclick="pickFolderIcon('')">∅</button>`
-    + ICON_NAMES.map(n => `<button type="button" class="${n === folderDraftIcon ? 'sel' : ''}" title="${n}" onclick="pickFolderIcon('${n}')">${iconSvg(n, 20)}</button>`).join('');
+  $('folderIconGrid').innerHTML = iconCatsRowHtml()
+    + '<div class="icon-grid folder-icon-grid">'
+    + `<button type="button" class="ipk-always${!folderDraftIcon ? ' sel' : ''}" data-ic="" data-cat="all" title="Aucune" onclick="pickFolderIcon('')">∅</button>`
+    + iconPickBtns(folderDraftIcon, 'pickFolderIcon', true)
+    + '</div>';
 }
 window.pickFolderIcon = n => { folderDraftIcon = n; renderFolderIconGrid(); renderFolderPreview(); };
 function setFolderTab(tab) {
@@ -29396,8 +29409,7 @@ function openIconPicker(coll, id) {
             : coll === 'catDraft'   ? catDraft.icon
             : coll === 'viewDraft'  ? viewDraftIcon
             : (collArr(coll).find(x => x.id === id) || {}).icon;
-  $('iconGrid').innerHTML = ICON_NAMES.map(n =>
-    `<button type="button" class="${n === cur ? 'sel' : ''}" title="${n}" onclick="pickIcon('${n}')">${iconSvg(n, 20)}</button>`).join('');
+  $('iconPick').innerHTML = iconCatsRowHtml() + '<div class="icon-grid">' + iconPickBtns(cur, 'pickIcon', true) + '</div>';
   $('iconOverlay').classList.add('show');
 }
 window.openIconPicker = openIconPicker;
@@ -30402,8 +30414,66 @@ const ICON_LIB = {
   billet:    '<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/>',
   calendrier:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 2.8V6.2M16 2.8V6.2"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',
   smiley:    '<circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.3a4.6 4.6 0 0 0 7 0"/>',
+  // — nouvelles, inspirées des thèmes des leçons de coréen —
+  train:     '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14"/><path d="M9.5 3v8M14.5 3v8"/><circle cx="9" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M7.5 17l-2.5 4M16.5 17l2.5 4"/>',
+  bus:       '<rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><path d="M7.5 4v6.5M16.5 4v6.5"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/><path d="M3 13.5h1.5M19.5 13.5h1.5"/>',
+  bol:       '<path d="M3 11h18"/><path d="M4.5 11a7.5 7.5 0 0 0 15 0"/><path d="M9 4c-.8 1 .8 2 0 3M14 3.5c-.8 1 .8 2 0 3"/>',
+  verre:     '<path d="M6 3h12l-1.4 16.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M6.6 9h10.8"/>',
+  famille:   '<circle cx="8" cy="6.5" r="3"/><path d="M3 20v-1.5a5 5 0 0 1 10 0V20"/><circle cx="17" cy="9" r="2.2"/><path d="M13.5 20v-1a3.5 3.5 0 0 1 7 0v1"/>',
+  ecole:     '<path d="M12 4L2.5 8.5 12 13l9.5-4.5z"/><path d="M6 10.5V15c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-4.5"/><path d="M21.5 8.5v5"/>',
+  kdrama:    '<rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M8.5 20.5l2-3M15.5 20.5l-2-3"/><path d="M12 14.4c-2.1-1.4-3.4-2.4-3.4-3.9A1.7 1.7 0 0 1 12 9a1.7 1.7 0 0 1 3.4 1.5c0 1.5-1.3 2.5-3.4 3.9z"/>',
+  manette:   '<path d="M7.6 7h8.8a5 5 0 0 1 4.8 6.4l-1 3.6a2.2 2.2 0 0 1-4 .5L15 15H9l-1.2 2.5a2.2 2.2 0 0 1-4-.5l-1-3.6A5 5 0 0 1 7.6 7z"/><path d="M6.5 11h3M8 9.5v3"/><circle cx="15.5" cy="10.5" r=".95" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12.5" r=".95" fill="currentColor" stroke="none"/>',
 };
 const ICON_NAMES = Object.keys(ICON_LIB);
+// ===== Catégories thématiques du sélecteur d'icônes =====
+const ICON_CATS = [
+  { id: 'reperes',   label: 'Repères',               names: ['etoile', 'coeur', 'drapeau', 'marque', 'epingle', 'cible', 'valide', 'loupe', 'cadeau', 'trophee', 'medaille', 'couronne', 'diamant', 'oeil', 'pouce', 'smiley'] },
+  { id: 'perso',     label: 'Personnes',             names: ['personne', 'equipe', 'famille', 'patte'] },
+  { id: 'travail',   label: 'Travail & études',      names: ['idee', 'crayon', 'livre', 'document', 'dossier', 'bloc', 'graphique', 'mallette', 'regle', 'calcul', 'etiquette', 'archive', 'plume', 'presentation', 'ecole'] },
+  { id: 'cuisine',   label: 'Cuisine & restaurant',  names: ['cafe', 'gateau', 'couverts', 'casserole', 'bol', 'verre'] },
+  { id: 'transport', label: 'Transport & voyage',    names: ['voiture', 'train', 'bus', 'velo', 'avion', 'valise', 'carte', 'boussole', 'monde', 'fusee'] },
+  { id: 'loisirs',   label: 'Loisirs & culture',     names: ['kdrama', 'clap', 'video', 'image', 'appareil', 'musique', 'micro', 'casque', 'manette', 'palette', 'pinceau', 'ciseaux'] },
+  { id: 'maison',    label: 'Maison & objets',       names: ['maison', 'lit', 'plante', 'lave_linge', 'tshirt', 'cintre', 'balai', 'spray', 'cle', 'verrou', 'outils', 'corbeille'] },
+  { id: 'sante',     label: 'Santé & bien-être',     names: ['pouls', 'halteres', 'pilule', 'croix_med', 'stethoscope', 'thermometre', 'seringue', 'pansement', 'dent'] },
+  { id: 'nature',    label: 'Nature & météo',        names: ['soleil', 'lune', 'nuage', 'parapluie', 'eclair', 'goutte', 'flamme', 'montagne', 'arbre', 'fleur', 'feuille'] },
+  { id: 'argent',    label: 'Argent & courses',      names: ['euro', 'billet', 'carte_b', 'panier', 'boutique', 'colis'] },
+  { id: 'tech',      label: 'Tech & écrans',         names: ['ecran', 'portable', 'telephone', 'serveur', 'imprimante', 'wifi', 'batterie', 'code', 'reglages'] },
+  { id: 'com',       label: 'Communication & temps', names: ['courrier', 'message', 'megaphone', 'envoi', 'partage', 'lien', 'attache', 'hashtag', 'horloge', 'calendrier', 'sablier', 'alarme', 'cloche'] },
+];
+// table nom -> catégorie, avec filet de sécurité : tout nom non classé va dans « Divers »
+const ICON_CAT_OF = (() => {
+  const m = {};
+  ICON_CATS.forEach(c => { c.names = c.names.filter(n => ICON_LIB[n]); c.names.forEach(n => { m[n] = c.id; }); });
+  const rest = ICON_NAMES.filter(n => !m[n]);
+  if (rest.length) { ICON_CATS.push({ id: 'divers', label: 'Divers', names: rest }); rest.forEach(n => { m[n] = 'divers'; }); }
+  return m;
+})();
+// barre d'onglets thématiques (avec « Tout » en premier)
+function iconCatsRowHtml(active) {
+  active = active || 'all';
+  const cats = [{ id: 'all', label: 'Tout' }].concat(ICON_CATS);
+  return '<div class="ipk-cats">' + cats.map(c =>
+    '<button type="button" class="ipk-cat' + (c.id === active ? ' on' : '') + '" onclick="icoPickCat(this,\'' + c.id + '\')">' + esc(c.label) + '</button>').join('') + '</div>';
+}
+// boutons d'icônes (fn = nom d'une fonction globale de sélection, ou null pour un pop délégué via data-ic)
+function iconPickBtns(current, fn, big) {
+  const sz = big ? 20 : 18;
+  return ICON_NAMES.map(n =>
+    '<button type="button" class="' + (n === current ? 'sel' : '') + '" data-ic="' + n + '" data-cat="' + (ICON_CAT_OF[n] || 'divers') + '" title="' + n + '"' +
+    (fn ? ' onclick="' + fn + '(\'' + n + '\')"' : '') + '>' + iconSvg(n, sz) + '</button>').join('');
+}
+// changer d'onglet : on filtre la grille voisine par data-cat (le bouton « aucune » reste toujours visible)
+function icoPickCat(btn, cat) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.ipk-cat').forEach(b => b.classList.toggle('on', b === btn));
+  const scope = row.parentElement;
+  const grid = scope.querySelector('.icon-grid, .ipk-grid'); if (!grid) return;
+  grid.querySelectorAll('button[data-ic]').forEach(b => {
+    const show = cat === 'all' || b.getAttribute('data-cat') === cat || b.classList.contains('ipk-always');
+    b.style.display = show ? '' : 'none';
+  });
+}
+window.icoPickCat = icoPickCat;
 // rend une icône de la bibliothèque, dans la couleur demandée
 const iconSvg = (name, size = 15, color = 'currentColor') => ICON_LIB[name]
   ? `<svg class="lib-ico" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON_LIB[name]}</svg>`
