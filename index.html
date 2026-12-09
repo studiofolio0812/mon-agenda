@@ -2378,6 +2378,31 @@
   .ko-say .kico { vertical-align: -0.2em; }
   .ko-go.sm { padding: 9px 16px; font-size: 13.5px; margin-top: 0; }
   .ko-j .kico { vertical-align: -0.18em; }
+  /* ---- Onglet Traduction ---- */
+  .ko-tr-dir { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 14px; }
+  .ko-tr-lang { font-weight: 600; font-size: 15px; color: var(--text); min-width: 78px; text-align: center; }
+  .ko-tr-swap { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: 50%; cursor: pointer; flex: none; }
+  .ko-tr-swap:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+  .ko-tr-in { max-width: 560px; margin: 0 auto; }
+  .ko-tr-in textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; line-height: 1.5; padding: 12px 14px; resize: vertical; min-height: 64px; }
+  .ko-tr-in textarea:focus { outline: none; border-color: var(--accent); }
+  .ko-tr-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .ko-tr-clear { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 9px 14px; font-size: 13px; cursor: pointer; }
+  .ko-tr-clear:hover { background: var(--surface-2); }
+  .ko-tr-out { max-width: 560px; margin: 18px auto 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft); padding: 18px 18px 14px; }
+  .ko-tr-ko { font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ko-tr-ko .kr { line-height: 1.3; }
+  .ko-tr-rom { color: var(--text-soft); font-size: 15px; margin-top: 6px; }
+  .ko-tr-fr { font-size: 22px; font-weight: 600; }
+  .ko-tr-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; color: var(--text-soft); font-size: 17px; }
+  .ko-tr-rom-inline { color: var(--text-faint); font-size: 14px; }
+  .ko-tr-badge { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; }
+  .ko-tr-badge.cours { background: var(--accent-soft); color: var(--accent); }
+  .ko-tr-badge.online { background: var(--surface-2); color: var(--text-faint); }
+  .ko-tr-loading { color: var(--text-soft); display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .ko-tr-loading .kico { animation: koSpin 1s linear infinite; }
+  @keyframes koSpin { to { transform: rotate(360deg); } }
+  .ko-tr-err { color: var(--text-soft); font-size: 14px; line-height: 1.5; }
   /* ---- Espace Objectifs ---- */
   .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
@@ -22636,7 +22661,7 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  const koTabs = ['cours', 'hangeul', 'vocab', 'cartes', 'train', 'progression', 'reviser', 'apprendre', 'exercices'];
+  const koTabs = ['cours', 'hangeul', 'vocab', 'traduction', 'cartes', 'train', 'progression', 'reviser', 'apprendre', 'exercices'];
   if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
   // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
@@ -22653,6 +22678,10 @@ function koData() {
   if (typeof kc.voiceOnline !== 'boolean') kc.voiceOnline = true;    // autoriser les voix en ligne (plus naturelles)
   if (typeof kc.vocCat !== 'string') kc.vocCat = 'all';              // filtre de l'onglet Vocabulaire
   if (typeof kc.vocQ !== 'string') kc.vocQ = '';                     // recherche de l'onglet Vocabulaire
+  if (typeof kc.trainSansSon !== 'boolean') kc.trainSansSon = false; // Train : retirer les questions d'écoute
+  if (!kc.trainDone || typeof kc.trainDone !== 'object') kc.trainDone = {}; // Train : { 'lecId:qi': nb de bonnes réponses } (pour alléger ce qui est acquis)
+  if (!Array.isArray(kc.trainHist)) kc.trainHist = [];              // Train : dernières questions vues (évite de les répéter tout de suite)
+  if (kc.trDir !== 'frko' && kc.trDir !== 'kofr') kc.trDir = 'frko'; // Traduction : sens par défaut Français → coréen
   return k;
 }
 function koAddDays(dStr, n) { const dt = parseYmd(dStr); dt.setDate(dt.getDate() + n); return ymd(dt); }
@@ -23705,7 +23734,9 @@ const KICON = {
   check: '<path d="M5 12.5l4 4L19 6.5"/>',
   back: '<path d="M14 6l-6 6 6 6"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/>',
-  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/>'
+  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/>',
+  trad: '<path d="M3 6h7"/><path d="M6.5 6v1.3c0 3-1.8 5.4-4 6.4"/><path d="M4 10.4c0 2 2 3.8 4.5 4.7"/><path d="M12.5 20l3.5-8 3.5 8"/><path d="M13.6 17.2h4.8"/>',
+  swap: '<path d="M7.5 4.5 4 8l3.5 3.5"/><path d="M4 8h12"/><path d="M16.5 19.5 20 16l-3.5-3.5"/><path d="M20 16H8"/>'
 };
 function kico(name, size, cls) { size = size || 16; const p = KICON[name] || ''; return `<svg class="kico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
 window.kico = kico;
@@ -24080,25 +24111,46 @@ function koCartesHtml() {
 function koTrainPool(sansSon) {
   if (!COURS) return [];
   const seen = koSeenLecons();
-  const build = onlySeen => {
+  const collect = ids => {
     const out = [];
     (COURS.lecons || []).forEach(l => {
-      if (onlySeen && !seen.has(l.id)) return;
-      (l.quiz || []).forEach((q, qi) => { if (sansSon && q.audio) return; out.push({ lecId: l.id, qi }); });
+      if (ids && !ids.has(l.id)) return;
+      (l.quiz || []).forEach((q, qi) => { if (sansSon && q.audio) return; out.push({ lecId: l.id, qi, key: l.id + ':' + qi }); });
     });
     return out;
   };
-  let pool = build(true);
-  if (pool.length < 10) pool = build(false); // pas encore assez de leçons vues : on pioche dans tout
-  return pool;
+  // on révise TOUTES les leçons déjà vues (anciennes + la dernière). Rien vu encore → tout le cours.
+  const seenPool = collect(seen);
+  return seenPool.length ? seenPool : collect(null);
 }
-let koTrain = null; // { items:[{lecId,qi}], i, picked, score }
+let koTrain = null; // { items:[{lecId,qi,key}], i, picked, score }
 window.koTrainToggleSon = function () { const kc = koCData(); kc.trainSansSon = !kc.trainSansSon; save(); render(); };
 window.koTrainStart = function () {
   const kc = koCData();
   const pool = koTrainPool(!!kc.trainSansSon);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  koTrain = { items: pool.slice(0, 10), i: 0, picked: null, score: 0 };
+  const N = Math.min(10, pool.length);
+  // on évite de reposer les toutes dernières questions vues (sans tomber à court si le pool est petit)
+  const avoidN = Math.min(kc.trainHist.length, Math.max(0, pool.length - N), 14);
+  const recent = new Set(kc.trainHist.slice(-avoidN));
+  // poids d'une question : plus faible si vue très récemment, et si déjà réussie plusieurs fois
+  const weight = it => {
+    let w = recent.has(it.key) ? 0.12 : 1;
+    w *= 1 / (1 + ((kc.trainDone || {})[it.key] || 0));
+    return w;
+  };
+  // tirage aléatoire pondéré sans remise → mélange des leçons, variété d'une série à l'autre
+  const bag = pool.slice(), chosen = [];
+  while (chosen.length < N && bag.length) {
+    const ws = bag.map(weight);
+    let tot = ws.reduce((a, b) => a + b, 0);
+    if (!(tot > 0)) { tot = bag.length; ws.fill(1); }
+    let r = Math.random() * tot, idx = 0;
+    while (idx < bag.length - 1 && (r -= ws[idx]) > 0) idx++;
+    chosen.push(bag.splice(idx, 1)[0]);
+  }
+  kc.trainHist = kc.trainHist.concat(chosen.map(c => c.key)).slice(-30);
+  save();
+  koTrain = { items: chosen, i: 0, picked: null, score: 0 };
   render();
 };
 window.koTrainStop = function () { koTrain = null; render(); };
@@ -24106,7 +24158,12 @@ window.koTrainPick = function (ci) {
   if (!koTrain || koTrain.picked != null) return;
   const it = koTrain.items[koTrain.i]; const lec = koLecon(it.lecId); if (!lec) return;
   const q = lec.quiz[it.qi]; koTrain.picked = ci;
-  if (q.choix[ci] && q.choix[ci].ok) { koTrain.score++; const today = ymd(new Date()); koData().studied[today] = (koData().studied[today] || 0) + 1; save(); }
+  if (q.choix[ci] && q.choix[ci].ok) {
+    koTrain.score++;
+    const today = ymd(new Date()); koData().studied[today] = (koData().studied[today] || 0) + 1;
+    const kc = koCData(); kc.trainDone[it.key] = (kc.trainDone[it.key] || 0) + 1;
+    save();
+  }
   render();
 };
 window.koTrainNext = function () {
@@ -24119,11 +24176,18 @@ function koTrainHtml() {
   const kc = koCData();
   // démarrage
   if (!koTrain) {
-    const n = koTrainPool(!!kc.trainSansSon).length;
+    const pool = koTrainPool(!!kc.trainSansSon);
+    const n = pool.length;
+    const seen = koSeenLecons();
+    const nbLec = new Set(pool.map(p => p.lecId)).size;
+    const infoSeen = seen.size > 0
+      ? `<div class="ko-start-meta">Le Train mélange les questions de tes <b>${nbLec}</b> leçon${nbLec > 1 ? 's' : ''} déjà vue${nbLec > 1 ? 's' : ''} (${n} question${n > 1 ? 's' : ''} en tout). Chaque série met en avant ce que tu maîtrises le moins et évite de reposer les dernières.</div>`
+      : `<div class="ko-done-msg">Ouvre d'abord une leçon dans l'onglet <b>Cours</b> : le Train révisera ensuite tout ce que tu as vu. En attendant, il pioche dans l'ensemble du cours.</div>`;
     return `${koVoiceBar()}<header class="ko-hero"><h1 class="ko-h1">Mode Train</h1>
       <p class="ko-intro">10 questions rapides, une par écran. Parfait le matin, dans les transports. Les explications apparaissent après chaque réponse.</p></header>
       <div class="ko-start">
       <div class="ko-start-ico">${kico('train', 40)}</div>
+      ${infoSeen}
       <label class="ko-chk" style="justify-content:center;margin:16px 0 4px"><input type="checkbox" ${kc.trainSansSon ? 'checked' : ''} onchange="koTrainToggleSon()"><span>Sans le son (je retire les questions d'écoute)</span></label>
       ${n ? `<button class="ko-go" onclick="koTrainStart()">Commencer</button>` : `<div class="ko-done-msg">Aucune question disponible pour l'instant.</div>`}
     </div>`;
@@ -24163,14 +24227,150 @@ function koTrainHtml() {
     <div class="ko-train-choix">${choix}</div>
     ${foot}</div>`;
 }
+
+/* ===== Onglet Traduction (façon Google Traduction, FR ↔ 한국어) =====
+   Mixte : d'abord hors ligne dans le vocabulaire + les phrases du cours (instantané, privé) ;
+   sinon repli sur une traduction en ligne gratuite (MyMemory, sans clé). La romanisation du
+   coréen est TOUJOURS générée ici, hors ligne (Romanisation révisée). */
+// -- Romanisation révisée d'un texte hangul (décomposition Unicode + liaison simple) --
+const KO_CHO = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+const KO_JUNG = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+const KO_JONG = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+const KO_JONG_MOVE = ['', 'g', 'kk', '', 'n', '', '', 'd', 'r', '', 'm', '', '', '', '', '', 'm', 'b', '', 's', 'ss', 'ng', 'j', 'ch', 'k', 't', 'p', 'h'];
+function koRomanize(text) {
+  if (!text) return '';
+  const S = 0xAC00, LV = 588, VC = 28;
+  const units = [];
+  for (const ch of String(text)) {
+    const code = ch.codePointAt(0);
+    if (code >= S && code <= 0xD7A3) { const n = code - S; units.push({ h: true, c: Math.floor(n / LV), j: Math.floor((n % LV) / VC), t: n % VC }); }
+    else units.push({ h: false, ch });
+  }
+  let out = '';
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i];
+    if (!u.h) { out += u.ch; continue; }
+    let onset = u.c === -1 ? (u._m || '') : KO_CHO[u.c];
+    const nxt = units[i + 1];
+    // coda (sauf ㅇ) + syllabe suivante en ㅇ (voyelle nue) → la coda glisse sur la suivante
+    if (u.t > 0 && u.t !== 21 && nxt && nxt.h && nxt.c === 11 && KO_JONG_MOVE[u.t]) {
+      out += onset + KO_JUNG[u.j];
+      nxt.c = -1; nxt._m = KO_JONG_MOVE[u.t];
+      continue;
+    }
+    let coda = u.t > 0 ? KO_JONG[u.t] : '';
+    // assimilation nasale : coda occlusive (k/t/p) devant ㄴ ou ㅁ → ng / n / m (ex. 합니다 → hamnida)
+    if (coda && nxt && nxt.h && (nxt.c === 2 || nxt.c === 6)) {
+      if (coda === 'k') coda = 'ng'; else if (coda === 't') coda = 'n'; else if (coda === 'p') coda = 'm';
+    }
+    out += onset + KO_JUNG[u.j] + coda;
+  }
+  return out;
+}
+// normalisation pour la recherche hors ligne (minuscules, ponctuation + accents latins retirés ; hangul intact)
+function koTrNorm(s) {
+  s = String(s || '').toLowerCase().replace(/[.,!?;:·…"'’»«()\[\]。！？~]/g, '').replace(/\s+/g, ' ').trim();
+  return s.replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+}
+// index { fr:Map, ko:Map } construit depuis le vocabulaire ET les phrases des dialogues
+let KO_TR_INDEX = null;
+function koTrResetIndex() { KO_TR_INDEX = null; }
+function koTrIndex() {
+  if (KO_TR_INDEX) return KO_TR_INDEX;
+  const fr = new Map(), ko = new Map();
+  const put = (map, key, e) => { const n = koTrNorm(key); if (n && !map.has(n)) map.set(n, e); };
+  if (!COURS) return { fr, ko };
+  (COURS.vocabulaire || []).forEach(v => { if (!v.ko || !v.fr) return; const e = { ko: v.ko, rom: v.rom || koRomanize(v.ko), fr: v.fr }; put(fr, v.fr, e); put(ko, v.ko, e); });
+  (COURS.lecons || []).forEach(l => (((l.histoire && l.histoire.lignes) || [])).forEach(li => { if (!li || !li.ko || !li.fr) return; const e = { ko: li.ko, rom: li.rom || koRomanize(li.ko), fr: li.fr }; put(fr, li.fr, e); put(ko, li.ko, e); }));
+  KO_TR_INDEX = { fr, ko };
+  return KO_TR_INDEX;
+}
+function koTranslateOffline(text, dir) {
+  const idx = koTrIndex();
+  const hit = (dir === 'frko' ? idx.fr : idx.ko).get(koTrNorm(text));
+  if (!hit) return null;
+  return { ko: hit.ko, rom: hit.rom, fr: hit.fr, source: 'cours' };
+}
+async function koTranslateOnline(text, dir) {
+  const pair = dir === 'frko' ? 'fr|ko' : 'ko|fr';
+  const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + pair);
+  if (!r.ok) throw new Error('net');
+  const j = await r.json();
+  if (j && j.responseStatus && +j.responseStatus !== 200) throw new Error(+j.responseStatus === 403 || +j.responseStatus === 429 ? 'quota' : 'net');
+  const t = j && j.responseData && j.responseData.translatedText;
+  if (!t || /MYMEMORY WARNING/i.test(t)) throw new Error('quota');
+  if (dir === 'frko') return { ko: t, rom: koRomanize(t), fr: text, source: 'online' };
+  return { fr: t, ko: text, rom: koRomanize(text), source: 'online' };
+}
+let koTrState = { text: '', out: null, loading: false, err: '' };
+window.koTrInputChange = function (v) { koTrState.text = v; };   // garde la saisie sans re-render à chaque frappe
+window.koTrSetDir = function (d) { const kc = koCData(); kc.trDir = d; koTrState.out = null; koTrState.err = ''; save(); render(); };
+window.koTrSwap = function () {
+  const kc = koCData(); const prev = koTrState.out;
+  kc.trDir = kc.trDir === 'frko' ? 'kofr' : 'frko';
+  koTrState.text = prev ? (kc.trDir === 'kofr' ? (prev.ko || '') : (prev.fr || '')) : koTrState.text;
+  koTrState.out = null; koTrState.err = ''; save(); render();
+  const el = $('koTrInput'); if (el) el.focus();
+};
+window.koTrClear = function () { koTrState = { text: '', out: null, loading: false, err: '' }; render(); };
+window.koTrRun = async function () {
+  const el = $('koTrInput'); const text = (el ? el.value : koTrState.text || '').trim();
+  koTrState.text = text; koTrState.out = null; koTrState.err = '';
+  if (!text) { render(); return; }
+  const dir = koCData().trDir;
+  const off = koTranslateOffline(text, dir);
+  if (off) { koTrState.out = off; koTrState.loading = false; render(); return; }
+  koTrState.loading = true; render();
+  try { koTrState.out = await koTranslateOnline(text, dir); }
+  catch (e) { koTrState.err = (e && e.message === 'quota') ? 'quota' : 'net'; }
+  koTrState.loading = false; render();
+};
+function koTraductionHtml() {
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  const dir = koCData().trDir;
+  const srcLabel = dir === 'frko' ? 'Français' : '한국어';
+  const tgtLabel = dir === 'frko' ? '한국어' : 'Français';
+  const ph = dir === 'frko' ? 'Tape un mot ou une phrase en français…' : 'Tape un mot ou une phrase en coréen…';
+  const hero = `<header class="ko-hero"><h1 class="ko-h1">Traduction</h1>
+    <p class="ko-intro">Un mot, une phrase, quelque chose à savoir dire. Ce que ton cours connaît déjà s'affiche aussitôt et hors ligne ; le reste passe par une traduction en ligne. La romanisation est toujours là.</p></header>`;
+  const dirRow = `<div class="ko-tr-dir"><span class="ko-tr-lang">${srcLabel}</span>
+      <button class="ko-tr-swap" title="Inverser le sens" onclick="koTrSwap()">${kico('swap', 18)}</button>
+      <span class="ko-tr-lang">${tgtLabel}</span></div>`;
+  const input = `<div class="ko-tr-in">
+      <textarea id="koTrInput" rows="3" placeholder="${esc(ph)}" oninput="koTrInputChange(this.value)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();koTrRun();}">${esc(koTrState.text || '')}</textarea>
+      <div class="ko-tr-actions">${koTrState.text ? `<button class="ko-tr-clear" onclick="koTrClear()">Effacer</button>` : ''}<button class="ko-go sm" onclick="koTrRun()">Traduire</button></div>
+    </div>`;
+  let result = '';
+  if (koTrState.loading) result = `<div class="ko-tr-out"><div class="ko-tr-loading">${kico('revoir', 15)} Traduction en ligne…</div></div>`;
+  else if (koTrState.err) {
+    const m = koTrState.err === 'quota'
+      ? 'La traduction en ligne a atteint sa limite du jour. Réessaie plus tard, ou tape quelque chose qui est dans ton cours (réponse hors ligne).'
+      : 'Pas de connexion pour la traduction en ligne. Vérifie internet, ou tape un mot/phrase de ton cours (ça marche hors ligne).';
+    result = `<div class="ko-tr-out"><div class="ko-tr-err">${esc(m)}</div></div>`;
+  } else if (koTrState.out) {
+    const o = koTrState.out;
+    const romLine = (o.rom && koShowRom()) ? `<div class="ko-tr-rom">${esc(o.rom)}</div>` : '';
+    let main;
+    if (dir === 'frko') main = `<div class="ko-tr-ko">${koKr(o.ko)}${koSayBtn(o.ko, true)}</div>${romLine}`;
+    else main = `<div class="ko-tr-fr">${esc(o.fr)}</div><div class="ko-tr-sub">${koKr(o.ko)}${koSayBtn(o.ko, true)}${(o.rom && koShowRom()) ? `<span class="ko-tr-rom-inline">${esc(o.rom)}</span>` : ''}</div>`;
+    const tag = o.source === 'cours'
+      ? `<span class="ko-tr-badge cours">${kico('check', 13)} depuis ton cours</span>`
+      : `<span class="ko-tr-badge online">${kico('trad', 13)} traduction en ligne</span>`;
+    result = `<div class="ko-tr-out">${main}${tag}</div>`;
+  }
+  const romBtn = `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>`;
+  return `${hero}${koVoiceBar()}${dirRow}${input}${result}<div style="margin-top:14px">${romBtn}</div>`;
+}
+
 function renderKoreanSpace() {
   const k = koData();
   const head = `<div class="space-head"><span class="space-title">한국어 <span class="space-title-sub">Mon cours de coréen</span></span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${koTabBtn('hangeul', 'Hangeul', 'hangeul')}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}<span class="ko-tabs-sep"></span>${koTabBtn('reviser', 'Réviser', 'reviser', true)}${koTabBtn('apprendre', 'Apprendre', 'apprendre', true)}${koTabBtn('exercices', 'Exercices', 'exercices', true)}</div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${koTabBtn('hangeul', 'Hangeul', 'hangeul')}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}<span class="ko-tabs-sep"></span>${koTabBtn('reviser', 'Réviser', 'reviser', true)}${koTabBtn('apprendre', 'Apprendre', 'apprendre', true)}${koTabBtn('exercices', 'Exercices', 'exercices', true)}</div>`;
   let body;
   if (k.tab === 'cours') body = koCoursHtml();
   else if (k.tab === 'hangeul') body = koHangeulHtml();
   else if (k.tab === 'vocab') body = koVocabHtml();
+  else if (k.tab === 'traduction') body = koTraductionHtml();
   else if (k.tab === 'cartes') body = koCartesHtml();
   else if (k.tab === 'train') body = koTrainHtml();
   else if (k.tab === 'apprendre') body = koApprendreHtml();
