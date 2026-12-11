@@ -2225,6 +2225,9 @@
   .ko-rom-toggle { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
   .ko-rom-toggle:hover { border-color: var(--accent); color: var(--accent); }
   .ko-mot-plain { font-size: 42px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 12px; line-height: 1.1; padding: 10px 4px; }
+  .ko-dlg-ctl { display: flex; gap: 8px; align-items: center; margin: 2px 0 12px; flex-wrap: wrap; }
+  .ko-dlg-stop { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .ko-dlg-stop:hover { border-color: var(--accent); color: var(--accent); }
   .ko-lec-head { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 8px; }
   .ko-lec-sem { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); }
   .ko-lec-mot { font-size: 40px; font-weight: 700; color: var(--text); margin: 6px 0; }
@@ -23828,7 +23831,45 @@ function koSpeak(text) {
   } catch (e) {}
 }
 window.koSpeak = koSpeak;
-window.koSetVoiceRate = function (r) { const kc = koCData(); kc.voiceRate = r; save(); render(); koSpeak('안녕하세요'); };   // aperçu immédiat de la nouvelle vitesse
+// lire une scène entière d'affilée : chaque réplique enchaîne la suivante après une courte pause.
+// Les boutons d'écoute phrase par phrase restent disponibles à côté.
+let KO_SEQ_ON = false;
+function koPlayLignes(lignes) {
+  try {
+    const texts = (lignes || []).map(l => (l && typeof l === 'object') ? l.ko : l).filter(t => koPeutLire(t));
+    if (!texts.length || !window.speechSynthesis) return;
+    const kc = koCData();
+    const voix = koMeta('voix') || koLangDef(koLangActive()).voix || 'ko-KR';
+    const v = koPickVoice(kc.voiceOnline !== false, voix);
+    const rate = KO_RATES[kc.voiceRate] || KO_RATES.posee;
+    speechSynthesis.cancel();
+    KO_SEQ_ON = true;
+    let i = 0;
+    const next = () => {
+      if (!KO_SEQ_ON || i >= texts.length) { KO_SEQ_ON = false; return; }
+      const u = new SpeechSynthesisUtterance(String(texts[i]));
+      u.lang = voix; if (v) u.voice = v; u.rate = rate;
+      u.onend = () => { i++; setTimeout(next, 240); };   // petite pause entre deux répliques
+      u.onerror = () => { i++; setTimeout(next, 240); };
+      speechSynthesis.speak(u);
+    };
+    next();
+  } catch (e) {}
+}
+window.koStopAudio = function () { KO_SEQ_ON = false; try { speechSynthesis.cancel(); } catch (e) {} };
+window.koPlayDialogue = function (section) {
+  const lec = koLecon(koData().openLecon); if (!lec) return;
+  let lignes = [];
+  if (section === 'lecture' && lec.lecture) lignes = lec.lecture.items || [];
+  else if (lec.histoire) lignes = lec.histoire.lignes || [];
+  koPlayLignes(lignes);
+};
+// barre de lecture d'ensemble (bouton tout écouter + arrêter), réutilisée en tête d'un dialogue ou d'un texte
+function koDlgBar(section, label) {
+  return `<div class="ko-dlg-ctl"><button class="ko-les-act" onclick="koPlayDialogue('${section}')">${kico('sound', 15)} ${esc(label || 'Écouter tout le dialogue')}</button><button class="ko-dlg-stop" onclick="koStopAudio()">Arrêter</button></div>`;
+}
+const KO_SAMPLE = { ko: '안녕하세요', en: 'Hello, nice to meet you.', es: 'Hola, mucho gusto.' };
+window.koSetVoiceRate = function (r) { const kc = koCData(); kc.voiceRate = r; save(); render(); koSpeak(KO_SAMPLE[koLangActive()] || '안녕하세요'); };   // aperçu immédiat, dans la langue active
 window.koToggleVoiceOnline = function () { const kc = koCData(); kc.voiceOnline = kc.voiceOnline === false; save(); render(); };
 // barre de réglage de la voix, réutilisée en tête des onglets qui font écouter
 function koVoiceBar() {
@@ -24025,14 +24066,14 @@ function koLeconHtml(lec) {
   const sec = []; let n = 0;
   if (lec.histoire) {
     const h = lec.histoire;
-    const lignes = kc._histoire ? `<div class="ko-dlg">${h.lignes.map(l => koLine(l.ko, l.rom, l.fr, { qui: l.qui })).join('')}</div>` : `<button class="ko-les-act" onclick="koRevealHistoire()">Afficher le dialogue</button>`;
+    const lignes = kc._histoire ? `${koDlgBar('histoire', 'Écouter tout le dialogue')}<div class="ko-dlg">${h.lignes.map(l => koLine(l.ko, l.rom, l.fr, { qui: l.qui })).join('')}</div>` : `<button class="ko-les-act" onclick="koRevealHistoire()">Afficher le dialogue</button>`;
     sec.push(koStep(++n, 'ecoute', 'Écoute', "D'abord les oreilles, comme un enfant. Texte caché au début.", `<p class="ko-lstep-intro">${esc(h.intro)}</p>${lignes}`));
   }
   if (lec.revoir) sec.push(koStep(++n, 'revoir', 'À revoir', 'Les points-clés de la semaine.', `<ul class="ko-ul">${lec.revoir.map(r => `<li>${koKr(r)}</li>`).join('')}</ul>`));
   if (lec.mots && lec.mots.length) sec.push(koStep(++n, 'mots', 'Les mots', 'Touche pour écouter.', `<div class="ko-mots">${lec.mots.map(m => `<div class="ko-mot">${koLine(m.ko, m.rom, m.fr)}${m.astuce ? `<div class="ko-astuce">${esc(m.astuce)}</div>` : ''}</div>`).join('')}</div>`));
   if (lec.prononciation && lec.prononciation.length) sec.push(koStep(++n, 'prononce', 'Prononciation', '', `<ul class="ko-ul">${lec.prononciation.map(p => `<li>${koKr(p)}</li>`).join('')}</ul>`));
   if (lec.regle) { const r = lec.regle; sec.push(koStep(++n, 'regle', 'La règle', r.titre, `<div class="ko-rule"><p>${koKr(r.texte)}</p>${r.fr ? `<p class="ko-rule-fr">${esc(r.fr)}</p>` : ''}${(r.exemples || []).map(e => koLine(e.ko, e.rom, e.fr)).join('')}</div>`)); }
-  if (lec.lecture) sec.push(koStep(++n, 'lecture', 'Lecture', '', `<p class="ko-lstep-intro">${esc(lec.lecture.consigne || '')}</p>${(lec.lecture.items || []).map(it => koLine(it.ko, it.rom, it.fr)).join('')}`));
+  if (lec.lecture) { const its = lec.lecture.items || []; const bar = its.length > 1 ? koDlgBar('lecture', 'Écouter tout le texte') : ''; sec.push(koStep(++n, 'lecture', 'Lecture', '', `<p class="ko-lstep-intro">${esc(lec.lecture.consigne || '')}</p>${bar}${its.map(it => koLine(it.ko, it.rom, it.fr)).join('')}`)); }
   if (lec.ecriture) sec.push(koStep(++n, 'ecriture', 'Écriture', '', `<p>${koKr(lec.ecriture)}</p>`));
   if (lec.parler) sec.push(koStep(++n, 'parler', 'Parler', '', `<p>${koKr(lec.parler)}</p>`));
   if (lec.drama) { const d = lec.drama; sec.push(koStep(++n, 'drama', 'Dans les dramas', '', `<div class="ko-drama-box">${koLine(d.ko, d.rom, d.fr)}${d.note ? `<div class="ko-astuce">${esc(d.note)}</div>` : ''}</div>`, 'is-drama')); }
