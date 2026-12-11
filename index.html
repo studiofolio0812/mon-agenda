@@ -23823,7 +23823,14 @@ const KICON = {
 function kico(name, size, cls) { size = size || 16; const p = KICON[name] || ''; return `<svg class="kico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
 window.kico = kico;
 // bouton « écouter » compact (icône sobre), réutilisé partout
-function koSayBtn(text, stop) { return `<button class="ko-say" title="Écouter" onclick="${stop ? 'event.stopPropagation();' : ''}koSpeak('${esc(String(text)).replace(/'/g, "\\'")}')">${kico('sound', 16)}</button>`; }
+// la synthèse lit bien une syllabe hangeul complète (AC00–D7A3) ou un chiffre (119 → « cent dix-neuf »),
+// mais mal les clusters de jamo seuls (ㅋㅋ, ㅇㅇ…) et les sigles latins (KTX)
+function koPeutLire(s) { return /[가-힣]|[0-9]/.test(String(s || '')); }
+function koSayBtn(text, stop) {
+  // abréviations de messagerie (ㅋㅋ, ㅇㅇ…) et sigles latins : pas de bouton d'écoute (lecture synthèse hasardeuse)
+  if (!koPeutLire(text)) return '';
+  return `<button class="ko-say" title="Écouter" onclick="${stop ? 'event.stopPropagation();' : ''}koSpeak('${esc(String(text)).replace(/'/g, "\\'")}')">${kico('sound', 16)}</button>`;
+}
 // phrase d'exemple ({ ko, rom, fr }) : coréen + écoute + romanisation + traduction. Tolère une ancienne chaîne simple.
 function koExempleHtml(ex, cls) {
   cls = cls || 'ko-ex';
