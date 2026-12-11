@@ -2060,6 +2060,10 @@
   .ko-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-md); padding: 8px 14px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .ko-tab:hover { border-color: var(--accent); color: var(--accent); }
   .ko-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ko-langsw { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; align-self: center; }
+  .ko-lang { border: none; background: none; color: var(--text-soft); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; cursor: pointer; font-weight: 500; }
+  .ko-lang:hover { color: var(--accent); }
+  .ko-lang.on { background: var(--accent); color: #fff; }
   .ko-body { margin-top: 14px; }
   .ko-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .ko-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
@@ -2220,6 +2224,7 @@
   .ko-lec-toolbar { display: flex; justify-content: flex-end; margin: 8px 0; }
   .ko-rom-toggle { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
   .ko-rom-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .ko-mot-plain { font-size: 42px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 12px; line-height: 1.1; padding: 10px 4px; }
   .ko-lec-head { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 8px; }
   .ko-lec-sem { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); }
   .ko-lec-mot { font-size: 40px; font-weight: 700; color: var(--text); margin: 6px 0; }
@@ -3788,10 +3793,10 @@
         <span class="nav-label">Heures de travail</span>
       </button>
 
-      <!-- Coréen -->
+      <!-- Langues -->
       <button class="nav-item" data-section="korean">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10h8M8 12.5h5"/></svg>
-        <span class="nav-label">Coréen</span>
+        <span class="nav-label">Langues</span>
       </button>
 
       <!-- Mail -->
@@ -16826,7 +16831,7 @@ const HOME_WIDGETS = {
   horoscope:{ label: 'Horoscope du jour',         body: () => hwAstro() },
   zodiac:   { label: 'Horoscope des signes',      body: () => hwZodiac() },
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
-  korean:   { label: 'Coréen du jour',            body: () => hwKorean() },
+  korean:   { label: 'Langue du jour',            body: () => hwKorean() },
 };
 const HOME_ORDER_DEFAUT = ['focus', 'projects', 'crm', 'habits', 'korean', 'horoscope', 'zodiac', 'humandesign', 'health', 'notes', 'bilan'];
 // largeurs (px) des colonnes du Focus du jour — ajustables à la souris, mémorisées dans state.home.cols
@@ -18014,7 +18019,7 @@ const TB_ICO = {
 };
 const TABBAR_PAGES = [
   [ ['home',"Aujourd'hui"], ['cal','Calendrier'], ['tasks','Tâches'], ['habits','Habitudes'], ['health','Santé'], ['more','Plus'] ],
-  [ ['back','Retour'], ['projects','Projets'], ['notes','Notes'], ['objectives','Objectifs'], ['timeclock','Heures'], ['korean','Coréen'], ['daily','Widgets'], ['bilan','Bilan'], ['crm','CRM'] ],
+  [ ['back','Retour'], ['projects','Projets'], ['notes','Notes'], ['objectives','Objectifs'], ['timeclock','Heures'], ['korean','Langues'], ['daily','Widgets'], ['bilan','Bilan'], ['crm','CRM'] ],
 ];
 // sur quelle page se trouve une destination (pour afficher la bonne page au chargement)
 function tabbarPageOf(view) {
@@ -22734,8 +22739,15 @@ const KO_VOCAB = [
 const KO_INT = [0, 1, 2, 4, 8, 16]; // intervalle en jours selon la boîte Leitner (1..5)
 
 function koData() {
-  if (!state.korean || typeof state.korean !== 'object') state.korean = {};
-  const k = state.korean;
+  if (!state.langues || typeof state.langues !== 'object') state.langues = {};
+  // migration unique : l'ancien état coréen (state.korean) devient state.langues.ko
+  if (state.korean && typeof state.korean === 'object') {
+    if (!state.langues.ko || typeof state.langues.ko !== 'object') state.langues.ko = state.korean;
+    delete state.korean;
+  }
+  const lang = koLangActive();
+  if (!state.langues[lang] || typeof state.langues[lang] !== 'object') state.langues[lang] = {};
+  const k = state.langues[lang];
   if (!k.srs || typeof k.srs !== 'object') k.srs = {};
   if (!k.studied || typeof k.studied !== 'object') k.studied = {};
   if (typeof k.dailyGoal !== 'number') k.dailyGoal = 10;
@@ -22743,7 +22755,7 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  const koTabs = ['cours', 'hangeul', 'vocab', 'traduction', 'cartes', 'train', 'progression', 'reviser', 'apprendre', 'exercices'];
+  const koTabs = ['cours', 'hangeul', 'vocab', 'traduction', 'cartes', 'train', 'progression'];
   if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
   // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
@@ -23740,9 +23752,47 @@ function koProgressionHtml() {
    Source de contenu en lecture seule (jamais modifiée à la main), remplaçable
    par une version plus récente. La progression vit à part, dans state.korean.cours,
    reliée aux id (leçons, mots, questions). */
-let COURS = null;         // contenu chargé
-let COURS_ERR = null;     // problèmes de validation ou de chargement
+/* ===== Espace Langues : plusieurs cours (coréen, anglais, espagnol…) pilotés par un même moteur =====
+   Chaque langue a son fichier de cours (même format) et sa propre progression dans state.langues[id]. */
+const LANGUES = [
+  { id: 'ko', titre: 'Coréen',   natif: '한국어',  voix: 'ko-KR', rom: true,
+    fichiers: ['cours-coreen.json', 'mon-agenda-en-ligne/cours-coreen.json', './cours-coreen.json'] },
+  { id: 'en', titre: 'Anglais',  natif: 'English', voix: 'en-US', rom: false,
+    fichiers: ['cours-anglais.json', 'mon-agenda-en-ligne/cours-anglais.json', './cours-anglais.json'] },
+  { id: 'es', titre: 'Espagnol', natif: 'Español', voix: 'es-ES', rom: false,
+    fichiers: ['cours-espagnol.json', 'mon-agenda-en-ligne/cours-espagnol.json', './cours-espagnol.json'] }
+];
+function koLangDef(id) { return LANGUES.find(l => l.id === id) || LANGUES[0]; }
+function koLangActive() { const v = state.langueActive; return LANGUES.some(l => l.id === v) ? v : 'ko'; }
+// contenu + état de chargement, mis en cache par langue
+const COURS_BY_LANG = {};
+const COURS_ERR_BY_LANG = {};
+const COURS_LOADING_BY_LANG = {};
+let COURS = null;         // contenu de la langue ACTIVE (miroir de COURS_BY_LANG[langue active])
+let COURS_ERR = null;     // problèmes de validation ou de chargement (langue active)
 let COURS_LOADING = false;
+// une valeur de meta du cours actif (titre, voix, romanisation…)
+function koMeta(key) { const m = (COURS && COURS.meta) || {}; return m[key]; }
+// cette langue affiche-t-elle une romanisation ? (coréen oui ; anglais/espagnol non)
+function koUseRom() { if (koMeta('romanisation') === 'aucune') return false; return koLangDef(koLangActive()).rom !== false; }
+// nom de la langue cible, en graphie native (한국어 / English / Español) et en français (coréen / anglais / espagnol)
+function koNatif() { return koLangDef(koLangActive()).natif; }
+function koCibleNom() { return koLangDef(koLangActive()).titre.toLowerCase(); }
+// « de coréen » mais « d'anglais » / « d'espagnol » (élision devant voyelle)
+function koDeCible() { const n = koCibleNom(); return (/^[aeiouyéèêàh]/i.test(n) ? "d'" : 'de ') + n; }
+// code à 2 lettres de la langue cible (ko / en / es), pour les API et les voix
+function koCible2() { return String(koLangDef(koLangActive()).voix || 'ko').slice(0, 2).toLowerCase(); }
+// changer de langue active : bascule le contenu et l'état, charge le fichier si besoin
+function koSetLang(lang) {
+  if (!LANGUES.some(l => l.id === lang)) return;
+  state.langueActive = lang;
+  koData(); // garantit l'existence de l'état de cette langue
+  if (COURS_BY_LANG[lang]) { COURS = COURS_BY_LANG[lang]; COURS_ERR = COURS_ERR_BY_LANG[lang] || null; COURS_LOADING = false; }
+  else { COURS = null; COURS_ERR = null; COURS_LOADING = !!COURS_LOADING_BY_LANG[lang]; }
+  save(); render();
+  if (!COURS_BY_LANG[lang] && !COURS_LOADING_BY_LANG[lang]) loadCours(lang);
+}
+window.koSetLang = koSetLang;
 function koKr(s) { s = s == null ? '' : String(s); return /[가-힣]/.test(s) ? `<span class="kr">${esc(s)}</span>` : esc(s); }
 /* --- Écoute : on vise la meilleure voix coréenne de l'appareil ---
    Les voix neuronales (« Natural »/« Online »/Google) sonnent bien plus naturel que
@@ -23752,9 +23802,11 @@ function koKr(s) { s = s == null ? '' : String(s); return /[가-힣]/.test(s) ? 
 let KO_VOICES = null;
 function koLoadVoices() { try { KO_VOICES = (window.speechSynthesis && speechSynthesis.getVoices()) || []; } catch (e) { KO_VOICES = []; } }
 try { koLoadVoices(); if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', koLoadVoices); } catch (e) {}
-function koPickVoice(online) {
+function koPickVoice(online, locale) {
   if (!KO_VOICES || !KO_VOICES.length) koLoadVoices();
-  let ko = (KO_VOICES || []).filter(v => /^ko([-_]|$)/i.test(v.lang));
+  const l2 = String(locale || 'ko').slice(0, 2).toLowerCase();
+  const re = new RegExp('^' + l2 + '([-_]|$)', 'i');
+  let ko = (KO_VOICES || []).filter(v => re.test(v.lang));
   if (!online) { const off = ko.filter(v => v.localService); if (off.length) ko = off; }
   if (!ko.length) return null;
   const score = v => { const n = (v.name || '').toLowerCase(); let s = 0;
@@ -23767,8 +23819,9 @@ function koSpeak(text) {
   try {
     const kc = koCData();
     const u = new SpeechSynthesisUtterance(String(text));
-    u.lang = 'ko-KR';
-    const v = koPickVoice(kc.voiceOnline !== false);
+    const voix = koMeta('voix') || koLangDef(koLangActive()).voix || 'ko-KR';
+    u.lang = voix;
+    const v = koPickVoice(kc.voiceOnline !== false, voix);
     if (v) u.voice = v;
     u.rate = KO_RATES[kc.voiceRate] || KO_RATES.posee;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -23825,7 +23878,13 @@ window.kico = kico;
 // bouton « écouter » compact (icône sobre), réutilisé partout
 // la synthèse lit bien une syllabe hangeul complète (AC00–D7A3) ou un chiffre (119 → « cent dix-neuf »),
 // mais mal les clusters de jamo seuls (ㅋㅋ, ㅇㅇ…) et les sigles latins (KTX)
-function koPeutLire(s) { return /[가-힣]|[0-9]/.test(String(s || '')); }
+function koPeutLire(s) {
+  s = String(s || '');
+  // coréen : syllabe hangeul complète ou chiffre (on évite les clusters de jamo ㅋㅋ et les sigles latins)
+  if (koLangActive() === 'ko') return /[가-힣]|[0-9]/.test(s);
+  // anglais / espagnol : toute lettre latine (accentuée comprise) ou chiffre se lit bien
+  return /[A-Za-zÀ-ÿ0-9]/.test(s);
+}
 function koSayBtn(text, stop) {
   // abréviations de messagerie (ㅋㅋ, ㅇㅇ…) et sigles latins : pas de bouton d'écoute (lecture synthèse hasardeuse)
   if (!koPeutLire(text)) return '';
@@ -23864,10 +23923,12 @@ function koGridCard(word, rom, fr) {
     ${fr ? `<div class="ko-grid-fr">${esc(fr)}</div>` : ''}</div>`;
 }
 // validateur : au chargement, on vérifie l'intégrité annoncée dans le guide
-function validateCours(d) {
+function validateCours(d, lang) {
   const pb = [];
   if (!d || typeof d !== 'object') return 'JSON invalide.';
-  ['meta', 'phases', 'semaines', 'lecons', 'vocabulaire', 'hangeul'].forEach(k => { if (!d[k]) pb.push('clé manquante : ' + k); });
+  const req = ['meta', 'phases', 'semaines', 'lecons', 'vocabulaire'];
+  if ((lang || 'ko') === 'ko') req.push('hangeul'); // l'alphabet n'existe que pour le coréen
+  req.forEach(k => { if (!d[k]) pb.push('clé manquante : ' + k); });
   const vocIds = new Set((d.vocabulaire || []).map(v => v.id));
   (d.lecons || []).forEach(l => {
     (l.quiz || []).forEach((q, i) => { const n = (q.choix || []).filter(c => c.ok).length; if (n !== 1) pb.push(`${l.id}-q${i} : ${n} bonne(s) réponse(s)`); });
@@ -23875,26 +23936,30 @@ function validateCours(d) {
   });
   return pb.length ? pb.slice(0, 15).join(' · ') : null;
 }
-async function loadCours() {
-  if (COURS_LOADING) return;
-  COURS_LOADING = true;
-  const paths = ['cours-coreen.json', 'mon-agenda-en-ligne/cours-coreen.json', './cours-coreen.json'];
-  for (const p of paths) {
+async function loadCours(lang) {
+  lang = lang || koLangActive();
+  if (COURS_LOADING_BY_LANG[lang]) return;
+  COURS_LOADING_BY_LANG[lang] = true;
+  if (lang === koLangActive()) COURS_LOADING = true;
+  const def = koLangDef(lang);
+  for (const p of def.fichiers) {
     try {
       const r = await fetch(p, { cache: 'no-store' });
       if (!r.ok) continue;
       const d = await r.json();
-      COURS = d; COURS_ERR = validateCours(d);
-      COURS_LOADING = false;
-      render();   // rafraîchit l'espace Coréen ET le widget « Coréen du jour » de l'accueil
+      COURS_BY_LANG[lang] = d; COURS_ERR_BY_LANG[lang] = validateCours(d, lang);
+      COURS_LOADING_BY_LANG[lang] = false;
+      if (lang === koLangActive()) { COURS = d; COURS_ERR = COURS_ERR_BY_LANG[lang]; COURS_LOADING = false; }
+      render();   // rafraîchit l'espace Langues ET le widget d'accueil
       return;
     } catch (e) {}
   }
-  COURS_LOADING = false;
-  COURS_ERR = 'Fichier cours-coreen.json introuvable (place-le à côté de l\'application).';
+  COURS_LOADING_BY_LANG[lang] = false;
+  COURS_ERR_BY_LANG[lang] = 'Fichier ' + def.fichiers[0] + ' introuvable (place-le à côté de l\'application).';
+  if (lang === koLangActive()) { COURS_LOADING = false; COURS_ERR = COURS_ERR_BY_LANG[lang]; }
   render();
 }
-window.koReloadCours = function () { COURS = null; COURS_ERR = null; loadCours(); };
+window.koReloadCours = function () { const l = koLangActive(); COURS = null; COURS_ERR = null; delete COURS_BY_LANG[l]; delete COURS_ERR_BY_LANG[l]; loadCours(l); };
 function koCData() { return koData().cours; }
 function koLecon(id) { return COURS ? (COURS.lecons || []).find(l => l.id === id) : null; }
 function koShowRom() { const kc = koCData(); return kc.showRom !== false; }
@@ -23944,15 +24009,18 @@ function koStep(n, icon, label, hint, body, extraCls) {
 function koLeconHtml(lec) {
   const kc = koCData();
   const back = `<button class="ko-back" onclick="koCloseLecon()">${kico('back', 15)} Retour au parcours</button>`;
-  const romBtn = `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>`;
+  const romBtn = koUseRom() ? `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>` : '';
   const sem = (COURS.semaines || []).find(s => (s.lecons || []).includes(lec.id));
+  const motHero = !lec.mot_cle ? '' : (koLangActive() === 'ko'
+    ? `<div class="ko-lec-hero-card">${koGridCard(lec.mot_cle)}<div class="ko-lec-hero-cap">Le mot-clé de la leçon. Chaque case est une syllabe ; en dessous, les lettres qui la composent.</div></div>`
+    : `<div class="ko-lec-hero-card"><div class="ko-mot-plain">${esc(lec.mot_cle)}${koSayBtn(lec.mot_cle)}</div><div class="ko-lec-hero-cap">Le mot-clé de la leçon.</div></div>`);
   const head = `<header class="ko-lec-hero">
       <div class="ko-lec-hero-txt">
         <div class="ko-lec-kicker">Semaine ${lec.semaine} · ${lec.bilan ? 'Bilan' : 'Jour ' + lec.jour}${lec.duree ? ' · ' + lec.duree + ' min' : ''}${sem ? ' · ' + esc(sem.situation || '') : ''}</div>
         <h1 class="ko-h1">${koKr(lec.titre)}</h1>
         ${lec.objectif ? `<p class="ko-intro">${esc(lec.objectif)}</p>` : ''}
       </div>
-      ${lec.mot_cle ? `<div class="ko-lec-hero-card">${koGridCard(lec.mot_cle)}<div class="ko-lec-hero-cap">Le mot-clé de la leçon. Chaque case est une syllabe ; en dessous, les lettres qui la composent.</div></div>` : ''}
+      ${motHero}
     </header>`;
   const sec = []; let n = 0;
   if (lec.histoire) {
@@ -24000,9 +24068,14 @@ function koParcoursHtml() {
   const totalLec = (COURS.lecons || []).length;
   const nbWeeks = (COURS.semaines || []).length;
   const pct = totalLec ? Math.round(doneCount / totalLec * 100) : 0;
+  const niveaux = (COURS.phases || []).map(p => p.niveau).filter(Boolean);
+  const accroche = m.accroche || (niveaux.length ? `${nbWeeks} semaine${nbWeeks > 1 ? 's' : ''}, de ${niveaux[0]} à ${niveaux[niveaux.length - 1]}` : `${nbWeeks} semaine${nbWeeks > 1 ? 's' : ''} pour progresser`);
+  const detW = (COURS.semaines || []).filter(s => s.statut === 'detaille').length;
+  const planW = nbWeeks - detW;
+  const avancement = detW ? ` ${detW} semaine${detW > 1 ? 's' : ''} détaillée${detW > 1 ? 's' : ''}${planW > 0 ? `, ${planW} à venir` : ''}.` : '';
   const hero = `<header class="ko-hero">
-      <h1 class="ko-h1">${nbWeeks} semaines, du hangeul au niveau avancé</h1>
-      <p class="ko-intro">${esc(m.rythme || '')} Les semaines 1 à 10 sont détaillées et prêtes ; les suivantes sont planifiées et s'écriront au fil de ta progression.</p>
+      <h1 class="ko-h1">${esc(accroche)}</h1>
+      <p class="ko-intro">${esc(m.rythme || '')}${avancement}</p>
       <div class="ko-prog-line"><div class="ko-bar" style="flex:1;margin:0"><div class="ko-bar-fill" style="width:${pct}%"></div></div><span class="ko-prog-pct">${doneCount} / ${totalLec} leçons</span></div>
     </header>`;
   const phases = (COURS.phases || []).map(ph => {
@@ -24095,9 +24168,9 @@ function koResumeCard() {
       <span class="ko-resume-txt"><span class="ko-resume-k">Reprendre ma leçon</span><span class="ko-resume-t">${esc(sous)} — ${koKr(next.titre)}</span></span>
       <span class="ko-resume-go">${kico('back', 18, 'kico-flip')}</span></button>`;
 }
-// widget d'accueil « Coréen du jour » : la leçon à reprendre + le Train du matin + les cartes
+// widget d'accueil « Langue du jour » : la leçon à reprendre + le Train du matin + les cartes (langue active)
 function hwKorean() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="hw-muted">Chargement du coréen…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING && !COURS_ERR) loadCours(); return `<div class="hw-muted">${COURS_ERR ? 'Cours indisponible.' : 'Chargement…'}</div>`; }
   const streak = koStreak();
   const next = koNextLecon();
   const row = (ico, k, t, onclick) => `<button class="ko-home-row" onclick="${onclick}">
@@ -24235,8 +24308,8 @@ function koCartesHtml() {
       ? `<div class="ko-done-msg">Ouvre d'abord quelques leçons dans l'onglet <b>Cours</b> : leur vocabulaire viendra se ranger ici. En attendant, choisis un thème ci-dessus.</div>`
       : (due.length ? `<button class="ko-go" onclick="koCardsStart()">Commencer</button>` : `<div class="ko-done-msg">Rien à revoir dans ce paquet aujourd'hui. Reviens demain, ou choisis-en un autre.</div>`)}
     <div class="ko-dir-row">Sens :
-      <button class="ko-dir ${kc.dir === 'kofr' ? 'on' : ''}" onclick="koSetCardDir('kofr')">한국어 → Français</button>
-      <button class="ko-dir ${kc.dir === 'frko' ? 'on' : ''}" onclick="koSetCardDir('frko')">Français → 한국어</button>
+      <button class="ko-dir ${kc.dir === 'kofr' ? 'on' : ''}" onclick="koSetCardDir('kofr')">${koNatif()} → Français</button>
+      <button class="ko-dir ${kc.dir === 'frko' ? 'on' : ''}" onclick="koSetCardDir('frko')">Français → ${koNatif()}</button>
     </div>
   </div>`;
   const hero = `<header class="ko-hero"><h1 class="ko-h1">Flashcards</h1>
@@ -24419,8 +24492,8 @@ function koTrIndex() {
   const fr = new Map(), ko = new Map();
   const put = (map, key, e) => { const n = koTrNorm(key); if (n && !map.has(n)) map.set(n, e); };
   if (!COURS) return { fr, ko };
-  (COURS.vocabulaire || []).forEach(v => { if (!v.ko || !v.fr) return; const e = { ko: v.ko, rom: v.rom || koRomanize(v.ko), fr: v.fr }; put(fr, v.fr, e); put(ko, v.ko, e); });
-  (COURS.lecons || []).forEach(l => (((l.histoire && l.histoire.lignes) || [])).forEach(li => { if (!li || !li.ko || !li.fr) return; const e = { ko: li.ko, rom: li.rom || koRomanize(li.ko), fr: li.fr }; put(fr, li.fr, e); put(ko, li.ko, e); }));
+  (COURS.vocabulaire || []).forEach(v => { if (!v.ko || !v.fr) return; const e = { ko: v.ko, rom: v.rom || (koUseRom() ? koRomanize(v.ko) : ''), fr: v.fr }; put(fr, v.fr, e); put(ko, v.ko, e); });
+  (COURS.lecons || []).forEach(l => (((l.histoire && l.histoire.lignes) || [])).forEach(li => { if (!li || !li.ko || !li.fr) return; const e = { ko: li.ko, rom: li.rom || (koUseRom() ? koRomanize(li.ko) : ''), fr: li.fr }; put(fr, li.fr, e); put(ko, li.ko, e); }));
   KO_TR_INDEX = { fr, ko };
   return KO_TR_INDEX;
 }
@@ -24431,15 +24504,16 @@ function koTranslateOffline(text, dir) {
   return { ko: hit.ko, rom: hit.rom, fr: hit.fr, source: 'cours' };
 }
 async function koTranslateOnline(text, dir) {
-  const pair = dir === 'frko' ? 'fr|ko' : 'ko|fr';
+  const l2 = koCible2();
+  const pair = dir === 'frko' ? ('fr|' + l2) : (l2 + '|fr');
   const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + pair);
   if (!r.ok) throw new Error('net');
   const j = await r.json();
   if (j && j.responseStatus && +j.responseStatus !== 200) throw new Error(+j.responseStatus === 403 || +j.responseStatus === 429 ? 'quota' : 'net');
   const t = j && j.responseData && j.responseData.translatedText;
   if (!t || /MYMEMORY WARNING/i.test(t)) throw new Error('quota');
-  if (dir === 'frko') return { ko: t, rom: koRomanize(t), fr: text, source: 'online' };
-  return { fr: t, ko: text, rom: koRomanize(text), source: 'online' };
+  if (dir === 'frko') return { ko: t, rom: koUseRom() ? koRomanize(t) : '', fr: text, source: 'online' };
+  return { fr: t, ko: text, rom: koUseRom() ? koRomanize(text) : '', source: 'online' };
 }
 let koTrState = { text: '', out: null, loading: false, err: '' };
 window.koTrInputChange = function (v) { koTrState.text = v; };   // garde la saisie sans re-render à chaque frappe
@@ -24467,11 +24541,12 @@ window.koTrRun = async function () {
 function koTraductionHtml() {
   if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
   const dir = koCData().trDir;
-  const srcLabel = dir === 'frko' ? 'Français' : '한국어';
-  const tgtLabel = dir === 'frko' ? '한국어' : 'Français';
-  const ph = dir === 'frko' ? 'Tape un mot ou une phrase en français…' : 'Tape un mot ou une phrase en coréen…';
+  const natif = koNatif(), cible = koCibleNom();
+  const srcLabel = dir === 'frko' ? 'Français' : natif;
+  const tgtLabel = dir === 'frko' ? natif : 'Français';
+  const ph = dir === 'frko' ? 'Tape un mot ou une phrase en français…' : ('Tape un mot ou une phrase en ' + cible + '…');
   const hero = `<header class="ko-hero"><h1 class="ko-h1">Traduction</h1>
-    <p class="ko-intro">Un mot, une phrase, quelque chose à savoir dire. Ce que ton cours connaît déjà s'affiche aussitôt et hors ligne ; le reste passe par une traduction en ligne. La romanisation est toujours là.</p></header>`;
+    <p class="ko-intro">Un mot, une phrase, quelque chose à savoir dire. Ce que ton cours connaît déjà s'affiche aussitôt et hors ligne ; le reste passe par une traduction en ligne.${koUseRom() ? ' La romanisation est toujours là.' : ''}</p></header>`;
   const dirRow = `<div class="ko-tr-dir"><span class="ko-tr-lang">${srcLabel}</span>
       <button class="ko-tr-swap" title="Inverser le sens" onclick="koTrSwap()">${kico('swap', 18)}</button>
       <span class="ko-tr-lang">${tgtLabel}</span></div>`;
@@ -24497,25 +24572,40 @@ function koTraductionHtml() {
       : `<span class="ko-tr-badge online">${kico('trad', 13)} traduction en ligne</span>`;
     result = `<div class="ko-tr-out">${main}${tag}</div>`;
   }
-  const romBtn = `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>`;
-  return `${hero}${koVoiceBar()}${dirRow}${input}${result}<div style="margin-top:14px">${romBtn}</div>`;
+  const romBtn = koUseRom() ? `<button class="ko-rom-toggle" onclick="koToggleRom()">${koShowRom() ? 'Masquer' : 'Afficher'} la romanisation</button>` : '';
+  return `${hero}${koVoiceBar()}${dirRow}${input}${result}${romBtn ? `<div style="margin-top:14px">${romBtn}</div>` : ''}`;
 }
 
 function renderKoreanSpace() {
   const k = koData();
-  const head = `<div class="space-head"><span class="space-title">한국어 <span class="space-title-sub">Mon cours de coréen</span></span><span style="flex:1"></span></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${koTabBtn('hangeul', 'Hangeul', 'hangeul')}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}<span class="ko-tabs-sep"></span>${koTabBtn('reviser', 'Réviser', 'reviser', true)}${koTabBtn('apprendre', 'Apprendre', 'apprendre', true)}${koTabBtn('exercices', 'Exercices', 'exercices', true)}</div>`;
+  const lang = koLangActive(), def = koLangDef(lang);
+  const hasHangeul = !!(COURS && COURS.hangeul);
+  const valides = ['cours', 'hangeul', 'vocab', 'traduction', 'cartes', 'train', 'progression'];
+  let tab = valides.includes(k.tab) ? k.tab : 'cours';
+  if (tab === 'hangeul' && !hasHangeul) tab = 'cours'; // l'onglet alphabet n'existe que pour le coréen
+  if (k.tab !== tab) k.tab = tab;                       // garde la surbrillance d'onglet cohérente
+  const titre = koMeta('titre') || ('Mon cours ' + koDeCible());
+  const sw = LANGUES.map(l => `<button class="ko-lang ${l.id === lang ? 'on' : ''}" onclick="koSetLang('${l.id}')">${esc(l.titre)}</button>`).join('');
+  const head = `<div class="space-head"><span class="space-title">${esc(def.natif)} <span class="space-title-sub">${esc(titre)}</span></span><span style="flex:1"></span><div class="ko-langsw">${sw}</div></div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${hasHangeul ? koTabBtn('hangeul', 'Hangeul', 'hangeul') : ''}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}</div>`;
+  // le cours de cette langue n'est pas (encore) chargé : état unique (chargement ou erreur), avec le sélecteur de langue toujours visible
+  if (COURS === null) {
+    if (!COURS_LOADING && !COURS_ERR) loadCours(lang);
+    const panel = COURS_ERR
+      ? `<div class="ko-sugg"><div class="ko-sugg-t">Le cours ${esc(koDeCible())} n'a pas pu se charger</div><div style="font-size:12.5px;margin-top:4px">${esc(COURS_ERR)}</div><button class="ko-go sm" style="margin-top:12px" onclick="koReloadCours()">Réessayer</button></div>`
+      : `<div class="ko-cours-load">Chargement du cours…</div>`;
+    canvas.innerHTML = `<div class="space wide">${head}${tabs}<div class="ko-body">${panel}</div></div>`;
+    return;
+  }
   let body;
-  if (k.tab === 'cours') body = koCoursHtml();
-  else if (k.tab === 'hangeul') body = koHangeulHtml();
-  else if (k.tab === 'vocab') body = koVocabHtml();
-  else if (k.tab === 'traduction') body = koTraductionHtml();
-  else if (k.tab === 'cartes') body = koCartesHtml();
-  else if (k.tab === 'train') body = koTrainHtml();
-  else if (k.tab === 'apprendre') body = koApprendreHtml();
-  else if (k.tab === 'exercices') body = koExercicesHtml();
-  else if (k.tab === 'progression') body = koProgressionHtml();
-  else body = koReviserHtml();
+  if (tab === 'cours') body = koCoursHtml();
+  else if (tab === 'hangeul') body = koHangeulHtml();
+  else if (tab === 'vocab') body = koVocabHtml();
+  else if (tab === 'traduction') body = koTraductionHtml();
+  else if (tab === 'cartes') body = koCartesHtml();
+  else if (tab === 'train') body = koTrainHtml();
+  else if (tab === 'progression') body = koProgressionHtml();
+  else body = koCoursHtml();
   canvas.innerHTML = `<div class="space wide">${head}${tabs}<div class="ko-body">${body}</div></div>`;
 }
 window.renderKoreanSpace = renderKoreanSpace;
