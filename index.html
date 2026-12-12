@@ -2077,6 +2077,13 @@
   .ko-go { margin-top: 20px; border: none; background: var(--accent); color: #fff; border-radius: var(--radius-md); padding: 14px 24px; font-size: 15px; font-weight: 600; cursor: pointer; }
   .ko-go:hover { filter: brightness(1.06); }
   .ko-done-msg { margin-top: 18px; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+  .ko-fin { text-align: center; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 26px 24px; margin: 4px 0 20px; }
+  .ko-fin-ico { color: var(--accent); }
+  .ko-fin-t { font-size: 24px; font-weight: 800; color: var(--text); margin: 6px 0 2px; }
+  .ko-fin-sub { font-size: 15px; color: var(--text); margin: 0 0 14px; }
+  .ko-fin-stats { display: inline-flex; gap: 22px; margin-bottom: 14px; font-size: 14px; color: var(--text-soft); }
+  .ko-fin-stats b { font-size: 22px; color: var(--accent); display: block; }
+  .ko-fin-note { font-size: 13.5px; color: var(--text-soft); line-height: 1.5; max-width: 460px; margin: 0 auto 16px; }
   .ko-dir-row { margin-top: 22px; font-size: 12.5px; color: var(--text-faint); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
   .ko-dir { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-sm); padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
   .ko-dir.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -24135,7 +24142,7 @@ function koParcoursHtml() {
     }).join('');
     return `<section class="ko-phase"><div class="ko-phase-head"><span class="ko-phase-niv">${esc(ph.niveau)}</span> <b>${esc(ph.titre)}</b> <span class="ko-phase-desc">${esc(ph.description || '')}</span></div>${weekHtml}</section>`;
   }).join('');
-  return `${err}${hero}${koResumeCard()}${phases}`;
+  return `${err}${hero}${koFinParcours()}${koResumeCard()}${phases}`;
 }
 // ---- Onglet Hangeul : la table de l'alphabet (consonnes + voyelles) ----
 function koHangeulHtml() {
@@ -24208,6 +24215,25 @@ function koResumeCard() {
       <span class="ko-resume-ico">${kico('cours', 20)}</span>
       <span class="ko-resume-txt"><span class="ko-resume-k">Reprendre ma leçon</span><span class="ko-resume-t">${esc(sous)} — ${koKr(next.titre)}</span></span>
       <span class="ko-resume-go">${kico('back', 18, 'kico-flip')}</span></button>`;
+}
+// écran de fin de parcours : s'affiche quand TOUTES les leçons sont terminées (bilan final compris)
+function koFinParcours() {
+  const kc = koCData();
+  const total = (COURS.lecons || []).length;
+  const done = Object.values(kc.lecons || {}).filter(l => l && l.done).length;
+  if (!total || done < total) return '';
+  const niveaux = (COURS.phases || []).map(p => p.niveau).filter(Boolean);
+  const niv = niveaux.length ? niveaux[niveaux.length - 1] : '';
+  const mots = koVocabList();
+  const acquis = mots.filter(v => { const s = kc.cartes[v.id]; return s && s.box >= 5; }).length;
+  return `<div class="ko-fin">
+      <div class="ko-fin-ico">${kico('star', 30)}</div>
+      <h2 class="ko-fin-t">Parcours terminé, bravo !</h2>
+      <p class="ko-fin-sub">Tu as bouclé les ${total} leçons du cours${niv ? `, jusqu'au niveau ${esc(niv)}` : ''}.</p>
+      <div class="ko-fin-stats"><span><b>${total}</b> leçons</span><span><b>${acquis}</b> / ${mots.length} mots acquis</span></div>
+      <p class="ko-fin-note">Le cours est fini, mais la mémoire se travaille dans la durée : continue les <b>cartes</b> pour ancrer ce que tu as appris.</p>
+      <button class="ko-go sm" onclick="koGoTab('cartes')">Réviser mes cartes</button>
+    </div>`;
 }
 // widget d'accueil « Langue du jour » : la leçon à reprendre + le Train du matin + les cartes (langue active)
 function hwKorean() {
