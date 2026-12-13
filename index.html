@@ -23847,11 +23847,11 @@ function koProgressionHtml() {
 /* ===== Espace Langues : plusieurs cours (coréen, anglais, espagnol…) pilotés par un même moteur =====
    Chaque langue a son fichier de cours (même format) et sa propre progression dans state.langues[id]. */
 const LANGUES = [
-  { id: 'ko', titre: 'Coréen',   natif: '한국어',  voix: 'ko-KR', rom: true,
+  { id: 'ko', titre: 'Coréen',   natif: '한국어',  voix: 'ko-KR', rom: true,  salut: '안녕하세요', sticker: '한글',
     fichiers: ['cours-coreen.json', 'mon-agenda-en-ligne/cours-coreen.json', './cours-coreen.json'] },
-  { id: 'en', titre: 'Anglais',  natif: 'English', voix: 'en-US', rom: false,
+  { id: 'en', titre: 'Anglais',  natif: 'English', voix: 'en-US', rom: false, salut: 'Hello!',  sticker: 'ABC',
     fichiers: ['cours-anglais.json', 'mon-agenda-en-ligne/cours-anglais.json', './cours-anglais.json'] },
-  { id: 'es', titre: 'Espagnol', natif: 'Español', voix: 'es-ES', rom: false,
+  { id: 'es', titre: 'Espagnol', natif: 'Español', voix: 'es-ES', rom: false, salut: '¡Hola!',  sticker: 'Olé',
     fichiers: ['cours-espagnol.json', 'mon-agenda-en-ligne/cours-espagnol.json', './cours-espagnol.json'] }
 ];
 function koLangDef(id) { return LANGUES.find(l => l.id === id) || LANGUES[0]; }
@@ -24223,7 +24223,8 @@ function koParcoursHtml() {
   const nextWeekObj = next ? (COURS.semaines || []).find(s => s.n === next.semaine) : null;
   const nextLevel = nextWeekObj ? (phaseOf(nextWeekObj).niveau || '') : '';
   // --- En-tête carnet ---
-  const head = `<header class="kop-head"><div><p class="kop-eyebrow">✿ 안녕하세요 · Mon petit carnet</p><h1 class="kop-h1">Mon voyage en coréen</h1><p class="kop-subtitle">Des petits pas, de jolies découvertes et beaucoup de douceur. ${KO_ART.fraise}</p></div><span class="kop-sticker">한글<br><small>♡</small></span></header>`;
+  const ldef = koLangDef(koLangActive());
+  const head = `<header class="kop-head"><div><p class="kop-eyebrow">✿ ${esc(ldef.salut || 'Bonjour')} · Mon petit carnet</p><h1 class="kop-h1">Mon voyage en ${esc(koCibleNom())}</h1><p class="kop-subtitle">Des petits pas, de jolies découvertes et beaucoup de douceur. ${KO_ART.fraise}</p></div><span class="kop-sticker">${esc(ldef.sticker || '♡')}<br><small>♡</small></span></header>`;
   // --- Hero : prochain rendez-vous (ou fin de parcours) ---
   const hero = next ? `<section class="kop-hero">
       <div class="kop-hero-copy">

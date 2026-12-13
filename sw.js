@@ -2,7 +2,7 @@
    Stratégie « réseau d'abord » : on tente toujours le réseau (pour avoir la
    dernière version de l'app), et on retombe sur le cache si pas de connexion.
    Les appels à Supabase (données vivantes) ne sont jamais mis en cache. */
-const CACHE = 'mon-agenda-v1';
+const CACHE = 'mon-agenda-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
