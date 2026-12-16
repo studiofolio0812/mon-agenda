@@ -3871,6 +3871,127 @@
   .ar-synth-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
   .ar-lock-note { font-size: 12px; color: var(--text-faint); }
   .ar-nav-btns { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; max-width: 760px; }
+
+  /* ============================================================
+     BILAN ANNUEL — habillage « rose bonbon » (scopé .ar-space, prioritaire
+     sur les règles neutres ci-dessus). Clair + sombre. Pas de rouge/vert sur
+     les notes ; la seule coche de complétion est rose, pas verte.
+     ============================================================ */
+  .ar-space {
+    --ar-ink: #8a3f63; --ar-ink-soft: #b06a8c; --ar-card: #ffffff; --ar-bd: #f6d3e2;
+    --ar-bg1: #ffeef6; --ar-bg2: #ffe9dc; --ar-accent: #ec5f94; --ar-accent-soft: #ffdcea;
+    background:
+      radial-gradient(rgba(255,255,255,.55) 1.4px, transparent 1.7px) 0 0 / 20px 20px,
+      linear-gradient(155deg, var(--ar-bg1), var(--ar-bg2));
+    border-radius: 24px; padding: 18px 18px 28px; margin-top: 4px;
+  }
+  [data-theme="dark"] .ar-space {
+    --ar-ink: #f6c6db; --ar-ink-soft: #cf93b1; --ar-card: #2b2330; --ar-bd: #4a3647;
+    --ar-bg1: #241b28; --ar-bg2: #2b2028; --ar-accent: #f48fb1; --ar-accent-soft: #3a2a35;
+    background:
+      radial-gradient(rgba(255,255,255,.05) 1.4px, transparent 1.7px) 0 0 / 20px 20px,
+      linear-gradient(155deg, var(--ar-bg1), var(--ar-bg2));
+  }
+  .ar-space .ar-h1, .ar-space .ar-grp-t, .ar-space .ar-lbl, .ar-space .ar-card-year,
+  .ar-space .ar-top-year, .ar-space .ar-step-lbl, .ar-space .ar-dom-n, .ar-space .ar-word-v,
+  .ar-space .ar-ul, .ar-space .ar-subprog-lbl { color: var(--ar-ink); }
+  .ar-space .ar-hint, .ar-space .ar-opt, .ar-space .ar-back, .ar-space .ar-card-mode,
+  .ar-space .ar-sub, .ar-space .ar-lock-note, .ar-space .ar-dom-count, .ar-space .ar-wheel-cap,
+  .ar-space .ar-mini-cap, .ar-space .ar-linked { color: var(--ar-ink-soft); }
+  .ar-space .ar-card { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 22px; box-shadow: 0 6px 20px rgba(236,95,148,.10); }
+  .ar-space .ar-card-chip.draft { background: var(--ar-accent-soft); color: var(--ar-ink); }
+  .ar-space .ar-card-chip.locked { background: #efe7f3; color: #7a6b86; }
+  [data-theme="dark"] .ar-space .ar-card-chip.locked { background: #3a3340; color: #c9bcd4; }
+  .ar-space .ar-btn { background: var(--ar-card); color: var(--ar-ink); border: 1px solid var(--ar-bd); border-radius: 14px; }
+  .ar-space .ar-btn:hover { border-color: var(--ar-accent); }
+  .ar-space .ar-btn-primary { background: linear-gradient(135deg, #ff9ec4, #ec5f94); color: #fff; border: 0; border-radius: 16px; box-shadow: 0 4px 14px rgba(236,95,148,.30); }
+  .ar-space .ar-btn-primary:hover { filter: brightness(1.04); }
+  .ar-btn-soft { background: var(--ar-accent-soft); color: var(--ar-ink); border: 1px dashed var(--ar-accent); border-radius: 14px; padding: 9px 14px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; margin-top: 10px; }
+  .ar-btn-soft:hover { filter: brightness(1.03); }
+  .ar-space .ar-in, .ar-space .ar-ta, .ar-space .ar-sel { border: 1px solid var(--ar-bd); border-radius: 14px; background: var(--ar-card); color: var(--ar-ink); }
+  .ar-space .ar-in:focus, .ar-space .ar-ta:focus, .ar-space .ar-sel:focus { outline: none; border-color: var(--ar-accent); box-shadow: 0 0 0 3px rgba(236,95,148,.15); }
+  .ar-space .ar-in::placeholder, .ar-space .ar-ta::placeholder { color: var(--ar-ink-soft); opacity: .7; }
+  .ar-space .ar-mode { background: var(--ar-accent-soft); }
+  .ar-space .ar-mode-tab { color: var(--ar-ink-soft); }
+  .ar-space .ar-mode-tab.on { background: var(--ar-card); color: var(--ar-ink); }
+  .ar-space .ar-ro-banner { background: var(--ar-accent-soft); color: var(--ar-ink); border-radius: 14px; }
+  .ar-space .ar-list-head { }
+  .ar-empty { text-align: center; color: var(--ar-ink-soft); padding: 38px 16px; font-size: 14px; line-height: 1.6; background: var(--ar-card); border: 1px dashed var(--ar-bd); border-radius: 22px; }
+  /* progression */
+  .ar-space .ar-progress { display: flex; flex-direction: column; gap: 9px; align-items: stretch; margin-bottom: 16px; }
+  .ar-candybar { height: 10px; background: var(--ar-accent-soft); border-radius: 999px; overflow: hidden; }
+  .ar-candybar.big { height: 12px; }
+  .ar-candybar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd36e, #ff9ec4, #c2a6ec); transition: width .45s var(--ease); }
+  .ar-space .ar-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ar-space .ar-dot { width: auto; height: auto; transform: none; display: inline-flex; align-items: center; background: var(--ar-card); border: 1px solid var(--ar-bd); color: var(--ar-ink-soft); border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .ar-space .ar-dot.done { color: var(--ar-ink); border-color: var(--ar-accent); }
+  .ar-space .ar-dot.on { background: linear-gradient(135deg, #ff9ec4, #ec5f94); color: #fff; border-color: transparent; transform: none; }
+  /* étape 2 : colonne + mini roue */
+  .ar-dom-wrap { display: flex; gap: 20px; align-items: flex-start; }
+  .ar-dom-col { flex: 1 1 60%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ar-mini { flex: 0 0 240px; position: sticky; top: 8px; }
+  .ar-mini-det { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 20px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(236,95,148,.08); }
+  .ar-mini-sum { font-size: 12.5px; font-weight: 700; color: var(--ar-ink); cursor: pointer; list-style: none; }
+  .ar-mini-sum::-webkit-details-marker { display: none; }
+  .ar-mini-body { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 8px; }
+  .ar-wheel-mini { max-width: 210px; }
+  .ar-subprog { display: flex; flex-direction: column; gap: 8px; }
+  .ar-subprog-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+  .ar-subprog-lbl { font-weight: 700; }
+  .ar-check { color: var(--ar-accent); font-weight: 800; }
+  .ar-pips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ar-pip { width: 16px; height: 16px; border-radius: 999px; border: 2px solid var(--ar-bd); background: var(--ar-card); cursor: pointer; padding: 0; }
+  .ar-pip.done { background: var(--dc); border-color: var(--dc); }
+  .ar-pip.on { outline: 2px solid var(--ar-accent); outline-offset: 2px; transform: scale(1.12); }
+  .ar-badges { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ar-badge { font-size: 11px; font-weight: 600; color: var(--ar-ink); background: var(--ar-accent-soft); border-radius: 999px; padding: 3px 10px; }
+  .ar-badge.full { background: linear-gradient(135deg, #ffd36e, #ff9ec4); color: #fff; }
+  .ar-encourage { font-size: 13px; color: var(--ar-ink-soft); font-style: italic; text-align: center; padding: 2px; }
+  /* carte de domaine teintée */
+  .ar-space .ar-dom { border: 1.5px solid rgba(var(--dc-rgb), .45); border-radius: 22px; background: var(--ar-card); box-shadow: 0 6px 18px rgba(236,95,148,.08); overflow: hidden; }
+  .ar-space .ar-dom .ar-dom-h { margin: -14px -15px 6px; padding: 12px 15px; background: rgba(var(--dc-rgb), .16); border-bottom: 1px solid rgba(var(--dc-rgb), .30); align-items: center; }
+  .ar-dom-ic { font-size: 18px; }
+  .ar-space .ar-dom-s { color: var(--ar-ink); background: rgba(var(--dc-rgb), .28); padding: 2px 9px; border-radius: 999px; margin-left: auto; }
+  .ar-space .ar-dom-s.muted { color: var(--ar-ink-soft); background: transparent; }
+  .ar-space .ar-score { border: 1px solid var(--ar-bd); background: var(--ar-card); color: var(--ar-ink-soft); border-radius: 12px; height: 38px; font-weight: 700; transition: transform .12s var(--ease), background .15s, border-color .15s; }
+  .ar-space .ar-score:hover { border-color: var(--dc); }
+  .ar-space .ar-score.on { animation: ar-pop .28s var(--ease); }
+  @keyframes ar-pop { 0% { transform: scale(.8); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  /* post-it */
+  .ar-postits { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .ar-post { position: relative; border-radius: 16px; padding: 11px 13px; box-shadow: 0 4px 12px rgba(0,0,0,.07); transform: rotate(-1deg); }
+  .ar-post:nth-child(2n) { transform: rotate(1.2deg); }
+  .ar-post.big { transform: none; margin-top: 4px; }
+  .ar-post .ar-ta, .ar-post .ar-post-ta { width: 100%; border: 0; background: transparent; resize: vertical; font-family: inherit; font-size: 13.5px; color: #5a3b2e; line-height: 1.5; }
+  .ar-post .ar-ta:focus, .ar-post .ar-post-ta:focus { outline: none; }
+  .ar-post-star { position: absolute; top: 6px; right: 9px; font-size: 13px; }
+  /* synthèse */
+  .ar-synth { position: relative; }
+  .ar-synth-head { font-size: 18px; font-weight: 800; color: var(--ar-ink); margin-bottom: 8px; }
+  .ar-card-soft { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 20px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(236,95,148,.08); }
+  .ar-space .ar-chip { background: var(--ar-accent-soft); color: var(--ar-ink); }
+  .ar-space .ar-quote { border-left-color: var(--ar-accent); background: rgba(236,95,148,.08); color: var(--ar-ink); font-style: italic; }
+  .ar-lock-btn { font-size: 15px; }
+  /* teintes pastel (post-it + cartes de synthèse) : volontairement claires dans les deux thèmes */
+  .t-rose { background: #ffe0ec; } .t-mint { background: #d9f3e6; } .t-lilac { background: #eadcff; }
+  .t-peach { background: #ffe6d2; } .t-sky { background: #d9eefb; } .t-butter { background: #fdf0cf; }
+  .ar-card-soft.t-rose, .ar-card-soft.t-mint, .ar-card-soft.t-lilac, .ar-card-soft.t-peach, .ar-card-soft.t-sky, .ar-card-soft.t-butter { border-color: rgba(0,0,0,.04); }
+  .ar-card-soft.t-rose .ar-word-v, .ar-card-soft.t-lilac .ar-word-v, .ar-card-soft .ar-sub, .ar-card-soft .ar-ul, .ar-card-soft .ar-quote { color: #5a3b2e; }
+  .ar-card-soft .ar-quote { background: rgba(255,255,255,.4); border-left-color: #ec5f94; }
+  /* transitions douces + confettis (une seule fois à l'arrivée) */
+  @keyframes ar-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .ar-stepwrap.ar-animin { animation: ar-fade-in .32s var(--ease); }
+  .ar-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+  .ar-conf { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 2px; animation: ar-fall 1.6s var(--ease) forwards; }
+  @keyframes ar-fall { 0% { transform: translateY(-20px); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(460px) rotate(230deg); opacity: 0; } }
+  @media (max-width: 820px) {
+    .ar-dom-wrap { flex-direction: column; }
+    .ar-mini { order: -1; position: static; flex: 1 1 auto; width: 100%; }
+    .ar-synth-grid { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ar-stepwrap.ar-animin, .ar-space .ar-score.on, .ar-conf { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -22446,17 +22567,32 @@ window.renderBilanSpace = renderBilanSpace;
    • Verrouillage = immuable ; retoucher un bilan verrouillé crée une copie.
    • Privé par défaut (aucun partage). Pas de rouge/vert moralisateur.
    ============================================================ */
+// Les domain_id sont STABLES. Le libellé est le MÊME partout (étape 2 et roue).
+// Chaque domaine a une couleur pastel + une petite icône (bonbon), en rotation.
 const AR_DOMAINS = [
-  { id: 'sante_mentale',      label: 'Santé mentale',        short: 'Mental' },
-  { id: 'sante_physique',     label: 'Santé physique',       short: 'Physique' },
-  { id: 'travail',            label: 'Travail',              short: 'Travail' },
-  { id: 'relations',          label: 'Relations',            short: 'Relations' },
-  { id: 'projets_creativite', label: 'Projets & créativité', short: 'Créativité' },
-  { id: 'apprentissage',      label: 'Apprentissage',        short: 'Apprendre' },
-  { id: 'loisirs_voyages',    label: 'Loisirs & voyages',    short: 'Loisirs' },
-  { id: 'quotidien_finances', label: 'Quotidien & finances', short: 'Quotidien' },
+  { id: 'sante_mentale',      label: 'Santé mentale',        c: '#f49ac1', ic: '🌸' },
+  { id: 'sante_physique',     label: 'Santé physique',       c: '#8fd6b4', ic: '🌿' },
+  { id: 'travail',            label: 'Travail & studio',     c: '#c2a6ec', ic: '✨' },
+  { id: 'relations',          label: 'Relations',            c: '#f7b283', ic: '💞' },
+  { id: 'projets_creativite', label: 'Projets & créativité', c: '#8ecbf0', ic: '🎨' },
+  { id: 'apprentissage',      label: 'Apprentissage',        c: '#f2d27e', ic: '📚' },
+  { id: 'loisirs_voyages',    label: 'Loisirs & voyages',    c: '#f598ac', ic: '🎈' },
+  { id: 'quotidien_finances', label: 'Quotidien & finances', c: '#b3aef0', ic: '🏡' },
 ];
-const AR_SCALE = { 1: '1 = très difficile', 5: '5 = moyen', 10: '10 = vraiment bien' };
+const AR_DOM = id => AR_DOMAINS.find(d => d.id === id) || { label: id, c: '#f49ac1', ic: '•' };
+// repères écrits de l'échelle, avec un petit émoji doux (pas de rouge/vert de jugement)
+const AR_SCALE = { 1: { e: '🫧', t: 'très difficile' }, 5: { e: '🙂', t: 'moyen' }, 10: { e: '🌟', t: 'vraiment bien' } };
+function arHexRgb(hex) { const h = hex.replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255); }
+function arUniq(list, key) { const s = new Set(); return (list || []).filter(x => { const k = x && x[key]; if (!k || s.has(k)) return false; s.add(k); return true; }); }
+function arEncourage(noted) {
+  const rest = AR_DOMAINS.length - noted;
+  if (noted === 0) return 'On commence en douceur, à ton rythme.';
+  if (rest === 0) return 'Roue complète. Bravo à toi. 🌟';
+  if (rest === 1) return 'Plus qu\'un, tu y es presque.';
+  if (rest <= 3) return 'Plus que ' + rest + ', tu tiens le bon bout.';
+  if (noted >= 4) return 'Moitié du chemin, continue tout doux.';
+  return 'Joli début, un domaine après l\'autre.';
+}
 
 function arArr() { return state.annualReviews || (state.annualReviews = []); }
 function arNowIso() { return new Date().toISOString(); }
@@ -22492,6 +22628,20 @@ function arDomEntry(r, id) {
 
 let arOpenId = null;   // bilan ouvert (null = accueil liste)
 let arStep = 0;        // étape courante dans le parcours
+let arDomIdx = 0;      // domaine affiché à l'étape « Par domaine » (un à la fois)
+let arAnim = false;    // joue la transition / les confettis une seule fois (navigation)
+
+// remonte en haut à chaque changement d'étape / de domaine
+function arScrollTop() {
+  requestAnimationFrame(() => {
+    try {
+      if (typeof canvas !== 'undefined' && canvas) canvas.scrollTop = 0;
+      const el = (typeof canvas !== 'undefined' && canvas) ? canvas.querySelector('.ar-space') : null;
+      if (el) el.scrollTop = 0;
+      if (window.scrollTo) window.scrollTo(0, 0);
+    } catch (e) {}
+  });
+}
 
 function arTouch(r) { r.updated_at = arNowIso(); save(); }
 function arCanEdit(r) { return !!r && r.status !== 'locked'; }
@@ -22537,18 +22687,34 @@ function arSteps(r) {
   return steps;
 }
 const AR_STEP_LABEL = { intro: 'Relecture', retro: 'Rétrospective', domaines: 'Par domaine', essentiel: 'L\'essentiel', cap: 'Cap', synthese: 'Synthèse' };
-function arOpen(id) { const r = arById(id); if (!r) return; arOpenId = id; arStep = Math.min(r._step || 0, arSteps(r).length - 1); renderAnnualReview(); }
+function arOpen(id) { const r = arById(id); if (!r) return; arOpenId = id; arStep = Math.min(r._step || 0, arSteps(r).length - 1); arDomIdx = 0; arAnim = true; renderAnnualReview(); arScrollTop(); }
 window.arOpen = arOpen;
-function arBackToList() { arOpenId = null; renderAnnualReview(); }
+function arBackToList() { arOpenId = null; arAnim = true; renderAnnualReview(); arScrollTop(); }
 window.arBackToList = arBackToList;
 function arGoStep(i) {
   const r = arById(arOpenId); if (!r) return;
   const steps = arSteps(r); arStep = Math.max(0, Math.min(i, steps.length - 1));
+  arDomIdx = 0; arAnim = true;
   if (arCanEdit(r)) { r._step = arStep; arTouch(r); }
-  renderAnnualReview();
+  renderAnnualReview(); arScrollTop();
 }
 window.arGoStep = arGoStep;
-function arSetMode(id, mode) { const r = arById(id); if (!arCanEdit(r)) return; r.mode = mode; arStep = 0; arTouch(r); renderAnnualReview(); }
+// Suivant / Précédent « intelligents » : à l'étape Par domaine, naviguent d'abord entre les 8 domaines
+function arNext() {
+  const r = arById(arOpenId); if (!r) return; const steps = arSteps(r);
+  if (steps[arStep] === 'domaines' && arDomIdx < AR_DOMAINS.length - 1) { arDomIdx++; arAnim = true; renderAnnualReview(); arScrollTop(); return; }
+  arGoStep(arStep + 1);
+}
+window.arNext = arNext;
+function arPrev() {
+  const r = arById(arOpenId); if (!r) return; const steps = arSteps(r);
+  if (steps[arStep] === 'domaines' && arDomIdx > 0) { arDomIdx--; arAnim = true; renderAnnualReview(); arScrollTop(); return; }
+  arGoStep(arStep - 1);
+}
+window.arPrev = arPrev;
+function arDomNav(i) { arDomIdx = Math.max(0, Math.min(i, AR_DOMAINS.length - 1)); arAnim = true; renderAnnualReview(); arScrollTop(); }
+window.arDomNav = arDomNav;
+function arSetMode(id, mode) { const r = arById(id); if (!arCanEdit(r)) return; r.mode = mode; arStep = 0; arDomIdx = 0; arAnim = true; arTouch(r); renderAnnualReview(); arScrollTop(); }
 window.arSetMode = arSetMode;
 function arNew() {
   let year = new Date().getFullYear();
@@ -22558,11 +22724,36 @@ function arNew() {
 window.arNew = arNew;
 function arLock(id) {
   const r = arById(id); if (!arCanEdit(r)) return;
-  if (!confirm('Verrouiller ton bilan ' + r.year + ' ? Il deviendra non modifiable. Tu pourras toujours en créer une copie pour le retoucher.')) return;
+  const manquants = AR_DOMAINS.filter(d => !arDomEntry(r, d.id).score).length;
+  if (manquants > 0) {
+    if (!confirm('Il te reste ' + manquants + ' domaine' + (manquants > 1 ? 's' : '') + ' à noter. Tu peux verrouiller quand même, mais ta roue de la vie sera incomplète. Verrouiller ce bilan incomplet ?')) return;
+  } else {
+    if (!confirm('Verrouiller ton bilan ' + r.year + ' ? Il deviendra non modifiable. Tu pourras toujours en créer une copie pour le retoucher.')) return;
+  }
   r.status = 'locked'; r.locked_at = arNowIso(); r.updated_at = arNowIso(); save();
-  arStep = arSteps(r).length - 1; renderAnnualReview();
+  arStep = arSteps(r).length - 1; arAnim = true; renderAnnualReview(); arScrollTop();
 }
 window.arLock = arLock;
+// crée un objectif (section Objectifs) à partir de chaque priorité remplie, sans doublon
+function arPriorityToObjectives(id) {
+  const r = arById(id); if (!r) return;
+  const filled = (r.priorities_next_year || []).filter(p => (p.text || '').trim());
+  if (!filled.length) return;
+  const existing = new Set(objArr().map(o => (o.title || '').trim().toLowerCase()));
+  let n = 0;
+  filled.forEach(p => {
+    const t = p.text.trim(); if (existing.has(t.toLowerCase())) return;
+    objArr().push({
+      id: 'obj_' + uid(), createdAt: new Date().toISOString(), done: false,
+      projectIds: p.linked_project_id ? [p.linked_project_id] : [], habitIds: p.linked_habit_id ? [p.linked_habit_id] : [],
+      title: t, target: '', due: (r.year + 1) + '-12-31', color: (typeof PALETTE !== 'undefined' ? PALETTE[0] : '#f49ac1'), note: 'Depuis le bilan annuel ' + r.year
+    });
+    existing.add(t.toLowerCase()); n++;
+  });
+  save();
+  alert(n ? (n + ' objectif' + (n > 1 ? 's' : '') + ' créé' + (n > 1 ? 's' : '') + ' à partir de tes priorités. Tu les retrouves dans la section Objectifs.') : 'Ces priorités ont déjà un objectif associé.');
+}
+window.arPriorityToObjectives = arPriorityToObjectives;
 function arCopy(id) {
   const src = arById(id); if (!src) return;
   const c = JSON.parse(JSON.stringify(src));
@@ -22578,28 +22769,39 @@ function arDelete(id) {
 }
 window.arDelete = arDelete;
 
-// ----- roue de la vie (radar 8 branches) -----
-function arWheelSvg(r) {
-  const cx = 180, cy = 180, maxR = 112, n = AR_DOMAINS.length;
+// ----- roue de la vie (radar 8 branches, style bonbon rose) -----
+// étoile à 5 branches centrée en (cx,cy), rayon R
+function arStar(cx, cy, R) { let p = ''; for (let k = 0; k < 10; k++) { const rr = (k % 2) ? R * 0.42 : R; const a = (-90 + k * 36) * Math.PI / 180; p += (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1) + ' '; } return p.trim(); }
+function arWheelSvg(r, mini) {
+  const cx = 180, cy = 180, maxR = mini ? 128 : 112, n = AR_DOMAINS.length;
   const ang = i => (-90 + i * (360 / n)) * Math.PI / 180;
   const pt = (i, rad) => [cx + rad * Math.cos(ang(i)), cy + rad * Math.sin(ang(i))];
+  const RING = 'rgba(236,95,148,0.16)', FILL = '#f48fb1', LINE = '#ec5f94', STAR = '#f0629a';
   let rings = '';
-  for (let k = 2; k <= 10; k += 2) { rings += `<circle cx="${cx}" cy="${cy}" r="${maxR * k / 10}" fill="none" stroke="var(--border)" stroke-width="1"/>`; }
+  for (let k = 2; k <= 10; k += 2) rings += `<circle cx="${cx}" cy="${cy}" r="${maxR * k / 10}" fill="none" stroke="${RING}" stroke-width="1"/>`;
   let spokes = '', labels = '', dots = '';
   const poly = [];
   AR_DOMAINS.forEach((d, i) => {
-    const [ex, ey] = pt(i, maxR); spokes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="var(--border)" stroke-width="1"/>`;
+    const [ex, ey] = pt(i, maxR); spokes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${RING}" stroke-width="1"/>`;
     const e = arDomEntry(r, d.id), s = e.score;
-    const [lx, ly] = pt(i, maxR + 22);
-    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : (lx > cx ? 'start' : 'end');
-    labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12" fill="var(--text-soft)">${esc(d.short)}${s ? ` <tspan fill="var(--text)" font-weight="700">${s}</tspan>` : ''}</text>`;
-    if (s) { const [px, py] = pt(i, maxR * s / 10); poly.push(`${px},${py}`); dots += `<circle cx="${px}" cy="${py}" r="3.2" fill="var(--accent)"/>`; }
-    else { dots += `<circle cx="${cx}" cy="${cy}" r="2.4" fill="none" stroke="var(--text-faint)" stroke-width="1"/>`; }
+    if (!mini) {
+      const [lx, ly] = pt(i, maxR + 24);
+      const anchor = Math.abs(lx - cx) < 8 ? 'middle' : (lx > cx ? 'start' : 'end');
+      labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12.5" fill="var(--ar-ink-soft)">${esc(d.label)}${s ? ` <tspan fill="var(--ar-ink)" font-weight="700">${s}</tspan>` : ''}</text>`;
+    }
+    if (s) { const [px, py] = pt(i, maxR * s / 10); poly.push(`${px.toFixed(1)},${py.toFixed(1)}`); dots += `<polygon points="${arStar(px, py, mini ? 5 : 6)}" fill="${STAR}"/>`; }
+    else { dots += `<circle cx="${cx}" cy="${cy}" r="2.4" fill="none" stroke="${RING}" stroke-width="1.4"/>`; }
   });
-  const shape = poly.length >= 3
-    ? `<polygon points="${poly.join(' ')}" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`
-    : '';
-  return `<svg viewBox="0 0 360 360" class="ar-wheel" role="img" aria-label="Roue de la vie des 8 domaines">${rings}${spokes}${shape}${dots}${labels}</svg>`;
+  const shape = poly.length >= 3 ? `<polygon points="${poly.join(' ')}" fill="${FILL}" fill-opacity="0.28" stroke="${LINE}" stroke-width="2.4" stroke-linejoin="round"/>` : '';
+  const vb = mini ? '12 12 336 336' : '-78 0 516 360';   // marge horizontale pour que les longs libellés ne soient pas coupés
+  return `<svg viewBox="${vb}" class="ar-wheel ${mini ? 'ar-wheel-mini' : ''}" role="img" aria-label="Roue de la vie des 8 domaines">${rings}${spokes}${shape}${dots}${labels}</svg>`;
+}
+// petits confettis pastel, joués une seule fois à l'arrivée sur la synthèse
+function arConfettiHtml() {
+  const cols = ['#f49ac1', '#8fd6b4', '#c2a6ec', '#f7b283', '#8ecbf0', '#f2d27e'];
+  let s = '';
+  for (let i = 0; i < 16; i++) { const left = Math.round(Math.random() * 100); const d = (Math.random() * 0.6).toFixed(2); const c = cols[i % cols.length]; const rot = Math.round(Math.random() * 360); s += `<span class="ar-conf" style="left:${left}%;background:${c};animation-delay:${d}s;transform:rotate(${rot}deg)"></span>`; }
+  return `<div class="ar-confetti" aria-hidden="true">${s}</div>`;
 }
 
 // ----- rendus d'étapes -----
@@ -22611,46 +22813,100 @@ function arListBlock(id, field, labels, ph) {
   return labels.map((lab, i) => `<label class="ar-field"><span class="ar-lbl">${esc(lab)}</span>
     <input class="ar-in" value="${esc((r[field] || [])[i] || '')}" placeholder="${esc(ph || '')}" oninput="arSetListItem('${id}','${field}',${i},this.value)"></label>`).join('');
 }
+// un post-it pastel (élément de liste ou champ simple)
+function arPostList(id, field, i, ph, tint, star) {
+  const r = arById(id);
+  return `<div class="ar-post ${tint}">${star ? '<span class="ar-post-star">⭐</span>' : ''}<textarea class="ar-post-ta" rows="3" placeholder="${esc(ph || '')}" oninput="arSetListItem('${id}','${field}',${i},this.value)">${esc((r[field] || [])[i] || '')}</textarea></div>`;
+}
 function arStepRetro(r) {
   return `<div class="ar-step-body">
-    <div class="ar-grp"><div class="ar-grp-t">3 moments forts</div>${arListBlock(r.id, 'highlights', ['Moment 1', 'Moment 2', 'Moment 3'], 'Un moment qui a compté…')}</div>
-    <div class="ar-grp"><div class="ar-grp-t">3 fiertés</div>${arListBlock(r.id, 'prides', ['Fierté 1', 'Fierté 2', 'Fierté 3'], 'Quelque chose dont tu es fière…')}</div>
-    <label class="ar-field"><span class="ar-lbl">La décision la plus courageuse</span>${arTextarea(r.id, 'bravest_decision', r.bravest_decision, 'Un choix que tu as osé…')}</label>
-    <label class="ar-field"><span class="ar-lbl">Ce qui m'a donné de l'énergie</span>${arTextarea(r.id, 'gave_energy', r.gave_energy, '')}</label>
-    <label class="ar-field"><span class="ar-lbl">Ce qui m'en a coûté</span>${arTextarea(r.id, 'cost_energy', r.cost_energy, '')}</label>
-    <label class="ar-field"><span class="ar-lbl">Une chose apprise sur moi</span>${arTextarea(r.id, 'learned_about_myself', r.learned_about_myself, '')}</label>
-    <label class="ar-field"><span class="ar-lbl">Note libre (post-it)</span><div class="ar-postit">${arTextarea(r.id, 'free_note', r.free_note, 'Tout ce que tu veux garder de cette année…', 4)}</div></label>
+    <div class="ar-grp"><div class="ar-grp-t">🌈 3 moments forts</div>
+      <div class="ar-postits">
+        ${arPostList(r.id, 'highlights', 0, 'Un week-end, une rencontre, une réussite…', 't-rose')}
+        ${arPostList(r.id, 'highlights', 1, 'Un instant que tu veux garder…', 't-mint')}
+        ${arPostList(r.id, 'highlights', 2, 'Une parenthèse qui t\'a fait du bien…', 't-lilac')}
+      </div>
+    </div>
+    <div class="ar-grp"><div class="ar-grp-t">⭐ 3 fiertés</div>
+      <div class="ar-postits">
+        ${arPostList(r.id, 'prides', 0, 'Un truc que tu as osé…', 't-peach', true)}
+        ${arPostList(r.id, 'prides', 1, 'Quelque chose que tu as tenu…', 't-sky', true)}
+        ${arPostList(r.id, 'prides', 2, 'Une petite victoire bien à toi…', 't-butter', true)}
+      </div>
+    </div>
+    <label class="ar-field"><span class="ar-lbl">💪 La décision la plus courageuse</span>${arTextarea(r.id, 'bravest_decision', r.bravest_decision, 'Un choix que tu as osé, même s\'il faisait peur…')}</label>
+    <label class="ar-field"><span class="ar-lbl">🔆 Ce qui m'a donné de l'énergie</span>${arTextarea(r.id, 'gave_energy', r.gave_energy, 'Les gens, lieux, activités qui t\'ont rechargée…')}</label>
+    <label class="ar-field"><span class="ar-lbl">🌧️ Ce qui m'en a coûté</span>${arTextarea(r.id, 'cost_energy', r.cost_energy, 'Ce qui t\'a vidée ou pesé…')}</label>
+    <label class="ar-field"><span class="ar-lbl">🫶 Une chose apprise sur moi</span>${arTextarea(r.id, 'learned_about_myself', r.learned_about_myself, 'Une découverte sur toi cette année…')}</label>
+    <label class="ar-field"><span class="ar-lbl">📝 Note libre</span><div class="ar-post t-peach big">${arTextarea(r.id, 'free_note', r.free_note, 'Tout ce que tu veux garder de cette année…', 4)}</div></label>
   </div>`;
 }
 function arDomainBlock(r, d, full) {
-  const e = arDomEntry(r, d.id);
-  let scale = [1, 5, 10].map(k => `<span class="ar-scale-k">${esc(AR_SCALE[k])}</span>`).join('');
+  const e = arDomEntry(r, d.id), rgb = arHexRgb(d.c);
+  const scale = [1, 5, 10].map(k => `<span class="ar-scale-k">${AR_SCALE[k].e} ${k} · ${esc(AR_SCALE[k].t)}</span>`).join('');
   let btns = '';
-  for (let k = 1; k <= 10; k++) btns += `<button class="ar-score ${e.score === k ? 'on' : ''}" onclick="arSetDomScore('${r.id}','${d.id}',${k})">${k}</button>`;
-  return `<div class="ar-dom">
-    <div class="ar-dom-h"><span class="ar-dom-n">${esc(d.label)}</span>${e.score ? `<span class="ar-dom-s">${e.score}/10</span>` : '<span class="ar-dom-s muted">non notée</span>'}</div>
+  for (let k = 1; k <= 10; k++) {
+    const sel = e.score === k, fill = e.score && k <= e.score;
+    const st = sel ? `background:rgba(${rgb},0.95);color:#fff;border-color:rgba(${rgb},1)` : (fill ? `background:rgba(${rgb},0.30);border-color:rgba(${rgb},0.5)` : '');
+    btns += `<button class="ar-score ${sel ? 'on' : ''} ${fill ? 'fill' : ''}" style="${st}" aria-label="Note ${k} sur 10" onclick="arSetDomScore('${r.id}','${d.id}',${k})">${k}</button>`;
+  }
+  return `<div class="ar-dom" style="--dc:${d.c};--dc-rgb:${rgb}">
+    <div class="ar-dom-h"><span class="ar-dom-ic">${d.ic}</span><span class="ar-dom-n">${esc(d.label)}</span>${e.score ? `<span class="ar-dom-s">${e.score}/10</span>` : '<span class="ar-dom-s muted">à noter</span>'}</div>
     <div class="ar-scores">${btns}</div>
     <div class="ar-scale">${scale}</div>
-    <label class="ar-field"><span class="ar-lbl">En une phrase, pourquoi cette note ?</span><input class="ar-in" value="${esc(e.why || '')}" oninput="arSetDomText('${r.id}','${d.id}','why',this.value)"></label>
+    <label class="ar-field"><span class="ar-lbl">En une phrase, pourquoi cette note ?</span><input class="ar-in" value="${esc(e.why || '')}" placeholder="Ce qui explique ta note…" oninput="arSetDomText('${r.id}','${d.id}','why',this.value)"></label>
     ${full ? `<label class="ar-field"><span class="ar-lbl">Une preuve ou un moment <span class="ar-opt">(optionnel)</span></span><input class="ar-in" value="${esc(e.evidence || '')}" oninput="arSetDomText('${r.id}','${d.id}','evidence',this.value)"></label>
     <label class="ar-field"><span class="ar-lbl">Pour l'an prochain, je voudrais… <span class="ar-opt">(optionnel)</span></span><input class="ar-in" value="${esc(e.intention_next_year || '')}" oninput="arSetDomText('${r.id}','${d.id}','intention_next_year',this.value)"></label>` : ''}
   </div>`;
 }
 function arStepDomaines(r) {
   const full = r.mode !== 'express';
-  return `<div class="ar-step-body"><p class="ar-hint">Une note de 1 à 10 par domaine. Aucune couleur de jugement : c'est ta photo du moment.</p>${AR_DOMAINS.map(d => arDomainBlock(r, d, full)).join('')}</div>`;
+  if (arDomIdx >= AR_DOMAINS.length) arDomIdx = AR_DOMAINS.length - 1;
+  const d = AR_DOMAINS[arDomIdx];
+  const noted = AR_DOMAINS.filter(x => arDomEntry(r, x.id).score).length;
+  const pct = Math.round(noted / AR_DOMAINS.length * 100);
+  const pips = AR_DOMAINS.map((x, i) => {
+    const done = !!arDomEntry(r, x.id).score;
+    return `<button class="ar-pip ${i === arDomIdx ? 'on' : ''} ${done ? 'done' : ''}" style="--dc:${x.c}" title="${esc(x.label)}${done ? ' · notée' : ''}" onclick="arDomNav(${i})"></button>`;
+  }).join('');
+  const badges = [
+    noted >= 1 ? '<span class="ar-badge">✦ Première note</span>' : '',
+    noted >= 4 ? '<span class="ar-badge">✦ Moitié du chemin</span>' : '',
+    noted >= 8 ? '<span class="ar-badge full">✦ Roue complète</span>' : ''
+  ].join('');
+  return `<div class="ar-step-body">
+    <div class="ar-dom-wrap">
+      <div class="ar-dom-col">
+        <div class="ar-subprog">
+          <div class="ar-subprog-top"><span class="ar-subprog-lbl">${noted} domaine${noted > 1 ? 's' : ''} sur ${AR_DOMAINS.length} noté${noted > 1 ? 's' : ''}${noted === AR_DOMAINS.length ? ' <span class="ar-check">✓</span>' : ''}</span><span class="ar-dom-count">Domaine ${arDomIdx + 1} / ${AR_DOMAINS.length}</span></div>
+          <div class="ar-candybar"><span class="ar-candybar-fill" style="width:${pct}%"></span></div>
+          <div class="ar-pips">${pips}</div>
+          ${badges ? `<div class="ar-badges">${badges}</div>` : ''}
+        </div>
+        ${arDomainBlock(r, d, full)}
+        <div class="ar-encourage">${esc(arEncourage(noted))}</div>
+      </div>
+      <aside class="ar-mini">
+        <details class="ar-mini-det" open>
+          <summary class="ar-mini-sum">Ta roue en direct 🌸</summary>
+          <div class="ar-mini-body">${arWheelSvg(r, true)}<div class="ar-mini-cap">${noted}/${AR_DOMAINS.length} domaines</div></div>
+        </details>
+      </aside>
+    </div>
+  </div>`;
 }
 function arStepEssentiel(r) {
   return `<div class="ar-step-body">
     <label class="ar-field"><span class="ar-lbl">Ton mot de l'année (à venir)</span><input class="ar-in" value="${esc(r.word_next_year || '')}" placeholder="Un seul mot…" oninput="arSetField('${r.id}','word_next_year',this.value)"></label>
     <div class="ar-grp"><div class="ar-grp-t">3 fiertés de l'année</div>${arListBlock(r.id, 'prides', ['Fierté 1', 'Fierté 2', 'Fierté 3'], 'Quelque chose dont tu es fière…')}</div>
+    <label class="ar-field"><span class="ar-lbl">« En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
   </div>`;
 }
 function arPriorityLinkSelect(r, i) {
   const p = (r.priorities_next_year || [])[i] || {};
   const cur = p.linked_project_id ? 'project:' + p.linked_project_id : (p.linked_habit_id ? 'habit:' + p.linked_habit_id : '');
-  const projOpts = (state.projects || []).map(x => `<option value="project:${x.id}" ${cur === 'project:' + x.id ? 'selected' : ''}>${esc(x.title || 'Projet')}</option>`).join('');
-  const habOpts = (state.habits || []).map(x => `<option value="habit:${x.id}" ${cur === 'habit:' + x.id ? 'selected' : ''}>${esc(x.name || 'Habitude')}</option>`).join('');
+  const projOpts = arUniq(state.projects, 'id').map(x => `<option value="project:${x.id}" ${cur === 'project:' + x.id ? 'selected' : ''}>${esc(x.title || 'Projet')}</option>`).join('');
+  const habOpts = arUniq(state.habits, 'id').map(x => `<option value="habit:${x.id}" ${cur === 'habit:' + x.id ? 'selected' : ''}>${esc(x.name || 'Habitude')}</option>`).join('');
   return `<select class="ar-sel" onchange="arSetPriorityLink('${r.id}',${i},this.value)">
     <option value="">Relier à… (facultatif)</option>
     ${projOpts ? `<optgroup label="Projets">${projOpts}</optgroup>` : ''}
@@ -22665,18 +22921,20 @@ function arStepCap(r) {
   return `<div class="ar-step-body">
     <label class="ar-field"><span class="ar-lbl">Ton mot de l'année</span><input class="ar-in" value="${esc(r.word_next_year || '')}" placeholder="Un seul mot…" oninput="arSetField('${r.id}','word_next_year',this.value)"></label>
     <div class="ar-grp"><div class="ar-grp-t">2 à 3 valeurs</div>${arListBlock(r.id, 'values_next_year', ['Valeur 1', 'Valeur 2', 'Valeur 3'], 'Ce qui compte pour toi…')}</div>
-    <div class="ar-grp"><div class="ar-grp-t">3 priorités (max)</div><p class="ar-hint">Tu peux relier chaque priorité à un projet ou une habitude existante.</p>${prio}</div>
-    <label class="ar-field"><span class="ar-lbl">Une chose à lâcher</span>${arTextarea(r.id, 'to_let_go', r.to_let_go, 'Ce que tu choisis de laisser derrière toi…')}</label>
-    <label class="ar-field"><span class="ar-lbl">« En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
+    <div class="ar-grp"><div class="ar-grp-t">3 priorités (max)</div><p class="ar-hint">Tu peux relier chaque priorité à un projet ou une habitude existante.</p>${prio}
+      ${(r.priorities_next_year || []).some(p => (p.text || '').trim()) && arCanEdit(r) ? `<button class="ar-btn-soft" onclick="arPriorityToObjectives('${r.id}')">✨ Créer un objectif à partir d'une priorité</button>` : ''}
+    </div>
+    <label class="ar-field"><span class="ar-lbl">🍃 Une chose à lâcher</span>${arTextarea(r.id, 'to_let_go', r.to_let_go, 'Ce que tu choisis de laisser derrière toi…')}</label>
+    <label class="ar-field"><span class="ar-lbl">🎀 « En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
   </div>`;
 }
 function arStepIntro(r) {
   const phrase = arPrevGoodYearIf(r.year);
-  return `<div class="ar-step-body"><div class="ar-intro">
-    <div class="ar-intro-cap">L'an dernier, tu écrivais que ${r.year} serait une bonne année si…</div>
+  return `<div class="ar-step-body"><div class="ar-intro ar-card-soft t-peach">
+    <div class="ar-intro-cap">🎀 L'an dernier, tu écrivais que ${r.year} serait une bonne année si…</div>
     <blockquote class="ar-quote">${esc(phrase)}</blockquote>
     <p class="ar-hint">Garde cette phrase en tête pour ce bilan. Prête ?</p>
-    <button class="ar-btn-primary" onclick="arGoStep(${arStep + 1})">Commencer mon bilan ${r.year}</button>
+    <button class="ar-btn-primary" onclick="arNext()">Commencer mon bilan ${r.year} 🌸</button>
   </div></div>`;
 }
 function arLinkedName(p) {
@@ -22689,21 +22947,24 @@ function arStepSynthese(r) {
   const prides = (r.prides || []).filter(x => (x || '').trim());
   const values = (r.values_next_year || []).filter(x => (x || '').trim());
   const prios = (r.priorities_next_year || []).filter(p => (p.text || '').trim());
+  const noted = AR_DOMAINS.filter(x => arDomEntry(r, x.id).score).length;
   return `<div class="ar-step-body ar-synth">
+    ${arAnim ? arConfettiHtml() : ''}
+    <div class="ar-synth-head">🎀 Ta synthèse ${r.year}</div>
     <div class="ar-synth-grid">
-      <div class="ar-wheel-box">${arWheelSvg(r)}<div class="ar-wheel-cap">Ta roue de la vie ${r.year}</div></div>
+      <div class="ar-wheel-box ar-card-soft">${arWheelSvg(r)}<div class="ar-wheel-cap">Ta roue de la vie ${r.year} · ${noted}/${AR_DOMAINS.length}</div></div>
       <div class="ar-synth-side">
-        ${r.word_next_year ? `<div class="ar-word"><span class="ar-word-lbl">Mot de l'année</span><span class="ar-word-v">${esc(r.word_next_year)}</span></div>` : ''}
-        ${values.length ? `<div class="ar-chips-box"><div class="ar-sub">Valeurs</div><div class="ar-chips">${values.map(v => `<span class="ar-chip">${esc(v)}</span>`).join('')}</div></div>` : ''}
-        ${prides.length ? `<div class="ar-chips-box"><div class="ar-sub">Fiertés</div><ul class="ar-ul">${prides.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
-        ${prios.length ? `<div class="ar-chips-box"><div class="ar-sub">Priorités</div><ul class="ar-ul">${prios.map(p => `<li>${esc(p.text)} <span class="ar-linked">${esc(arLinkedName(p))}</span></li>`).join('')}</ul></div>` : ''}
-        ${r.good_year_if ? `<div class="ar-chips-box"><div class="ar-sub">Bonne année si…</div><blockquote class="ar-quote sm">${esc(r.good_year_if)}</blockquote></div>` : ''}
+        ${r.word_next_year ? `<div class="ar-word ar-card-soft t-lilac"><span class="ar-word-lbl">Mot de l'année</span><span class="ar-word-v">${esc(r.word_next_year)}</span></div>` : ''}
+        ${values.length ? `<div class="ar-chips-box ar-card-soft t-mint"><div class="ar-sub">Valeurs</div><div class="ar-chips">${values.map(v => `<span class="ar-chip">${esc(v)}</span>`).join('')}</div></div>` : ''}
+        ${prides.length ? `<div class="ar-chips-box ar-card-soft t-peach"><div class="ar-sub">⭐ Fiertés</div><ul class="ar-ul">${prides.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+        ${prios.length ? `<div class="ar-chips-box ar-card-soft t-sky"><div class="ar-sub">Priorités</div><ul class="ar-ul">${prios.map(p => `<li>${esc(p.text)} <span class="ar-linked">${esc(arLinkedName(p))}</span></li>`).join('')}</ul></div>` : ''}
+        ${r.good_year_if ? `<div class="ar-chips-box ar-card-soft t-rose"><div class="ar-sub">🎀 Bonne année si…</div><blockquote class="ar-quote sm">${esc(r.good_year_if)}</blockquote></div>` : ''}
       </div>
     </div>
     <div class="ar-synth-actions">
       ${locked
-        ? `<span class="ar-lock-note">Verrouillé le ${esc((r.locked_at || '').slice(0, 10))}. Version non modifiable.</span><button class="ar-btn" onclick="arCopy('${r.id}')">En créer une copie modifiable</button>`
-        : `<button class="ar-btn-primary" onclick="arLock('${r.id}')">Verrouiller ce bilan</button><span class="ar-lock-note">Une fois verrouillé, il devient immuable (tu pourras en faire une copie).</span>`}
+        ? `<span class="ar-lock-note">🔒 Verrouillé le ${esc((r.locked_at || '').slice(0, 10))}. Version précieusement gardée.</span><button class="ar-btn" onclick="arCopy('${r.id}')">En créer une copie modifiable</button>`
+        : `<button class="ar-btn-primary ar-lock-btn" onclick="arLock('${r.id}')">🔒 Verrouiller ce bilan</button><span class="ar-lock-note">Une fois verrouillé, il devient un joli souvenir immuable (tu pourras toujours en faire une copie).</span>`}
     </div>
   </div>`;
 }
@@ -22739,9 +23000,9 @@ function arListHtml() {
         <button class="ar-icon-btn" title="Supprimer" onclick="arDelete('${r.id}')">${typeof ICON_TRASH !== 'undefined' ? ICON_TRASH : '×'}</button>
       </div>
     </div>`;
-  }).join('') : '<div class="proj-empty">Aucun bilan pour l\'instant. Crée ton premier bilan annuel : un moment pour toi, pour regarder l\'année écoulée et poser un cap.</div>';
-  return `<div class="space wide">${arHeadHtml()}
-    <div class="ar-list-head"><div><div class="ar-h1">Bilan annuel</div><div class="ar-hint">Un bilan réflexif par année, sauvegardé au fur et à mesure. Privé.</div></div><button class="ar-btn-primary" onclick="arNew()">Nouveau bilan</button></div>
+  }).join('') : '<div class="ar-empty">🌸 Aucun bilan pour l\'instant.<br>Crée ton premier bilan annuel : un moment doux pour toi, pour regarder l\'année écoulée et poser un cap.</div>';
+  return `<div class="space wide ar-space">${arHeadHtml()}
+    <div class="ar-list-head"><div><div class="ar-h1">🎀 Bilan annuel</div><div class="ar-hint">Un bilan réflexif par année, sauvegardé au fur et à mesure. Rien que pour toi.</div></div><button class="ar-btn-primary" onclick="arNew()">＋ Nouveau bilan</button></div>
     <div class="ar-list">${rows}</div>
   </div>`;
 }
@@ -22753,28 +23014,35 @@ function renderAnnualReview() {
   if (arStep >= steps.length) arStep = steps.length - 1;
   const step = steps[arStep];
   const locked = r.status === 'locked';
-  const dots = steps.map((s, i) => `<span class="ar-dot ${i === arStep ? 'on' : ''} ${i < arStep ? 'done' : ''}" onclick="arGoStep(${i})" title="${esc(AR_STEP_LABEL[s] || '')}"></span>`).join('');
+  const pct = Math.round((arStep + 1) / steps.length * 100);
+  const dots = steps.map((s, i) => `<button class="ar-dot ${i === arStep ? 'on' : ''} ${i < arStep ? 'done' : ''}" onclick="arGoStep(${i})" title="${esc(AR_STEP_LABEL[s] || '')}"><span class="ar-dot-lbl">${esc(AR_STEP_LABEL[s] || '')}</span></button>`).join('');
   const modeTabs = locked ? '' : `<span class="ar-mode">${['express', 'complet'].map(m => `<span class="ar-mode-tab ${r.mode === m ? 'on' : ''}" onclick="arSetMode('${r.id}','${m}')">${m === 'express' ? 'Express' : 'Complet'}</span>`).join('')}</span>`;
+  const atLastDomain = step === 'domaines' && arDomIdx >= AR_DOMAINS.length - 1;
+  const atFirst = arStep === 0 && !(step === 'domaines' && arDomIdx > 0);
+  const atLast = arStep === steps.length - 1;
   const navBtns = `<div class="ar-nav-btns">
-    ${arStep > 0 ? `<button class="ar-btn" onclick="arGoStep(${arStep - 1})">Précédent</button>` : '<span></span>'}
-    ${arStep < steps.length - 1 ? `<button class="ar-btn-primary" onclick="arGoStep(${arStep + 1})">Suivant</button>` : ''}
+    ${!atFirst ? `<button class="ar-btn" onclick="arPrev()">‹ Précédent</button>` : '<span></span>'}
+    ${!atLast ? `<button class="ar-btn-primary" onclick="arNext()">${step === 'domaines' && !atLastDomain ? 'Domaine suivant ›' : 'Suivant ›'}</button>` : ''}
   </div>`;
-  const html = `<div class="space wide">${arHeadHtml()}
+  const animCls = arAnim ? 'ar-animin' : '';
+  const html = `<div class="space wide ar-space">${arHeadHtml()}
     <div class="ar-top">
       <button class="ar-back" onclick="arBackToList()">‹ Tous les bilans</button>
       <span class="ar-top-year">${r.year}</span>
-      ${locked ? '<span class="ar-card-chip locked">Verrouillé</span>' : ''}
+      ${locked ? '<span class="ar-card-chip locked">🔒 Verrouillé</span>' : ''}
       ${modeTabs}
     </div>
     <div class="ar-progress">
-      <span class="ar-step-lbl">Étape ${arStep + 1} sur ${steps.length} · ${esc(AR_STEP_LABEL[step] || '')}</span>
-      <span class="ar-dots">${dots}</span>
+      <div class="ar-progress-top"><span class="ar-step-lbl">Étape ${arStep + 1} sur ${steps.length} · ${esc(AR_STEP_LABEL[step] || '')}</span></div>
+      <div class="ar-candybar big"><span class="ar-candybar-fill" style="width:${pct}%"></span></div>
+      <div class="ar-dots">${dots}</div>
     </div>
-    ${locked && step !== 'synthese' ? '<div class="ar-ro-banner">Bilan verrouillé : lecture seule. Crée une copie depuis la synthèse pour le retoucher.</div>' : ''}
-    ${arRenderStep(r, step)}
+    ${locked && step !== 'synthese' ? '<div class="ar-ro-banner">🔒 Bilan verrouillé : lecture seule. Crée une copie depuis la synthèse pour le retoucher.</div>' : ''}
+    <div class="ar-stepwrap ${animCls}">${arRenderStep(r, step)}</div>
     ${step !== 'intro' ? navBtns : ''}
   </div>`;
   canvas.innerHTML = html;
+  arAnim = false;
 }
 window.renderAnnualReview = renderAnnualReview;
 
