@@ -3758,6 +3758,119 @@
   .gs-type { flex: 0 0 auto; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--text-faint); background: var(--bg-soft); border-radius: 999px; padding: 2px 8px; }
   .gs-title { flex: 1; font-size: 13.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .gs-sub { flex: 0 0 auto; font-size: 11.5px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+
+  /* ============================================================
+     MODE WIDGET (?widget=1) — vue agenda compacte pour un widget
+     de telephone (app Android qui affiche une page web). On masque
+     tout le decor de l'app et on ne garde qu'une liste d'agenda.
+     ============================================================ */
+  body.widget-mode .sidebar,
+  body.widget-mode .toolbar,
+  body.widget-mode .tabbar,
+  body.widget-mode .fab { display: none !important; }
+  body.widget-mode .main { margin: 0; height: 100vh; }
+  body.widget-mode .canvas { padding: 0; height: 100vh; overflow-y: auto; }
+  .wg { padding: 12px 12px 18px; }
+  .wg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 2px 2px 10px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  .wg-title { font-weight: 700; font-size: 16px; color: var(--text); }
+  .wg-sub { font-size: 12px; color: var(--text-soft); }
+  .wg-empty { color: var(--text-soft); padding: 26px 8px; text-align: center; font-size: 13.5px; }
+  .wg-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 12px; padding: 0 2px; font-size: 11px; color: var(--text-faint); }
+  .wg-open { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .wg-login { padding: 26px 12px; text-align: center; }
+  .wg-login p { color: var(--text-soft); margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+  .wg-btn { background: var(--accent); color: #fff; border: 0; border-radius: var(--radius-md);
+    padding: 10px 20px; font-weight: 600; font-size: 14px; cursor: pointer; }
+
+  /* ============================================================
+     BILAN ANNUEL (onglet Année) — bilan réflexif + roue de la vie
+     Neutres du thème uniquement, aucun rouge/vert de jugement.
+     ============================================================ */
+  .ar-h1 { font-size: 17px; font-weight: 700; color: var(--text); }
+  .ar-hint { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; margin: 2px 0 0; }
+  .ar-btn, .ar-btn-primary { border-radius: var(--radius-md); padding: 8px 15px; font-size: 13.5px; font-weight: 600;
+    cursor: pointer; font-family: inherit; border: 1px solid var(--border-strong); }
+  .ar-btn { background: var(--surface); color: var(--text); }
+  .ar-btn:hover { border-color: var(--accent); }
+  .ar-btn.sm { padding: 6px 12px; font-size: 12.5px; }
+  .ar-btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ar-btn-primary:hover { filter: brightness(1.05); }
+  .ar-icon-btn { background: none; border: 0; color: var(--text-faint); cursor: pointer; padding: 6px; border-radius: 8px; display: inline-flex; }
+  .ar-icon-btn:hover { background: var(--surface-2); color: var(--text); }
+  .ar-list-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .ar-list { display: flex; flex-direction: column; gap: 10px; }
+  .ar-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .ar-card-main { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; min-width: 0; }
+  .ar-card-year { font-size: 20px; font-weight: 700; color: var(--text); }
+  .ar-card-chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  .ar-card-chip.locked { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
+  .ar-card-chip.draft { background: var(--accent-soft); color: var(--text); }
+  .ar-card-mode { font-size: 12px; color: var(--text-faint); }
+  .ar-card-act { display: flex; align-items: center; gap: 8px; flex: none; }
+  .ar-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .ar-back { background: none; border: 0; color: var(--text-soft); cursor: pointer; font-size: 13px; padding: 4px 0; font-family: inherit; }
+  .ar-back:hover { color: var(--text); }
+  .ar-top-year { font-size: 20px; font-weight: 700; color: var(--text); }
+  .ar-mode { display: inline-flex; gap: 2px; background: var(--surface-2); border-radius: 999px; padding: 3px; margin-left: auto; }
+  .ar-mode-tab { font-size: 12.5px; font-weight: 600; color: var(--text-soft); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .ar-mode-tab.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+  .ar-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ar-step-lbl { font-size: 13px; font-weight: 600; color: var(--text-soft); }
+  .ar-dots { display: inline-flex; gap: 7px; }
+  .ar-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--border-strong); cursor: pointer; transition: background var(--dur) var(--ease); }
+  .ar-dot.done { background: var(--text-faint); }
+  .ar-dot.on { background: var(--accent); transform: scale(1.15); }
+  .ar-ro-banner { background: var(--surface-2); color: var(--text-soft); font-size: 12.5px; border-radius: var(--radius-md); padding: 9px 13px; margin-bottom: 14px; }
+  .ar-step-body { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+  .ar-grp { display: flex; flex-direction: column; gap: 9px; }
+  .ar-grp-t { font-size: 14px; font-weight: 700; color: var(--text); }
+  .ar-field { display: flex; flex-direction: column; gap: 5px; }
+  .ar-lbl { font-size: 13px; font-weight: 600; color: var(--text); }
+  .ar-opt { font-weight: 400; color: var(--text-faint); font-size: 12px; }
+  .ar-in, .ar-ta, .ar-sel { width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; padding: 9px 11px; }
+  .ar-in:focus, .ar-ta:focus, .ar-sel:focus { outline: none; border-color: var(--accent); }
+  .ar-ta { resize: vertical; line-height: 1.5; }
+  .ar-postit .ar-ta { background: var(--today); border-color: transparent; }
+  .ar-dom { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); }
+  .ar-dom-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ar-dom-n { font-size: 14.5px; font-weight: 700; color: var(--text); }
+  .ar-dom-s { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .ar-dom-s.muted { color: var(--text-faint); font-weight: 500; }
+  .ar-scores { display: flex; gap: 5px; flex-wrap: wrap; }
+  .ar-score { flex: 1 1 32px; min-width: 32px; height: 36px; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text-soft); border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .ar-score:hover { border-color: var(--accent); }
+  .ar-score.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ar-scale { display: flex; justify-content: space-between; gap: 8px; }
+  .ar-scale-k { font-size: 11px; color: var(--text-faint); }
+  .ar-prio { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .ar-prio .ar-in { flex: 1 1 200px; }
+  .ar-prio .ar-sel { flex: 0 1 220px; width: auto; }
+  .ar-intro { max-width: 640px; display: flex; flex-direction: column; gap: 14px; padding: 8px 0; }
+  .ar-intro-cap { font-size: 13.5px; color: var(--text-soft); }
+  .ar-quote { margin: 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface-2);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 16px; line-height: 1.55; color: var(--text); font-style: italic; }
+  .ar-quote.sm { font-size: 13.5px; padding: 10px 14px; }
+  .ar-synth-grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .ar-wheel-box { flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .ar-wheel { width: 100%; height: auto; }
+  .ar-wheel-cap { font-size: 12.5px; color: var(--text-soft); font-weight: 600; }
+  .ar-synth-side { flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px; }
+  .ar-word { display: flex; flex-direction: column; gap: 2px; }
+  .ar-word-lbl { font-size: 11.5px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; }
+  .ar-word-v { font-size: 24px; font-weight: 700; color: var(--text); }
+  .ar-sub { font-size: 12px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; }
+  .ar-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ar-chip { background: var(--accent-soft); color: var(--text); font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .ar-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: var(--text); line-height: 1.45; }
+  .ar-linked { color: var(--text-faint); font-size: 12px; }
+  .ar-synth-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .ar-lock-note { font-size: 12px; color: var(--text-faint); }
+  .ar-nav-btns { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; max-width: 760px; }
 </style>
 </head>
 <body>
@@ -15192,6 +15305,8 @@ const canvas = $('canvas');
    RENDU PRINCIPAL
    ============================================================ */
 function render() {
+  // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
+  if (window.WIDGET_MODE) { renderWidget(); return; }
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
   if (state.view === 'week' && isMobile()) state.view = 'day';
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
@@ -15435,6 +15550,50 @@ function renderAgenda() {
   canvas.innerHTML = html;
   wireItemDrag();
 }
+
+/* Vue widget (?widget=1) : agenda compact pour un widget de téléphone.
+   Réutilise dayEntries() (mêmes événements/tâches/récurrences/couleurs que la vue Agenda),
+   à partir d'AUJOURD'HUI (pas du curseur), et n'affiche que les premiers jours non vides. */
+function renderWidget() {
+  const hasData = (state.events && state.events.length) || (state.tasks && state.tasks.length);
+  if (!auth && !hasData) {
+    // webview jamais connecté : on propose la connexion une seule fois
+    canvas.innerHTML = `<div class="wg">
+      <div class="wg-head"><span class="wg-title">Mon agenda</span></div>
+      <div class="wg-login">
+        <p>Connecte-toi une seule fois ici pour afficher ton agenda.</p>
+        <button class="wg-btn" onclick="openLogin()">Se connecter</button>
+      </div></div>`;
+    return;
+  }
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let rows = '', shown = 0;
+  for (let i = 0; i < 21 && shown < 7; i++) {
+    const d = addDays(start, i);
+    const entrees = dayEntries(d, true);
+    if (!entrees.length) continue;
+    rows += `<div class="ag-day ${isToday(d) ? 'today' : ''}">
+      <div class="ag-date">
+        <div class="ag-dow">${DOW_SHORT[d.getDay()]}</div>
+        <div class="ag-num">${d.getDate()}</div>
+        <div class="ag-mon">${MONTHS_SHORT[d.getMonth()]}</div>
+      </div>
+      <div class="ag-items">${entrees.map(e => e.html).join('')}</div>
+    </div>`;
+    shown++;
+  }
+  const hh = String(now.getHours()).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
+  canvas.innerHTML = `<div class="wg">
+    <div class="wg-head">
+      <span class="wg-title">Mon agenda</span>
+      <span class="wg-sub">${DOW_SHORT[start.getDay()]} ${start.getDate()} ${MONTHS_SHORT[start.getMonth()]}</span>
+    </div>
+    <div class="agenda wg-agenda">${rows || '<div class="wg-empty">Rien de prévu pour l’instant. Profites-en !</div>'}</div>
+    <div class="wg-foot"><span>Mis à jour à ${hh}:${mm}</span><a class="wg-open" href="?">Ouvrir l’app</a></div>
+  </div>`;
+}
+window.renderWidget = renderWidget;
 
 /* Entrées d'un jour (habitudes, projets, événements, tâches), triées par heure.
    Partagé par la vue Agenda et les vues Aujourd'hui / Mois mobile.
@@ -22204,6 +22363,7 @@ function reviewPanelHtml() {
 }
 
 function renderBilanSpace() {
+  if (bilanMode === 'year') { renderAnnualReview(); return; }   // onglet « Année » : bilan annuel réflexif
   const { days, groups } = bilanData();
   const totalMin = groups.reduce((s, g) => s + g.total, 0);
   const joursActifs = days.filter(k => groups.some(g => g.perDay[k])).length;
@@ -22239,7 +22399,7 @@ function renderBilanSpace() {
   const html = `<div class="space wide">
     <div class="space-head">
       <span class="space-title">Bilan</span>
-      <span class="space-tabs">${['week', 'month'].map(m => `<span class="space-tab ${bilanMode === m ? 'on' : ''}" onclick="setBilanMode('${m}')">${m === 'week' ? 'Semaine' : 'Mois'}</span>`).join('')}</span>
+      <span class="space-tabs">${['week', 'month', 'year'].map(m => `<span class="space-tab ${bilanMode === m ? 'on' : ''}" onclick="setBilanMode('${m}')">${({week:'Semaine',month:'Mois',year:'Année'})[m]}</span>`).join('')}</span>
     </div>
 
     <div class="bl-nav">
@@ -22275,6 +22435,348 @@ function renderBilanSpace() {
   canvas.innerHTML = html;
 }
 window.renderBilanSpace = renderBilanSpace;
+
+/* ============================================================
+   BILAN ANNUEL — onglet « Année » (bilan réflexif + roue de la vie)
+   ------------------------------------------------------------
+   • Un objet par bilan dans state.annualReviews (sauvé/synchro via save()).
+   • domain_id STABLES (ne jamais renommer) ; un domaine ajouté plus tard
+     affiche « pas encore suivi » pour les années d'avant, jamais 0.
+   • Sauvegarde auto à chaque réponse + reprise à la dernière étape (_step).
+   • Verrouillage = immuable ; retoucher un bilan verrouillé crée une copie.
+   • Privé par défaut (aucun partage). Pas de rouge/vert moralisateur.
+   ============================================================ */
+const AR_DOMAINS = [
+  { id: 'sante_mentale',      label: 'Santé mentale',        short: 'Mental' },
+  { id: 'sante_physique',     label: 'Santé physique',       short: 'Physique' },
+  { id: 'travail',            label: 'Travail',              short: 'Travail' },
+  { id: 'relations',          label: 'Relations',            short: 'Relations' },
+  { id: 'projets_creativite', label: 'Projets & créativité', short: 'Créativité' },
+  { id: 'apprentissage',      label: 'Apprentissage',        short: 'Apprendre' },
+  { id: 'loisirs_voyages',    label: 'Loisirs & voyages',    short: 'Loisirs' },
+  { id: 'quotidien_finances', label: 'Quotidien & finances', short: 'Quotidien' },
+];
+const AR_SCALE = { 1: '1 = très difficile', 5: '5 = moyen', 10: '10 = vraiment bien' };
+
+function arArr() { return state.annualReviews || (state.annualReviews = []); }
+function arNowIso() { return new Date().toISOString(); }
+function arById(id) { return arArr().find(r => r.id === id); }
+// bilan de référence d'une année : le verrouillé le plus récent, sinon le brouillon le plus récent
+function arForYear(y) {
+  const list = arArr().filter(r => r.year === y);
+  if (!list.length) return null;
+  const locked = list.filter(r => r.status === 'locked').sort((a, b) => (b.locked_at || '').localeCompare(a.locked_at || ''));
+  if (locked.length) return locked[0];
+  return list.slice().sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''))[0];
+}
+function arPrevGoodYearIf(y) { const p = arForYear(y - 1); return (p && p.good_year_if) ? p.good_year_if : ''; }
+
+function arCreate(year, mode) {
+  const r = {
+    id: uid(), year, status: 'draft', mode: mode || 'complet', locked_at: '',
+    word_next_year: '', values_next_year: [], priorities_next_year: [],
+    to_let_go: '', good_year_if: '',
+    highlights: [], prides: [], bravest_decision: '', gave_energy: '', cost_energy: '',
+    learned_about_myself: '', free_note: '',
+    domain_scores: AR_DOMAINS.map(d => ({ domain_id: d.id, score: null, why: '', evidence: '', intention_next_year: '' })),
+    created_at: arNowIso(), updated_at: arNowIso(), _step: 0
+  };
+  arArr().push(r); save(); return r;
+}
+// garde-fou : un domaine ajouté après coup est complété à la volée (jamais 0)
+function arDomEntry(r, id) {
+  let e = (r.domain_scores || []).find(d => d.domain_id === id);
+  if (!e) { e = { domain_id: id, score: null, why: '', evidence: '', intention_next_year: '' }; (r.domain_scores || (r.domain_scores = [])).push(e); }
+  return e;
+}
+
+let arOpenId = null;   // bilan ouvert (null = accueil liste)
+let arStep = 0;        // étape courante dans le parcours
+
+function arTouch(r) { r.updated_at = arNowIso(); save(); }
+function arCanEdit(r) { return !!r && r.status !== 'locked'; }
+
+// setters SANS re-rendu (pour ne pas perdre le focus pendant la frappe)
+function arSetField(id, field, value) { const r = arById(id); if (!arCanEdit(r)) return; r[field] = value; arTouch(r); }
+window.arSetField = arSetField;
+function arSetListItem(id, field, i, value) { const r = arById(id); if (!arCanEdit(r)) return; if (!Array.isArray(r[field])) r[field] = []; r[field][i] = value; arTouch(r); }
+window.arSetListItem = arSetListItem;
+function arSetDomText(id, dom, key, value) { const r = arById(id); if (!arCanEdit(r)) return; arDomEntry(r, dom)[key] = value; arTouch(r); }
+window.arSetDomText = arSetDomText;
+function arSetPriorityText(id, i, val) {
+  const r = arById(id); if (!arCanEdit(r)) return;
+  if (!Array.isArray(r.priorities_next_year)) r.priorities_next_year = [];
+  (r.priorities_next_year[i] || (r.priorities_next_year[i] = { text: '', linked_project_id: '', linked_habit_id: '' })).text = val;
+  arTouch(r);
+}
+window.arSetPriorityText = arSetPriorityText;
+function arSetPriorityLink(id, i, val) {
+  const r = arById(id); if (!arCanEdit(r)) return;
+  if (!Array.isArray(r.priorities_next_year)) r.priorities_next_year = [];
+  const p = r.priorities_next_year[i] || (r.priorities_next_year[i] = { text: '', linked_project_id: '', linked_habit_id: '' });
+  p.linked_project_id = ''; p.linked_habit_id = '';
+  if (val && val.startsWith('project:')) p.linked_project_id = val.slice(8);
+  else if (val && val.startsWith('habit:')) p.linked_habit_id = val.slice(6);
+  arTouch(r);
+}
+window.arSetPriorityLink = arSetPriorityLink;
+// setter AVEC re-rendu (sélection visible + roue mise à jour)
+function arSetDomScore(id, dom, score) {
+  const r = arById(id); if (!arCanEdit(r)) return;
+  const e = arDomEntry(r, dom); e.score = (e.score === score ? null : score); arTouch(r); renderAnnualReview();
+}
+window.arSetDomScore = arSetDomScore;
+
+// ----- parcours -----
+function arSteps(r) {
+  const steps = [];
+  if (arPrevGoodYearIf(r.year)) steps.push('intro');
+  if (r.mode === 'express') { steps.push('domaines'); steps.push('essentiel'); }
+  else { steps.push('retro'); steps.push('domaines'); steps.push('cap'); }
+  steps.push('synthese');
+  return steps;
+}
+const AR_STEP_LABEL = { intro: 'Relecture', retro: 'Rétrospective', domaines: 'Par domaine', essentiel: 'L\'essentiel', cap: 'Cap', synthese: 'Synthèse' };
+function arOpen(id) { const r = arById(id); if (!r) return; arOpenId = id; arStep = Math.min(r._step || 0, arSteps(r).length - 1); renderAnnualReview(); }
+window.arOpen = arOpen;
+function arBackToList() { arOpenId = null; renderAnnualReview(); }
+window.arBackToList = arBackToList;
+function arGoStep(i) {
+  const r = arById(arOpenId); if (!r) return;
+  const steps = arSteps(r); arStep = Math.max(0, Math.min(i, steps.length - 1));
+  if (arCanEdit(r)) { r._step = arStep; arTouch(r); }
+  renderAnnualReview();
+}
+window.arGoStep = arGoStep;
+function arSetMode(id, mode) { const r = arById(id); if (!arCanEdit(r)) return; r.mode = mode; arStep = 0; arTouch(r); renderAnnualReview(); }
+window.arSetMode = arSetMode;
+function arNew() {
+  let year = new Date().getFullYear();
+  while (arArr().some(r => r.year === year)) year++;   // par défaut l'année en cours, sinon la 1re année libre
+  arOpen(arCreate(year, 'complet').id);
+}
+window.arNew = arNew;
+function arLock(id) {
+  const r = arById(id); if (!arCanEdit(r)) return;
+  if (!confirm('Verrouiller ton bilan ' + r.year + ' ? Il deviendra non modifiable. Tu pourras toujours en créer une copie pour le retoucher.')) return;
+  r.status = 'locked'; r.locked_at = arNowIso(); r.updated_at = arNowIso(); save();
+  arStep = arSteps(r).length - 1; renderAnnualReview();
+}
+window.arLock = arLock;
+function arCopy(id) {
+  const src = arById(id); if (!src) return;
+  const c = JSON.parse(JSON.stringify(src));
+  c.id = uid(); c.status = 'draft'; c.locked_at = ''; c.created_at = arNowIso(); c.updated_at = arNowIso(); c._step = 0;
+  arArr().push(c); save(); arOpen(c.id);
+}
+window.arCopy = arCopy;
+function arDelete(id) {
+  const r = arById(id); if (!r) return;
+  if (!confirm('Supprimer ce bilan ' + r.year + ' ? C\'est définitif.')) return;
+  const i = arArr().findIndex(x => x.id === id); if (i >= 0) arArr().splice(i, 1); save();
+  if (arOpenId === id) arOpenId = null; renderAnnualReview();
+}
+window.arDelete = arDelete;
+
+// ----- roue de la vie (radar 8 branches) -----
+function arWheelSvg(r) {
+  const cx = 180, cy = 180, maxR = 112, n = AR_DOMAINS.length;
+  const ang = i => (-90 + i * (360 / n)) * Math.PI / 180;
+  const pt = (i, rad) => [cx + rad * Math.cos(ang(i)), cy + rad * Math.sin(ang(i))];
+  let rings = '';
+  for (let k = 2; k <= 10; k += 2) { rings += `<circle cx="${cx}" cy="${cy}" r="${maxR * k / 10}" fill="none" stroke="var(--border)" stroke-width="1"/>`; }
+  let spokes = '', labels = '', dots = '';
+  const poly = [];
+  AR_DOMAINS.forEach((d, i) => {
+    const [ex, ey] = pt(i, maxR); spokes += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="var(--border)" stroke-width="1"/>`;
+    const e = arDomEntry(r, d.id), s = e.score;
+    const [lx, ly] = pt(i, maxR + 22);
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : (lx > cx ? 'start' : 'end');
+    labels += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12" fill="var(--text-soft)">${esc(d.short)}${s ? ` <tspan fill="var(--text)" font-weight="700">${s}</tspan>` : ''}</text>`;
+    if (s) { const [px, py] = pt(i, maxR * s / 10); poly.push(`${px},${py}`); dots += `<circle cx="${px}" cy="${py}" r="3.2" fill="var(--accent)"/>`; }
+    else { dots += `<circle cx="${cx}" cy="${cy}" r="2.4" fill="none" stroke="var(--text-faint)" stroke-width="1"/>`; }
+  });
+  const shape = poly.length >= 3
+    ? `<polygon points="${poly.join(' ')}" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`
+    : '';
+  return `<svg viewBox="0 0 360 360" class="ar-wheel" role="img" aria-label="Roue de la vie des 8 domaines">${rings}${spokes}${shape}${dots}${labels}</svg>`;
+}
+
+// ----- rendus d'étapes -----
+function arTextarea(id, field, val, ph, rows) {
+  return `<textarea class="ar-ta" rows="${rows || 2}" placeholder="${esc(ph || '')}" oninput="arSetField('${id}','${field}',this.value)">${esc(val || '')}</textarea>`;
+}
+function arListBlock(id, field, labels, ph) {
+  const r = arById(id);
+  return labels.map((lab, i) => `<label class="ar-field"><span class="ar-lbl">${esc(lab)}</span>
+    <input class="ar-in" value="${esc((r[field] || [])[i] || '')}" placeholder="${esc(ph || '')}" oninput="arSetListItem('${id}','${field}',${i},this.value)"></label>`).join('');
+}
+function arStepRetro(r) {
+  return `<div class="ar-step-body">
+    <div class="ar-grp"><div class="ar-grp-t">3 moments forts</div>${arListBlock(r.id, 'highlights', ['Moment 1', 'Moment 2', 'Moment 3'], 'Un moment qui a compté…')}</div>
+    <div class="ar-grp"><div class="ar-grp-t">3 fiertés</div>${arListBlock(r.id, 'prides', ['Fierté 1', 'Fierté 2', 'Fierté 3'], 'Quelque chose dont tu es fière…')}</div>
+    <label class="ar-field"><span class="ar-lbl">La décision la plus courageuse</span>${arTextarea(r.id, 'bravest_decision', r.bravest_decision, 'Un choix que tu as osé…')}</label>
+    <label class="ar-field"><span class="ar-lbl">Ce qui m'a donné de l'énergie</span>${arTextarea(r.id, 'gave_energy', r.gave_energy, '')}</label>
+    <label class="ar-field"><span class="ar-lbl">Ce qui m'en a coûté</span>${arTextarea(r.id, 'cost_energy', r.cost_energy, '')}</label>
+    <label class="ar-field"><span class="ar-lbl">Une chose apprise sur moi</span>${arTextarea(r.id, 'learned_about_myself', r.learned_about_myself, '')}</label>
+    <label class="ar-field"><span class="ar-lbl">Note libre (post-it)</span><div class="ar-postit">${arTextarea(r.id, 'free_note', r.free_note, 'Tout ce que tu veux garder de cette année…', 4)}</div></label>
+  </div>`;
+}
+function arDomainBlock(r, d, full) {
+  const e = arDomEntry(r, d.id);
+  let scale = [1, 5, 10].map(k => `<span class="ar-scale-k">${esc(AR_SCALE[k])}</span>`).join('');
+  let btns = '';
+  for (let k = 1; k <= 10; k++) btns += `<button class="ar-score ${e.score === k ? 'on' : ''}" onclick="arSetDomScore('${r.id}','${d.id}',${k})">${k}</button>`;
+  return `<div class="ar-dom">
+    <div class="ar-dom-h"><span class="ar-dom-n">${esc(d.label)}</span>${e.score ? `<span class="ar-dom-s">${e.score}/10</span>` : '<span class="ar-dom-s muted">non notée</span>'}</div>
+    <div class="ar-scores">${btns}</div>
+    <div class="ar-scale">${scale}</div>
+    <label class="ar-field"><span class="ar-lbl">En une phrase, pourquoi cette note ?</span><input class="ar-in" value="${esc(e.why || '')}" oninput="arSetDomText('${r.id}','${d.id}','why',this.value)"></label>
+    ${full ? `<label class="ar-field"><span class="ar-lbl">Une preuve ou un moment <span class="ar-opt">(optionnel)</span></span><input class="ar-in" value="${esc(e.evidence || '')}" oninput="arSetDomText('${r.id}','${d.id}','evidence',this.value)"></label>
+    <label class="ar-field"><span class="ar-lbl">Pour l'an prochain, je voudrais… <span class="ar-opt">(optionnel)</span></span><input class="ar-in" value="${esc(e.intention_next_year || '')}" oninput="arSetDomText('${r.id}','${d.id}','intention_next_year',this.value)"></label>` : ''}
+  </div>`;
+}
+function arStepDomaines(r) {
+  const full = r.mode !== 'express';
+  return `<div class="ar-step-body"><p class="ar-hint">Une note de 1 à 10 par domaine. Aucune couleur de jugement : c'est ta photo du moment.</p>${AR_DOMAINS.map(d => arDomainBlock(r, d, full)).join('')}</div>`;
+}
+function arStepEssentiel(r) {
+  return `<div class="ar-step-body">
+    <label class="ar-field"><span class="ar-lbl">Ton mot de l'année (à venir)</span><input class="ar-in" value="${esc(r.word_next_year || '')}" placeholder="Un seul mot…" oninput="arSetField('${r.id}','word_next_year',this.value)"></label>
+    <div class="ar-grp"><div class="ar-grp-t">3 fiertés de l'année</div>${arListBlock(r.id, 'prides', ['Fierté 1', 'Fierté 2', 'Fierté 3'], 'Quelque chose dont tu es fière…')}</div>
+  </div>`;
+}
+function arPriorityLinkSelect(r, i) {
+  const p = (r.priorities_next_year || [])[i] || {};
+  const cur = p.linked_project_id ? 'project:' + p.linked_project_id : (p.linked_habit_id ? 'habit:' + p.linked_habit_id : '');
+  const projOpts = (state.projects || []).map(x => `<option value="project:${x.id}" ${cur === 'project:' + x.id ? 'selected' : ''}>${esc(x.title || 'Projet')}</option>`).join('');
+  const habOpts = (state.habits || []).map(x => `<option value="habit:${x.id}" ${cur === 'habit:' + x.id ? 'selected' : ''}>${esc(x.name || 'Habitude')}</option>`).join('');
+  return `<select class="ar-sel" onchange="arSetPriorityLink('${r.id}',${i},this.value)">
+    <option value="">Relier à… (facultatif)</option>
+    ${projOpts ? `<optgroup label="Projets">${projOpts}</optgroup>` : ''}
+    ${habOpts ? `<optgroup label="Habitudes">${habOpts}</optgroup>` : ''}
+  </select>`;
+}
+function arStepCap(r) {
+  const prio = [0, 1, 2].map(i => {
+    const p = (r.priorities_next_year || [])[i] || {};
+    return `<div class="ar-prio"><input class="ar-in" value="${esc(p.text || '')}" placeholder="Priorité ${i + 1}" oninput="arSetPriorityText('${r.id}',${i},this.value)">${arPriorityLinkSelect(r, i)}</div>`;
+  }).join('');
+  return `<div class="ar-step-body">
+    <label class="ar-field"><span class="ar-lbl">Ton mot de l'année</span><input class="ar-in" value="${esc(r.word_next_year || '')}" placeholder="Un seul mot…" oninput="arSetField('${r.id}','word_next_year',this.value)"></label>
+    <div class="ar-grp"><div class="ar-grp-t">2 à 3 valeurs</div>${arListBlock(r.id, 'values_next_year', ['Valeur 1', 'Valeur 2', 'Valeur 3'], 'Ce qui compte pour toi…')}</div>
+    <div class="ar-grp"><div class="ar-grp-t">3 priorités (max)</div><p class="ar-hint">Tu peux relier chaque priorité à un projet ou une habitude existante.</p>${prio}</div>
+    <label class="ar-field"><span class="ar-lbl">Une chose à lâcher</span>${arTextarea(r.id, 'to_let_go', r.to_let_go, 'Ce que tu choisis de laisser derrière toi…')}</label>
+    <label class="ar-field"><span class="ar-lbl">« En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
+  </div>`;
+}
+function arStepIntro(r) {
+  const phrase = arPrevGoodYearIf(r.year);
+  return `<div class="ar-step-body"><div class="ar-intro">
+    <div class="ar-intro-cap">L'an dernier, tu écrivais que ${r.year} serait une bonne année si…</div>
+    <blockquote class="ar-quote">${esc(phrase)}</blockquote>
+    <p class="ar-hint">Garde cette phrase en tête pour ce bilan. Prête ?</p>
+    <button class="ar-btn-primary" onclick="arGoStep(${arStep + 1})">Commencer mon bilan ${r.year}</button>
+  </div></div>`;
+}
+function arLinkedName(p) {
+  if (p.linked_project_id) { const x = (state.projects || []).find(o => o.id === p.linked_project_id); return x ? '· ' + (x.title || 'Projet') : ''; }
+  if (p.linked_habit_id) { const x = (state.habits || []).find(o => o.id === p.linked_habit_id); return x ? '· ' + (x.name || 'Habitude') : ''; }
+  return '';
+}
+function arStepSynthese(r) {
+  const locked = r.status === 'locked';
+  const prides = (r.prides || []).filter(x => (x || '').trim());
+  const values = (r.values_next_year || []).filter(x => (x || '').trim());
+  const prios = (r.priorities_next_year || []).filter(p => (p.text || '').trim());
+  return `<div class="ar-step-body ar-synth">
+    <div class="ar-synth-grid">
+      <div class="ar-wheel-box">${arWheelSvg(r)}<div class="ar-wheel-cap">Ta roue de la vie ${r.year}</div></div>
+      <div class="ar-synth-side">
+        ${r.word_next_year ? `<div class="ar-word"><span class="ar-word-lbl">Mot de l'année</span><span class="ar-word-v">${esc(r.word_next_year)}</span></div>` : ''}
+        ${values.length ? `<div class="ar-chips-box"><div class="ar-sub">Valeurs</div><div class="ar-chips">${values.map(v => `<span class="ar-chip">${esc(v)}</span>`).join('')}</div></div>` : ''}
+        ${prides.length ? `<div class="ar-chips-box"><div class="ar-sub">Fiertés</div><ul class="ar-ul">${prides.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+        ${prios.length ? `<div class="ar-chips-box"><div class="ar-sub">Priorités</div><ul class="ar-ul">${prios.map(p => `<li>${esc(p.text)} <span class="ar-linked">${esc(arLinkedName(p))}</span></li>`).join('')}</ul></div>` : ''}
+        ${r.good_year_if ? `<div class="ar-chips-box"><div class="ar-sub">Bonne année si…</div><blockquote class="ar-quote sm">${esc(r.good_year_if)}</blockquote></div>` : ''}
+      </div>
+    </div>
+    <div class="ar-synth-actions">
+      ${locked
+        ? `<span class="ar-lock-note">Verrouillé le ${esc((r.locked_at || '').slice(0, 10))}. Version non modifiable.</span><button class="ar-btn" onclick="arCopy('${r.id}')">En créer une copie modifiable</button>`
+        : `<button class="ar-btn-primary" onclick="arLock('${r.id}')">Verrouiller ce bilan</button><span class="ar-lock-note">Une fois verrouillé, il devient immuable (tu pourras en faire une copie).</span>`}
+    </div>
+  </div>`;
+}
+
+function arRenderStep(r, step) {
+  if (step === 'intro') return arStepIntro(r);
+  if (step === 'retro') return arStepRetro(r);
+  if (step === 'domaines') return arStepDomaines(r);
+  if (step === 'essentiel') return arStepEssentiel(r);
+  if (step === 'cap') return arStepCap(r);
+  if (step === 'synthese') return arStepSynthese(r);
+  return '';
+}
+
+function arHeadHtml() {
+  return `<div class="space-head">
+    <span class="space-title">Bilan</span>
+    <span class="space-tabs">${['week', 'month', 'year'].map(m => `<span class="space-tab ${bilanMode === m ? 'on' : ''}" onclick="setBilanMode('${m}')">${({ week: 'Semaine', month: 'Mois', year: 'Année' })[m]}</span>`).join('')}</span>
+  </div>`;
+}
+function arListHtml() {
+  const list = arArr().slice().sort((a, b) => b.year - a.year || (b.updated_at || '').localeCompare(a.updated_at || ''));
+  const rows = list.length ? list.map(r => {
+    const locked = r.status === 'locked';
+    return `<div class="ar-card">
+      <div class="ar-card-main" onclick="arOpen('${r.id}')">
+        <span class="ar-card-year">${r.year}</span>
+        <span class="ar-card-chip ${locked ? 'locked' : 'draft'}">${locked ? 'Verrouillé' : 'Brouillon'}</span>
+        <span class="ar-card-mode">${r.mode === 'express' ? 'Express' : 'Complet'}</span>
+      </div>
+      <div class="ar-card-act">
+        <button class="ar-btn sm" onclick="arOpen('${r.id}')">${locked ? 'Consulter' : 'Reprendre'}</button>
+        <button class="ar-icon-btn" title="Supprimer" onclick="arDelete('${r.id}')">${typeof ICON_TRASH !== 'undefined' ? ICON_TRASH : '×'}</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="proj-empty">Aucun bilan pour l\'instant. Crée ton premier bilan annuel : un moment pour toi, pour regarder l\'année écoulée et poser un cap.</div>';
+  return `<div class="space wide">${arHeadHtml()}
+    <div class="ar-list-head"><div><div class="ar-h1">Bilan annuel</div><div class="ar-hint">Un bilan réflexif par année, sauvegardé au fur et à mesure. Privé.</div></div><button class="ar-btn-primary" onclick="arNew()">Nouveau bilan</button></div>
+    <div class="ar-list">${rows}</div>
+  </div>`;
+}
+
+function renderAnnualReview() {
+  if (!arOpenId || !arById(arOpenId)) { arOpenId = null; canvas.innerHTML = arListHtml(); return; }
+  const r = arById(arOpenId);
+  const steps = arSteps(r);
+  if (arStep >= steps.length) arStep = steps.length - 1;
+  const step = steps[arStep];
+  const locked = r.status === 'locked';
+  const dots = steps.map((s, i) => `<span class="ar-dot ${i === arStep ? 'on' : ''} ${i < arStep ? 'done' : ''}" onclick="arGoStep(${i})" title="${esc(AR_STEP_LABEL[s] || '')}"></span>`).join('');
+  const modeTabs = locked ? '' : `<span class="ar-mode">${['express', 'complet'].map(m => `<span class="ar-mode-tab ${r.mode === m ? 'on' : ''}" onclick="arSetMode('${r.id}','${m}')">${m === 'express' ? 'Express' : 'Complet'}</span>`).join('')}</span>`;
+  const navBtns = `<div class="ar-nav-btns">
+    ${arStep > 0 ? `<button class="ar-btn" onclick="arGoStep(${arStep - 1})">Précédent</button>` : '<span></span>'}
+    ${arStep < steps.length - 1 ? `<button class="ar-btn-primary" onclick="arGoStep(${arStep + 1})">Suivant</button>` : ''}
+  </div>`;
+  const html = `<div class="space wide">${arHeadHtml()}
+    <div class="ar-top">
+      <button class="ar-back" onclick="arBackToList()">‹ Tous les bilans</button>
+      <span class="ar-top-year">${r.year}</span>
+      ${locked ? '<span class="ar-card-chip locked">Verrouillé</span>' : ''}
+      ${modeTabs}
+    </div>
+    <div class="ar-progress">
+      <span class="ar-step-lbl">Étape ${arStep + 1} sur ${steps.length} · ${esc(AR_STEP_LABEL[step] || '')}</span>
+      <span class="ar-dots">${dots}</span>
+    </div>
+    ${locked && step !== 'synthese' ? '<div class="ar-ro-banner">Bilan verrouillé : lecture seule. Crée une copie depuis la synthèse pour le retoucher.</div>' : ''}
+    ${arRenderStep(r, step)}
+    ${step !== 'intro' ? navBtns : ''}
+  </div>`;
+  canvas.innerHTML = html;
+}
+window.renderAnnualReview = renderAnnualReview;
 
 /* ============================================================
    OBJECTIFS — grands buts auxquels on relie des projets et des habitudes.
@@ -34792,9 +35294,19 @@ window.searchOpen = searchOpen;
 
 /* ---------- Go ---------- */
 const _partageSlug = new URLSearchParams(location.search).get('partage');
+const _widget = new URLSearchParams(location.search).has('widget');
 if (_partageSlug) {
   // page partagée : on n'ouvre PAS l'app (ni synchro, ni service worker) — juste la visionneuse
   renderShareViewer(_partageSlug);
+} else if (_widget) {
+  // mode widget (?widget=1) : vue agenda compacte pour un widget de téléphone
+  window.WIDGET_MODE = true;
+  document.body.classList.add('widget-mode');
+  render();                 // affiche tout de suite (données déjà en cache local si connectée)
+  initCloud();              // reprend la session + récupère les données à jour (re-render auto via render())
+  registerServiceWorker();  // fonctionne hors ligne, mise en cache
+  // rafraîchit l'affichage toutes les 5 min (sauf si une fenêtre, p.ex. la connexion, est ouverte)
+  setInterval(() => { if (!document.querySelector('.overlay.show')) render(); }, 5 * 60000);
 } else {
   tabbarPage = tabbarPageOf(state.view);   // afficher d'emblée la page contenant la vue courante
   render();
