@@ -2000,6 +2000,24 @@
   .cyc-fields input { width: 60px; padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 13px; }
   .cyc-hint { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; margin-top: 10px; }
   .cyc-apply { color: var(--accent); cursor: pointer; text-decoration: underline; }
+  /* phrase « prochaines règles » (section santé + widget) */
+  .cyc-pred { margin: 10px 0 2px; padding: 10px 13px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.45;
+    background: rgba(224,122,134,.12); color: #b05566; border: 1px solid rgba(224,122,134,.28); }
+  .cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
+  .cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; border-color: rgba(195,178,230,.35); }
+  [data-theme="dark"] .cyc-pred { background: rgba(224,122,134,.16); color: #f0a9b4; border-color: rgba(224,122,134,.3); }
+  [data-theme="dark"] .cyc-pred-retard { background: rgba(195,178,230,.16); color: #cdb8f0; }
+  .cyc-pred-est { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; opacity: .7; margin-left: 4px; }
+  .hw-h-cycle { width: 100%; padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px;
+    background: rgba(224,122,134,.12); color: #b05566; }
+  .hw-h-cycle.cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
+  .hw-h-cycle.cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; }
+  [data-theme="dark"] .hw-h-cycle { background: rgba(224,122,134,.16); color: #f0a9b4; }
+  .ho-cycle { margin-top: 8px; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; line-height: 1.4; cursor: pointer;
+    background: rgba(224,122,134,.12); color: #b05566; }
+  .ho-cycle.cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
+  .ho-cycle.cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; }
+  [data-theme="dark"] .ho-cycle { background: rgba(224,122,134,.16); color: #f0a9b4; }
   .cyc-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
   .cyc-leg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); }
   .cyc-dot { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; opacity: 0.6; }
@@ -16079,7 +16097,8 @@ function renderHomeMobile() {
       ${tile(evToday.length, evToday.length > 1 ? 'événements' : 'événement')}
       ${tile(overdue.length, 'en retard', overdue.length > 0)}
     </div>
-    ${healthDayBtnHtml(tk)}`;
+    ${healthDayBtnHtml(tk)}
+    ${(() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })()}`;
 
   html += quickAddHtml('qaHome') + overdueBarHtml() + inboxBlockHtml();
 
@@ -17634,9 +17653,11 @@ function hwHealth() {
           : (log && log.mood != null ? moodInfo(log.mood) : null);
   const dernierSommeil = (state.healthLogs || []).filter(l => l.sleepHours != null)
     .sort((a, b) => b.date.localeCompare(a.date))[0];
-  if (!m && !dernierSommeil)
+  const cyc = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
+  if (!m && !dernierSommeil && !cyc)
     return hwEmpty('Pas encore de suivi santé.', 'Noter ma journée', "openSpace('health')");
   return `<div class="hw-health">
+    ${cyc ? `<div class="hw-h-cycle cyc-pred-${cyc.key}">${esc(cyc.text)}</div>` : ''}
     <div class="hw-h-row">
       <span class="hw-h-lbl">Humeur du jour</span>
       ${m ? `<span class="hw-h-val"><span class="pill-dot" style="background:${dotOf(m.color)}"></span>${esc(m.label)}</span>`
@@ -21147,6 +21168,57 @@ function cyclePhaseFor(dateStr) {
   if (day < ovDay) return { key: 'folliculaire', ...CYCLE_PHASES.folliculaire };
   return { key: 'luteale', ...CYCLE_PHASES.luteale };
 }
+// prochaines règles prévues : dernier début connu + durée effective (moyenne réelle observée sinon durée réglée).
+// Tout est local (aucune donnée ne sort). Renvoie null si aucun jour de règles n'a encore été coché.
+function cycleNextPeriod() {
+  const starts = cycleStarts();
+  if (!starts.length) return null;
+  const { periodLen, avgLen } = healthCycleCfg();
+  const effLen = cycleObservedAvg() || avgLen;      // moyenne réelle dès 2 cycles, sinon valeur réglée
+  const last = starts[starts.length - 1];
+  const today = ymd(new Date());
+  let nextDate = ymd(addDays(parseYmd(last), effLen));
+  let inDays = daysBetweenYmd(today, nextDate);
+  // si les derniers jours cochés datent de plusieurs cycles (saisie interrompue), on projette en avant
+  let stale = false;
+  if (inDays < -periodLen) {
+    stale = true;
+    while (daysBetweenYmd(today, nextDate) < 0) nextDate = ymd(addDays(parseYmd(nextDate), effLen));
+    inDays = daysBetweenYmd(today, nextDate);
+  }
+  const ph = cyclePhaseFor(today);
+  const onPeriod = !!(ph && ph.key === 'regles');
+  const dayOfCycle = daysBetweenYmd(last, today) + 1;
+  const estimate = (cycleObservedAvg() == null) || stale; // note « estimation » tant que pas 2 vrais cycles, ou données anciennes
+  return { nextDate, inDays, effLen, last, onPeriod, dayOfCycle, estimate, stale };
+}
+// phrase prête à afficher (section santé + widgets), ou null si pas de repère
+function cyclePeriodMessage() {
+  const n = cycleNextPeriod();
+  if (!n) return null;
+  if (n.onPeriod) {
+    const j = (n.dayOfCycle >= 1 && n.dayOfCycle <= 12) ? ' (jour ' + n.dayOfCycle + ')' : '';
+    return { text: 'Tu es en période de règles' + j + '.', key: 'regles', estimate: false };
+  }
+  const d = n.inDays, quand = (typeof fmtDateLong === 'function') ? fmtDateLong(n.nextDate) : n.nextDate;
+  let text;
+  if (d > 1) text = 'Tes règles devraient arriver dans ' + d + ' jours (' + quand + ').';
+  else if (d === 1) text = 'Tes règles devraient arriver demain (' + quand + ').';
+  else if (d === 0) text = 'Tes règles sont attendues aujourd’hui.';
+  else text = 'Tes règles ont ' + Math.abs(d) + ' jour' + (Math.abs(d) > 1 ? 's' : '') + ' de retard (attendues le ' + quand + ').';
+  return { text, key: d < 0 ? 'retard' : 'prevu', estimate: n.estimate };
+}
+// version courte pour les petits widgets (ex. « Règles dans 6 j »)
+function cyclePeriodShort() {
+  const n = cycleNextPeriod();
+  if (!n) return null;
+  if (n.onPeriod) return 'Règles en cours';
+  const d = n.inDays;
+  if (d > 1) return 'Règles dans ' + d + ' j';
+  if (d === 1) return 'Règles demain';
+  if (d === 0) return 'Règles attendues aujourd’hui';
+  return 'Règles en retard de ' + Math.abs(d) + ' j';
+}
 // bandeaux : un rectangle par plage de jours d'une même phase, du bord gauche au bord droit
 function cycleBandsSvg(days, leftAt, rightAt, yTop, yBottom) {
   if (!cycleStarts().length) return '';
@@ -21808,6 +21880,10 @@ function renderHealthSpace() {
       <span class="space-tab ${healthTab === 'trends' ? 'on' : ''}" onclick="setHealthTab('trends')">Mes tendances</span>
     </span>`;
 
+  const pred = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
+  const predHtml = pred
+    ? `<div class="cyc-pred cyc-pred-${pred.key}">${esc(pred.text)}${pred.estimate ? ` <span class="cyc-pred-est">estimation</span>` : ''}</div>`
+    : '';
   const html = `<div class="space wide">
     <div class="space-head">
       <span class="space-title">Suivi santé</span>
@@ -21815,6 +21891,7 @@ function renderHealthSpace() {
       ${tabs}
     </div>
     ${alertHtml}
+    ${predHtml}
     ${healthTab === 'entry' ? entryHtml : trendsHtml}
   </div>`;
   canvas.innerHTML = html;
