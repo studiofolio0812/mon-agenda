@@ -4080,6 +4080,10 @@
   .ko-pp-prod-actions { margin-top: 14px; }
   .ko-pp-lesson { display: flex; flex-direction: column; gap: 12px; }
   @media (max-width: 640px) { .ko-pp-list { grid-template-columns: 1fr; } }
+  /* megaphone des phrases personnelles en cours de lecture (clip Jiwoo) */
+  .ko-pp-say.on { color: #ec5f94; background: rgba(236,95,148,.16); box-shadow: 0 0 0 2px rgba(236,95,148,.25); animation: koPpSayPulse 1s ease-in-out infinite; }
+  [data-theme="dark"] .ko-pp-say.on { color: #ff9ec4; background: rgba(255,158,196,.18); }
+  @keyframes koPpSayPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 
   /* ============================================================
      MA PRONONCIATION (enregistrement + intonation + note)
@@ -23815,7 +23819,7 @@ function koPpBadges(p) {
 // carte complète d'une phrase (deck + fin de leçon)
 function koPpCardHtml(p, opts) {
   opts = opts || {};
-  const sayer = (typeof koSayBtn === 'function') ? koSayBtn(p.ko) : '';
+  const sayer = (typeof koPpSayBtn === 'function') ? koPpSayBtn(p.id, p.ko) : ((typeof koSayBtn === 'function') ? koSayBtn(p.ko) : '');
   const head = '<div class="ko-pp-fr">' + esc(p.fr) + '</div>';
   const ko = '<div class="ko-pp-ko">' + esc(p.ko) + ' ' + sayer + '</div><div class="ko-pp-rom">' + esc(p.rom) + '</div>';
   const dec = '<div class="ko-pp-decoupe"><div class="ko-pp-decoupe-t">Découpage</div><div class="ko-pp-gloss">' + koPpColorGloss(esc(p.gloss)) + '</div></div>';
@@ -23916,6 +23920,185 @@ window.koPhrasesHtml = koPhrasesHtml;
 
 /* @@KO_PHRASES_PERSO_END@@ */
 
+/* @@KO_PP_AUDIO_START@@ --- clips Jiwoo (mp3 statiques) des phrases personnelles ; repli synthese navigateur --- */
+const KO_PP_AUDIO = {
+  'pp-z1-01': 'audio/phrases-personnelles/phrase-001.mp3',
+  'pp-z1-02': 'audio/phrases-personnelles/phrase-002.mp3',
+  'pp-z1-03': 'audio/phrases-personnelles/phrase-003.mp3',
+  'pp-z1-04': 'audio/phrases-personnelles/phrase-004.mp3',
+  'pp-z1-05': 'audio/phrases-personnelles/phrase-005.mp3',
+  'pp-z1-06': 'audio/phrases-personnelles/phrase-006.mp3',
+  'pp-z1-07': 'audio/phrases-personnelles/phrase-007.mp3',
+  'pp-z1-08': 'audio/phrases-personnelles/phrase-008.mp3',
+  'pp-z1-09': 'audio/phrases-personnelles/phrase-009.mp3',
+  'pp-z1-10': 'audio/phrases-personnelles/phrase-010.mp3',
+  'pp-z1-11': 'audio/phrases-personnelles/phrase-011.mp3',
+  'pp-z1-12': 'audio/phrases-personnelles/phrase-012.mp3',
+  'pp-z1-13': 'audio/phrases-personnelles/phrase-013.mp3',
+  'pp-z1-14': 'audio/phrases-personnelles/phrase-014.mp3',
+  'pp-z1-15': 'audio/phrases-personnelles/phrase-015.mp3',
+  'pp-z1-16': 'audio/phrases-personnelles/phrase-016.mp3',
+  'pp-z1-17': 'audio/phrases-personnelles/phrase-017.mp3',
+  'pp-z1-18': 'audio/phrases-personnelles/phrase-018.mp3',
+  'pp-z1-19': 'audio/phrases-personnelles/phrase-019.mp3',
+  'pp-z1-20': 'audio/phrases-personnelles/phrase-020.mp3',
+  'pp-z1-21': 'audio/phrases-personnelles/phrase-021.mp3',
+  'pp-z1-22': 'audio/phrases-personnelles/phrase-022.mp3',
+  'pp-z1-23': 'audio/phrases-personnelles/phrase-023.mp3',
+  'pp-z1-24': 'audio/phrases-personnelles/phrase-024.mp3',
+  'pp-z1-25': 'audio/phrases-personnelles/phrase-025.mp3',
+  'pp-z1-26': 'audio/phrases-personnelles/phrase-026.mp3',
+  'pp-z1-27': 'audio/phrases-personnelles/phrase-027.mp3',
+  'pp-z1-28': 'audio/phrases-personnelles/phrase-028.mp3',
+  'pp-z1-29': 'audio/phrases-personnelles/phrase-029.mp3',
+  'pp-z1-30': 'audio/phrases-personnelles/phrase-030.mp3',
+  'pp-z1-31': 'audio/phrases-personnelles/phrase-031.mp3',
+  'pp-z1-32': 'audio/phrases-personnelles/phrase-032.mp3',
+  'pp-z1-33': 'audio/phrases-personnelles/phrase-033.mp3',
+  'pp-z1-34': 'audio/phrases-personnelles/phrase-034.mp3',
+  'pp-z1-35': 'audio/phrases-personnelles/phrase-035.mp3',
+  'pp-z1-36': 'audio/phrases-personnelles/phrase-036.mp3',
+  'pp-z1-37': 'audio/phrases-personnelles/phrase-037.mp3',
+  'pp-z1-38': 'audio/phrases-personnelles/phrase-038.mp3',
+  'pp-z1-39': 'audio/phrases-personnelles/phrase-039.mp3',
+  'pp-z1-40': 'audio/phrases-personnelles/phrase-040.mp3',
+  'pp-z1-41': 'audio/phrases-personnelles/phrase-041.mp3',
+  'pp-z1-42': 'audio/phrases-personnelles/phrase-042.mp3',
+  'pp-z1-43': 'audio/phrases-personnelles/phrase-043.mp3',
+  'pp-z1-44': 'audio/phrases-personnelles/phrase-044.mp3',
+  'pp-z1-45': 'audio/phrases-personnelles/phrase-045.mp3',
+  'pp-z2-01': 'audio/phrases-personnelles/phrase-046.mp3',
+  'pp-z2-02': 'audio/phrases-personnelles/phrase-047.mp3',
+  'pp-z2-03': 'audio/phrases-personnelles/phrase-048.mp3',
+  'pp-z2-04': 'audio/phrases-personnelles/phrase-049.mp3',
+  'pp-z2-05': 'audio/phrases-personnelles/phrase-050.mp3',
+  'pp-z2-06': 'audio/phrases-personnelles/phrase-051.mp3',
+  'pp-z2-07': 'audio/phrases-personnelles/phrase-052.mp3',
+  'pp-z2-08': 'audio/phrases-personnelles/phrase-053.mp3',
+  'pp-z2-09': 'audio/phrases-personnelles/phrase-054.mp3',
+  'pp-z2-10': 'audio/phrases-personnelles/phrase-055.mp3',
+  'pp-z2-11': 'audio/phrases-personnelles/phrase-056.mp3',
+  'pp-z2-12': 'audio/phrases-personnelles/phrase-057.mp3',
+  'pp-z2-13': 'audio/phrases-personnelles/phrase-058.mp3',
+  'pp-z2-14': 'audio/phrases-personnelles/phrase-059.mp3',
+  'pp-z2-15': 'audio/phrases-personnelles/phrase-060.mp3',
+  'pp-z2-16': 'audio/phrases-personnelles/phrase-061.mp3',
+  'pp-z2-17': 'audio/phrases-personnelles/phrase-062.mp3',
+  'pp-z2-18': 'audio/phrases-personnelles/phrase-063.mp3',
+  'pp-z2-19': 'audio/phrases-personnelles/phrase-064.mp3',
+  'pp-z2-20': 'audio/phrases-personnelles/phrase-065.mp3',
+  'pp-z2-21': 'audio/phrases-personnelles/phrase-066.mp3',
+  'pp-z2-22': 'audio/phrases-personnelles/phrase-067.mp3',
+  'pp-z2-23': 'audio/phrases-personnelles/phrase-068.mp3',
+  'pp-z2-24': 'audio/phrases-personnelles/phrase-069.mp3',
+  'pp-z2-25': 'audio/phrases-personnelles/phrase-070.mp3',
+  'pp-z2-26': 'audio/phrases-personnelles/phrase-071.mp3',
+  'pp-z2-27': 'audio/phrases-personnelles/phrase-072.mp3',
+  'pp-z2-28': 'audio/phrases-personnelles/phrase-073.mp3',
+  'pp-z2-29': 'audio/phrases-personnelles/phrase-074.mp3',
+  'pp-z2-30': 'audio/phrases-personnelles/phrase-075.mp3',
+  'pp-z2-31': 'audio/phrases-personnelles/phrase-076.mp3',
+  'pp-z2-32': 'audio/phrases-personnelles/phrase-077.mp3',
+  'pp-z2-33': 'audio/phrases-personnelles/phrase-078.mp3',
+  'pp-z2-34': 'audio/phrases-personnelles/phrase-079.mp3',
+  'pp-z2-35': 'audio/phrases-personnelles/phrase-080.mp3',
+  'pp-z2-36': 'audio/phrases-personnelles/phrase-081.mp3',
+  'pp-z2-37': 'audio/phrases-personnelles/phrase-082.mp3',
+  'pp-z2-38': 'audio/phrases-personnelles/phrase-083.mp3',
+  'pp-z2-39': 'audio/phrases-personnelles/phrase-084.mp3',
+  'pp-z2-40': 'audio/phrases-personnelles/phrase-085.mp3',
+  'pp-z2-41': 'audio/phrases-personnelles/phrase-086.mp3',
+  'pp-z2-42': 'audio/phrases-personnelles/phrase-087.mp3',
+  'pp-z2-43': 'audio/phrases-personnelles/phrase-088.mp3',
+  'pp-z2-44': 'audio/phrases-personnelles/phrase-089.mp3',
+  'pp-z2-45': 'audio/phrases-personnelles/phrase-090.mp3',
+  'pp-z2-46': 'audio/phrases-personnelles/phrase-091.mp3',
+  'pp-z2-47': 'audio/phrases-personnelles/phrase-092.mp3',
+  'pp-z2-48': 'audio/phrases-personnelles/phrase-093.mp3',
+  'pp-z2-49': 'audio/phrases-personnelles/phrase-094.mp3',
+  'pp-z2-50': 'audio/phrases-personnelles/phrase-095.mp3',
+  'pp-z2-51': 'audio/phrases-personnelles/phrase-096.mp3',
+  'pp-z2-52': 'audio/phrases-personnelles/phrase-097.mp3',
+  'pp-z2-53': 'audio/phrases-personnelles/phrase-098.mp3',
+  'pp-z2-54': 'audio/phrases-personnelles/phrase-099.mp3',
+  'pp-z2-55': 'audio/phrases-personnelles/phrase-100.mp3',
+  'pp-z2-56': 'audio/phrases-personnelles/phrase-101.mp3',
+  'pp-z2-57': 'audio/phrases-personnelles/phrase-102.mp3',
+  'pp-z2-58': 'audio/phrases-personnelles/phrase-103.mp3',
+  'pp-z2-59': 'audio/phrases-personnelles/phrase-104.mp3',
+  'pp-z2-60': 'audio/phrases-personnelles/phrase-105.mp3',
+  'pp-z2-61': 'audio/phrases-personnelles/phrase-106.mp3',
+  'pp-z2-62': 'audio/phrases-personnelles/phrase-107.mp3',
+  'pp-z2-63': 'audio/phrases-personnelles/phrase-108.mp3',
+  'pp-z2-64': 'audio/phrases-personnelles/phrase-109.mp3',
+  'pp-z2-65': 'audio/phrases-personnelles/phrase-110.mp3',
+  'pp-z2-66': 'audio/phrases-personnelles/phrase-111.mp3',
+  'pp-z2-67': 'audio/phrases-personnelles/phrase-112.mp3',
+  'pp-z2-68': 'audio/phrases-personnelles/phrase-113.mp3',
+  'pp-z2-69': 'audio/phrases-personnelles/phrase-114.mp3',
+  'pp-z2-70': 'audio/phrases-personnelles/phrase-115.mp3',
+  'pp-z2-71': 'audio/phrases-personnelles/phrase-116.mp3',
+  'pp-z2-72': 'audio/phrases-personnelles/phrase-117.mp3',
+  'pp-z2-73': 'audio/phrases-personnelles/phrase-118.mp3',
+  'pp-z2-74': 'audio/phrases-personnelles/phrase-119.mp3',
+  'pp-z2-75': 'audio/phrases-personnelles/phrase-120.mp3',
+  'pp-z2-76': 'audio/phrases-personnelles/phrase-121.mp3'
+};
+function koPpAudioFor(id) { return (id && KO_PP_AUDIO[id]) || ''; }
+let koPpAudioEl = null, koPpAudioCur = null, koPpAudioLastKo = '';
+function koPpSayBtn(id, ko, opts) {
+  opts = opts || {};
+  if (typeof koPeutLire === 'function' && !koPeutLire(ko) && !koPpAudioFor(id)) return '';
+  const safeId = esc(String(id)).replace(/'/g, "\\'");
+  const safeKo = esc(String(ko)).replace(/'/g, "\\'");
+  const stop = opts.stop ? 'event.stopPropagation();' : '';
+  const label = opts.label || 'Écouter la phrase en coréen, voix de Jiwoo';
+  return '<button class="ko-say ko-pp-say" data-ppsay="' + esc(String(id)) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '" onclick="' + stop + 'koPpSay(\'' + safeId + '\',\'' + safeKo + '\')">' + kico('sound', 16) + '</button>';
+}
+function koPpSayMark(id, on) {
+  try { document.querySelectorAll('.ko-pp-say').forEach(b => { if (b.getAttribute('data-ppsay') === id) { b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Arrêter l\'écoute' : 'Écouter la phrase en coréen, voix de Jiwoo'); } }); } catch (e) {}
+}
+function koPpStopAudio() {
+  if (koPpAudioEl) { try { koPpAudioEl.pause(); koPpAudioEl.currentTime = 0; } catch (e) {} }
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  const was = koPpAudioCur; koPpAudioCur = null; if (was) koPpSayMark(was, false);
+}
+function koPpSay(id, ko) {
+  if (koPpAudioCur === id) { koPpStopAudio(); return; } // 2e clic sur la meme phrase = arret
+  koPpStopAudio();
+  try { if (typeof koStopAudio === 'function') koStopAudio(); } catch (e) {} // coupe aussi une lecture du cours en cours
+  koPpAudioCur = id; koPpAudioLastKo = ko; koPpSayMark(id, true);
+  const src = koPpAudioFor(id);
+  if (src) {
+    if (!koPpAudioEl) {
+      koPpAudioEl = new Audio();
+      koPpAudioEl.onended = () => { const w = koPpAudioCur; koPpAudioCur = null; if (w) koPpSayMark(w, false); };
+      koPpAudioEl.onerror = () => { const w = koPpAudioCur; if (w) koPpAudioFallback(w, koPpAudioLastKo); };
+    }
+    koPpAudioEl.src = src;
+    const pr = koPpAudioEl.play();
+    if (pr && pr.catch) pr.catch(() => { if (koPpAudioCur === id) koPpAudioFallback(id, ko); });
+  } else {
+    koPpAudioFallback(id, ko); // pas de clip relie : repli synthese
+  }
+}
+function koPpAudioFallback(id, ko) {
+  try {
+    if (window.speechSynthesis && ko) {
+      const u = new SpeechSynthesisUtterance(String(ko));
+      u.lang = (typeof koMeta === 'function' && koMeta('voix')) || 'ko-KR';
+      try { const v = (typeof koPickVoice === 'function') ? koPickVoice(true, u.lang) : null; if (v) u.voice = v; } catch (e) {}
+      u.rate = 0.85;
+      u.onend = () => { if (koPpAudioCur === id) { koPpAudioCur = null; koPpSayMark(id, false); } };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      return;
+    }
+  } catch (e) {}
+  if (koPpAudioCur === id) { koPpAudioCur = null; koPpSayMark(id, false); }
+}
+/* @@KO_PP_AUDIO_END@@ */
+
+
 /* @@KO_PRO_START@@  --- Prononciation (enregistrement, intonation, comprehensibilite, note) --- */
 /* Aucune dependance, aucun eval. Tout est local sauf la reconnaissance vocale (outil 3),
    qui passe par le navigateur et peut envoyer l'audio en ligne : rendue optionnelle, avertie. */
@@ -23930,6 +24113,7 @@ const KO_PRO_EXEMPLES = [
 // variables de session (non persistees)
 let koProStream = null, koProRecorder = null, koProChunks = [], koProReco = null;
 let koProHeard = '', koProBusy = false, koProUrl = null;
+let koProRecoPending = null, koProRecoErr = '';
 
 function koProD() { const kc = koCData(); if (!kc.pron) kc.pron = { cur: null, reco: true, best: {} }; return kc.pron; }
 
@@ -24020,11 +24204,12 @@ function koProLCS(a, b) {
 }
 
 // ---- scoring ----
-function koProScore(p, track, heard) {
+function koProScore(p, track, heard, reco) {
+  reco = reco || {};
   const r = { parts: [], note: 0, etoiles: 0, partiel: false };
   // intonation
   const voiced = track.filter(o => o.hz > 0);
-  let intoScore = 0.5, intoTxt = 'Pas assez de voix captée pour juger l\'intonation.';
+  let intoScore = 0.35, intoTxt = 'Pas assez de voix captée pour juger l\'intonation.';
   if (voiced.length >= 4) {
     const semis = voiced.map(o => 12 * Math.log2(o.hz / 150));
     const mid = semis.slice(Math.floor(semis.length * 0.35), Math.floor(semis.length * 0.75));
@@ -24032,12 +24217,13 @@ function koProScore(p, track, heard) {
     const med = arr => { const s = arr.slice().sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
     const rise = med(end) - med(mid); // en demi-tons
     if (p.q) {
-      if (rise >= 1.2) { intoScore = 1; intoTxt = 'La fin monte bien, parfait pour une question.'; }
-      else if (rise >= 0) { intoScore = 0.6; intoTxt = 'La fin monte un peu : accentue encore la montée pour une vraie question.'; }
-      else { intoScore = 0.3; intoTxt = 'La fin descend alors que c\'est une question : essaie de faire monter la voix à la fin.'; }
+      if (rise >= 1.6) { intoScore = 1; intoTxt = 'La fin monte bien, parfait pour une question.'; }
+      else if (rise >= 0.4) { intoScore = 0.55; intoTxt = 'La fin monte un peu : accentue encore la montée pour une vraie question.'; }
+      else { intoScore = 0.2; intoTxt = 'La fin ne monte pas assez pour une question : fais clairement monter la voix à la fin.'; }
     } else {
-      if (rise <= 0.6) { intoScore = 1; intoTxt = 'Intonation posée et régulière, c\'est bien pour une affirmation.'; }
-      else { intoScore = 0.6; intoTxt = 'Ta voix monte beaucoup à la fin : pour une affirmation, garde-la plus plate.'; }
+      if (rise <= 0.4) { intoScore = 1; intoTxt = 'Intonation posée et régulière, c\'est bien pour une affirmation.'; }
+      else if (rise <= 1.3) { intoScore = 0.6; intoTxt = 'Ta voix monte un peu à la fin : pour une affirmation, garde-la plus plate.'; }
+      else { intoScore = 0.3; intoTxt = 'Ta voix monte beaucoup à la fin : pour une affirmation, redescends en fin de phrase.'; }
     }
   }
   r.parts.push({ cle: 'Intonation', txt: intoTxt });
@@ -24045,12 +24231,12 @@ function koProScore(p, track, heard) {
   const nbSyl = koProSyll(p.ko).length || 1;
   const span = voiced.length ? (voiced[voiced.length - 1].t - voiced[0].t) : 0;
   const attendu = nbSyl * 0.34;
-  let tempoScore = 0.6, tempoTxt = 'Débit non mesurable.';
+  let tempoScore = 0.4, tempoTxt = 'Débit non mesurable.';
   if (span > 0.2) {
     const ratio = span / attendu;
-    if (ratio >= 0.75 && ratio <= 1.35) { tempoScore = 1; tempoTxt = 'Bon tempo, proche du modèle.'; }
-    else if (ratio < 0.75) { tempoScore = 0.5; tempoTxt = 'Tu vas vite (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's attendues) : ralentis un peu.'; }
-    else { tempoScore = 0.5; tempoTxt = 'Tu prends ton temps (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's) : tu peux enchaîner un peu plus.'; }
+    if (ratio >= 0.85 && ratio <= 1.2) { tempoScore = 1; tempoTxt = 'Bon tempo, proche du modèle.'; }
+    else if (ratio < 0.85) { tempoScore = ratio >= 0.65 ? 0.6 : 0.3; tempoTxt = 'Tu vas vite (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's attendues) : ralentis un peu.'; }
+    else { tempoScore = ratio <= 1.5 ? 0.6 : 0.3; tempoTxt = 'Tu prends ton temps (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's) : tu peux enchaîner un peu plus.'; }
   }
   r.parts.push({ cle: 'Débit', txt: tempoTxt });
   // comprehensibilite
@@ -24066,15 +24252,25 @@ function koProScore(p, track, heard) {
     compreTxt += ' (entendu : ' + esc(heard.trim()) + ')';
   } else {
     r.partiel = true;
-    compreTxt = 'Reconnaissance indisponible ou aucun mot capté : note basée sur l\'intonation et le débit seulement.';
+    if (reco.enabled === false) compreTxt = 'Vérification désactivée : coche la case plus bas pour obtenir une note complète.';
+    else if (reco.supported === false) compreTxt = 'Reconnaissance non disponible sur ce navigateur (essaie Chrome sur ordinateur ou Android).';
+    else if (reco.err === 'network') compreTxt = 'Pas de connexion : la reconnaissance a besoin d\'internet. Note basée sur l\'intonation et le débit seulement.';
+    else if (reco.err === 'not-allowed' || reco.err === 'service-not-allowed') compreTxt = 'Micro non autorisé pour la reconnaissance. Note basée sur l\'intonation et le débit seulement.';
+    else if (reco.err === 'no-speech') compreTxt = 'Aucun mot capté : parle un peu plus fort ou plus près du micro. Note basée sur l\'intonation et le débit seulement.';
+    else compreTxt = 'Reconnaissance indisponible cette fois : note basée sur l\'intonation et le débit seulement.';
   }
   r.parts.unshift({ cle: 'Compréhensibilité', txt: compreTxt });
   r.manquantes = [...new Set(manquantes)];
-  // note composite
+  // note composite (plus severe ; la comprehensibilite pese le plus)
   let note;
-  if (compre !== null) note = 10 * (0.6 * compre + 0.25 * intoScore + 0.15 * tempoScore);
-  else note = 10 * (0.6 * intoScore + 0.4 * tempoScore);
-  r.note = Math.max(0, Math.min(10, Math.round(note)));
+  if (compre !== null) {
+    note = 10 * (0.65 * compre + 0.2 * intoScore + 0.15 * tempoScore);
+    r.note = Math.max(0, Math.min(10, Math.round(note)));
+  } else {
+    // sans comprehensibilite, on ne peut pas dire que c'est tres bien : plafond a 6
+    note = 10 * (0.55 * intoScore + 0.45 * tempoScore);
+    r.note = Math.max(0, Math.min(6, Math.round(note)));
+  }
   r.etoiles = Math.max(1, Math.round(r.note / 2));
   // conseils
   const tips = [];
@@ -24122,15 +24318,21 @@ async function koProRec() {
   const btnRec = document.getElementById('koProBtnRec'), btnStop = document.getElementById('koProBtnStop');
   if (btnRec) btnRec.style.display = 'none'; if (btnStop) btnStop.style.display = '';
   // reconnaissance (optionnelle)
+  koProRecoPending = null; koProRecoErr = '';
   if (d.reco !== false) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
       try {
         koProReco = new SR(); koProReco.lang = (typeof koMeta === 'function' && koMeta('voix')) || 'ko-KR';
         koProReco.interimResults = false; koProReco.maxAlternatives = 1;
-        koProReco.onresult = ev => { let t = ''; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; koProHeard = t; };
-        koProReco.onerror = () => {}; koProReco.start();
-      } catch (e) { koProReco = null; }
+        koProRecoPending = new Promise(resolve => {
+          let done = false; const finish = () => { if (!done) { done = true; resolve(); } };
+          koProReco.onresult = ev => { let t = ''; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; koProHeard = t; };
+          koProReco.onerror = ev => { koProRecoErr = (ev && ev.error) || 'error'; finish(); };
+          koProReco.onend = finish;
+        });
+        koProReco.start();
+      } catch (e) { koProReco = null; koProRecoPending = null; }
     }
   }
   try {
@@ -24159,8 +24361,9 @@ async function koProFinish() {
   const blob = new Blob(koProChunks, { type: (koProChunks[0] && koProChunks[0].type) || 'audio/webm' });
   koProUrl = URL.createObjectURL(blob);
   const au = document.getElementById('koProAudio'); if (au) { au.src = koProUrl; au.style.display = ''; }
-  // laisse un court instant a la reconnaissance pour finir
-  await new Promise(r => setTimeout(r, 450));
+  // attend que la reconnaissance rende vraiment son resultat (jusqu'a 6 s), sinon on continue sans
+  if (koProRecoPending) await Promise.race([koProRecoPending, new Promise(r => setTimeout(r, 6000))]);
+  else await new Promise(r => setTimeout(r, 120));
   let track = [];
   try {
     const ab = await blob.arrayBuffer();
@@ -24171,7 +24374,8 @@ async function koProFinish() {
     try { ctx.close(); } catch (e) {}
   } catch (e) { track = []; }
   const p = koProCur();
-  const res = koProScore(p, track, koProHeard);
+  const reco = { enabled: koProD().reco !== false, supported: !!(window.SpeechRecognition || window.webkitSpeechRecognition), err: koProRecoErr };
+  const res = koProScore(p, track, koProHeard, reco);
   // memorise le meilleur score (sans toucher au reste de l'etat)
   const d = koProD(); const prev = d.best[p.id];
   if (!prev || res.note > prev) d.best[p.id] = res.note;
@@ -24214,7 +24418,7 @@ function koProHtml() {
         (p.rom ? '<div class="ko-pro-rom">' + esc(p.rom) + '</div>' : '') +
         (best != null ? '<div class="ko-pro-best">Ton meilleur score sur cette phrase : ' + best + '/10</div>' : '') +
         '<div class="ko-pro-actions">' +
-          (typeof koSayBtn === 'function' ? koSayBtn(p.ko) : '') +
+          (typeof koPpSayBtn === 'function' ? koPpSayBtn(p.id, p.ko, { label: 'Écouter le modèle, voix de Jiwoo' }) : '') +
           '<button class="ko-pro-btn" id="koProBtnRec" onclick="koProRec()">● M\'enregistrer</button>' +
           '<button class="ko-pro-btn stop" id="koProBtnStop" onclick="koProStop()" style="display:none">■ Arrêter</button>' +
         '</div>' +
