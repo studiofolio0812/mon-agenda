@@ -4080,6 +4080,56 @@
   .ko-pp-prod-actions { margin-top: 14px; }
   .ko-pp-lesson { display: flex; flex-direction: column; gap: 12px; }
   @media (max-width: 640px) { .ko-pp-list { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     MA PRONONCIATION (enregistrement + intonation + note)
+     ============================================================ */
+  .ko-pro-space {
+    --pro-ink: #8a3f63; --pro-soft: #b06a8c; --pro-card: #fff; --pro-bd: #f6d3e2;
+    background: radial-gradient(rgba(255,255,255,.5) 1.3px, transparent 1.5px) 0 0/18px 18px, linear-gradient(155deg,#ffeef6,#ffe9dc);
+    border-radius: 22px; padding: 16px 16px 24px; margin-top: 4px;
+  }
+  [data-theme="dark"] .ko-pro-space {
+    --pro-ink: #f6c6db; --pro-soft: #cf93b1; --pro-card: #2b2330; --pro-bd: #4a3647;
+    background: radial-gradient(rgba(255,255,255,.05) 1.3px, transparent 1.5px) 0 0/18px 18px, linear-gradient(155deg,#241b28,#2b2028);
+  }
+  .ko-pro-head { margin-bottom: 14px; }
+  .ko-pro-h1 { font-size: 20px; font-weight: 800; color: var(--pro-ink); }
+  .ko-pro-h1-sep { opacity: .5; }
+  .ko-pro-h-sub { font-size: 13px; color: var(--pro-soft); margin-top: 4px; line-height: 1.5; max-width: 640px; }
+  .ko-pro-pick { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .ko-pro-lbl { font-size: 12.5px; font-weight: 700; color: var(--pro-soft); }
+  .ko-pro-select { font-family: inherit; font-size: 14px; color: var(--pro-ink); background: var(--pro-card); border: 1px solid var(--pro-bd); border-radius: 12px; padding: 7px 12px; max-width: 100%; }
+  .ko-pro-card { background: var(--pro-card); border: 1px solid var(--pro-bd); border-radius: 20px; padding: 18px; box-shadow: 0 6px 18px rgba(236,95,148,.08); }
+  .ko-pro-fr { font-size: 16px; font-weight: 800; color: var(--pro-ink); }
+  .ko-pro-q { font-size: 10.5px; font-weight: 700; background: #efe3ff; color: #7a53c4; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+  [data-theme="dark"] .ko-pro-q { background: #3a2e52; color: #cdb6f2; }
+  .ko-pro-ko { font-size: 26px; color: var(--pro-ink); margin-top: 8px; word-break: keep-all; }
+  .ko-pro-rom { font-size: 13px; color: var(--pro-soft); font-style: italic; margin-top: 2px; }
+  .ko-pro-best { font-size: 12px; color: var(--pro-soft); margin-top: 8px; }
+  .ko-pro-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .ko-pro-btn { font-family: inherit; font-size: 13.5px; font-weight: 700; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; color: #fff; background: linear-gradient(135deg,#ff9ec4,#ec5f94); }
+  .ko-pro-btn.stop { background: linear-gradient(135deg,#9b8cff,#6c5ce7); }
+  .ko-pro-status { font-size: 12.5px; color: var(--pro-soft); margin-top: 10px; min-height: 16px; }
+  .ko-pro-audio { display: block; width: 100%; margin-top: 12px; }
+  .ko-pro-canvas { display: block; width: 100%; height: 150px; margin-top: 12px; background: rgba(236,95,148,.05); border-radius: 14px; }
+  [data-theme="dark"] .ko-pro-canvas { background: rgba(255,255,255,.04); }
+  .ko-pro-result { margin-top: 14px; border-top: 1px dashed var(--pro-bd); padding-top: 14px; }
+  .ko-pro-note { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ko-pro-note-n { font-size: 34px; font-weight: 800; color: var(--pro-ink); }
+  .ko-pro-note-d { font-size: 15px; color: var(--pro-soft); }
+  .ko-pro-stars { font-size: 18px; color: #f2a94e; letter-spacing: 1px; margin-left: 4px; }
+  .ko-pro-partiel { font-size: 10.5px; font-weight: 700; background: #fff4d6; color: #b58a2e; border-radius: 999px; padding: 2px 9px; }
+  [data-theme="dark"] .ko-pro-partiel { background: #3f3620; color: #e8cd8c; }
+  .ko-pro-lines { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .ko-pro-line { display: flex; gap: 10px; font-size: 13px; line-height: 1.5; }
+  .ko-pro-line-k { flex: 0 0 120px; font-weight: 700; color: var(--pro-soft); }
+  .ko-pro-line-v { flex: 1; color: var(--pro-ink); }
+  .ko-pro-tips-t { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--pro-soft); margin: 14px 0 6px; }
+  .ko-pro-tips { margin: 0; padding-left: 18px; font-size: 13px; color: var(--pro-ink); line-height: 1.7; }
+  .ko-pro-reco { display: block; margin-top: 14px; font-size: 12px; color: var(--pro-soft); line-height: 1.5; }
+  .ko-pro-reco input { vertical-align: middle; margin-right: 4px; }
+  @media (max-width: 640px) { .ko-pro-line-k { flex-basis: 92px; } }
 </style>
 </head>
 <body>
@@ -23866,6 +23916,323 @@ window.koPhrasesHtml = koPhrasesHtml;
 
 /* @@KO_PHRASES_PERSO_END@@ */
 
+/* @@KO_PRO_START@@  --- Prononciation (enregistrement, intonation, comprehensibilite, note) --- */
+/* Aucune dependance, aucun eval. Tout est local sauf la reconnaissance vocale (outil 3),
+   qui passe par le navigateur et peut envoyer l'audio en ligne : rendue optionnelle, avertie. */
+
+// quelques phrases d'exemple si aucune phrase perso n'est encore debloquee
+const KO_PRO_EXEMPLES = [
+  { id: 'ex0', ko: '안녕하세요', rom: 'annyeonghaseyo', fr: 'Bonjour', q: false },
+  { id: 'ex1', ko: '감사합니다', rom: 'gamsahamnida', fr: 'Merci', q: false },
+  { id: 'ex2', ko: '이름이 뭐예요?', rom: 'ireumi mwoyeyo?', fr: 'Comment tu t\'appelles ?', q: true }
+];
+
+// variables de session (non persistees)
+let koProStream = null, koProRecorder = null, koProChunks = [], koProReco = null;
+let koProHeard = '', koProBusy = false, koProUrl = null;
+
+function koProD() { const kc = koCData(); if (!kc.pron) kc.pron = { cur: null, reco: true, best: {} }; return kc.pron; }
+
+// liste des phrases entrainables : phrases perso actives, sinon exemples
+function koProPhrases() {
+  let list = [];
+  try {
+    if (typeof KO_PHRASES_PERSO !== 'undefined' && typeof koPpUnlocked === 'function') {
+      list = KO_PHRASES_PERSO.filter(koPpUnlocked).map(p => ({
+        id: p.id, ko: p.ko, rom: p.rom || '', fr: p.fr,
+        q: /[?？]\s*$/.test(p.fr || '') || /[?？]\s*$/.test(p.ko || '')
+      }));
+    }
+  } catch (e) { list = []; }
+  if (!list.length) list = KO_PRO_EXEMPLES.slice();
+  return list;
+}
+function koProCur() {
+  const list = koProPhrases(); const d = koProD();
+  let p = list.find(x => x.id === d.cur);
+  if (!p) { p = list[0]; d.cur = p.id; }
+  return p;
+}
+function koProPick(id) { koProD().cur = id; koProReset(); save(); render(); }
+
+// ---- detection de hauteur par autocorrelation (ACF2+), hors ligne ----
+function koProDetectPitch(buf, sr) {
+  const SIZE = buf.length;
+  let rms = 0; for (let i = 0; i < SIZE; i++) { const v = buf[i]; rms += v * v; }
+  rms = Math.sqrt(rms / SIZE);
+  if (rms < 0.01) return -1; // trop silencieux = non voise
+  let r1 = 0, r2 = SIZE - 1; const thres = 0.2;
+  for (let i = 0; i < SIZE / 2; i++) { if (Math.abs(buf[i]) < thres) { r1 = i; break; } }
+  for (let i = 1; i < SIZE / 2; i++) { if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; } }
+  const b = buf.slice(r1, r2); const n = b.length;
+  const c = new Array(n).fill(0);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) c[i] += b[j] * b[j + i];
+  let d = 0; while (d < n - 1 && c[d] > c[d + 1]) d++;
+  let maxval = -1, maxpos = -1;
+  for (let i = d; i < n; i++) { if (c[i] > maxval) { maxval = c[i]; maxpos = i; } }
+  let T0 = maxpos;
+  if (T0 <= 0) return -1;
+  // interpolation parabolique
+  const x1 = c[T0 - 1] || 0, x2 = c[T0], x3 = c[T0 + 1] || 0;
+  const a = (x1 + x3 - 2 * x2) / 2, bb = (x3 - x1) / 2;
+  if (a) T0 = T0 - bb / (2 * a);
+  const hz = sr / T0;
+  if (hz < 70 || hz > 400) return -1; // hors voix humaine
+  return hz;
+}
+
+// renvoie [{t, hz}] (hz=0 si non voise) analyse par trames
+function koProPitchTrack(channel, sr) {
+  const win = 2048, hop = 1024, out = [];
+  for (let start = 0; start + win <= channel.length; start += hop) {
+    const frame = channel.subarray(start, start + win);
+    const hz = koProDetectPitch(frame, sr);
+    out.push({ t: start / sr, hz: hz > 0 ? hz : 0 });
+  }
+  // lissage median sur 3 des valeurs voisees
+  const hzs = out.map(o => o.hz);
+  for (let i = 1; i < out.length - 1; i++) {
+    const w = [hzs[i - 1], hzs[i], hzs[i + 1]].filter(x => x > 0).sort((a, b) => a - b);
+    if (w.length) out[i].hz = w[Math.floor(w.length / 2)];
+  }
+  return out;
+}
+
+// ---- comparaison de syllabes (comprehensibilite) ----
+function koProSyll(s) {
+  const out = []; const str = String(s || '');
+  for (const ch of str) { const code = ch.codePointAt(0); if (code >= 0xAC00 && code <= 0xD7A3) out.push(ch); }
+  return out;
+}
+function koProLCS(a, b) {
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  // retrace les syllabes cibles (a) appariees
+  const matched = new Array(n).fill(false);
+  let i = n, j = m;
+  while (i > 0 && j > 0) {
+    if (a[i - 1] === b[j - 1]) { matched[i - 1] = true; i--; j--; }
+    else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--;
+  }
+  return { len: dp[n][m], matched };
+}
+
+// ---- scoring ----
+function koProScore(p, track, heard) {
+  const r = { parts: [], note: 0, etoiles: 0, partiel: false };
+  // intonation
+  const voiced = track.filter(o => o.hz > 0);
+  let intoScore = 0.5, intoTxt = 'Pas assez de voix captée pour juger l\'intonation.';
+  if (voiced.length >= 4) {
+    const semis = voiced.map(o => 12 * Math.log2(o.hz / 150));
+    const mid = semis.slice(Math.floor(semis.length * 0.35), Math.floor(semis.length * 0.75));
+    const end = semis.slice(Math.floor(semis.length * 0.8));
+    const med = arr => { const s = arr.slice().sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+    const rise = med(end) - med(mid); // en demi-tons
+    if (p.q) {
+      if (rise >= 1.2) { intoScore = 1; intoTxt = 'La fin monte bien, parfait pour une question.'; }
+      else if (rise >= 0) { intoScore = 0.6; intoTxt = 'La fin monte un peu : accentue encore la montée pour une vraie question.'; }
+      else { intoScore = 0.3; intoTxt = 'La fin descend alors que c\'est une question : essaie de faire monter la voix à la fin.'; }
+    } else {
+      if (rise <= 0.6) { intoScore = 1; intoTxt = 'Intonation posée et régulière, c\'est bien pour une affirmation.'; }
+      else { intoScore = 0.6; intoTxt = 'Ta voix monte beaucoup à la fin : pour une affirmation, garde-la plus plate.'; }
+    }
+  }
+  r.parts.push({ cle: 'Intonation', txt: intoTxt });
+  // debit
+  const nbSyl = koProSyll(p.ko).length || 1;
+  const span = voiced.length ? (voiced[voiced.length - 1].t - voiced[0].t) : 0;
+  const attendu = nbSyl * 0.34;
+  let tempoScore = 0.6, tempoTxt = 'Débit non mesurable.';
+  if (span > 0.2) {
+    const ratio = span / attendu;
+    if (ratio >= 0.75 && ratio <= 1.35) { tempoScore = 1; tempoTxt = 'Bon tempo, proche du modèle.'; }
+    else if (ratio < 0.75) { tempoScore = 0.5; tempoTxt = 'Tu vas vite (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's attendues) : ralentis un peu.'; }
+    else { tempoScore = 0.5; tempoTxt = 'Tu prends ton temps (' + span.toFixed(1) + 's pour ~' + attendu.toFixed(1) + 's) : tu peux enchaîner un peu plus.'; }
+  }
+  r.parts.push({ cle: 'Débit', txt: tempoTxt });
+  // comprehensibilite
+  let compre = null, compreTxt = '', manquantes = [];
+  const cible = koProSyll(p.ko);
+  if (heard && heard.trim()) {
+    const dit = koProSyll(heard);
+    const lcs = koProLCS(cible, dit);
+    compre = cible.length ? lcs.len / cible.length : 0;
+    manquantes = cible.filter((s, i) => !lcs.matched[i]);
+    compreTxt = Math.round(compre * cible.length) + ' syllabe(s) sur ' + cible.length + ' reconnue(s).';
+    if (manquantes.length) compreTxt += ' Non reconnue(s) : ' + [...new Set(manquantes)].join(' ') + '.';
+    compreTxt += ' (entendu : ' + esc(heard.trim()) + ')';
+  } else {
+    r.partiel = true;
+    compreTxt = 'Reconnaissance indisponible ou aucun mot capté : note basée sur l\'intonation et le débit seulement.';
+  }
+  r.parts.unshift({ cle: 'Compréhensibilité', txt: compreTxt });
+  r.manquantes = [...new Set(manquantes)];
+  // note composite
+  let note;
+  if (compre !== null) note = 10 * (0.6 * compre + 0.25 * intoScore + 0.15 * tempoScore);
+  else note = 10 * (0.6 * intoScore + 0.4 * tempoScore);
+  r.note = Math.max(0, Math.min(10, Math.round(note)));
+  r.etoiles = Math.max(1, Math.round(r.note / 2));
+  // conseils
+  const tips = [];
+  if (r.manquantes && r.manquantes.length) tips.push('Réécoute le modèle et répète isolément : ' + r.manquantes.join(' ') + '.');
+  if (p.q && intoScore < 1) tips.push('Pour la question, fais clairement monter la voix sur la toute dernière syllabe.');
+  if (tempoScore < 1) tips.push('Cale-toi sur le bouton Écouter le modèle avant de réessayer.');
+  if (!tips.length) tips.push('Très bien ! Réessaie une autre phrase ou enchaîne plus naturellement.');
+  r.tips = tips;
+  return r;
+}
+
+// ---- dessin de la courbe ----
+function koProDraw(track, p) {
+  const cv = document.getElementById('koProCanvas'); if (!cv) return;
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const voiced = track.filter(o => o.hz > 0); if (voiced.length < 2) return;
+  const hzs = voiced.map(o => o.hz), lo = Math.min(...hzs) * 0.9, hi = Math.max(...hzs) * 1.1;
+  const t0 = track[0].t, t1 = track[track.length - 1].t || 1;
+  const x = t => 6 + (W - 12) * (t - t0) / (t1 - t0 || 1);
+  const y = hz => H - 6 - (H - 12) * (hz - lo) / (hi - lo || 1);
+  ctx.lineWidth = 3; ctx.strokeStyle = '#ec5f94'; ctx.lineJoin = 'round'; ctx.beginPath();
+  let started = false;
+  for (const o of track) {
+    if (o.hz > 0) { const px = x(o.t), py = y(o.hz); if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py); }
+    else started = false;
+  }
+  ctx.stroke();
+}
+
+// ---- cycle d'enregistrement ----
+function koProReset() { koProHeard = ''; if (koProUrl) { try { URL.revokeObjectURL(koProUrl); } catch (e) {} koProUrl = null; } }
+
+async function koProRec() {
+  if (koProBusy) return; const d = koProD();
+  const status = document.getElementById('koProStatus');
+  try {
+    koProStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    if (status) status.textContent = 'Micro refusé ou indisponible. Autorise le micro dans le navigateur pour t\'enregistrer.';
+    return;
+  }
+  koProBusy = true; koProChunks = []; koProHeard = '';
+  if (status) status.textContent = 'Enregistrement... parle, puis clique sur Arrêter.';
+  const btnRec = document.getElementById('koProBtnRec'), btnStop = document.getElementById('koProBtnStop');
+  if (btnRec) btnRec.style.display = 'none'; if (btnStop) btnStop.style.display = '';
+  // reconnaissance (optionnelle)
+  if (d.reco !== false) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        koProReco = new SR(); koProReco.lang = (typeof koMeta === 'function' && koMeta('voix')) || 'ko-KR';
+        koProReco.interimResults = false; koProReco.maxAlternatives = 1;
+        koProReco.onresult = ev => { let t = ''; for (let i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript; koProHeard = t; };
+        koProReco.onerror = () => {}; koProReco.start();
+      } catch (e) { koProReco = null; }
+    }
+  }
+  try {
+    koProRecorder = new MediaRecorder(koProStream);
+    koProRecorder.ondataavailable = ev => { if (ev.data && ev.data.size) koProChunks.push(ev.data); };
+    koProRecorder.onstop = koProFinish;
+    koProRecorder.start();
+  } catch (e) {
+    if (status) status.textContent = 'Enregistrement non supporté par ce navigateur.';
+    koProBusy = false;
+  }
+}
+
+function koProStop() {
+  try { if (koProRecorder && koProRecorder.state !== 'inactive') koProRecorder.stop(); } catch (e) {}
+  try { if (koProReco) koProReco.stop(); } catch (e) {}
+}
+
+async function koProFinish() {
+  koProBusy = false;
+  try { if (koProStream) koProStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  const status = document.getElementById('koProStatus');
+  const btnRec = document.getElementById('koProBtnRec'), btnStop = document.getElementById('koProBtnStop');
+  if (btnStop) btnStop.style.display = 'none'; if (btnRec) btnRec.style.display = '';
+  if (status) status.textContent = 'Analyse en cours...';
+  const blob = new Blob(koProChunks, { type: (koProChunks[0] && koProChunks[0].type) || 'audio/webm' });
+  koProUrl = URL.createObjectURL(blob);
+  const au = document.getElementById('koProAudio'); if (au) { au.src = koProUrl; au.style.display = ''; }
+  // laisse un court instant a la reconnaissance pour finir
+  await new Promise(r => setTimeout(r, 450));
+  let track = [];
+  try {
+    const ab = await blob.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const audio = await ctx.decodeAudioData(ab);
+    track = koProPitchTrack(audio.getChannelData(0), audio.sampleRate);
+    try { ctx.close(); } catch (e) {}
+  } catch (e) { track = []; }
+  const p = koProCur();
+  const res = koProScore(p, track, koProHeard);
+  // memorise le meilleur score (sans toucher au reste de l'etat)
+  const d = koProD(); const prev = d.best[p.id];
+  if (!prev || res.note > prev) d.best[p.id] = res.note;
+  save();
+  koProRenderResult(res);
+  koProDraw(track, p);
+  if (status) status.textContent = '';
+}
+
+function koProRenderResult(res) {
+  const box = document.getElementById('koProResult'); if (!box) return;
+  const parts = res.parts.map(pt => '<div class="ko-pro-line"><span class="ko-pro-line-k">' + esc(pt.cle) + '</span><span class="ko-pro-line-v">' + pt.txt + '</span></div>').join('');
+  const tips = res.tips.map(t => '<li>' + esc(t) + '</li>').join('');
+  const etoiles = '★'.repeat(res.etoiles) + '☆'.repeat(5 - res.etoiles);
+  box.innerHTML =
+    '<div class="ko-pro-note"><span class="ko-pro-note-n">' + res.note + '</span><span class="ko-pro-note-d">/10</span>' +
+    '<span class="ko-pro-stars">' + etoiles + '</span>' + (res.partiel ? '<span class="ko-pro-partiel">note partielle</span>' : '') + '</div>' +
+    '<div class="ko-pro-lines">' + parts + '</div>' +
+    '<div class="ko-pro-tips-t">Pour progresser</div><ul class="ko-pro-tips">' + tips + '</ul>';
+  box.style.display = '';
+}
+
+// ---- rendu de l'onglet ----
+function koProHtml() {
+  const d = koProD(); const list = koProPhrases(); const p = koProCur();
+  const opts = list.map(x => '<option value="' + esc(x.id) + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.fr) + '</option>').join('');
+  const best = d.best[p.id];
+  const recoSupport = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  return '' +
+    '<div class="ko-pro-space">' +
+      '<div class="ko-pro-head">' +
+        '<div class="ko-pro-h1">Ma prononciation <span class="ko-pro-h1-sep">·</span> je m\'entraîne à voix haute</div>' +
+        '<div class="ko-pro-h-sub">Choisis une phrase, écoute le modèle, enregistre-toi, et reçois une note avec la courbe de ton intonation. Tout reste sur ton appareil, sauf la reconnaissance (outil optionnel ci-dessous).</div>' +
+      '</div>' +
+      '<div class="ko-pro-pick"><label class="ko-pro-lbl">Phrase</label>' +
+        '<select class="ko-pro-select" onchange="koProPick(this.value)">' + opts + '</select></div>' +
+      '<div class="ko-pro-card">' +
+        '<div class="ko-pro-fr">' + esc(p.fr) + (p.q ? ' <span class="ko-pro-q">question</span>' : '') + '</div>' +
+        '<div class="ko-pro-ko">' + esc(p.ko) + '</div>' +
+        (p.rom ? '<div class="ko-pro-rom">' + esc(p.rom) + '</div>' : '') +
+        (best != null ? '<div class="ko-pro-best">Ton meilleur score sur cette phrase : ' + best + '/10</div>' : '') +
+        '<div class="ko-pro-actions">' +
+          (typeof koSayBtn === 'function' ? koSayBtn(p.ko) : '') +
+          '<button class="ko-pro-btn" id="koProBtnRec" onclick="koProRec()">● M\'enregistrer</button>' +
+          '<button class="ko-pro-btn stop" id="koProBtnStop" onclick="koProStop()" style="display:none">■ Arrêter</button>' +
+        '</div>' +
+        '<div class="ko-pro-status" id="koProStatus"></div>' +
+        '<audio class="ko-pro-audio" id="koProAudio" controls style="display:none"></audio>' +
+        '<canvas class="ko-pro-canvas" id="koProCanvas" width="640" height="150"></canvas>' +
+        '<div class="ko-pro-result" id="koProResult" style="display:none"></div>' +
+      '</div>' +
+      '<label class="ko-pro-reco"><input type="checkbox" ' + (d.reco !== false ? 'checked' : '') + ' onchange="koProToggleReco(this.checked)"' + (recoSupport ? '' : ' disabled') + '> ' +
+        'Vérifier la compréhensibilité (reconnaissance vocale). ' +
+        (recoSupport ? 'Cela envoie ta voix à ton navigateur pour la transcrire ; nécessite une connexion.' : 'Non disponible sur ce navigateur (essaie Chrome sur ordinateur ou Android).') +
+      '</label>' +
+    '</div>';
+}
+function koProToggleReco(v) { koProD().reco = !!v; save(); }
+/* @@KO_PRO_END@@ */
+
+
 function koData() {
   if (!state.langues || typeof state.langues !== 'object') state.langues = {};
   // migration unique : l'ancien état coréen (state.korean) devient state.langues.ko
@@ -23883,7 +24250,7 @@ function koData() {
   if (!Array.isArray(k.exosSeen)) k.exosSeen = [];
   if (!k.exoGrades || typeof k.exoGrades !== 'object') k.exoGrades = {}; // { exoId: { 'g0i0': true/false } }
   if (k.dir !== 'frko' && k.dir !== 'kofr') k.dir = 'kofr';
-  const koTabs = ['cours', 'hangeul', 'vocab', 'phrases', 'traduction', 'cartes', 'train', 'progression'];
+  const koTabs = ['cours', 'hangeul', 'vocab', 'phrases', 'prononciation', 'traduction', 'cartes', 'train', 'progression'];
   if (!koTabs.includes(k.tab)) k.tab = 'cours';
   if (typeof k.cat !== 'string') k.cat = 'all';
   // progression du cours piloté par cours-coreen.json (séparée du contenu, reliée aux id)
@@ -25928,14 +26295,14 @@ function renderKoreanSpace() {
   const k = koData();
   const lang = koLangActive(), def = koLangDef(lang);
   const hasHangeul = !!(COURS && COURS.hangeul);
-  const valides = ['cours', 'hangeul', 'vocab', 'phrases', 'traduction', 'cartes', 'train', 'progression'];
+  const valides = ['cours', 'hangeul', 'vocab', 'phrases', 'prononciation', 'traduction', 'cartes', 'train', 'progression'];
   let tab = valides.includes(k.tab) ? k.tab : 'cours';
   if (tab === 'hangeul' && !hasHangeul) tab = 'cours'; // l'onglet alphabet n'existe que pour le coréen
   if (k.tab !== tab) k.tab = tab;                       // garde la surbrillance d'onglet cohérente
   const titre = koMeta('titre') || ('Mon cours ' + koDeCible());
   const sw = LANGUES.map(l => `<button class="ko-lang ${l.id === lang ? 'on' : ''}" onclick="koSetLang('${l.id}')">${esc(l.titre)}</button>`).join('');
   const head = `<div class="space-head"><span class="space-title">${esc(def.natif)} <span class="space-title-sub">${esc(titre)}</span></span><span style="flex:1"></span><div class="ko-langsw">${sw}</div></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${hasHangeul ? koTabBtn('hangeul', 'Hangeul', 'hangeul') : ''}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('phrases', 'Mes phrases', 'cartes')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}</div>`;
+  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${hasHangeul ? koTabBtn('hangeul', 'Hangeul', 'hangeul') : ''}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('phrases', 'Mes phrases', 'cartes')}${koTabBtn('prononciation', 'Prononciation', 'train')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}</div>`;
   // le cours de cette langue n'est pas (encore) chargé : état unique (chargement ou erreur), avec le sélecteur de langue toujours visible
   if (COURS === null) {
     if (!COURS_LOADING && !COURS_ERR) loadCours(lang);
@@ -25950,6 +26317,7 @@ function renderKoreanSpace() {
   else if (tab === 'hangeul') body = koHangeulHtml();
   else if (tab === 'vocab') body = koVocabHtml();
   else if (tab === 'phrases') body = koPhrasesHtml();
+  else if (tab === 'prononciation') body = koProHtml();
   else if (tab === 'traduction') body = koTraductionHtml();
   else if (tab === 'cartes') body = koCartesHtml();
   else if (tab === 'train') body = koTrainHtml();
