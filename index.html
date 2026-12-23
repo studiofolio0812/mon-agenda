@@ -82,6 +82,10 @@
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  /* focus clavier visible sur les éléments interactifs : n'apparaît qu'à la navigation au clavier (Tab), jamais à la souris */
+  button:focus-visible, [role="button"]:focus-visible, a:focus-visible, summary:focus-visible,
+  .nav-item:focus-visible, .nav-label:focus-visible, .space-tab:focus-visible, .proj-row:focus-visible,
+  [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* libellé « eyebrow » : petite majuscule espacée */
   label {
     display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .04em;
@@ -148,6 +152,8 @@
   }
   .nav-item:hover { background: var(--surface); }
   .nav-item.open { background: var(--surface); }
+  /* section actuellement affichée : fond accent pâle, pour la distinguer du simple survol (où je suis vs où je vais cliquer) */
+  .nav-item.space-on { background: var(--accent-soft); }
   .nav-ico { flex-shrink: 0; color: var(--text-soft); }
   .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nav-count { font-size: 11.5px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
@@ -2001,23 +2007,24 @@
   .cyc-hint { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; margin-top: 10px; }
   .cyc-apply { color: var(--accent); cursor: pointer; text-decoration: underline; }
   /* phrase « prochaines règles » (section santé + widget) */
-  .cyc-pred { margin: 10px 0 2px; padding: 10px 13px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.45;
-    background: rgba(224,122,134,.12); color: #b05566; border: 1px solid rgba(224,122,134,.28); }
-  .cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
-  .cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; border-color: rgba(195,178,230,.35); }
-  [data-theme="dark"] .cyc-pred { background: rgba(224,122,134,.16); color: #f0a9b4; border-color: rgba(224,122,134,.3); }
-  [data-theme="dark"] .cyc-pred-retard { background: rgba(195,178,230,.16); color: #cdb8f0; }
-  .cyc-pred-est { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; opacity: .7; margin-left: 4px; }
-  .hw-h-cycle { width: 100%; padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px;
-    background: rgba(224,122,134,.12); color: #b05566; }
-  .hw-h-cycle.cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
-  .hw-h-cycle.cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; }
-  [data-theme="dark"] .hw-h-cycle { background: rgba(224,122,134,.16); color: #f0a9b4; }
+  /* phrase « prochaines règles » + coche : accent réglable de l'app (plus de rose hors coréen), texte sombre pour le contraste */
+  .cyc-pred { margin: 10px 0 2px; padding: 10px 13px 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.45;
+    background: var(--accent-soft); color: var(--text); border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+  .cyc-pred-est { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; opacity: .6; margin-left: 4px; }
+  .hw-h-cycle { width: 100%; box-sizing: border-box; padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px;
+    background: var(--accent-soft); color: var(--text); border-left: 3px solid var(--accent); }
   .ho-cycle { margin-top: 8px; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 600; line-height: 1.4; cursor: pointer;
-    background: rgba(224,122,134,.12); color: #b05566; }
-  .ho-cycle.cyc-pred-regles { background: rgba(224,122,134,.2); color: #a8485a; }
-  .ho-cycle.cyc-pred-retard { background: rgba(195,178,230,.18); color: #7a63b0; }
-  [data-theme="dark"] .ho-cycle { background: rgba(224,122,134,.16); color: #f0a9b4; }
+    background: var(--accent-soft); color: var(--text); border-left: 3px solid var(--accent); }
+  /* bascule rapide « règles aujourd'hui » (accueil + widget) */
+  .cyc-today-btn { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; width: 100%; box-sizing: border-box;
+    padding: 9px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left; transition: background .12s, border-color .12s; }
+  .cyc-today-btn:hover { border-color: var(--accent); }
+  .cyc-today-box { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; border: 1.8px solid var(--accent);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: var(--surface); background: transparent; }
+  .cyc-today-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .cyc-today-btn.on .cyc-today-box { background: var(--accent); border-color: var(--accent); }
+  .cyc-today-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .cyc-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
   .cyc-leg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); }
   .cyc-dot { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; opacity: 0.6; }
@@ -16098,6 +16105,7 @@ function renderHomeMobile() {
       ${tile(overdue.length, 'en retard', overdue.length > 0)}
     </div>
     ${healthDayBtnHtml(tk)}
+    ${(typeof cycleQuickToggleHtml === 'function') ? cycleQuickToggleHtml() : ''}
     ${(() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })()}`;
 
   html += quickAddHtml('qaHome') + overdueBarHtml() + inboxBlockHtml();
@@ -17658,6 +17666,7 @@ function hwHealth() {
     return hwEmpty('Pas encore de suivi santé.', 'Noter ma journée', "openSpace('health')");
   return `<div class="hw-health">
     ${cyc ? `<div class="hw-h-cycle cyc-pred-${cyc.key}">${esc(cyc.text)}</div>` : ''}
+    ${(typeof cycleQuickToggleHtml === 'function') ? cycleQuickToggleHtml() : ''}
     <div class="hw-h-row">
       <span class="hw-h-lbl">Humeur du jour</span>
       ${m ? `<span class="hw-h-val"><span class="pill-dot" style="background:${dotOf(m.color)}"></span>${esc(m.label)}</span>`
@@ -20884,6 +20893,22 @@ function setHealthSleep(v) { healthUpsert(healthEditDate, { sleepHours: v === ''
 window.setHealthSleep = setHealthSleep;
 function setHealthCycle(v) { healthUpsert(healthEditDate, { cycle: v }); renderHealthSpace(); }
 window.setHealthCycle = setHealthCycle;
+// bascule rapide « règles aujourd'hui » depuis l'accueil / les widgets (même point d'entrée que la case de la section santé)
+function toggleCycleToday() {
+  const k = ymd(new Date());
+  const cur = !!(healthLogFor(k) || {}).cycle;
+  healthUpsert(k, { cycle: !cur });
+  render();
+}
+window.toggleCycleToday = toggleCycleToday;
+// bouton réutilisable (accueil mobile + widget santé)
+function cycleQuickToggleHtml() {
+  const on = !!(healthLogFor(ymd(new Date())) || {}).cycle;
+  return `<button class="cyc-today-btn${on ? ' on' : ''}" onclick="event.stopPropagation(); toggleCycleToday()" aria-pressed="${on}" title="${on ? 'Retirer : je n\u2019ai pas mes règles aujourd\u2019hui' : 'Marquer que j\u2019ai mes règles aujourd\u2019hui'}">
+    <span class="cyc-today-box">${on ? '\u2713' : ''}</span>
+    <span class="cyc-today-lbl">${on ? 'Règles notées aujourd\u2019hui' : 'J\u2019ai mes règles aujourd\u2019hui ?'}</span>
+  </button>`;
+}
 // réglages du cycle (durée des règles + durée moyenne) — servent à placer ovulation/lutéale
 function setHealthCycleCfg(key, v) {
   if (!state.healthCycle) state.healthCycle = { periodLen: 5, avgLen: 28 };
