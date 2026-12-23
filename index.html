@@ -25,12 +25,12 @@
     --accent: #7e8391;
     --accent-soft: #7e839133;
 
-    /* Neutres « papier » chauds — jamais de blanc/noir pur */
-    --bg: oklch(98.5% 0.004 95);
+    /* Neutres clairs, légèrement froids (gris très pâle, peu saturé) — jamais de blanc/noir pur */
+    --bg: oklch(98.7% 0.002 255);
     --surface: #ffffff;
-    --surface-2: oklch(97% 0.006 90);
-    --border: oklch(93% 0.006 90);
-    --border-strong: oklch(89% 0.008 90);
+    --surface-2: oklch(97.3% 0.003 255);
+    --border: oklch(93% 0.004 255);
+    --border-strong: oklch(89.5% 0.005 255);
     --text: oklch(22% 0.015 260);
     --text-soft: oklch(48% 0.015 260);
     --text-faint: oklch(65% 0.012 260);
@@ -3908,19 +3908,11 @@
      les notes ; la seule coche de complétion est rose, pas verte.
      ============================================================ */
   .ar-space {
-    --ar-ink: #8a3f63; --ar-ink-soft: #b06a8c; --ar-card: #ffffff; --ar-bd: #f6d3e2;
-    --ar-bg1: #ffeef6; --ar-bg2: #ffe9dc; --ar-accent: #ec5f94; --ar-accent-soft: #ffdcea;
-    background:
-      radial-gradient(rgba(255,255,255,.55) 1.4px, transparent 1.7px) 0 0 / 20px 20px,
-      linear-gradient(155deg, var(--ar-bg1), var(--ar-bg2));
-    border-radius: 24px; padding: 18px 18px 28px; margin-top: 4px;
-  }
-  [data-theme="dark"] .ar-space {
-    --ar-ink: #f6c6db; --ar-ink-soft: #cf93b1; --ar-card: #2b2330; --ar-bd: #4a3647;
-    --ar-bg1: #241b28; --ar-bg2: #2b2028; --ar-accent: #f48fb1; --ar-accent-soft: #3a2a35;
-    background:
-      radial-gradient(rgba(255,255,255,.05) 1.4px, transparent 1.7px) 0 0 / 20px 20px,
-      linear-gradient(155deg, var(--ar-bg1), var(--ar-bg2));
+    /* Neutre et cohérent avec le reste de l'app ; touches ludiques gardées (post-its colorés, confettis) */
+    --ar-ink: var(--text); --ar-ink-soft: var(--text-soft); --ar-card: var(--surface); --ar-bd: var(--border);
+    --ar-accent: var(--accent); --ar-accent-soft: var(--accent-soft);
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 18px 18px 28px; margin-top: 4px;
   }
   .ar-space .ar-h1, .ar-space .ar-grp-t, .ar-space .ar-lbl, .ar-space .ar-card-year,
   .ar-space .ar-top-year, .ar-space .ar-step-lbl, .ar-space .ar-dom-n, .ar-space .ar-word-v,
@@ -3928,18 +3920,17 @@
   .ar-space .ar-hint, .ar-space .ar-opt, .ar-space .ar-back, .ar-space .ar-card-mode,
   .ar-space .ar-sub, .ar-space .ar-lock-note, .ar-space .ar-dom-count, .ar-space .ar-wheel-cap,
   .ar-space .ar-mini-cap, .ar-space .ar-linked { color: var(--ar-ink-soft); }
-  .ar-space .ar-card { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 22px; box-shadow: 0 6px 20px rgba(236,95,148,.10); }
+  .ar-space .ar-card { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 18px; box-shadow: var(--shadow-sm); }
   .ar-space .ar-card-chip.draft { background: var(--ar-accent-soft); color: var(--ar-ink); }
-  .ar-space .ar-card-chip.locked { background: #efe7f3; color: #7a6b86; }
-  [data-theme="dark"] .ar-space .ar-card-chip.locked { background: #3a3340; color: #c9bcd4; }
+  .ar-space .ar-card-chip.locked { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border-strong); }
   .ar-space .ar-btn { background: var(--ar-card); color: var(--ar-ink); border: 1px solid var(--ar-bd); border-radius: 14px; }
   .ar-space .ar-btn:hover { border-color: var(--ar-accent); }
-  .ar-space .ar-btn-primary { background: linear-gradient(135deg, #ff9ec4, #ec5f94); color: #fff; border: 0; border-radius: 16px; box-shadow: 0 4px 14px rgba(236,95,148,.30); }
+  .ar-space .ar-btn-primary { background: var(--accent); color: #fff; border: 0; border-radius: 14px; box-shadow: none; }
   .ar-space .ar-btn-primary:hover { filter: brightness(1.04); }
   .ar-btn-soft { background: var(--ar-accent-soft); color: var(--ar-ink); border: 1px dashed var(--ar-accent); border-radius: 14px; padding: 9px 14px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit; margin-top: 10px; }
   .ar-btn-soft:hover { filter: brightness(1.03); }
   .ar-space .ar-in, .ar-space .ar-ta, .ar-space .ar-sel { border: 1px solid var(--ar-bd); border-radius: 14px; background: var(--ar-card); color: var(--ar-ink); }
-  .ar-space .ar-in:focus, .ar-space .ar-ta:focus, .ar-space .ar-sel:focus { outline: none; border-color: var(--ar-accent); box-shadow: 0 0 0 3px rgba(236,95,148,.15); }
+  .ar-space .ar-in:focus, .ar-space .ar-ta:focus, .ar-space .ar-sel:focus { outline: none; border-color: var(--ar-accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .ar-space .ar-in::placeholder, .ar-space .ar-ta::placeholder { color: var(--ar-ink-soft); opacity: .7; }
   .ar-space .ar-mode { background: var(--ar-accent-soft); }
   .ar-space .ar-mode-tab { color: var(--ar-ink-soft); }
@@ -3951,16 +3942,16 @@
   .ar-space .ar-progress { display: flex; flex-direction: column; gap: 9px; align-items: stretch; margin-bottom: 16px; }
   .ar-candybar { height: 10px; background: var(--ar-accent-soft); border-radius: 999px; overflow: hidden; }
   .ar-candybar.big { height: 12px; }
-  .ar-candybar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd36e, #ff9ec4, #c2a6ec); transition: width .45s var(--ease); }
+  .ar-candybar-fill { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width .45s var(--ease); }
   .ar-space .ar-dots { display: flex; gap: 8px; flex-wrap: wrap; }
   .ar-space .ar-dot { width: auto; height: auto; transform: none; display: inline-flex; align-items: center; background: var(--ar-card); border: 1px solid var(--ar-bd); color: var(--ar-ink-soft); border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .ar-space .ar-dot.done { color: var(--ar-ink); border-color: var(--ar-accent); }
-  .ar-space .ar-dot.on { background: linear-gradient(135deg, #ff9ec4, #ec5f94); color: #fff; border-color: transparent; transform: none; }
+  .ar-space .ar-dot.on { background: var(--accent); color: #fff; border-color: transparent; transform: none; }
   /* étape 2 : colonne + mini roue */
   .ar-dom-wrap { display: flex; gap: 20px; align-items: flex-start; }
   .ar-dom-col { flex: 1 1 60%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
   .ar-mini { flex: 0 0 240px; position: sticky; top: 8px; }
-  .ar-mini-det { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 20px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(236,95,148,.08); }
+  .ar-mini-det { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow-sm); }
   .ar-mini-sum { font-size: 12.5px; font-weight: 700; color: var(--ar-ink); cursor: pointer; list-style: none; }
   .ar-mini-sum::-webkit-details-marker { display: none; }
   .ar-mini-body { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 8px; }
@@ -3975,10 +3966,10 @@
   .ar-pip.on { outline: 2px solid var(--ar-accent); outline-offset: 2px; transform: scale(1.12); }
   .ar-badges { display: flex; gap: 7px; flex-wrap: wrap; }
   .ar-badge { font-size: 11px; font-weight: 600; color: var(--ar-ink); background: var(--ar-accent-soft); border-radius: 999px; padding: 3px 10px; }
-  .ar-badge.full { background: linear-gradient(135deg, #ffd36e, #ff9ec4); color: #fff; }
+  .ar-badge.full { background: var(--accent); color: #fff; }
   .ar-encourage { font-size: 13px; color: var(--ar-ink-soft); font-style: italic; text-align: center; padding: 2px; }
   /* carte de domaine teintée */
-  .ar-space .ar-dom { border: 1.5px solid rgba(var(--dc-rgb), .45); border-radius: 22px; background: var(--ar-card); box-shadow: 0 6px 18px rgba(236,95,148,.08); overflow: hidden; }
+  .ar-space .ar-dom { border: 1.5px solid rgba(var(--dc-rgb), .45); border-radius: 18px; background: var(--ar-card); box-shadow: var(--shadow-sm); overflow: hidden; }
   .ar-space .ar-dom .ar-dom-h { margin: -14px -15px 6px; padding: 12px 15px; background: rgba(var(--dc-rgb), .16); border-bottom: 1px solid rgba(var(--dc-rgb), .30); align-items: center; }
   .ar-dom-ic { font-size: 18px; }
   .ar-space .ar-dom-s { color: var(--ar-ink); background: rgba(var(--dc-rgb), .28); padding: 2px 9px; border-radius: 999px; margin-left: auto; }
@@ -3998,16 +3989,16 @@
   /* synthèse */
   .ar-synth { position: relative; }
   .ar-synth-head { font-size: 18px; font-weight: 800; color: var(--ar-ink); margin-bottom: 8px; }
-  .ar-card-soft { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 20px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(236,95,148,.08); }
+  .ar-card-soft { background: var(--ar-card); border: 1px solid var(--ar-bd); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
   .ar-space .ar-chip { background: var(--ar-accent-soft); color: var(--ar-ink); }
-  .ar-space .ar-quote { border-left-color: var(--ar-accent); background: rgba(236,95,148,.08); color: var(--ar-ink); font-style: italic; }
+  .ar-space .ar-quote { border-left-color: var(--ar-accent); background: var(--surface-2); color: var(--ar-ink); font-style: italic; }
   .ar-lock-btn { font-size: 15px; }
   /* teintes pastel (post-it + cartes de synthèse) : volontairement claires dans les deux thèmes */
   .t-rose { background: #ffe0ec; } .t-mint { background: #d9f3e6; } .t-lilac { background: #eadcff; }
   .t-peach { background: #ffe6d2; } .t-sky { background: #d9eefb; } .t-butter { background: #fdf0cf; }
   .ar-card-soft.t-rose, .ar-card-soft.t-mint, .ar-card-soft.t-lilac, .ar-card-soft.t-peach, .ar-card-soft.t-sky, .ar-card-soft.t-butter { border-color: rgba(0,0,0,.04); }
   .ar-card-soft.t-rose .ar-word-v, .ar-card-soft.t-lilac .ar-word-v, .ar-card-soft .ar-sub, .ar-card-soft .ar-ul, .ar-card-soft .ar-quote { color: #5a3b2e; }
-  .ar-card-soft .ar-quote { background: rgba(255,255,255,.4); border-left-color: #ec5f94; }
+  .ar-card-soft .ar-quote { background: rgba(255,255,255,.4); border-left-color: var(--accent); }
   /* transitions douces + confettis (une seule fois à l'arrivée) */
   @keyframes ar-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .ar-stepwrap.ar-animin { animation: ar-fade-in .32s var(--ease); }
@@ -23027,7 +23018,7 @@ function arWheelSvg(r, mini) {
   const cx = 180, cy = 180, maxR = mini ? 128 : 112, n = AR_DOMAINS.length;
   const ang = i => (-90 + i * (360 / n)) * Math.PI / 180;
   const pt = (i, rad) => [cx + rad * Math.cos(ang(i)), cy + rad * Math.sin(ang(i))];
-  const RING = 'rgba(236,95,148,0.16)', FILL = '#f48fb1', LINE = '#ec5f94', STAR = '#f0629a';
+  const RING = 'var(--border-strong)', FILL = 'var(--accent)', LINE = 'var(--accent)', STAR = 'var(--accent)';
   let rings = '';
   for (let k = 2; k <= 10; k += 2) rings += `<circle cx="${cx}" cy="${cy}" r="${maxR * k / 10}" fill="none" stroke="${RING}" stroke-width="1"/>`;
   let spokes = '', labels = '', dots = '';
@@ -23139,7 +23130,7 @@ function arStepDomaines(r) {
       </div>
       <aside class="ar-mini">
         <details class="ar-mini-det" open>
-          <summary class="ar-mini-sum">Ta roue en direct 🌸</summary>
+          <summary class="ar-mini-sum">Ta roue en direct</summary>
           <div class="ar-mini-body">${arWheelSvg(r, true)}<div class="ar-mini-cap">${noted}/${AR_DOMAINS.length} domaines</div></div>
         </details>
       </aside>
@@ -23176,16 +23167,16 @@ function arStepCap(r) {
       ${(r.priorities_next_year || []).some(p => (p.text || '').trim()) && arCanEdit(r) ? `<button class="ar-btn-soft" onclick="arPriorityToObjectives('${r.id}')">✨ Créer un objectif à partir d'une priorité</button>` : ''}
     </div>
     <label class="ar-field"><span class="ar-lbl">🍃 Une chose à lâcher</span>${arTextarea(r.id, 'to_let_go', r.to_let_go, 'Ce que tu choisis de laisser derrière toi…')}</label>
-    <label class="ar-field"><span class="ar-lbl">🎀 « En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
+    <label class="ar-field"><span class="ar-lbl">« En décembre prochain, je saurai que l'année a été bonne si… »</span>${arTextarea(r.id, 'good_year_if', r.good_year_if, 'Complète la phrase…', 3)}</label>
   </div>`;
 }
 function arStepIntro(r) {
   const phrase = arPrevGoodYearIf(r.year);
   return `<div class="ar-step-body"><div class="ar-intro ar-card-soft t-peach">
-    <div class="ar-intro-cap">🎀 L'an dernier, tu écrivais que ${r.year} serait une bonne année si…</div>
+    <div class="ar-intro-cap">L'an dernier, tu écrivais que ${r.year} serait une bonne année si…</div>
     <blockquote class="ar-quote">${esc(phrase)}</blockquote>
     <p class="ar-hint">Garde cette phrase en tête pour ce bilan. Prête ?</p>
-    <button class="ar-btn-primary" onclick="arNext()">Commencer mon bilan ${r.year} 🌸</button>
+    <button class="ar-btn-primary" onclick="arNext()">Commencer mon bilan ${r.year}</button>
   </div></div>`;
 }
 function arLinkedName(p) {
@@ -23201,7 +23192,7 @@ function arStepSynthese(r) {
   const noted = AR_DOMAINS.filter(x => arDomEntry(r, x.id).score).length;
   return `<div class="ar-step-body ar-synth">
     ${arAnim ? arConfettiHtml() : ''}
-    <div class="ar-synth-head">🎀 Ta synthèse ${r.year}</div>
+    <div class="ar-synth-head">Ta synthèse ${r.year}</div>
     <div class="ar-synth-grid">
       <div class="ar-wheel-box ar-card-soft">${arWheelSvg(r)}<div class="ar-wheel-cap">Ta roue de la vie ${r.year} · ${noted}/${AR_DOMAINS.length}</div></div>
       <div class="ar-synth-side">
@@ -23209,7 +23200,7 @@ function arStepSynthese(r) {
         ${values.length ? `<div class="ar-chips-box ar-card-soft t-mint"><div class="ar-sub">Valeurs</div><div class="ar-chips">${values.map(v => `<span class="ar-chip">${esc(v)}</span>`).join('')}</div></div>` : ''}
         ${prides.length ? `<div class="ar-chips-box ar-card-soft t-peach"><div class="ar-sub">⭐ Fiertés</div><ul class="ar-ul">${prides.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
         ${prios.length ? `<div class="ar-chips-box ar-card-soft t-sky"><div class="ar-sub">Priorités</div><ul class="ar-ul">${prios.map(p => `<li>${esc(p.text)} <span class="ar-linked">${esc(arLinkedName(p))}</span></li>`).join('')}</ul></div>` : ''}
-        ${r.good_year_if ? `<div class="ar-chips-box ar-card-soft t-rose"><div class="ar-sub">🎀 Bonne année si…</div><blockquote class="ar-quote sm">${esc(r.good_year_if)}</blockquote></div>` : ''}
+        ${r.good_year_if ? `<div class="ar-chips-box ar-card-soft t-rose"><div class="ar-sub">Bonne année si…</div><blockquote class="ar-quote sm">${esc(r.good_year_if)}</blockquote></div>` : ''}
       </div>
     </div>
     <div class="ar-synth-actions">
@@ -23251,9 +23242,9 @@ function arListHtml() {
         <button class="ar-icon-btn" title="Supprimer" onclick="arDelete('${r.id}')">${typeof ICON_TRASH !== 'undefined' ? ICON_TRASH : '×'}</button>
       </div>
     </div>`;
-  }).join('') : '<div class="ar-empty">🌸 Aucun bilan pour l\'instant.<br>Crée ton premier bilan annuel : un moment doux pour toi, pour regarder l\'année écoulée et poser un cap.</div>';
+  }).join('') : '<div class="ar-empty">Aucun bilan pour l\'instant.<br>Crée ton premier bilan annuel : un moment pour regarder l\'année écoulée et poser un cap.</div>';
   return `<div class="space wide ar-space">${arHeadHtml()}
-    <div class="ar-list-head"><div><div class="ar-h1">🎀 Bilan annuel</div><div class="ar-hint">Un bilan réflexif par année, sauvegardé au fur et à mesure. Rien que pour toi.</div></div><button class="ar-btn-primary" onclick="arNew()">＋ Nouveau bilan</button></div>
+    <div class="ar-list-head"><div><div class="ar-h1">Bilan annuel</div><div class="ar-hint">Un bilan réflexif par année, sauvegardé au fur et à mesure. Rien que pour toi.</div></div><button class="ar-btn-primary" onclick="arNew()">＋ Nouveau bilan</button></div>
     <div class="ar-list">${rows}</div>
   </div>`;
 }
