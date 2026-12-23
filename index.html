@@ -986,6 +986,65 @@
   #noteReadBtn.on, #noteZoomBtn.on { color: var(--accent); background: var(--accent-soft); }
   .note-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 4px; }
   .note-card { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; cursor: pointer; min-height: 90px; }
+
+  /* ===== NOTES : 3 volets façon Bear (bureau) : rangement + liste + éditeur adossé ===== */
+  .canvas:has(.notes3) { padding: 0; overflow: hidden; }
+  .notes3 { display: flex; height: 100%; min-height: 0; background: var(--bg); }
+  .n3-side { width: 236px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px 8px 24px; display: flex; flex-direction: column; gap: 1px; }
+  .n3-smart-group { display: flex; flex-direction: column; gap: 1px; margin-bottom: 4px; }
+  .n3-smart { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; font: inherit; font-size: 13px; color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+  .n3-smart:hover { background: var(--surface-2); }
+  .n3-smart.on { background: var(--accent-soft); font-weight: 500; }
+  .n3-smart-lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .n3-count { font-size: 11px; color: var(--text-faint); }
+  .n3-smart.on .n3-count { color: var(--text-soft); }
+  .n3-fold-head { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-faint); padding: 12px 10px 4px; }
+  .n3-add-fold { background: none; border: 0; color: var(--text-faint); cursor: pointer; padding: 2px; border-radius: 6px; display: inline-flex; }
+  .n3-add-fold:hover { background: var(--surface-2); color: var(--text); }
+  .n3-tree { display: flex; flex-direction: column; gap: 1px; border-radius: 8px; }
+  .n3-tree.drop-hover, .n3-fold.drop-hover { background: var(--accent-soft); }
+  .n3-fold { display: flex; align-items: center; gap: 1px; border-radius: 8px; }
+  .n3-fold:hover { background: var(--surface-2); }
+  .n3-fold.on { background: var(--accent-soft); }
+  .n3-fold-tw { background: none; border: 0; color: var(--text-faint); cursor: pointer; width: 18px; flex: none; font-size: 10px; padding: 7px 0; line-height: 1; }
+  .n3-fold-tw.nokids { visibility: hidden; }
+  .n3-fold-main { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; background: none; border: 0; font: inherit; font-size: 13px; color: var(--text); padding: 6px 8px 6px 0; cursor: pointer; text-align: left; }
+  .n3-fold.on .n3-fold-main { font-weight: 500; }
+  .n3-fold-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .n3-side-empty, .n3-rows-empty { color: var(--text-faint); font-size: 12.5px; padding: 14px 10px; }
+
+  .n3-list { width: 304px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; display: flex; flex-direction: column; }
+  .n3-list-head { display: flex; align-items: center; gap: 8px; padding: 13px 14px 9px; position: sticky; top: 0; background: var(--bg); z-index: 1; border-bottom: 1px solid var(--border); }
+  .n3-list-title { font-size: 14px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .n3-list-count { font-size: 12px; color: var(--text-faint); flex: none; }
+  .n3-new { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12px; font-weight: 500; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+  .n3-new:hover { background: var(--accent-soft); }
+  .n3-rows { display: flex; flex-direction: column; }
+  .n3-row { display: flex; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .n3-row:hover { background: var(--surface-2); }
+  .n3-row.sel { background: var(--accent-soft); }
+  .n3-row.dragging { opacity: .5; }
+  .n3-thumb { width: 42px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; }
+  .n3-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .n3-row-main { flex: 1; min-width: 0; }
+  .n3-row-top { display: flex; align-items: center; gap: 6px; }
+  .n3-row-ico { flex: none; display: inline-flex; align-items: center; }
+  .n3-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .n3-row-title { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .n3-row-snip { font-size: 12px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .n3-row-date { font-size: 11px; color: var(--text-faint); margin-top: 3px; }
+  .n3-empty { color: var(--text-faint); font-style: italic; }
+
+  .n3-editor { flex: 1; min-width: 0; position: relative; overflow: hidden; display: flex; }
+  .n3-editor-empty { margin: auto; color: var(--text-faint); font-size: 13.5px; text-align: center; padding: 20px; max-width: 280px; line-height: 1.5; }
+  /* l'éditeur (#noteModal) adossé : il reste dans #noteOverlay, posé en position fixe par-dessus la 3e colonne */
+  #noteOverlay.dockhost { display: block; background: transparent; padding: 0; pointer-events: none; }
+  #noteOverlay.dockhost .note-modal.docked { position: fixed; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; background: var(--bg); pointer-events: auto; }
+  #noteOverlay.dockhost .note-modal.docked .modal-head { flex: none; background: var(--surface); border-bottom: 1px solid var(--border); }
+  #noteOverlay.dockhost .note-modal.docked .modal-body { flex: 1; overflow-y: auto; }
+  #noteOverlay.dockhost .note-modal.docked .note-body { max-width: none; max-height: none; }
+  #noteOverlay.dockhost .note-modal.docked .note-props { max-width: none; }
+  #noteOverlay.dockhost .note-modal.docked .modal-foot { flex: none; background: var(--surface); border-top: 1px solid var(--border); }
   .note-card:hover { background: var(--surface); }
   .note-card-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
   .note-card-preview { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; max-height: 66px; overflow: hidden; }
@@ -4610,7 +4669,7 @@
 
 <!-- ============ MODAL: NOTE ============ -->
 <div class="overlay" id="noteOverlay">
-  <div class="modal note-modal" style="max-width:560px;">
+  <div class="modal note-modal" id="noteModal" style="max-width:560px;">
     <div class="modal-head">
       <button class="icon-btn hidden" id="noteBackBtn" title="Revenir à la note parente">←</button>
       <button class="icon-btn note-fav-btn" id="noteFavBtn" title="Mettre en favori">☆</button>
@@ -15666,6 +15725,7 @@ function render() {
 
   wireItemDrag(); // rend déplaçables la barre latérale ET les éléments déjà posés
   renderMailTopBadge(); // enveloppe Mail (mobile) : état actif + pastille de non-lus
+  if (typeof dockSync === 'function') dockSync(); // éditeur de note adossé : recale sa position (ou le détache hors de la section Notes)
 }
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 
@@ -22207,9 +22267,136 @@ let notesOpenFolder = null;   // dossier ouvert dans l'espace ('__fav__' = favor
 function openNotesFolder(id) { notesOpenFolder = id; render(); }
 window.openNotesFolder = openNotesFolder;
 
-/* Espace plein cadre façon GoodNotes : à l'accueil, les dossiers en TUILES
-   colorées ; on entre dans un dossier d'un clic pour voir ses notes. */
+/* ===== NOTES : 3 volets façon Bear (BUREAU) — rangement + liste + éditeur adossé =====
+   Sur téléphone on garde la navigation en cascade (renderNotesSpaceMobile).
+   L'éditeur (#noteModal) n'est JAMAIS déplacé dans le DOM : il reste dans #noteOverlay
+   et on le pose en position fixe par-dessus la 3e colonne (dockSync). Ainsi les
+   reconstructions du canvas ne le détruisent pas et la frappe ne perd pas le focus. */
+let notesFilter = '__all__';   // '__all__'|'__fav__'|'__recent__'|'__nofolder__'|'__hidden__'| id de dossier
+let notesSel = null;           // note ouverte dans l'éditeur adossé (null = éditeur vide)
+function notes3Active() { return state.view === 'notes' && !isMobile(); }
+function isNoteDocked() { return $('noteOverlay').classList.contains('dockhost'); }
+function noteFlush() {
+  // enregistre la note en cours (adossée ou plein écran) sans rien re-dessiner
+  if (!$('noteOverlay').classList.contains('show') && !isNoteDocked()) return;
+  if (typeof noteTplEdit !== 'undefined' && noteTplEdit) return;
+  const title = $('noteTitle').value.trim();
+  const body = sanitizeNoteHtml($('noteBody').innerHTML);
+  if (!editingNote && !title && !notePreview(body)) return;
+  noteRecordFromForm(title, body); save();
+}
+function undockNote() {
+  const ov = $('noteOverlay'), nm = document.getElementById('noteModal');
+  ov.classList.remove('dockhost');
+  if (nm) { nm.classList.remove('docked'); nm.style.left = nm.style.top = nm.style.width = nm.style.height = ''; const x = nm.querySelector('[data-close]'); if (x) x.onclick = closeModals; }
+}
+function dockSync() {
+  const ov = $('noteOverlay'), nm = document.getElementById('noteModal'), slot = document.getElementById('n3Editor');
+  if (!ov || !nm) return;
+  if (!(notes3Active() && notesSel !== null && !state.noteDoc && slot)) { if (ov.classList.contains('dockhost')) undockNote(); return; }
+  const r = slot.getBoundingClientRect();
+  ov.classList.add('dockhost'); ov.classList.remove('show');
+  nm.classList.add('docked');
+  nm.style.left = Math.round(r.left) + 'px'; nm.style.top = Math.round(r.top) + 'px';
+  nm.style.width = Math.round(r.width) + 'px'; nm.style.height = Math.round(r.height) + 'px';
+  const x = nm.querySelector('[data-close]'); if (x) x.onclick = notesCloseDocked;
+}
+function notesCloseDocked() { noteFlush(); notesSel = null; undockNote(); if (state.view === 'notes' && !isMobile()) renderNotesSpace(); }
+window.notesCloseDocked = notesCloseDocked;
+
+function notesTop() { return (state.notes || []).filter(n => !n.parentId); }
+function notesFilteredList() {
+  const tops = notesTop(), vis = n => !n.hidden;
+  let list;
+  if (notesFilter === '__fav__') list = tops.filter(n => n.fav && vis(n));
+  else if (notesFilter === '__recent__') list = tops.filter(vis).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 40);
+  else if (notesFilter === '__nofolder__') list = tops.filter(n => (!n.folderId || !folderById(n.folderId)) && vis(n));
+  else if (notesFilter === '__hidden__') list = tops.filter(n => n.hidden);
+  else if (notesFilter === '__all__') list = tops.filter(vis);
+  else list = tops.filter(n => (n.folderId || '') === notesFilter && vis(n));
+  if (notesFilter !== '__recent__') list.sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.updated || 0) - (a.updated || 0));
+  return list;
+}
+function notesFilterLabel() {
+  const map = { '__all__': 'Toutes les notes', '__fav__': 'Favoris', '__recent__': 'Récentes', '__nofolder__': 'Sans dossier', '__hidden__': 'Masquées' };
+  if (map[notesFilter]) return map[notesFilter];
+  const f = folderById(notesFilter); return f ? (f.name || 'Dossier') : 'Notes';
+}
+function n3SmartHtml() {
+  const tops = notesTop(), vis = n => !n.hidden;
+  const counts = {
+    '__all__': tops.filter(vis).length,
+    '__fav__': tops.filter(n => n.fav && vis(n)).length,
+    '__recent__': '',
+    '__nofolder__': tops.filter(n => (!n.folderId || !folderById(n.folderId)) && vis(n)).length,
+    '__hidden__': tops.filter(n => n.hidden).length
+  };
+  const rows = [['__all__', 'Toutes'], ['__fav__', 'Favoris'], ['__recent__', 'Récentes'], ['__nofolder__', 'Sans dossier'], ['__hidden__', 'Masquées']];
+  return rows.map(([k, label]) => `<button class="n3-smart${notesFilter === k ? ' on' : ''}" onclick="notesFilterSet('${k}')"><span class="n3-smart-lbl">${label}</span>${counts[k] !== '' ? `<span class="n3-count">${counts[k]}</span>` : ''}</button>`).join('');
+}
+function n3FolderNode(f, depth) {
+  const open = !!(state.noteNavOpen && state.noteNavOpen[f.id]);
+  const showHidden = notesFilter === '__hidden__';
+  const kids = foldersInParent(f.id).filter(x => showHidden ? true : !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const hasKids = kids.length > 0;
+  const cnt = notesInFolder(f.id).filter(x => !x.hidden).length;
+  let h = `<div class="n3-fold${notesFilter === f.id ? ' on' : ''}" style="padding-left:${depth * 14}px" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'${f.id}',this)">
+      <button class="n3-fold-tw${hasKids ? '' : ' nokids'}" onclick="event.stopPropagation();notesToggleFolder('${f.id}')" title="${open ? 'Replier' : 'Déplier'}">${hasKids ? (open ? '▾' : '▸') : '•'}</button>
+      <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')} — double-clic pour modifier">${folderSvg(f.color, f.icon, 16)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
+    </div>`;
+  if (open && hasKids) h += kids.map(k => n3FolderNode(k, depth + 1)).join('');
+  return h;
+}
+function renderNotesSide() {
+  const side = document.getElementById('n3Side'); if (!side) return;
+  const tops = foldersInParent('').filter(x => (notesFilter === '__hidden__') ? true : !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  side.innerHTML = `<div class="n3-smart-group">${n3SmartHtml()}</div>
+    <div class="n3-fold-head"><span>Dossiers</span><button class="n3-add-fold" onclick="openFolderModal()" title="Nouveau dossier">${ICON_PLUS}</button></div>
+    <div class="n3-tree" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'',this)">${tops.length ? tops.map(f => n3FolderNode(f, 0)).join('') : '<div class="n3-side-empty">Aucun dossier.<br>Clique sur ＋ pour en créer.</div>'}</div>`;
+}
+function n3RowHtml(n) {
+  const sel = (editingNote && n.id === editingNote) ? ' sel' : '';
+  const col = dotOf(n.color || '#eae8e4');
+  const snip = esc(notePreview(n.body).slice(0, 80));
+  const thumb = n.cover ? `<div class="n3-thumb"><img src="${n.cover}" alt="" loading="lazy"></div>` : '';
+  const ico = (n.icon && ICON_LIB[n.icon]) ? iconSvg(n.icon, 15, col) : `<span class="n3-dot" style="background:${col}"></span>`;
+  return `<div class="n3-row${sel}" data-id="${n.id}" draggable="true" ondragstart="noteDragStart(event,'${n.id}',this)" ondragend="noteDragEnd(this)" onclick="notesPick('${n.id}')">
+      ${thumb}
+      <div class="n3-row-main">
+        <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${esc(n.title || 'Sans titre')}</span></div>
+        <div class="n3-row-snip">${snip || '<span class="n3-empty">Note vide</span>'}</div>
+        <div class="n3-row-date">${esc(noteDateLabel(n))}</div>
+      </div>
+    </div>`;
+}
+function renderNotesList() {
+  const box = document.getElementById('n3List'); if (!box) return;
+  const list = notesFilteredList();
+  box.innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span><button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Nouvelle note</button></div>
+    <div class="n3-rows">${list.length ? list.map(n3RowHtml).join('') : '<div class="n3-rows-empty">Aucune note ici.</div>'}</div>`;
+}
+function notesPick(id) { if (isNoteDocked()) noteFlush(); openNote(id); }
+function notesNewNote() { const preset = (notesFilter && notesFilter.slice(0, 2) !== '__') ? notesFilter : ''; if (isNoteDocked()) noteFlush(); openNote(null, preset); }
+function notesFilterSet(v) { notesFilter = v; renderNotesSide(); renderNotesList(); }
+function notesToggleFolder(id) { if (!state.noteNavOpen) state.noteNavOpen = {}; state.noteNavOpen[id] = !state.noteNavOpen[id]; save(); renderNotesSide(); }
+window.notesPick = notesPick; window.notesNewNote = notesNewNote; window.notesFilterSet = notesFilterSet; window.notesToggleFolder = notesToggleFolder;
+
+// aiguillage : 3 volets sur grand écran, cascade sur téléphone
 function renderNotesSpace() {
+  if (isMobile()) return renderNotesSpaceMobile();
+  canvas.innerHTML = `<div class="notes3">
+      <aside class="n3-side" id="n3Side"></aside>
+      <div class="n3-list" id="n3List"></div>
+      <div class="n3-editor" id="n3Editor">${notesSel !== null ? '' : '<div class="n3-editor-empty">Choisis une note dans la liste, ou crée-en une nouvelle.</div>'}</div>
+    </div>`;
+  renderNotesSide();
+  renderNotesList();
+  dockSync();
+}
+
+/* Espace plein cadre façon GoodNotes (TÉLÉPHONE) : dossiers en TUILES
+   colorées ; on entre dans un dossier d'un clic pour voir ses notes. */
+function renderNotesSpaceMobile() {
   const list = (state.notes || []).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
   const visible = n => !n.parentId && !n.hidden;
 
@@ -26668,7 +26855,13 @@ function applyNoteMode() {
   $('noteWideBtn').classList.toggle('on', !!noteDraftWide);
   nbBuildToc();
 }
-function toggleNoteDoc() { state.noteDoc = !state.noteDoc; save(); applyNoteMode(); }
+function toggleNoteDoc() {
+  state.noteDoc = !state.noteDoc; save();
+  // adossé ↔ plein écran : on bascule la présentation de l'éditeur
+  if (state.noteDoc) { undockNote(); $('noteOverlay').classList.add('show'); }
+  else { $('noteOverlay').classList.remove('show'); if (notes3Active() && notesSel !== null) renderNotesSpace(); }
+  applyNoteMode();
+}
 // largeur portrait/paysage : propre à la note ouverte (persistée sur la note)
 function toggleNoteWide() { noteDraftWide = !noteDraftWide; applyNoteMode(); noteAutosave(true); }
 function toggleNoteRead() {
@@ -26715,14 +26908,15 @@ let noteSaveTimer = null;
 function noteAutosave(now) {
   clearTimeout(noteSaveTimer);
   const faire = () => {
-    if (!$('noteOverlay').classList.contains('show')) return;
+    if (!$('noteOverlay').classList.contains('show') && !isNoteDocked()) return;
     const title = $('noteTitle').value.trim();
     const body = sanitizeNoteHtml($('noteBody').innerHTML);
     if (!editingNote && !title && !notePreview(body)) return;   // rien à enregistrer
     noteRecordFromForm(title, body);
     save();
     renderNotes();                     // la liste latérale suit, l'éditeur n'est pas retouché
-    if (state.view === 'notes') renderNotesSpace();
+    // en mode adossé on ne reconstruit QUE la liste et le volet (l'éditeur reste intact, le focus aussi)
+    if (state.view === 'notes') { if (isNoteDocked()) { renderNotesList(); renderNotesSide(); } else renderNotesSpace(); }
   };
   if (now) faire(); else noteSaveTimer = setTimeout(faire, 1000);
 }
@@ -26786,7 +26980,15 @@ function openNote(id, presetFolder) {
   nbSyncMarkerColors();
   $('noteBackBtn').classList.toggle('hidden', !(n && n.parentId));
   applyNoteMode();
-  $('noteOverlay').classList.add('show');
+  // Bureau + section Notes : l'éditeur s'adosse dans la 3e colonne (pas de fenêtre superposée).
+  if (notes3Active() && !state.noteDoc) {
+    notesSel = id || '__new__';
+    $('noteOverlay').classList.remove('show');
+    if (document.getElementById('n3Editor')) { renderNotesList(); renderNotesSide(); dockSync(); }
+    else renderNotesSpace();
+  } else {
+    $('noteOverlay').classList.add('show');
+  }
   setTimeout(() => $(n ? 'noteBody' : 'noteTitle').focus(), 50);
 }
 window.openNote = openNote;
@@ -30232,6 +30434,10 @@ function closeModals() {
   if (noteTplEdit && !noteStillOpen) { noteTplEdit = null; $('noteTplBanner').classList.add('hidden'); }
   if (wasEditingTpl && reopenTplManager && !noteStillOpen && !$('projTplOverlay').classList.contains('show')) {
     const k = reopenTplManager; reopenTplManager = null; openTplManager(k);
+  }
+  // Fermer une note en PLEIN ÉCRAN dans la section Notes (bureau) = revenir à l'éditeur adossé, pas à un volet vide
+  if (typeof notes3Active === 'function' && notes3Active() && state.noteDoc && !noteStillOpen && typeof notesSel !== 'undefined' && notesSel !== null) {
+    state.noteDoc = false; save(); renderNotesSpace();
   }
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -35208,6 +35414,8 @@ $('fDate').addEventListener('change', () => { syncRecurDaysToDate(); syncRecurFi
 
 // fermeture des modales
 $$('[data-close]').forEach(b => b.onclick = closeModals);
+// éditeur de note adossé (3 volets) : recaler sa position quand la fenêtre change de taille
+window.addEventListener('resize', () => { if (typeof isNoteDocked === 'function' && isNoteDocked()) dockSync(); });
 $$('.overlay').forEach(o => o.addEventListener('mousedown', e => { if (e.target === o) closeModals(); }));
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openGlobalSearch(); return; }
