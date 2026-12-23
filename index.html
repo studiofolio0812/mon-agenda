@@ -1747,6 +1747,9 @@
   .pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin-top: 18px; }
   .pcard { background: var(--surface-2); border-radius: var(--radius); padding: 14px; cursor: pointer; border-left: 3px solid transparent; }
   .pcard:hover { background: var(--surface); }
+  /* projet terminé (toutes les tâches faites) : moins proéminent que les projets actifs, pleine opacité au survol */
+  .pcard-done { opacity: .6; transition: opacity .12s; }
+  .pcard-done:hover { opacity: 1; }
   .pcard-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
   .pcard-dates { font-size: 11px; color: var(--text-faint); margin-bottom: 11px; }
   .pcard-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-soft); margin-top: 7px; }
@@ -1763,6 +1766,8 @@
   /* ---- Espace Projets : liste ---- */
   .prow { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid var(--border); cursor: pointer; }
   .prow:hover { background: var(--surface-2); }
+  .prow-done { opacity: .6; transition: opacity .12s; }
+  .prow-done:hover { opacity: 1; }
   .prow .p-name { flex: 1; font-size: 14px; }
   .prow .pbar { width: 110px; flex: none; }
   .prow .p-meta { font-size: 12px; color: var(--text-faint); white-space: nowrap; min-width: 92px; text-align: right; }
@@ -1793,8 +1798,8 @@
     display: grid; place-items: center; color: #fff; font-size: 13px; transition: transform var(--dur) var(--ease); }
   .hs-cell.off { border-style: dashed; border-color: var(--border); opacity: .5; }
   .hs-cell.partial { background: var(--surface-2); }
-  .hs-cell.future:not(.done) { opacity: .5; }
-  .hs-cell.today { box-shadow: 0 0 0 2px var(--accent-soft); }
+  .hs-cell.future:not(.done) { opacity: .62; }
+  .hs-cell.today { box-shadow: 0 0 0 2px var(--accent); }
   .hs-cell:not(.off):not(.future) { cursor: pointer; }
   .hs-cell:not(.off):not(.future):active { transform: scale(.88); }
   .hs-goal { color: var(--text-soft); font-weight: 600; }
@@ -19460,9 +19465,10 @@ function projCardsHtml(list, grouper) {
   const cp = projSpaceCfg().properties;
   return parStatut(list, grouper).map(g => enteteStatut(g) + '<div class="pcards">' + g.items.map(p => {
     const st = projStats(p);
+    const fini = st.total > 0 && st.done === st.total;
     const phase = cp.phase ? projPhase(p) : null;
     const custom = projCustomCellsHtml(p);
-    return `<div class="pcard" style="border-left-color:${dotOf(p.color)}" onclick="openPage('projects','${p.id}')">
+    return `<div class="pcard${fini ? ' pcard-done' : ''}" style="border-left-color:${dotOf(p.color)}" onclick="openPage('projects','${p.id}')">
       <div class="pcard-name">${iconOf(p, 'projects')} ${esc(p.name)}</div>
       ${cp.dates ? `<div class="pcard-dates">${esc(projDatesText(p))}</div>` : ''}
       ${cp.progress ? `<div class="pbar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>
@@ -19480,9 +19486,10 @@ function projListHtml(list, grouper) {
   const cp = projSpaceCfg().properties;
   return parStatut(list, grouper).map(g => enteteStatut(g) + g.items.map(p => {
     const st = projStats(p);
+    const fini = st.total > 0 && st.done === st.total;
     const phase = cp.phase ? projPhase(p) : null;
     const custom = projCustomCellsHtml(p);
-    return `<div class="prow" onclick="openPage('projects','${p.id}')">
+    return `<div class="prow${fini ? ' prow-done' : ''}" onclick="openPage('projects','${p.id}')">
       <span class="pill-dot" style="background:${dotOf(p.color)};width:9px;height:9px;border-radius:50%;flex:none"></span>
       <span class="p-name">${iconOf(p, 'projects')} ${esc(p.name)}</span>
       ${phase ? `<span class="p-phase" title="Phase en cours">${esc(phase.title)}</span>` : ''}
