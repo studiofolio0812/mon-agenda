@@ -1024,6 +1024,11 @@
   .n3-row:hover { background: var(--surface-2); }
   .n3-row.sel { background: var(--accent-soft); }
   .n3-row.dragging { opacity: .5; }
+  .n3-grip { flex: none; align-self: center; color: var(--text-faint); cursor: grab; font-size: 13px; line-height: 1; letter-spacing: -2px; opacity: 0; transition: opacity .12s; margin-left: -4px; }
+  .n3-row:hover .n3-grip { opacity: .65; }
+  .n3-row.drop-before { box-shadow: inset 0 2px 0 var(--accent); }
+  .n3-row.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
+  #noteHideBtn.on { color: var(--accent); }
   .n3-thumb { width: 42px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; }
   .n3-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .n3-row-main { flex: 1; min-width: 0; }
@@ -4693,6 +4698,7 @@
       <div class="note-props">
         <div><label>Couleur</label><div class="color-picker" id="noteColorPicker"></div></div>
         <div><label>Dossier</label><button type="button" class="styled-select" id="noteFolderBtn"></button></div>
+        <div><label>Visibilité</label><button type="button" class="styled-select" id="noteHideBtn"></button></div>
         <div><label>Rattacher à</label><button type="button" class="styled-select" id="noteLinkBtn"></button></div>
         <div><label>Étiquettes</label><div id="noteTagsBox"></div></div>
         <div class="np-wide"><label>Lié à</label><div id="noteLinksBox"></div></div>
@@ -21986,6 +21992,8 @@ function updateNoteFieldButtons() {
   $('noteLinkBtn').textContent = linkLabelOf(noteDraftLink);
   $('noteFavBtn').textContent = noteDraftFav ? '★' : '☆';
   $('noteFavBtn').classList.toggle('on', noteDraftFav);
+  const hb = $('noteHideBtn');
+  if (hb) { const hid = !!(editingNote && (state.notes.find(x => x.id === editingNote) || {}).hidden); hb.textContent = hid ? 'Masquée — cliquer pour réafficher' : 'Masquer cette note'; hb.classList.toggle('on', hid); }
 }
 
 // date courte de dernière modif d'une note (pour se repérer dans la liste)
@@ -22314,9 +22322,45 @@ function notesFilteredList() {
   else if (notesFilter === '__hidden__') list = tops.filter(n => n.hidden);
   else if (notesFilter === '__all__') list = tops.filter(vis);
   else list = tops.filter(n => (n.folderId || '') === notesFilter && vis(n));
-  if (notesFilter !== '__recent__') list.sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.updated || 0) - (a.updated || 0));
+  if (notesFilter === '__recent__') return list;   // déjà triée par récence
+  // ordre manuel propre à CETTE vue (n.ords[filtre]) dès qu'elle a été réordonnée à la main ;
+  // sinon favoris en tête puis plus récentes.
+  const key = notesFilter;
+  const ordVal = n => (n.ords && typeof n.ords[key] === 'number') ? n.ords[key] : null;
+  if (list.some(n => ordVal(n) !== null)) {
+    list.sort((a, b) => ((ordVal(a) == null ? 1e9 : ordVal(a)) - (ordVal(b) == null ? 1e9 : ordVal(b))) || (b.updated || 0) - (a.updated || 0));
+  } else {
+    list.sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.updated || 0) - (a.updated || 0));
+  }
   return list;
 }
+// réordonnancement manuel : déposer la note glissée avant/après une autre, propre à la vue courante
+function notesReorder(targetId, before) {
+  const dragId = dragNoteId;
+  if (!dragId || dragId === targetId || notesFilter === '__recent__') return;
+  const ids = notesFilteredList().map(n => n.id).filter(id => id !== dragId);
+  let ti = ids.indexOf(targetId); if (ti < 0) return;
+  ids.splice(before ? ti : ti + 1, 0, dragId);
+  const key = notesFilter;
+  ids.forEach((id, i) => { const n = state.notes.find(x => x.id === id); if (n) { if (!n.ords) n.ords = {}; n.ords[key] = i; } });
+  save(); renderNotesList();
+}
+function noteRowDragOver(e, el) {
+  if (!dragNoteId || notesFilter === '__recent__' || el.dataset.id === dragNoteId) return;
+  e.preventDefault();
+  const r = el.getBoundingClientRect();
+  const before = (e.clientY - r.top) < r.height / 2;
+  el.classList.toggle('drop-before', before);
+  el.classList.toggle('drop-after', !before);
+}
+function noteRowDrop(e, el) {
+  if (!dragNoteId || notesFilter === '__recent__') return;
+  e.preventDefault(); e.stopPropagation();
+  const before = el.classList.contains('drop-before');
+  el.classList.remove('drop-before', 'drop-after');
+  notesReorder(el.dataset.id, before);
+}
+window.noteRowDragOver = noteRowDragOver; window.noteRowDrop = noteRowDrop;
 function notesFilterLabel() {
   const map = { '__all__': 'Toutes les notes', '__fav__': 'Favoris', '__recent__': 'Récentes', '__nofolder__': 'Sans dossier', '__hidden__': 'Masquées' };
   if (map[notesFilter]) return map[notesFilter];
@@ -22360,7 +22404,8 @@ function n3RowHtml(n) {
   const snip = esc(notePreview(n.body).slice(0, 80));
   const thumb = n.cover ? `<div class="n3-thumb"><img src="${n.cover}" alt="" loading="lazy"></div>` : '';
   const ico = (n.icon && ICON_LIB[n.icon]) ? iconSvg(n.icon, 15, col) : `<span class="n3-dot" style="background:${col}"></span>`;
-  return `<div class="n3-row${sel}" data-id="${n.id}" draggable="true" ondragstart="noteDragStart(event,'${n.id}',this)" ondragend="noteDragEnd(this)" onclick="notesPick('${n.id}')">
+  return `<div class="n3-row${sel}" data-id="${n.id}" draggable="true" ondragstart="noteDragStart(event,'${n.id}',this)" ondragend="noteDragEnd(this)" ondragover="noteRowDragOver(event,this)" ondragleave="this.classList.remove('drop-before','drop-after')" ondrop="noteRowDrop(event,this)" onclick="notesPick('${n.id}')">
+      <span class="n3-grip" title="Glisser pour réordonner">⠿</span>
       ${thumb}
       <div class="n3-row-main">
         <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${esc(n.title || 'Sans titre')}</span></div>
@@ -35340,6 +35385,15 @@ $('noteFolderBtn').onclick = () => openStyledMenu($('noteFolderBtn'), folderMenu
   noteDraftFolder = v; updateNoteFieldButtons();
 });
 $('noteLinkBtn').onclick = () => openStyledMenu($('noteLinkBtn'), linkMenuGroups(), noteDraftLink, v => { noteDraftLink = v; updateNoteFieldButtons(); });
+// masquer / réafficher la note courante (elle rejoint la vue « Masquées »)
+$('noteHideBtn').onclick = () => {
+  if (!editingNote) noteFlush();                       // la note doit exister pour être masquée
+  const n = editingNote ? state.notes.find(x => x.id === editingNote) : null;
+  if (!n) return;
+  n.hidden = !n.hidden; save();
+  updateNoteFieldButtons();
+  if (state.view === 'notes' && !isMobile()) { renderNotesList(); renderNotesSide(); } else renderNotes();
+};
 // menu stylé : sélection d'une option, fermeture au clic extérieur
 $('styledMenu').onclick = e => { const it = e.target.closest('.sm-item'); if (!it) return; const cb = styledMenuCb; closeStyledMenu(); if (cb) cb(it.dataset.v); };
 document.addEventListener('mousedown', e => {
