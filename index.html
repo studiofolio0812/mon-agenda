@@ -1041,6 +1041,17 @@
   .nmob-rows .n3-grip { display: none; }
   .nmob-rows .n3-row-title { font-size: 14.5px; }
   .nmob-rows .n3-row-snip { font-size: 12.5px; }
+  /* accueil Notes mobile : dossiers en lignes compactes (plutôt qu'en tuiles) */
+  .nmob-frows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .nmob-frow { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .nmob-frow:last-child { border-bottom: 0; }
+  .nmob-frow:active, .nmob-frow.drop-hover { background: var(--accent-soft); }
+  .nmob-frow-ico { flex: none; display: flex; }
+  .nmob-frow-name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nmob-frow-meta { flex: none; font-size: 11.5px; color: var(--text-faint); }
+  .nmob-frow-act { flex: none; display: flex; gap: 2px; }
+  .nmob-frow-act button { background: none; border: 0; padding: 4px; color: var(--text-faint); cursor: pointer; display: flex; }
+  .nmob-frow-chev { flex: none; color: var(--text-faint); font-size: 17px; line-height: 1; }
   .n3-thumb { width: 42px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; }
   .n3-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .n3-row-main { flex: 1; min-width: 0; }
@@ -22300,6 +22311,22 @@ function folderTileHtml(f) {
     '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="Masquer cette tuile">' + ICON_EYE + '</button>' +
     '</div></div>';
 }
+// ligne compacte de dossier pour l'accueil Notes mobile (alternative aux tuiles)
+function nmobFolderRowHtml(f) {
+  const notes = notesInFolder(f.id).filter(x => !x.hidden).length;
+  const subs = foldersInParent(f.id).filter(x => !x.hidden).length;
+  const meta = notes + ' note' + (notes > 1 ? 's' : '') + (subs ? ' · ' + subs + ' dossier' + (subs > 1 ? 's' : '') : '');
+  return '<div class="nmob-frow" onclick="openNotesFolder(\'' + f.id + '\')" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove(\'drop-hover\')" ondrop="noteDropOnFolder(event,\'' + f.id + '\',this)">' +
+    '<span class="nmob-frow-ico">' + folderSvg(f.color, f.icon, 22) + '</span>' +
+    '<span class="nmob-frow-name">' + esc(f.name || 'Dossier') + '</span>' +
+    '<span class="nmob-frow-meta">' + meta + '</span>' +
+    '<span class="nmob-frow-act">' +
+    '<button onclick="event.stopPropagation();openFolderModal(\'' + f.id + '\')" title="Modifier le dossier">' + ICON_GEAR + '</button>' +
+    '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="Masquer ce dossier">' + ICON_EYE + '</button>' +
+    '</span>' +
+    '<span class="nmob-frow-chev">\u203a</span>' +
+    '</div>';
+}
 function hiddenTilesHtml(hidNotes, hidFolders) {
   const total = (hidNotes ? hidNotes.length : 0) + (hidFolders ? hidFolders.length : 0);
   if (!total) return '';
@@ -22574,7 +22601,7 @@ function renderNotesSpaceMobile() {
   html += `<div class="nmob-smart">${pills.map(([k, label]) =>
     `<button class="nmob-pill" onclick="openNotesFolder('${k}')">${label}${counts[k] !== undefined && counts[k] !== '' ? `<span class="nmob-pill-n">${counts[k]}</span>` : ''}</button>`).join('')}</div>`;
 
-  if (topFolders.length) html += `<div class="grp-head">Dossiers</div><div class="folder-tiles">${topFolders.map(folderTileHtml).join('')}</div>`;
+  if (topFolders.length) html += `<div class="grp-head">Dossiers</div><div class="nmob-frows">${topFolders.map(nmobFolderRowHtml).join('')}</div>`;
 
   canvas.innerHTML = html + '</div>';
 }
@@ -30280,15 +30307,35 @@ function renderInstallBox() {
       « Ajouter à l'écran d'accueil » / « Installer l'application ».</p>`;
   }
 }
-/* Raccourcis de l'icône (appui long) : « ?go=… » ouvre directement la bonne chose. */
+/* Raccourcis d'icône / écran d'accueil : « ?go=… » ouvre directement une section de l'app
+   (comme si chaque section était une petite appli), ou une fenêtre de création.
+   Chaque section de la barre latérale est atteignable par sa clé ; des alias en français
+   sont acceptés. Sert aussi aux raccourcis d'appui long (manifest) et aux notifications. */
+const GO_ALIAS = {
+  langues: 'korean', coreen: 'korean', coréen: 'korean',
+  hours: 'timeclock', heures: 'timeclock', 'heures-de-travail': 'timeclock',
+  accueil: 'home', dashboard: 'home',
+  widgets: 'daily', sante: 'health', santé: 'health',
+  objectifs: 'objectives', projets: 'projects', taches: 'tasks', tâches: 'tasks',
+  etiquettes: 'tags', étiquettes: 'tags', mails: 'mail', calendrier: 'cal'
+};
+const GO_CAL_VIEWS = ['month', 'week', 'day', 'agenda'];   // vues du calendrier (haut de l'écran)
 function handleLaunchAction() {
-  const go = new URLSearchParams(location.search).get('go');
+  let go = new URLSearchParams(location.search).get('go');
   if (!go) return;
   history.replaceState(null, '', location.pathname);   // on nettoie l'adresse
-  if (go === 'task') openModal('task');
-  else if (go === 'note') openNote();
-  else if (go === 'today') { cursor = new Date(); state.view = lastCalView || 'month'; save(); render(); }
-  else if (go === 'habits') { state.view = 'habits'; save(); render(); }   // clic sur une notif d'habitude
+  go = go.trim().toLowerCase();
+  // 1) fenêtres de création
+  if (go === 'task') return openModal('task');
+  if (go === 'event') return openModal('event');
+  if (go === 'note') return openNote();
+  // 2) « aujourd'hui » : dernière vue calendrier, recentrée sur le jour même
+  if (go === 'today' || go === "aujourd'hui" || go === 'cal') { cursor = new Date(); state.view = lastCalView || 'month'; save(); render(); return; }
+  const target = GO_ALIAS[go] || go;
+  // 3) une vue du calendrier
+  if (GO_CAL_VIEWS.includes(target)) { cursor = new Date(); state.view = target; lastCalView = target; save(); render(); return; }
+  // 4) n'importe quelle section de la barre latérale
+  if (isSpaceView(target)) { state.view = target; if (target === 'notes') notesOpenFolder = null; save(); render(); return; }
 }
 
 /* ---------- Habitude cochée depuis une notification ----------
