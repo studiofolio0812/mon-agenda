@@ -16202,9 +16202,8 @@ function renderHomeMobile() {
     </div>`;
   }
 
-  // relances CRM du jour (seulement s'il y en a)
-  const crmBody = hwCrm();
-  if (crmBody.includes('hw-crm-row')) html += `<div class="ho-sec-title">Relances du jour</div><div class="ho-crm">${crmBody}</div>`;
+  // (Les « Relances du jour » ont été retirées de l'accueil le 2026-12-25 : elles restent
+  // disponibles dans la section CRM, bandeau « À relancer ».)
 
   const entrees = dayEntries(today, true);
   html += `<div class="ho-sec-title">Aujourd'hui</div>`;
@@ -16929,26 +16928,24 @@ function dwCard(key, opts) {
   const w = homeW(key); if (!w) return '';
   const replie = !!homeCfg().collapsed[key];
   const chev = `<button class="dw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>`;
-  const eye = (opts && opts.eye) ? `<button class="dw-eye" onclick="homeHide('${key}',event)" title="Masquer ce widget">${DA_EYE}</button>` : '';
+  // bouton « œil » : dans la vue Jour (opts.aside) il RETIRE le widget de la vue Jour seulement ;
+  // ailleurs (tableau de bord) il masque le widget comme avant.
+  const eyeFn = (opts && opts.aside) ? 'dayAsideRemove' : 'homeHide';
+  const eyeTitle = (opts && opts.aside) ? 'Retirer de la vue Jour' : 'Masquer ce widget';
+  const eye = (opts && opts.eye) ? `<button class="dw-eye" onclick="${eyeFn}('${key}',event)" title="${eyeTitle}">${DA_EYE}</button>` : '';
   return `<section class="dw ${replie ? 'is-collapsed' : ''}"><div class="dw-title">${chev}<span class="dw-label">${esc(w.label)}</span>${eye}</div>${replie ? '' : `<div class="dw-body">${w.body()}</div>`}</section>`;
 }
 function dayAsideHtml() {
-  const c = homeCfg();
-  const dailyKeys = c.order.filter(k => k === 'horoscope' || k === 'zodiac' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
-  const keys = dailyKeys.filter(k => !c.hidden.includes(k));
-  const hiddenDaily = dailyKeys.filter(k => c.hidden.includes(k));
+  const keys = dayAsideKeys();
   const today = new Date();
   const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
   let inner = `<div class="da-head">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>`;
-  if (!keys.length && !hiddenDaily.length) {
-    inner += `<div class="da-empty">Aucun widget quotidien pour l'instant.<br>Ajoute-en un ci-dessous ou depuis le tableau de bord.</div>`;
+  if (!keys.length) {
+    inner += `<div class="da-empty">Aucun widget dans la vue Jour pour l'instant.<br>Ajoute ceux de ton choix ci-dessous.</div>`;
   } else {
-    inner += keys.map(k => dwCard(k, { eye: true })).join('');
+    inner += keys.map(k => dwCard(k, { eye: true, aside: true })).join('');
   }
-  if (hiddenDaily.length) {
-    inner += `<div class="da-hidden"><span class="da-hidden-lbl">Masqués :</span>${hiddenDaily.map(k => `<button class="hw-chip" onclick="homeShow('${k}',event)" title="Réafficher">${esc((homeW(k) || {}).label || '')} <span>＋</span></button>`).join('')}</div>`;
-  }
-  inner += `<button class="hw-cta dw-add" onclick="homeAddFeedMenu(event)">＋ Widget quotidien</button>`;
+  inner += `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
   return inner;
 }
 // COLONNE GAUCHE : en retard (glissables), à faire, habitudes, intention du jour affiché
@@ -17462,7 +17459,6 @@ function showToast(msg) {
 const HOME_WIDGETS = {
   focus:    { label: 'Focus du jour', wide: true, body: () => hwFocus() },
   projects: { label: 'Projets',                   body: () => hwProjects() },
-  crm:      { label: 'Relances du jour',          body: () => hwCrm() },
   habits:   { label: 'Habitudes',                 body: () => hwHabits() },
   health:   { label: 'Suivi santé',               body: () => hwHealth() },
   notes:    { label: 'Notes récentes',            body: () => hwNotes() },
@@ -17472,7 +17468,7 @@ const HOME_WIDGETS = {
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
   korean:   { label: 'Langue du jour',            body: () => hwKorean() },
 };
-const HOME_ORDER_DEFAUT = ['focus', 'projects', 'crm', 'habits', 'korean', 'horoscope', 'zodiac', 'humandesign', 'health', 'notes', 'bilan'];
+const HOME_ORDER_DEFAUT = ['focus', 'projects', 'habits', 'korean', 'horoscope', 'zodiac', 'humandesign', 'health', 'notes', 'bilan'];
 // largeurs (px) des colonnes du Focus du jour — ajustables à la souris, mémorisées dans state.home.cols
 const HOME_COLS_DEFAUT = { projet: 152, agenda: 132, prio: 102, due: 96 };
 const HOME_COL_MIN = 62, HOME_COL_MAX = 340;
@@ -17525,6 +17521,52 @@ function homeHide(key, ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); 
 function homeShow(key, ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); c.hidden = c.hidden.filter(k => k !== key); save(); render(); }
 window.homeMove = homeMove; window.homeToggleCollapse = homeToggleCollapse;
 window.homeHide = homeHide; window.homeShow = homeShow;
+
+/* ---- Widgets de la vue Jour (colonne droite bureau + onglet « Mes widgets du jour » mobile) ----
+   Sélection PROPRE à la vue Jour, indépendante du tableau de bord d'accueil : elle vit dans
+   `state.home.dayAside` (liste de clés de widgets, dans l'ordre d'affichage). N'importe quel
+   widget de HOME_WIDGETS peut y être ajouté, pas seulement les « quotidiens ».
+   Migration : au premier passage on reprend l'ancien comportement (horoscope + signes +
+   Human Design + les feeds déjà présents), pour ne rien faire disparaître. */
+function dayAsideKeys() {
+  const c = homeCfg();
+  if (!Array.isArray(c.dayAside)) {
+    c.dayAside = c.order.filter(k => k === 'horoscope' || k === 'zodiac' || k === 'humandesign'
+      || (typeof k === 'string' && k.startsWith('feed:')));
+  }
+  c.dayAside = c.dayAside.filter(k => homeW(k));   // on écarte les clés devenues invalides
+  return c.dayAside;
+}
+function dayAsideAdd(key, ev) {
+  if (ev) ev.stopPropagation();
+  const c = homeCfg(); dayAsideKeys();
+  if (homeW(key) && !c.dayAside.includes(key)) c.dayAside.push(key);
+  save(); render();
+}
+function dayAsideRemove(key, ev) {
+  if (ev) ev.stopPropagation();
+  const c = homeCfg(); dayAsideKeys();
+  c.dayAside = c.dayAside.filter(k => k !== key);
+  save(); render();
+}
+// Menu « + Widget » de la vue Jour : propose tous les widgets non encore présents, puis la
+// création d'un widget-note personnalisé (même mécanique que le tableau de bord).
+function dayAddWidgetMenu(ev) {
+  const c = homeCfg(); const present = new Set(dayAsideKeys());
+  const items = [];
+  HOME_ORDER_DEFAUT.forEach(k => {
+    if (k === 'focus') return;                       // le grand tableau des tâches n'a pas sa place dans la colonne étroite
+    if (present.has(k) || !HOME_WIDGETS[k]) return;
+    items.push({ value: k, label: HOME_WIDGETS[k].label });
+  });
+  (c.feeds || []).forEach(f => { const k = 'feed:' + f.id; if (!present.has(k)) items.push({ value: k, label: f.label }); });
+  items.push({ value: '__custom__', label: '✎ Nouveau widget-note (nom personnalisé)' });
+  openStyledMenu(ev.currentTarget, [{ label: 'Ajouter un widget à la vue Jour', items }], '', v => {
+    if (v === '__custom__') { const nom = prompt('Nom du widget (ce sera aussi le titre de la note que ta routine réécrira chaque matin) :'); if (nom) { const key = homeAddFeed(nom); if (key) dayAsideAdd(key); } }
+    else if (v) dayAsideAdd(v);
+  });
+}
+window.dayAsideAdd = dayAsideAdd; window.dayAsideRemove = dayAsideRemove; window.dayAddWidgetMenu = dayAddWidgetMenu;
 
 /* ---- Largeur des colonnes du Focus : poignées invisibles entre les colonnes ----
    Les largeurs vivent dans des variables CSS portées par le conteneur `.hw-tasks`,
@@ -18285,6 +18327,7 @@ function homeAddFeed(label) {
     folderId: '', projectId: '', eventId: '', fav: false, updated: Date.now() });
   save(); render();
   showToast(`Widget « ${label} » ajouté — ta routine peut le remplir`);
+  return 'feed:' + f.id;
 }
 function homeRemoveFeed(id, ev) {
   if (ev) ev.stopPropagation();
@@ -18380,8 +18423,7 @@ function renderHomeSpace() {
    (hwNoteFeed via homeW), donc rien à maintenir en double.
    ============================================================ */
 function renderDailySpace() {
-  const c = homeCfg();
-  const keys = c.order.filter(k => k === 'horoscope' || k === 'zodiac' || k === 'humandesign' || (typeof k === 'string' && k.startsWith('feed:')));
+  const keys = dayAsideKeys();
   const today = new Date();
   const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
   let html = `<div class="space daily-space">
@@ -18390,11 +18432,11 @@ function renderDailySpace() {
       <div class="ds-sub">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
     </div>`;
   if (!keys.length) {
-    html += `<div class="mm-empty">Aucun widget quotidien pour l'instant.<br>Ajoute-en un ici, ou depuis le tableau de bord sur ordinateur. Ta routine Claude les remplira ensuite chaque matin.</div>`;
+    html += `<div class="mm-empty">Aucun widget pour l'instant.<br>Ajoute ceux de ton choix ci-dessous.</div>`;
   } else {
-    html += keys.map(k => dwCard(k, { eye: false })).join('');
+    html += keys.map(k => dwCard(k, { eye: true, aside: true })).join('');
   }
-  html += `<button class="hw-cta dw-add" onclick="homeAddFeedMenu(event)">＋ Widget quotidien</button>`;
+  html += `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
   html += `</div>`;
   canvas.innerHTML = html;
 }
