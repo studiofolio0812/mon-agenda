@@ -2092,6 +2092,64 @@
   .hc-trend { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; opacity: .7; }
   .hc-corr-empty { font-size: 13px; color: var(--text-faint); line-height: 1.5; padding: 12px 2px; }
   .health-card-hint { font-size: 11px; font-weight: 400; color: var(--text-faint); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+  /* ---- Santé : onglet « Aujourd'hui » (colonne numérotée, maquette « rangé autrement ») ---- */
+  .health-today { max-width: 760px; margin-top: 16px; }
+  .health-today label { text-transform: none; letter-spacing: 0; }
+  .health-today .health-check { color: var(--text-soft); font-weight: 400; margin: 0; }
+  .health-today input[type="checkbox"] { width: 15px; height: 15px; flex: 0 0 auto; }
+  .health-tabs .space-tab { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.12; }
+  .htab-sub { font-size: 10px; font-weight: 400; color: var(--text-faint); text-transform: none; letter-spacing: 0; }
+  .hday { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hday-date { font-size: 17px; font-weight: 700; color: var(--text); }
+  .hday-cycle { display: block; font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+  .hexpress { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-soft); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; margin: 0; text-transform: none; letter-spacing: 0; }
+  .hexpress-sub { color: var(--text-faint); }
+  .hday-tools { display: flex; align-items: center; gap: 12px; margin: 8px 0 2px; }
+  .hsec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 16px; margin-top: 14px; }
+  .hsec-head { display: flex; align-items: center; gap: 9px; }
+  .hsec-num { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .hsec-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .hsec-hint { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin: 7px 0 0 31px; }
+  .hsec-body { margin: 10px 0 0 31px; }
+  .hsec-empty { font-size: 12.5px; color: var(--text-faint); line-height: 1.5; }
+  .hmed-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hnight-fields { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .hnight-fields label { font-size: 12.5px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 7px; }
+  .hnight-fields input[type="time"] { padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 13px; }
+  .hnight-dur { margin-top: 12px; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text); }
+  .hnight-dur.muted { font-weight: 400; color: var(--text-soft); }
+  .hnight-cmp { font-weight: 400; color: var(--text-soft); }
+  .hquad-line { margin-top: 10px; font-size: 13px; color: var(--text-soft); }
+  .hquad-line b { font-weight: 700; }
+  .hsig-fams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 620px) { .hsig-fams { grid-template-columns: 1fr; } }
+  .hsig-fam { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .hsig-fam-up { background: #fdf4e3; }
+  .hsig-fam-down { background: #eef1f8; }
+  :root[data-theme="dark"] .hsig-fam-up { background: #332c1a; } :root[data-theme="dark"] .hsig-fam-down { background: #1e2536; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hsig-fam-up { background: #332c1a; } :root:not([data-theme="light"]) .hsig-fam-down { background: #1e2536; } }
+  .hsig-fam-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; margin-bottom: 8px; }
+  .hsig-fam-up .hsig-fam-head { color: #a9712a; } .hsig-fam-down .hsig-fam-head { color: #4a5b86; }
+  .hsig-fam-count { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.08); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+  .hsig-fam-list { display: flex; flex-direction: column; gap: 2px; }
+  .hsig-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.35; cursor: pointer; padding: 3px 4px; border-radius: 6px; }
+  .hsig-opt:hover { background: rgba(0,0,0,.04); }
+  .hsig-opt input[type="checkbox"] { width: 15px; height: 15px; margin-top: 2px; flex: 0 0 auto; }
+  .hsig-opt.on { font-weight: 600; }
+  .hsig-mixed { margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm); background: #efe3f3; border: 1px solid #e0cdeb; color: #6a3f7a; font-size: 12.5px; font-weight: 600; }
+  :root[data-theme="dark"] .hsig-mixed { background: #2e2238; border-color: #4a3a56; color: #d9c2e6; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hsig-mixed { background: #2e2238; border-color: #4a3a56; color: #d9c2e6; } }
+  .hctx-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hctx { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); }
+  .hctx:hover { border-color: var(--accent); }
+  .hctx.on { border-color: transparent; background: var(--accent-soft); color: var(--text); font-weight: 600; }
+  .hctx-emo { font-size: 14px; }
+  .hrepere { width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 13px; }
+  .hrdv { margin-top: 10px; font-size: 12.5px; color: var(--text-soft); }
+  .hsave-row { margin-top: 18px; display: flex; justify-content: flex-end; }
+  .hsave-btn { background: var(--text); color: var(--bg); border: none; border-radius: 999px; padding: 11px 22px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); }
+  .hsave-btn:hover { opacity: .9; }
+  .hsec-soon { font-size: 13px; color: var(--text-soft); padding: 20px; text-align: center; }
   /* Réglage du cycle + légende des phases */
   .cyc-fields { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
   .cyc-fields label { font-size: 13px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
@@ -21103,6 +21161,97 @@ window.setHealthEditDate = setHealthEditDate;
 function healthGoToday() { setHealthEditDate(ymd(new Date())); }
 window.healthGoToday = healthGoToday;
 
+/* ---- Onglet « Aujourd'hui » : nuit, contexte, familles de signaux, mode express ---- */
+// durée de nuit à partir des heures de coucher/lever (gère le passage de minuit) ; null si incomplet
+function healthSleepDuration(log) {
+  if (!log || !log.bedTime || !log.wakeTime) return null;
+  const b = String(log.bedTime).split(':').map(Number), w = String(log.wakeTime).split(':').map(Number);
+  if (b.length < 2 || w.length < 2 || [b[0], b[1], w[0], w[1]].some(x => isNaN(x))) return null;
+  let mins = (w[0] * 60 + w[1]) - (b[0] * 60 + b[1]);
+  if (mins <= 0) mins += 1440;
+  return mins / 60;
+}
+// durée affichable : heures calculées, sinon ancien champ sleepHours (rétrocompat)
+function healthNightHours(log) {
+  const d = healthSleepDuration(log);
+  return d != null ? d : (log && log.sleepHours != null ? log.sleepHours : null);
+}
+// « ta normale » = médiane des nuits renseignées (≥ 3), sinon null
+function healthNormalSleep() {
+  const vals = (state.healthLogs || []).map(healthNightHours).filter(v => v != null && v > 0).sort((a, b) => a - b);
+  if (vals.length < 3) return null;
+  const n = vals.length;
+  return n % 2 ? vals[(n - 1) / 2] : (vals[n / 2 - 1] + vals[n / 2]) / 2;
+}
+function fmtHoursHm(h) {
+  if (h == null) return '—';
+  const H = Math.floor(h + 1e-9), M = Math.round((h - H) * 60);
+  return M ? `${H} h ${String(M).padStart(2, '0')}` : `${H} h`;
+}
+function healthSleepCompare(dur, normal) {
+  if (normal == null || dur == null) return '';
+  const diff = dur - normal;
+  if (Math.abs(diff) < 0.75) return `dans ta normale (${fmtHoursHm(normal)})`;
+  return diff > 0 ? `au-dessus de ta normale (${fmtHoursHm(normal)})` : `en dessous de ta normale (${fmtHoursHm(normal)})`;
+}
+// à chaque heure saisie, on recalcule et on stocke sleepHours (pour ne pas casser les graphiques)
+function healthSyncSleepHours(date) {
+  const l = healthLogFor(date); if (!l) return;
+  const d = healthSleepDuration(l);
+  if (d != null) healthUpsert(date, { sleepHours: Math.round(d * 4) / 4 });
+}
+function setHealthBedTime(v) { healthUpsert(healthEditDate, { bedTime: v || '' }); healthSyncSleepHours(healthEditDate); renderHealthSpace(); }
+function setHealthWakeTime(v) { healthUpsert(healthEditDate, { wakeTime: v || '' }); healthSyncSleepHours(healthEditDate); renderHealthSpace(); }
+window.setHealthBedTime = setHealthBedTime;
+window.setHealthWakeTime = setHealthWakeTime;
+
+// contexte du jour (pastilles) — ce qui aide les tendances à expliquer
+const CONTEXT_TAGS = [
+  { k: 'stress', label: 'Stress', emoji: '😣' },
+  { k: 'conflit', label: 'Conflit', emoji: '💬' },
+  { k: 'famille', label: 'Famille', emoji: '👪' },
+  { k: 'voyage', label: 'Voyage / changement d’horaires', emoji: '✈️' },
+  { k: 'alcool', label: 'Alcool', emoji: '🍷' },
+  { k: 'couchee_tard', label: 'Couchée tard', emoji: '🌙' },
+  { k: 'malade', label: 'Malade / douleurs', emoji: '🤒' },
+  { k: 'positif', label: 'Événement très positif', emoji: '🎉' },
+  { k: 'surcharge', label: 'Surcharge', emoji: '🧳' },
+  { k: 'bienfait', label: 'Activité qui fait du bien', emoji: '🧘' },
+];
+function healthToggleContext(k) {
+  const l = healthLogFor(healthEditDate) || {};
+  const arr = Array.isArray(l.context) ? l.context.slice() : [];
+  const i = arr.indexOf(k);
+  if (i >= 0) arr.splice(i, 1); else arr.push(k);
+  healthUpsert(healthEditDate, { context: arr });
+  renderHealthSpace();
+}
+window.healthToggleContext = healthToggleContext;
+
+function healthSetRdvFlag(v) { healthUpsert(healthEditDate, { flagRdv: !!v }); }
+window.healthSetRdvFlag = healthSetRdvFlag;
+
+function setHealthExpress(v) { state.healthExpress = !!v; save(); renderHealthSpace(); }
+window.setHealthExpress = setHealthExpress;
+
+// famille d'un signal : 'up' (activation) / 'down' (ralentissement) ; les deux neutres sont rangés (motivated→up, appetite→down)
+function signalFamily(k) {
+  if (k === 'motivated') return 'up';
+  if (k === 'appetite') return 'down';
+  const s = HEALTH_SIGNALS.find(x => x.k === k);
+  return s ? s.type : 'neutral';
+}
+function healthDayFamilies(log) {
+  const sig = Array.isArray(log && log.signals) ? log.signals : [];
+  let up = 0, down = 0;
+  sig.forEach(k => { const f = signalFamily(k); if (f === 'up') up++; else if (f === 'down') down++; });
+  return { up, down };
+}
+
+// tout est déjà auto-sauvé ; ce bouton rassure (toast)
+function healthSaveDay() { save(); showToast('Journée enregistrée ✓'); }
+window.healthSaveDay = healthSaveDay;
+
 /* ---- Modèle à deux axes (humeur/valence + énergie/activation) ----
    Inspiré des recherches de Clémence (dossier Bipolarité) : ne pas résumer
    l'état à un seul score. Humeur = ressenti agréable↔désagréable (−5..+5),
@@ -21913,50 +22062,94 @@ function renderHealthSpace() {
       <button class="health-alert-x" onclick="healthDismissAlert()" title="Masquer">✕</button>
     </div>` : '';
 
-  const entryHtml = `<div class="health-entry">
-      <div class="health-entry-head">
-        <span>${isToday ? "Aujourd'hui" : esc(fmtDateLong(healthEditDate))}</span>
+  const quad = (hum != null && ene != null) ? healthQuadrant(hum, ene) : null;
+  const night = healthNightHours(log);
+  const normalSleep = healthNormalSleep();
+  const ctx = Array.isArray(log.context) ? log.context : [];
+  const fam = healthDayFamilies(log);
+  const actItems = HEALTH_SIGNALS.filter(s => signalFamily(s.k) === 'up');
+  const ralItems = HEALTH_SIGNALS.filter(s => signalFamily(s.k) === 'down');
+  const cn = (typeof cycleNextPeriod === 'function') ? cycleNextPeriod() : null;
+  const cycleBits = [];
+  if (cn) { if (cn.dayOfCycle >= 1) cycleBits.push('J' + cn.dayOfCycle + ' du cycle'); cycleBits.push(cn.onPeriod ? 'règles en cours' : ('règles prévues le ' + fmtDateShort(cn.nextDate))); }
+
+  const hsec = (num, title, hint, body) => `<section class="hsec">
+      <div class="hsec-head"><span class="hsec-num">${num}</span><span class="hsec-title">${esc(title)}</span></div>
+      ${hint ? `<div class="hsec-hint">${esc(hint)}</div>` : ''}
+      <div class="hsec-body">${body}</div>
+    </section>`;
+
+  const humRow = `<div class="health-slider-row">
+      <div class="health-slider-top"><label>Humeur</label><span class="health-slider-val" id="humLbl">${esc(humLbl)}</span></div>
+      <input type="range" class="health-range hr-hum" min="-5" max="5" step="1" value="${hum ?? 0}"
+        oninput="document.getElementById('humLbl').textContent=humeurWord(+this.value)+' ('+(this.value>0?'+':'')+this.value+')'; healthSetHumeur(this.value,false)"
+        onchange="healthSetHumeur(this.value,true)">
+      <div class="health-range-ends"><span>Désagréable</span><span>Neutre</span><span>Agréable</span></div>
+    </div>`;
+  const eneRow = `<div class="health-slider-row">
+      <div class="health-slider-top"><label>Énergie / activation</label><span class="health-slider-val" id="eneLbl">${esc(eneLbl)}</span></div>
+      <input type="range" class="health-range hr-ene" min="0" max="10" step="1" value="${ene ?? 5}"
+        oninput="document.getElementById('eneLbl').textContent=energyWord(+this.value)+' ('+this.value+'/10)'; healthSetEnergy(this.value,false)"
+        onchange="healthSetEnergy(this.value,true)">
+      <div class="health-range-ends"><span>Basse (calme)</span><span></span><span>Haute (activée)</span></div>
+    </div>`;
+  const reglesCheck = `<label class="health-check" style="margin-top:6px"><input type="checkbox" ${log.cycle ? 'checked' : ''} onchange="setHealthCycle(this.checked)"> Règles ce jour</label>`;
+  const quadLine = quad ? `<div class="hquad-line">Ta journée se place dans <b style="color:${quad.color}">${esc(quad.label)}</b>.</div>` : '';
+
+  const trtBody = medOccs.length
+    ? `<div class="hmed-list">${medOccs.map(occ => habitChip(occ, healthEditDate)).join('')}</div>`
+    : `<div class="hsec-empty">Aucune prise suivie ici. Dans une habitude, coche « Suivre aussi dans le Suivi santé ».</div>`;
+  const secTrt = hsec(1, 'Traitement', 'Un tap par prise. Les oublis alimentent l’onglet Tendances.', trtBody);
+
+  const nightLine = night != null
+    ? `<div class="hnight-dur">${fmtHoursHm(night)} de nuit${normalSleep != null ? ` · <span class="hnight-cmp">${esc(healthSleepCompare(night, normalSleep))}</span>` : ''}</div>`
+    : `<div class="hnight-dur muted">La durée se calcule dès que les deux heures sont renseignées.</div>`;
+  const nuitBody = `<div class="hnight-fields">
+      <label>Couchée à <input type="time" value="${log.bedTime || ''}" onchange="setHealthBedTime(this.value)"></label>
+      <label>Levée à <input type="time" value="${log.wakeTime || ''}" onchange="setHealthWakeTime(this.value)"></label>
+      <label class="health-check"><input type="checkbox" ${log.cycle ? 'checked' : ''} onchange="setHealthCycle(this.checked)"> Règles ce jour</label>
+    </div>${nightLine}`;
+  const secNuit = hsec(2, 'Ma nuit', 'La durée se calcule toute seule, et elle est comparée à ta normale, pas à 8 h.', nuitBody);
+
+  const secRess = hsec(3, 'Ressenti', '', humRow + eneRow + quadLine);
+
+  const famHtml = (famKey, title, items) => {
+      const n = items.filter(s => signals.indexOf(s.k) >= 0).length;
+      return `<div class="hsig-fam hsig-fam-${famKey}">
+        <div class="hsig-fam-head"><span>${title}</span><span class="hsig-fam-count">${n}/${items.length}</span></div>
+        <div class="hsig-fam-list">${items.map(s => `<label class="hsig-opt ${signals.indexOf(s.k) >= 0 ? 'on' : ''}" title="${esc(s.hint || '')}"><input type="checkbox" ${signals.indexOf(s.k) >= 0 ? 'checked' : ''} onchange="healthToggleSignal('${s.k}')"> ${esc(s.label)}</label>`).join('')}</div>
+      </div>`;
+    };
+  const mixedNote = (fam.up > 0 && fam.down > 0) ? `<div class="hsig-mixed">Les deux familles sont cochées aujourd’hui : journée « mixte ».</div>` : '';
+  const sigBody = `<div class="hsig-fams">${famHtml('up', 'ACTIVATION', actItems)}${famHtml('down', 'RALENTISSEMENT', ralItems)}</div>${mixedNote}`;
+  const secSig = hsec(4, 'Signaux du jour', 'Un simple relevé, pas un diagnostic. Si les deux familles montent ensemble, l’app le signale (journée « mixte »).', sigBody);
+
+  const ctxBody = `<div class="hctx-wrap">${CONTEXT_TAGS.map(t => `<button type="button" class="hctx ${ctx.indexOf(t.k) >= 0 ? 'on' : ''}" onclick="healthToggleContext('${t.k}')"><span class="hctx-emo">${t.emoji}</span>${esc(t.label)}</button>`).join('')}</div>`;
+  const secCtx = hsec(5, 'Contexte', 'Ce qui s’est passé. C’est ce qui permet aux tendances d’expliquer quelque chose.', ctxBody);
+
+  const noteBody = `<input type="text" class="hrepere" value="${esc(log.event || '')}" onchange="healthSetEvent(this.value)" placeholder="Repère du jour : événement, changement de traitement, voyage…">
+    <textarea class="health-note" placeholder="Facultatif. Ce que tu veux garder de cette journée…" onchange="setHealthNote(this.value)">${esc(log.note || '')}</textarea>
+    <label class="health-check hrdv"><input type="checkbox" ${log.flagRdv ? 'checked' : ''} onchange="healthSetRdvFlag(this.checked)"> À évoquer au prochain rendez-vous</label>`;
+  const secNote = hsec(6, 'Une ligne sur ta journée', '', noteBody);
+
+  const sections = state.healthExpress
+    ? [secTrt, hsec(2, 'Ressenti', '', humRow + eneRow + reglesCheck)]
+    : [secTrt, secNuit, secRess, secSig, secCtx, secNote];
+
+  const entryHtml = `<div class="health-today">
+      <div class="hday">
+        <div class="hday-main">
+          <span class="hday-date">${esc(isToday ? "Aujourd'hui" : fmtDateLong(healthEditDate))}</span>
+          ${cycleBits.length ? `<span class="hday-cycle">${esc(cycleBits.join(' · '))}</span>` : ''}
+        </div>
+        <label class="hexpress"><input type="checkbox" ${state.healthExpress ? 'checked' : ''} onchange="setHealthExpress(this.checked)"> Mode express <span class="hexpress-sub">(30 s)</span></label>
+      </div>
+      <div class="hday-tools">
         <input type="date" value="${healthEditDate}" max="${ymd(new Date())}" onchange="setHealthEditDate(this.value)">
         ${!isToday ? `<span class="space-tab" onclick="healthGoToday()">Revenir à aujourd'hui</span>` : ''}
       </div>
-      ${medOccs.length ? `<div class="health-field-row" style="margin-bottom:14px">
-        <label>Traitement</label>
-        ${medOccs.map(occ => habitChip(occ, healthEditDate)).join('')}
-      </div>` : ''}
-
-      <div class="health-slider-row">
-        <div class="health-slider-top"><label>Humeur</label><span class="health-slider-val" id="humLbl">${esc(humLbl)}</span></div>
-        <input type="range" class="health-range hr-hum" min="-5" max="5" step="1" value="${hum ?? 0}"
-          oninput="document.getElementById('humLbl').textContent=humeurWord(+this.value)+' ('+(this.value>0?'+':'')+this.value+')'; healthSetHumeur(this.value,false)"
-          onchange="healthSetHumeur(this.value,true)">
-        <div class="health-range-ends"><span>Désagréable</span><span>Neutre</span><span>Agréable</span></div>
-      </div>
-
-      <div class="health-slider-row">
-        <div class="health-slider-top"><label>Énergie</label><span class="health-slider-val" id="eneLbl">${esc(eneLbl)}</span></div>
-        <input type="range" class="health-range hr-ene" min="0" max="10" step="1" value="${ene ?? 5}"
-          oninput="document.getElementById('eneLbl').textContent=energyWord(+this.value)+' ('+this.value+'/10)'; healthSetEnergy(this.value,false)"
-          onchange="healthSetEnergy(this.value,true)">
-        <div class="health-range-ends"><span>Basse (calme)</span><span></span><span>Haute (activée)</span></div>
-      </div>
-
-      <div class="health-field-row">
-        <label>Sommeil (heures)</label>
-        <input type="number" step="0.5" min="0" max="24" value="${log.sleepHours ?? ''}" onchange="setHealthSleep(this.value)" placeholder="ex : 7">
-        <label class="health-check"><input type="checkbox" ${log.cycle ? 'checked' : ''} onchange="setHealthCycle(this.checked)"> Règles ce jour</label>
-      </div>
-
-      <div class="health-sig-block">
-        <label class="health-sig-lbl">Signaux à surveiller <span class="health-sig-hint">(coche ce qui te parle aujourd'hui — c'est un simple relevé, pas un diagnostic)</span></label>
-        <div class="health-sig-wrap">${signalChips}</div>
-      </div>
-
-      <div class="health-field-row">
-        <label>Repère du jour</label>
-        <input type="text" value="${esc(log.event || '')}" onchange="healthSetEvent(this.value)" placeholder="Événement, changement de traitement, voyage…">
-      </div>
-
-      <textarea class="health-note" placeholder="Note libre (facultatif)…" onchange="setHealthNote(this.value)">${esc(log.note || '')}</textarea>
+      ${sections.join('')}
+      <div class="hsave-row"><button class="hsave-btn" onclick="healthSaveDay()">Enregistrer ma journée</button></div>
     </div>`;
 
   const trendsHtml = (() => {
@@ -22035,15 +22228,17 @@ function renderHealthSpace() {
       </div>`;
     })();
 
-  const tabs = `<span style="flex:1"></span><span class="space-tabs">
-      <span class="space-tab ${healthTab === 'entry' ? 'on' : ''}" onclick="setHealthTab('entry')">Ma journée</span>
-      <span class="space-tab ${healthTab === 'trends' ? 'on' : ''}" onclick="setHealthTab('trends')">Mes tendances</span>
-    </span>`;
+  const TABS = [['entry', 'Aujourd’hui', 'noter'], ['trends', 'Tendances', 'comprendre'], ['plan', 'Mon plan', 'agir']];
+  const tabs = `<span style="flex:1"></span><span class="space-tabs health-tabs">`
+    + TABS.map(([k, l, s]) => `<span class="space-tab ${healthTab === k ? 'on' : ''}" onclick="setHealthTab('${k}')">${l}<span class="htab-sub">${s}</span></span>`).join('')
+    + `</span>`;
 
   const pred = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
   const predHtml = pred
     ? `<div class="cyc-pred cyc-pred-${pred.key}">${esc(pred.text)}${pred.estimate ? ` <span class="cyc-pred-est">estimation</span>` : ''}</div>`
     : '';
+  const planHtml = `<div class="hsec"><div class="hsec-soon">L’onglet « Mon plan » arrive bientôt (dernier bloc de la refonte).</div></div>`;
+  const body = healthTab === 'plan' ? planHtml : healthTab === 'trends' ? trendsHtml : entryHtml;
   const html = `<div class="space wide">
     <div class="space-head">
       <span class="space-title">Suivi santé</span>
@@ -22051,8 +22246,8 @@ function renderHealthSpace() {
       ${tabs}
     </div>
     ${alertHtml}
-    ${predHtml}
-    ${healthTab === 'entry' ? entryHtml : trendsHtml}
+    ${healthTab === 'entry' ? '' : predHtml}
+    ${body}
   </div>`;
   canvas.innerHTML = html;
 }
