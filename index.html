@@ -1029,6 +1029,18 @@
   .n3-row.drop-before { box-shadow: inset 0 2px 0 var(--accent); }
   .n3-row.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
   #noteHideBtn.on { color: var(--accent); }
+
+  /* Notes mobile : vues rapides en pastilles + lignes compactes réutilisées du bureau */
+  .nmob-smart { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+  .nmob-pill { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .nmob-pill:active { background: var(--accent-soft); }
+  .nmob-pill-n { font-size: 11px; color: var(--text-faint); }
+  .nmob-rows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .nmob-rows .n3-row { padding: 13px 14px; }
+  .nmob-rows .n3-row:last-child { border-bottom: 0; }
+  .nmob-rows .n3-grip { display: none; }
+  .nmob-rows .n3-row-title { font-size: 14.5px; }
+  .nmob-rows .n3-row-snip { font-size: 12.5px; }
   .n3-thumb { width: 42px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; }
   .n3-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .n3-row-main { flex: 1; min-width: 0; }
@@ -4127,6 +4139,12 @@
   [data-theme="dark"] .ko-pp-decoupe { background: rgba(255,255,255,.04); }
   .ko-pp-decoupe-t { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--pp-soft); margin-bottom: 4px; }
   .ko-pp-gloss { font-size: 13px; color: var(--pp-ink); line-height: 1.7; }
+  /* découpage vertical : chaque mot (+ sa particule) sur une ligne, romanisation + traduction à droite */
+  .ko-pp-break { display: grid; grid-template-columns: max-content 1fr; gap: 9px 14px; align-items: baseline; }
+  .ko-pp-bko { font-size: 16px; font-weight: 700; color: var(--pp-ink); white-space: nowrap; line-height: 1.35; }
+  .ko-pp-bmean { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ko-pp-brom { font-size: 11.5px; color: var(--pp-soft); font-style: italic; }
+  .ko-pp-bfr { font-size: 13px; color: var(--pp-ink); line-height: 1.5; }
   .ko-pp-part { font-weight: 800; border-radius: 6px; padding: 0 4px; margin: 0 1px; display: inline-block; }
   .ko-pp-part.theme, .ko-pp-part.lien { background: var(--pp-theme-bg); color: var(--pp-theme-fg); }
   .ko-pp-part.sujet, .ko-pp-part.lieu { background: var(--pp-sujet-bg); color: var(--pp-sujet-fg); }
@@ -22439,24 +22457,26 @@ function renderNotesSpace() {
   dockSync();
 }
 
-/* Espace plein cadre façon GoodNotes (TÉLÉPHONE) : dossiers en TUILES
-   colorées ; on entre dans un dossier d'un clic pour voir ses notes. */
+/* Espace Notes (TÉLÉPHONE) : accueil = vues rapides en pastilles + dossiers en tuiles ;
+   on entre dans une vue ou un dossier → liste compacte (mêmes lignes qu'au bureau,
+   ordre manuel respecté) ; un tap ouvre la note en plein écran.
+   notesOpenFolder = null (accueil) | clé de vue (__all__/__fav__/__recent__/__nofolder__/__hidden__) | id de dossier. */
+const NOTES_SMART_LABELS = { '__all__': 'Toutes', '__fav__': 'Favoris', '__recent__': 'Récentes', '__nofolder__': 'Sans dossier', '__hidden__': 'Masquées' };
 function renderNotesSpaceMobile() {
-  const list = (state.notes || []).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  const visible = n => !n.parentId && !n.hidden;
+  const tops = notesTop();
 
-  // --- à l'intérieur d'un dossier (ou des favoris) ---
+  // --- à l'intérieur d'une vue rapide ou d'un dossier ---
   if (notesOpenFolder) {
-    const isFav = notesOpenFolder === '__fav__';
-    const f = isFav ? null : folderById(notesOpenFolder);
-    if (!isFav && !f) { notesOpenFolder = null; return renderNotesSpace(); }
-    const items = isFav ? list.filter(n => n.fav && visible(n)) : list.filter(n => (n.folderId || '') === f.id && visible(n));
-    const subs = isFav ? [] : foldersInParent(f.id).filter(x => !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-    const hidSubs = isFav ? [] : foldersInParent(f.id).filter(x => x.hidden);
-    const hidNotes = isFav ? [] : list.filter(n => (n.folderId || '') === f.id && !n.parentId && n.hidden);
+    const key = notesOpenFolder;
+    const isSmart = !!NOTES_SMART_LABELS[key];
+    const f = isSmart ? null : folderById(key);
+    if (!isSmart && !f) { notesOpenFolder = null; return renderNotesSpace(); }
+    notesFilter = key;                       // pilote notesFilteredList (filtrage + ordre manuel)
+    const items = notesFilteredList();
+    const subs = f ? foldersInParent(f.id).filter(x => key === '__hidden__' ? true : !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || '')) : [];
     const proj = f && f.projectId ? projById(f.projectId) : null;
     let crumb = `<span class="crumb-link" onclick="openNotesFolder(null)" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'',this)">Notes</span>`;
-    if (isFav) crumb += ` <span class="crumb-sep">›</span> <span class="note-star">★</span> Favoris`;
+    if (isSmart) crumb += ` <span class="crumb-sep">›</span> ${key === '__fav__' ? '<span class="note-star">★</span> ' : ''}${NOTES_SMART_LABELS[key]}`;
     else folderPath(f.id).forEach((pf, i, arr) => {
       crumb += ` <span class="crumb-sep">›</span> ` + (i === arr.length - 1
         ? `${folderSvg(pf.color, pf.icon, 20)} ${esc(pf.name)}`
@@ -22464,28 +22484,33 @@ function renderNotesSpaceMobile() {
     });
     let h = `<div class="space">
       <div class="notes-crumb">${crumb}</div>
-      <div class="space-head"><span class="space-title">${isFav ? 'Favoris' : esc(f.name)}</span><span class="space-count">${items.length} note${items.length > 1 ? 's' : ''}</span>
+      <div class="space-head"><span class="space-title">${isSmart ? NOTES_SMART_LABELS[key] : esc(f.name)}</span><span class="space-count">${items.length} note${items.length > 1 ? 's' : ''}</span>
         ${proj ? `<span class="space-count">· projet : ${esc(proj.name)}</span>` : ''}</div>
       <div class="space-bar">
-        <span class="space-add" onclick="openNote(null${isFav ? '' : `,'${f.id}'`})">${ICON_PLUS} Nouvelle note</span>
-        ${!isFav ? `<span class="space-add" onclick="openFolderModal(null,'${f.id}')" style="margin-left:16px">${ICON_PLUS} Nouveau sous-dossier</span>
+        <span class="space-add" onclick="openNote(null${f ? `,'${f.id}'` : ''})">${ICON_PLUS} Nouvelle note</span>
+        ${f ? `<span class="space-add" onclick="openFolderModal(null,'${f.id}')" style="margin-left:16px">${ICON_PLUS} Nouveau sous-dossier</span>
         <span class="space-add" onclick="openFolderModal('${f.id}')" style="margin-left:16px">${ICON_GEAR} Modifier le dossier</span>` : ''}
       </div>`;
-    if (subs.length) h += `<div class="folder-tiles">${subs.map(folderTileHtml).join('')}</div>`;
-    h += items.length ? '<div class="note-cards">' + items.map(noteCardHtml).join('') + '</div>'
-      : (subs.length ? '' : `<div class="space-empty">Ce dossier est vide.<br>Clique sur « Nouvelle note » pour y écrire.</div>`);
-    h += hiddenTilesHtml(hidNotes, hidSubs);
+    // dans la vue « Masquées » : montrer aussi les dossiers masqués (de 1er niveau) pour les retrouver
+    const hidFolderTiles = key === '__hidden__' ? foldersInParent('').filter(x => x.hidden) : [];
+    const tileFolders = subs.concat(hidFolderTiles);
+    if (tileFolders.length) h += `<div class="folder-tiles">${tileFolders.map(folderTileHtml).join('')}</div>`;
+    h += items.length ? `<div class="n3-rows nmob-rows">${items.map(n3RowHtml).join('')}</div>`
+      : (tileFolders.length ? '' : `<div class="space-empty">${key === '__hidden__' ? 'Rien de masqué.' : 'Rien ici pour le moment.<br>Appuie sur « Nouvelle note » pour commencer.'}</div>`);
     canvas.innerHTML = h + '</div>';
     return;
   }
 
-  // --- accueil : tuiles de dossiers + notes libres ---
+  // --- accueil : vues rapides (pastilles) + dossiers (tuiles) ---
+  const vis = n => !n.hidden;
   const topFolders = foldersInParent('').filter(x => !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  const hidTopFolders = foldersInParent('').filter(x => x.hidden);
-  const favs = list.filter(n => n.fav && visible(n));
-  const libres = list.filter(n => (!n.folderId || !folderById(n.folderId)) && visible(n));
-  const hidLibres = list.filter(n => (!n.folderId || !folderById(n.folderId)) && !n.parentId && n.hidden);
-  const totalVisible = list.filter(visible).length;
+  const counts = {
+    '__all__': tops.filter(vis).length,
+    '__fav__': tops.filter(n => n.fav && vis(n)).length,
+    '__nofolder__': tops.filter(n => (!n.folderId || !folderById(n.folderId)) && vis(n)).length,
+    '__hidden__': tops.filter(n => n.hidden).length
+  };
+  const totalVisible = counts['__all__'];
 
   let html = `<div class="space">
     <div class="space-head"><span class="space-title">Notes</span><span class="space-count">${totalVisible} note${totalVisible > 1 ? 's' : ''}</span></div>
@@ -22496,21 +22521,18 @@ function renderNotesSpaceMobile() {
       <button class="space-head-btn" onclick="openTplManager('note')" title="Modèles de note">${ICON_TPL} Modèles</button>
     </div>`;
 
-  if (!list.length && !(state.noteFolders || []).length) {
-    canvas.innerHTML = html + `<div class="space-empty">Aucune note.<br>Clique sur « Nouvelle note » pour commencer, ou crée un dossier pour t'organiser.</div></div>`;
+  if (!tops.length && !(state.noteFolders || []).length) {
+    canvas.innerHTML = html + `<div class="space-empty">Aucune note.<br>Appuie sur « Nouvelle note » pour commencer, ou crée un dossier pour t'organiser.</div></div>`;
     return;
   }
 
-  const tiles = [];
-  if (favs.length) tiles.push(`<div class="folder-tile" onclick="openNotesFolder('__fav__')"><div class="folder-tile-ico"><div class="fav-tile-ico">★</div></div><div class="folder-tile-name">Favoris</div><div class="folder-tile-count">${favs.length} note${favs.length > 1 ? 's' : ''}</div></div>`);
-  topFolders.forEach(f => tiles.push(folderTileHtml(f)));
-  if (tiles.length) html += `<div class="folder-tiles">${tiles.join('')}</div>`;
+  // pastilles de vues rapides : Toutes, Favoris, Récentes, Sans dossier, (Masquées si besoin)
+  const pills = [['__all__', 'Toutes'], ['__fav__', 'Favoris'], ['__recent__', 'Récentes'], ['__nofolder__', 'Sans dossier']];
+  if (counts['__hidden__']) pills.push(['__hidden__', 'Masquées']);
+  html += `<div class="nmob-smart">${pills.map(([k, label]) =>
+    `<button class="nmob-pill" onclick="openNotesFolder('${k}')">${label}${counts[k] !== undefined && counts[k] !== '' ? `<span class="nmob-pill-n">${counts[k]}</span>` : ''}</button>`).join('')}</div>`;
 
-  if (libres.length) {
-    html += `<div class="grp-head">${topFolders.length ? 'Notes sans dossier' : 'Toutes les notes'} <span class="grp-n">· ${libres.length}</span></div>`
-      + '<div class="note-cards">' + libres.map(noteCardHtml).join('') + '</div>';
-  }
-  html += hiddenTilesHtml(hidLibres, hidTopFolders);
+  if (topFolders.length) html += `<div class="grp-head">Dossiers</div><div class="folder-tiles">${topFolders.map(folderTileHtml).join('')}</div>`;
 
   canvas.innerHTML = html + '</div>';
 }
@@ -24132,6 +24154,68 @@ function koPpColorGloss(gloss) {
     return pre + '<b class="ko-pp-part ' + info[0] + '" title="' + esc(info[1]) + '">' + part + '</b>';
   });
 }
+// ---- Découpage vertical : regroupe chaque mot avec sa particule sur une ligne ----
+// Découpe le gloss en segments sur « + » et « ; » de PREMIER NIVEAU (un « + » dans une
+// parenthèse, ex. « un + compteur », ne coupe pas).
+function koPpSplitGloss(g) {
+  g = String(g || ''); const out = []; let depth = 0, cur = '';
+  for (let i = 0; i < g.length; i++) {
+    const c = g[i];
+    if (c === '(' || c === '（') depth++;
+    else if (c === ')' || c === '）') depth = Math.max(0, depth - 1);
+    if (depth === 0 && (c === '+' || c === ';' || c === '；')) { out.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  out.push(cur);
+  return out.map(s => s.trim()).filter(Boolean);
+}
+// Un segment = « coréen (explication) » ou « coréen = explication » ou juste « coréen ».
+function koPpParseGloss(gloss) {
+  return koPpSplitGloss(gloss).map(seg => {
+    seg = seg.trim(); if (!seg) return null;
+    const m = seg.match(/^([\uAC00-\uD7A3][\uAC00-\uD7A3 0-9]*)/);   // suite de hangeul (mot éventuellement composé)
+    if (!m) return { ko: seg, fr: '', noko: true };
+    const ko = m[1].trim();
+    let fr = seg.slice(m[1].length).trim()
+      .replace(/^[=（(]\s*/, '')          // séparateur de tête ( = ou «(»)
+      .replace(/[()（）]/g, '')            // parenthèses résiduelles (texte après la parenthèse, ex. « …voyelle). Verbe… »)
+      .replace(/\s+/g, ' ').trim();
+    const info = KO_PP_PART[ko];
+    return { ko, fr, isPart: !!info, cls: info ? info[0] : '', title: info ? info[1] : '' };
+  }).filter(Boolean);
+}
+const koStripNonWord = s => String(s).replace(/[^\uAC00-\uD7A3A-Za-z0-9]/g, '');
+// construit le HTML du découpage aligné ; renvoie '' si les données ne s'alignent pas (→ repli sur l'ancien affichage)
+function koPpDecoupeHtml(p) {
+  try {
+    const segs = koPpParseGloss(p.gloss);
+    if (!segs.length || segs.some(s => s.noko)) return '';     // notes sans coréen (« je omis ») → repli
+    const koWords = String(p.ko || '').trim().split(/\s+/).filter(Boolean);
+    const romWords = String(p.rom || '').trim().split(/\s+/).filter(Boolean);
+    const romAligned = romWords.length === koWords.length;
+    const rows = []; let si = 0, wi = 0, guard = 0;
+    while (wi < koWords.length && guard++ < 200) {
+      const wordsInRow = [koWords[wi]]; const romInRow = romAligned ? [romWords[wi]] : []; let key = koStripNonWord(koWords[wi]); wi++;
+      const taken = []; let acc = ''; let safe = 0;
+      while (si < segs.length && safe++ < 60) {
+        const cand = koStripNonWord(acc + segs[si].ko);
+        if (cand === key) { acc += segs[si].ko; taken.push(segs[si]); si++; break; }
+        else if (key.startsWith(cand)) { acc += segs[si].ko; taken.push(segs[si]); si++; }         // morceau partiel du mot
+        else if (cand.startsWith(key) && wi < koWords.length) {                                      // le segment déborde sur le mot suivant → on les fusionne
+          wordsInRow.push(koWords[wi]); if (romAligned) romInRow.push(romWords[wi]); key = koStripNonWord(wordsInRow.join('')); wi++;
+        } else break;
+      }
+      const koHtml = taken.length
+        ? taken.map(s => s.isPart ? `<b class="ko-pp-part ${s.cls}" title="${esc(s.title)}">${esc(s.ko)}</b>` : esc(s.ko)).join('')
+        : esc(wordsInRow.join(' '));
+      const fr = taken.filter(s => s.fr).map(s => s.fr).join(' · ');
+      rows.push({ koHtml, rom: romInRow.join(' '), fr });
+    }
+    if (si < segs.length) return '';   // des segments n'ont pas trouvé leur mot → repli (phrase non alignée)
+    const body = rows.map(r => `<div class="ko-pp-bko">${r.koHtml}</div><div class="ko-pp-bmean">${r.rom ? `<span class="ko-pp-brom">${esc(r.rom)}</span>` : ''}${r.fr ? `<span class="ko-pp-bfr">${esc(r.fr)}</span>` : ''}</div>`).join('');
+    return `<div class="ko-pp-break">${body}</div>`;
+  } catch (e) { return ''; }
+}
 function koPpLegend() {
   return '<div class="ko-pp-legend">'
     + '<span class="ko-pp-part theme">은/는</span> thème'
@@ -24154,7 +24238,8 @@ function koPpCardHtml(p, opts) {
   const sayer = (typeof koPpSayBtn === 'function') ? koPpSayBtn(p.id, p.ko) : ((typeof koSayBtn === 'function') ? koSayBtn(p.ko) : '');
   const head = '<div class="ko-pp-fr">' + esc(p.fr) + '</div>';
   const ko = '<div class="ko-pp-ko">' + esc(p.ko) + ' ' + sayer + '</div><div class="ko-pp-rom">' + esc(p.rom) + '</div>';
-  const dec = '<div class="ko-pp-decoupe"><div class="ko-pp-decoupe-t">Découpage</div><div class="ko-pp-gloss">' + koPpColorGloss(esc(p.gloss)) + '</div></div>';
+  const decInner = koPpDecoupeHtml(p) || ('<div class="ko-pp-gloss">' + koPpColorGloss(esc(p.gloss)) + '</div>');
+  const dec = '<div class="ko-pp-decoupe"><div class="ko-pp-decoupe-t">Découpage</div>' + decInner + '</div>';
   const mom = p.moment ? '<div class="ko-pp-moment">💬 ' + esc(p.moment) + '</div>' : '';
   return '<div class="ko-pp-card ' + (opts.lesson ? 'in-lesson' : '') + '">' + koPpBadges(p) + head + ko + dec + mom + (opts.legend ? koPpLegend() : '') + '</div>';
 }
@@ -31258,7 +31343,7 @@ function openLinkPicker(coll, id, ev) {
     const [c, i] = splitRef(v);
     addLink(coll, id, c, i);
     if ($('pageOverlay') && $('pageOverlay').classList.contains('show')) renderPage();
-    if ($('noteOverlay') && $('noteOverlay').classList.contains('show')) renderNoteLinks();
+    if ($('noteOverlay') && ($('noteOverlay').classList.contains('show') || isNoteDocked())) renderNoteLinks();
   }, { search: true, placeholder: 'Rechercher…' });
 }
 function unlinkFromPage(coll, id, c2, i2, ev) {
@@ -32582,7 +32667,7 @@ const folderCell = (c, id, v) => { const x = (state.noteFolders || []).find(k =>
 // rafraîchit le contexte visible (panneau Data et/ou blocs de note) après un choix
 function refreshDataContext() {
   if ($('dataOverlay') && $('dataOverlay').classList.contains('show')) renderDataPanel();
-  if ($('noteOverlay') && $('noteOverlay').classList.contains('show')) hydrateNoteDbBlocks();
+  if ($('noteOverlay') && ($('noteOverlay').classList.contains('show') || isNoteDocked())) hydrateNoteDbBlocks();
 }
 // données du menu d'un champ intégré : items {value,label,dot}, valeur courante, et le setter
 function fieldMenuData(c, id, field) {
@@ -33992,7 +34077,7 @@ function addRecCover(c, id, ev) {
     const rec = collArr(c).find(r => r.id === id); if (!rec) return;
     rec.images = (rec.images || []).concat(srcs); save();
     if ($('dataOverlay') && $('dataOverlay').classList.contains('show')) renderDataPanel();
-    if ($('noteOverlay') && $('noteOverlay').classList.contains('show')) hydrateNoteDbBlocks();
+    if ($('noteOverlay') && ($('noteOverlay').classList.contains('show') || isNoteDocked())) hydrateNoteDbBlocks();
   });
 }
 window.addRecCover = addRecCover;
@@ -35283,7 +35368,7 @@ $('nbLinkInput').addEventListener('keydown', e => {
 });
 // la sélection pilote l'affichage de la bulle
 document.addEventListener('selectionchange', () => {
-  if (!$('noteOverlay').classList.contains('show')) return;
+  if (!$('noteOverlay').classList.contains('show') && !isNoteDocked()) return;   // éditeur plein écran OU adossé
   if ($('noteBubble').querySelector('.nb-link:not(.hidden)')) return;   // en train de saisir un lien
   showBubble();
 });
