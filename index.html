@@ -24281,7 +24281,9 @@ function koPpDecoupeHtml(p) {
       rows.push({ koHtml, rom: romInRow.join(' '), fr });
     }
     if (si < segs.length) return '';   // des segments n'ont pas trouvé leur mot → repli (phrase non alignée)
-    const body = rows.map(r => `<div class="ko-pp-bko">${r.koHtml}</div><div class="ko-pp-bmean">${r.rom ? `<span class="ko-pp-brom">${esc(r.rom)}</span>` : ''}${r.fr ? `<span class="ko-pp-bfr">${esc(r.fr)}</span>` : ''}</div>`).join('');
+    // koPpColorGloss recolore les particules coréennes citées dans l'explication (ex. « 에 : destination »),
+    // pour retrouver l'aspect « gloss coloré » d'origine, surtout en zone 2 où la particule n'est pas détachée du mot.
+    const body = rows.map(r => `<div class="ko-pp-bko">${r.koHtml}</div><div class="ko-pp-bmean">${r.rom ? `<span class="ko-pp-brom">${esc(r.rom)}</span>` : ''}${r.fr ? `<span class="ko-pp-bfr">${koPpColorGloss(esc(r.fr))}</span>` : ''}</div>`).join('');
     return `<div class="ko-pp-break">${body}</div>`;
   } catch (e) { return ''; }
 }
