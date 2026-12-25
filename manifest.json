@@ -18,23 +18,23 @@
   "shortcuts": [
     {
       "name": "Nouvelle tâche", "short_name": "Tâche", "url": "./?go=task",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icon-task.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Nouvel événement", "short_name": "Événement", "url": "./?go=event",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icon-event.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Notes", "short_name": "Notes", "url": "./?go=notes",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icon-notes.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Coréen", "short_name": "Coréen", "url": "./?go=korean",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icon-korean.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Heures de travail", "short_name": "Heures", "url": "./?go=hours",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icon-hours.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
