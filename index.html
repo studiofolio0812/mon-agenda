@@ -36247,10 +36247,13 @@ document.addEventListener('keydown', e => {
    reste totalement autonome et fonctionne hors ligne).
    Token : stocké 1 h en localStorage. Renouvelé silencieusement
    à la session Google suivante ; sinon pop-up de reconnexion.
-   Contexte OAuth : app Interne à un Workspace, pas de plafond
-   7 j et pas de vérification Google requise.
+   Contexte OAuth : depuis le 2026-12-26, projet Google perso de Clémence
+   (client « UserMonAgenda »), consentement EXTERNE en mode test → une
+   adresse Gmail perso peut se connecter, au prix d'une reconnexion ~hebdo.
+   Origine JS autorisée : https://studiofolio0812.github.io
+   (ancien projet Workspace « mon-agenda-504709 », interne, abandonné).
    ============================================================ */
-const GMAIL_CLIENT_ID = '505727477208-9hjn3iv401dkvl5stbtgoooct5tn54u3.apps.googleusercontent.com';
+const GMAIL_CLIENT_ID = '374130545334-g43m8t2irr7tthn1cp0110r7omurh4a8.apps.googleusercontent.com';
 const GMAIL_SCOPE = 'https://www.googleapis.com/auth/gmail.modify';
 const GMAIL_STORAGE = 'mon-agenda-gmail-token';
 
