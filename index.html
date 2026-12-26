@@ -3754,6 +3754,7 @@
     .cat-add { opacity: 1; }
   }
   /* ---------- Espace Mail (Gmail) ---------- */
+  .mail-account { font-size: 12px; color: var(--text-soft); background: var(--surface-2); padding: 3px 10px; border-radius: 999px; margin-left: 10px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-connect { max-width: 460px; margin: 60px auto; text-align: center; padding: 24px; }
   .mail-connect-t { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
   .mail-connect-p { font-size: 13px; color: var(--text-soft); margin-bottom: 20px; line-height: 1.5; }
@@ -36240,7 +36241,7 @@ document.addEventListener('keydown', e => {
 
 
 /* ============================================================
-   GMAIL — lecture, corbeille, filtre étoile (pas d'envoi)
+   GMAIL — lecture, corbeille, filtre étoile, ENVOI (compose + réponse)
    Auth : Google Identity Services (script GIS chargé à la volée
    à la première ouverture de l'onglet Mail — le reste de l'app
    reste totalement autonome et fonctionne hors ligne).
@@ -36268,6 +36269,7 @@ let gmailSearchQuery = ''; // recherche libre (syntaxe Gmail : from:, subject:, 
 let gmailColorMenuFor = null; // id du dossier dont le sélecteur de couleur est ouvert
 let gmailSelected = new Set(); // ids des mails cochés (sélection multiple)
 let gmailBulkMenuOpen = false; // menu « Ranger dans » de la barre d'actions groupées
+let gmailProfileEmail = ''; // adresse du compte Gmail connecté (affichée dans l'en-tête)
 
 function loadGoogleScript() {
   if (gmailScriptLoaded) return Promise.resolve();
@@ -36327,7 +36329,8 @@ async function ensureGmailToken(interactive) {
       if (resp && resp.access_token) { storeGmailToken(resp.access_token, resp.expires_in); resolve(true); }
       else resolve(false);
     };
-    try { gmailTokenClient.requestAccessToken({ prompt: interactive ? '' : 'none' }); }
+    // connexion manuelle : on force le choix du compte (pour pouvoir changer d'adresse) ; renouvellement silencieux sinon
+    try { gmailTokenClient.requestAccessToken({ prompt: interactive ? 'select_account' : 'none' }); }
     catch (e) { resolve(false); }
   });
 }
@@ -36390,6 +36393,14 @@ async function gmailFetchLabels() {
       .map(l => ({ id: l.id, name: l.name }))
       .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   } catch (e) { gmailLabels = []; }
+}
+
+// Adresse du compte connecté (users.getProfile — accessible avec le scope gmail.modify)
+async function gmailFetchProfile() {
+  try {
+    const p = await gmailApi('/profile');
+    if (p && p.emailAddress) { gmailProfileEmail = p.emailAddress; if (state.view === 'mail') renderMailSpace(); }
+  } catch (e) {}
 }
 
 // Couleur d'affichage d'un dossier — stockée LOCALEMENT dans l'app (indépendante
@@ -36606,6 +36617,7 @@ function gmailBulkMoveMenuHtml() {
 async function gmailFetchList() {
   gmailLoading = true; renderMailSpace();
   try {
+    if (!gmailProfileEmail) gmailFetchProfile(); // quelle adresse est connectée (non bloquant)
     if (!gmailLabels.length) await gmailFetchLabels();
     const q = gmailCurrentQuery();
     const list = await gmailApi('/messages?q=' + encodeURIComponent(q) + '&maxResults=25');
@@ -36743,7 +36755,7 @@ async function gmailConnect() {
 }
 function gmailDisconnect() {
   clearGmailToken();
-  gmailList = []; gmailOpenedId = null; gmailOpenedBody = null; gmailCounts = {}; gmailLabels = [];
+  gmailList = []; gmailOpenedId = null; gmailOpenedBody = null; gmailCounts = {}; gmailLabels = []; gmailProfileEmail = '';
   renderMailSpace();
 }
 function gmailBack() { gmailOpenedId = null; gmailOpenedBody = null; renderMailSpace(); }
@@ -37297,7 +37309,7 @@ function renderMailSpace() {
       + '<div class="space-head"><span class="space-title">Mail</span></div>'
       + '<div class="mail-connect">'
       + '<div class="mail-connect-t">Connecte ta boîte Gmail</div>'
-      + '<div class="mail-connect-p">Google va te demander une seule fois l\'autorisation pour laisser Mon Agenda lire et ranger tes mails. Aucun envoi. Aucun mot de passe n\'est stocké — juste un jeton qui expire régulièrement.</div>'
+      + '<div class="mail-connect-p">Google va te demander une seule fois l\'autorisation pour laisser Mon Agenda lire, ranger et envoyer des mails depuis ta boîte. Aucun mot de passe n\'est stocké — juste un jeton qui expire régulièrement.</div>'
       + '<button class="btn primary" onclick="gmailConnect()">Se connecter à Gmail</button>'
       + '</div></div>';
   } else {
@@ -37386,6 +37398,7 @@ function renderMailSpace() {
 
     const head = '<div class="space-head">'
       + '<span class="space-title">Mail</span>'
+      + (gmailProfileEmail ? '<span class="mail-account" title="Compte connecté">' + esc(gmailProfileEmail) + '</span>' : '')
       + '<span style="flex:1"></span>'
       + '<button class="btn primary" onclick="gmailNewMail()" title="Écrire un nouveau mail">✎ Nouveau</button>'
       + '<button class="btn ghost" onclick="gmailFetchList()" title="Actualiser">↻ Actualiser</button>'
