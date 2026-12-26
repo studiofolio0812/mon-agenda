@@ -22262,8 +22262,10 @@ function healthNotesHtml() {
 /* ---- Fenêtre glissante des graphiques du suivi santé ----
    Par défaut : les 30 derniers jours finissant aujourd'hui. On peut faire
    défiler la période (flèches, molette, clavier) et choisir 30 j / 90 j / mois. */
-let healthChartMode = '30';               // '30' | '90' | 'month'
-let healthChartEnd = ymd(new Date());     // dernier jour affiché (mode 30/90) ou un jour du mois voulu (mode 'month')
+let healthChartMode = '30';               // '7' | '30' | '90' | 'month' | 'rdv' (depuis le dernier rendez-vous)
+let healthChartEnd = ymd(new Date());     // dernier jour affiché (mode 7/30/90) ou un jour du mois voulu (mode 'month')
+// Date du dernier rendez-vous saisie dans « Mon plan » (ou '' si non renseignée)
+function healthRdvAnchor() { return (healthPlanCfg().lastRdv || ''); }
 let healthTab = 'entry';                  // 'entry' (ma journée) | 'trends' (mes tendances) | 'plan'
 function setHealthTab(t) { healthTab = t; renderHealthSpace(); }
 window.setHealthTab = setHealthTab;
@@ -22271,6 +22273,13 @@ let healthTrendTab = 'humeur';            // sous-onglet de Tendances : humeur |
 function setHealthTrendTab(t) { healthTrendTab = t; renderHealthSpace(); }
 window.setHealthTrendTab = setHealthTrendTab;
 function healthWinDays() {
+  if (healthChartMode === 'rdv') {
+    const from = healthRdvAnchor(), today = ymd(new Date());
+    if (!from || from > today) return [today];                 // pas de date (ou date future) → au moins aujourd'hui
+    let n = daysBetweenYmd(from, today) + 1;                    // du RDV à aujourd'hui, inclus
+    n = Math.max(1, Math.min(370, n));                          // garde-fou si le RDV est très ancien
+    return [...Array(n)].map((_, i) => ymd(addDays(parseYmd(today), -(n - 1 - i))));
+  }
   if (healthChartMode === 'month') {
     const d = parseYmd(healthChartEnd), y = d.getFullYear(), m = d.getMonth();
     const last = new Date(y, m + 1, 0).getDate();
@@ -22282,11 +22291,13 @@ function healthWinDays() {
 }
 function healthChartAtPresent() {
   const now = new Date();
+  if (healthChartMode === 'rdv') return true;              // la période finit toujours aujourd'hui
   if (healthChartMode === 'month') { const d = parseYmd(healthChartEnd); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }
   return healthChartEnd >= ymd(now);
 }
 function clampHealthChartEnd() {
   const now = new Date();
+  if (healthChartMode === 'rdv') return;                   // fenêtre figée (du RDV à aujourd'hui), rien à borner
   if (healthChartMode === 'month') {
     const d = parseYmd(healthChartEnd);
     if (d.getFullYear() > now.getFullYear() || (d.getFullYear() === now.getFullYear() && d.getMonth() > now.getMonth()))
@@ -22296,6 +22307,7 @@ function clampHealthChartEnd() {
   }
 }
 function healthChartShift(dir) {
+  if (healthChartMode === 'rdv') return;                   // période figée, pas de défilement
   if (healthChartMode === 'month') {
     const d = parseYmd(healthChartEnd);
     healthChartEnd = ymd(new Date(d.getFullYear(), d.getMonth() + dir, 1));
@@ -22317,8 +22329,13 @@ function healthChartToday() {
 }
 function healthWinLabel(days) {
   const a = parseYmd(days[0]), b = parseYmd(days[days.length - 1]);
-  if (healthChartMode === 'month') { const mn = MONTHS[a.getMonth()]; return mn.charAt(0).toUpperCase() + mn.slice(1) + ' ' + a.getFullYear(); }
   const f = d => `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`;
+  if (healthChartMode === 'rdv') {
+    const from = healthRdvAnchor();
+    if (!from) return 'dernier RDV non renseigné';
+    return `depuis le ${f(parseYmd(from))}`;
+  }
+  if (healthChartMode === 'month') { const mn = MONTHS[a.getMonth()]; return mn.charAt(0).toUpperCase() + mn.slice(1) + ' ' + a.getFullYear(); }
   return `${f(a)} au ${f(b)}`;
 }
 
@@ -22350,15 +22367,17 @@ function renderHealthChartOverlay() {
   const days = healthWinDays();
   $('healthChartTitle').textContent = def[0];
   const atNow = healthChartAtPresent();
+  const isRdv = healthChartMode === 'rdv';
   const nav = `<div class="health-chart-nav">
     <div class="hcn-modes">
-      ${[['30','30 j'],['90','90 j'],['month','Mois']].map(([m,l]) => `<button type="button" class="hcn-mode ${healthChartMode===m?'on':''}" onclick="setHealthChartMode('${m}')">${l}</button>`).join('')}
+      ${[['7','7 j'],['30','30 j'],['90','90 j'],['month','Mois']].map(([m,l]) => `<button type="button" class="hcn-mode ${healthChartMode===m?'on':''}" onclick="setHealthChartMode('${m}')">${l}</button>`).join('')}
+      <button type="button" class="hcn-mode ${isRdv?'on':''}" onclick="setHealthChartMode('rdv')">Depuis le RDV</button>
     </div>
     <div class="hcn-range">
-      <button type="button" class="hcn-arrow" onclick="healthChartShift(-1)" aria-label="Période précédente">‹</button>
+      <button type="button" class="hcn-arrow ${isRdv?'disabled':''}" ${isRdv?'disabled':''} onclick="healthChartShift(-1)" aria-label="Période précédente">‹</button>
       <span class="hcn-label">${esc(healthWinLabel(days))}</span>
-      <button type="button" class="hcn-arrow ${atNow?'disabled':''}" ${atNow?'disabled':''} onclick="healthChartShift(1)" aria-label="Période suivante">›</button>
-      ${!atNow ? `<button type="button" class="hcn-today" onclick="healthChartToday()">Aujourd'hui</button>` : ''}
+      <button type="button" class="hcn-arrow ${(atNow||isRdv)?'disabled':''}" ${(atNow||isRdv)?'disabled':''} onclick="healthChartShift(1)" aria-label="Période suivante">›</button>
+      ${(!atNow && !isRdv) ? `<button type="button" class="hcn-today" onclick="healthChartToday()">Aujourd'hui</button>` : ''}
     </div>
   </div>`;
   const help = healthChartZoom === 'quad'
@@ -22494,17 +22513,20 @@ function renderHealthSpace() {
         <div class="bl-kpi"><div class="bl-kpi-val">${k.nbSleep ? k.shortNights : '—'}</div><div class="bl-kpi-lbl">nuit${k.shortNights > 1 ? 's' : ''} sous 6h</div></div>
       </div>`;
       const atNow = healthChartAtPresent();
+      const isRdv = healthChartMode === 'rdv';
+      const hasRdv = !!healthRdvAnchor();
       const nav = `<div class="health-chart-nav">
         <div class="hcn-modes">
           ${[['7','7 j'],['30','30 j'],['90','90 j'],['month','Mois']].map(([m,l]) => `<button type="button" class="hcn-mode ${healthChartMode===m?'on':''}" onclick="setHealthChartMode('${m}')">${l}</button>`).join('')}
+          <button type="button" class="hcn-mode ${isRdv?'on':''}" onclick="setHealthChartMode('rdv')" title="${hasRdv?'Toutes tes notes depuis ton dernier rendez-vous':'À renseigner dans l’onglet Mon plan'}">Depuis le RDV</button>
         </div>
         <div class="hcn-range">
-          <button type="button" class="hcn-arrow" onclick="healthChartShift(-1)" title="Période précédente" aria-label="Période précédente">‹</button>
+          <button type="button" class="hcn-arrow ${isRdv?'disabled':''}" ${isRdv?'disabled':''} onclick="healthChartShift(-1)" title="Période précédente" aria-label="Période précédente">‹</button>
           <span class="hcn-label">${esc(healthWinLabel(days))}</span>
-          <button type="button" class="hcn-arrow ${atNow?'disabled':''}" ${atNow?'disabled':''} onclick="healthChartShift(1)" title="Période suivante" aria-label="Période suivante">›</button>
-          ${!atNow ? `<button type="button" class="hcn-today" onclick="healthChartToday()">Aujourd'hui</button>` : ''}
+          <button type="button" class="hcn-arrow ${(atNow||isRdv)?'disabled':''}" ${(atNow||isRdv)?'disabled':''} onclick="healthChartShift(1)" title="Période suivante" aria-label="Période suivante">›</button>
+          ${(!atNow && !isRdv) ? `<button type="button" class="hcn-today" onclick="healthChartToday()">Aujourd'hui</button>` : ''}
         </div>
-      </div>`;
+      </div>${(isRdv && !hasRdv) ? `<div class="hc-reading-line">Renseigne la date de ton dernier rendez-vous dans l’onglet « Mon plan » pour afficher cette période.</div>` : ''}`;
       const expandBtn = key => `<button type="button" class="hr-expand" onclick="healthOpenChart('${key}',event)" title="Ouvrir ce graphique en grand"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg></button>`;
       const clickWrap = (key, svg) => `<div class="hr-chart-click" onclick="healthOpenChart('${key}')" title="Ouvrir en grand">${svg}</div>`;
       // tendance dépression ↔ hypomanie : DÉDUITE automatiquement de l'humeur + l'énergie du jour
@@ -25501,9 +25523,17 @@ function koDue(cat) {
   });
 }
 function koStreak() {
-  const k = koData(); let streak = 0; const d = new Date();
-  if (!k.studied[ymd(d)]) d.setDate(d.getDate() - 1); // rien aujourd'hui → on part d'hier
-  while (k.studied[ymd(d)] > 0) { streak++; d.setDate(d.getDate() - 1); }
+  const k = koData();
+  // Un jour « actif » = on a travaillé le coréen ce jour-là, par n'importe quel biais :
+  const active = new Set();
+  // 1) révisions de flashcards + Mode Train (ancien système, compteur par jour)
+  Object.keys(k.studied || {}).forEach(day => { if (k.studied[day] > 0) active.add(day); });
+  // 2) leçons du cours terminées (la « leçon du jour ») : chaque leçon validée a sa date
+  const lecons = (k.cours && k.cours.lecons) ? k.cours.lecons : {};
+  Object.values(lecons).forEach(l => { if (l && l.done && l.date) active.add(l.date); });
+  let streak = 0; const d = new Date();
+  if (!active.has(ymd(d))) d.setDate(d.getDate() - 1); // rien aujourd'hui → on part d'hier
+  while (active.has(ymd(d))) { streak++; d.setDate(d.getDate() - 1); }
   return streak;
 }
 
