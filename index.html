@@ -1150,6 +1150,23 @@
   .qa-inbox { color: var(--accent); }
   .qa-dim { color: var(--text-faint); font-style: italic; }
 
+  /* Saisie rapide en feuille modale (ouverte par le bouton + flottant sur l'accueil mobile) */
+  .qa-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(0,0,0,.35);
+    display: none; align-items: flex-end; }
+  .qa-overlay.show { display: flex; }
+  .qa-sheet { width: 100%; background: var(--bg, var(--surface)); border-radius: 18px 18px 0 0;
+    padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(0,0,0,.22);
+    animation: qaSheetUp .16s ease; }
+  @keyframes qaSheetUp { from { transform: translateY(16px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .qa-sheet-head { display: flex; justify-content: space-between; align-items: center;
+    font-weight: 650; font-size: 15px; margin-bottom: 10px; }
+  .qa-sheet-x { border: 0; background: transparent; font-size: 17px; color: var(--text-faint);
+    cursor: pointer; line-height: 1; padding: 2px 4px; }
+  .qa-sheet .quick-add { margin: 0; }
+  .qa-sheet-foot { margin-top: 10px; text-align: right; }
+  .qa-sheet-more { border: 0; background: transparent; color: var(--accent); font-size: 13px;
+    cursor: pointer; padding: 6px 2px; }
+
   /* --- Boîte de réception --- */
   .inbox-block { background: var(--accent-soft); border-radius: var(--radius-md); padding: 10px 13px; margin: 0 0 16px; }
   .inbox-head { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft);
@@ -3709,14 +3726,20 @@
     .ho-head { margin-bottom: 14px; }
     .ho-hello { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
     .ho-date { font-size: 13.5px; color: var(--text-faint); margin-top: 2px; }
-    /* Compteurs compacts : une rangée de 4 petites cases (demandé le 2026-12-27, elles
-       prenaient trop de place) ; libellés courts, chiffre lisible mais moins imposant. */
-    .ho-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .ho-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 8px 6px; box-shadow: var(--shadow-sm); text-align: center; }
-    .ho-val { font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
-    .ho-lbl { font-size: 10px; color: var(--text-soft); margin-top: 1px; line-height: 1.15; }
-    .ho-tile.warn .ho-val { color: #b4544f; }
+    /* Ligne de synthèse compacte (remplace les 4 tuiles le 2026-12-27) : une seule ligne,
+       le planning du jour remonte d'autant. */
+    .ho-summary { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+    .ho-summary b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+    .ho-sum-sep { margin: 0 7px; color: var(--text-faint); }
+    .ho-sum-warn, .ho-sum-warn b { color: #b4544f; }
+    /* Raccourcis santé + habitudes en petites pastilles, qui disparaissent une fois faites. */
+    .ho-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .ho-chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
+      padding: 6px 12px; font-size: 12.5px; color: var(--text-soft); cursor: pointer; line-height: 1.2;
+      box-shadow: var(--shadow-sm); }
+    .ho-chip:active { transform: scale(.97); }
+    .ho-chip-health { color: var(--accent); border-color: var(--accent-soft); }
+    .ho-chip-on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
     .ho-next { margin-top: 14px; background: var(--accent-soft); border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer; }
     .ho-next-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); margin-bottom: 5px; }
     .ho-next-row { display: flex; align-items: center; gap: 9px; }
@@ -16355,22 +16378,41 @@ function renderHomeMobile() {
   const heure = today.getHours();
   const greet = heure < 12 ? 'Bonjour' : heure < 18 ? 'Bon après-midi' : 'Bonsoir';
   const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
-  const tile = (val, lbl, warn) => `<div class="ho-tile ${warn ? 'warn' : ''}"><div class="ho-val">${val}</div><div class="ho-lbl">${lbl}</div></div>`;
+
+  // Ligne de synthèse compacte (remplace les 4 grosses tuiles) : « 7 tâches · 0/3 habitudes · 2 événements ».
+  // Le retard n'apparaît qu'en cas de retard. (Demandé le 2026-12-27 pour remonter le planning.)
+  const sumSeg = [];
+  sumSeg.push(`<b>${tasksToday.length}</b> ${tasksToday.length > 1 ? 'tâches' : 'tâche'}`);
+  if (habDue) sumSeg.push(`<b>${habDone}/${habDue}</b> habitudes`);
+  sumSeg.push(`<b>${evToday.length}</b> ${evToday.length > 1 ? 'événements' : 'événement'}`);
+  if (overdue.length) sumSeg.push(`<span class="ho-sum-warn"><b>${overdue.length}</b> en retard</span>`);
+  const summaryHtml = `<div class="ho-summary">${sumSeg.join('<span class="ho-sum-sep">·</span>')}</div>`;
+
+  // Raccourcis santé + habitudes regroupés en une ligne de petites pastilles, qui disparaissent
+  // une fois faites (2026-12-27). « Noter ma journée » et « Règles ? » s'effacent dès que la
+  // journée santé est renseignée ; la pastille habitudes dès qu'il n'en reste aucune à cocher.
+  const hlog = (typeof healthLogFor === 'function' ? healthLogFor(tk) : null) || {};
+  const healthNoted = hlog.moodVal != null || !!hlog.mood || hlog.energy != null || hlog.sleepHours != null
+    || !!hlog.bedTime || !!hlog.wakeTime || !!hlog.note || (Array.isArray(hlog.signals) && hlog.signals.length);
+  const reglesOn = !!hlog.cycle;
+  const habRest = Math.max(0, habDue - habDone);
+  const chips = [];
+  if (!healthNoted) chips.push(`<button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">+ Noter ma journée santé</button>`);
+  if (!healthNoted) chips.push(reglesOn
+    ? `<button class="ho-chip ho-chip-on" onclick="event.stopPropagation(); toggleCycleToday()" title="Retirer : je n\u2019ai pas mes règles aujourd\u2019hui">\u2713 Règles notées</button>`
+    : `<button class="ho-chip" onclick="event.stopPropagation(); toggleCycleToday()">Règles aujourd\u2019hui ?</button>`);
+  if (habRest) chips.push(`<button class="ho-chip ho-chip-hab" onclick="openSpace('habits')">${habRest} habitude${habRest > 1 ? 's' : ''} à cocher</button>`);
+  const chipsHtml = chips.length ? `<div class="ho-chips">${chips.join('')}</div>` : '';
+  const periodHtml = (() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })();
 
   let html = `<div class="home">
     <div class="ho-head">
       <div class="ho-hello">${greet}</div>
       <div class="ho-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
     </div>
-    <div class="ho-tiles">
-      ${tile(tasksToday.length, tasksToday.length > 1 ? 'tâches' : 'tâche')}
-      ${tile(habDue ? `${habDone}/${habDue}` : '—', 'habitudes')}
-      ${tile(evToday.length, 'évén.')}
-      ${tile(overdue.length, 'en retard', overdue.length > 0)}
-    </div>
-    ${healthDayBtnHtml(tk)}
-    ${(typeof cycleQuickToggleHtml === 'function') ? cycleQuickToggleHtml() : ''}
-    ${(() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })()}`;
+    ${summaryHtml}
+    ${chipsHtml}
+    ${periodHtml}`;
 
   // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
   html += overdueBarHtml();
@@ -16387,7 +16429,9 @@ function renderHomeMobile() {
     ? `<div class="ag-items ho-list">${entrees.map(e => e.html).join('')}</div>`
     : `<div class="mm-empty">Rien de prévu aujourd'hui. Touche <b>+</b> pour ajouter.</div>`;
 
-  html += quickAddHtml('qaHome') + inboxBlockHtml();
+  // La saisie rapide (« Ajouter vite ») n'est plus posée sur la page : elle s'ouvre avec le
+  // bouton + flottant (openQuickAdd), demandé le 2026-12-27. Reste la boîte de réception.
+  html += inboxBlockHtml();
 
   html += `</div>`;
   canvas.innerHTML = html;
@@ -17569,6 +17613,41 @@ function quickAddCreate(id) {
   render();
   const again = $(id); if (again) { again.value = ''; again.focus(); }
 }
+
+/* ---- Saisie rapide en feuille modale, ouverte par le bouton + flottant (accueil mobile) ----
+   La page d'accueil ne porte plus la saisie rapide : le + l'ouvre ici. On réutilise exactement
+   le même champ (quickAddHtml) et le même traitement (quickAddCreate re-render la page mais ne
+   touche pas cette feuille, posée hors du canvas). On peut enchaîner plusieurs ajouts ; on ferme
+   avec la croix, en tapant à côté, ou avec Échap. */
+function openQuickAdd() {
+  if (typeof closeDrawer === 'function') closeDrawer();
+  let ov = document.getElementById('quickAddOverlay');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'quickAddOverlay';
+    ov.className = 'qa-overlay';
+    ov.innerHTML = `<div class="qa-sheet" role="dialog" aria-label="Ajout rapide">
+      <div class="qa-sheet-head"><span>Ajout rapide</span>
+        <button class="qa-sheet-x" onclick="closeQuickAdd()" aria-label="Fermer">\u2715</button></div>
+      ${quickAddHtml('qaFab')}
+      <div class="qa-sheet-foot">
+        <button class="qa-sheet-more" onclick="closeQuickAdd(); openModal('task')">Formulaire complet\u2026</button>
+      </div>
+    </div>`;
+    ov.addEventListener('click', e => { if (e.target === ov) closeQuickAdd(); });
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape') closeQuickAdd(); });
+    document.body.appendChild(ov);
+  }
+  ov.classList.add('show');
+  const inp = document.getElementById('qaFab');
+  if (inp) { inp.value = ''; quickPreview('qaFab'); setTimeout(() => inp.focus(), 60); }
+}
+function closeQuickAdd() {
+  const ov = document.getElementById('quickAddOverlay');
+  if (ov) ov.classList.remove('show');
+}
+window.openQuickAdd = openQuickAdd;
+window.closeQuickAdd = closeQuickAdd;
 
 /* ---- Boîte de réception : tâches capturées sans date, à trier ---- */
 function inboxTasks() { return (state.tasks || []).filter(t => t.inbox && !t.due && !t.done && catVisible(t.catId)); }
@@ -35266,7 +35345,8 @@ $('addBtn').onclick = () => openModal('event');
 $('fab').onclick = () => {
   closeDrawer();
   if (state.view === 'habits') { openHabitModal(); return; }   // espace Habitudes : nouvelle habitude
-  openModal((state.view === 'tasks' || state.view === 'projects' || state.view === 'home') ? 'task' : 'event');
+  if (state.view === 'home') { openQuickAdd(); return; }        // accueil : saisie rapide « Ajouter vite »
+  openModal((state.view === 'tasks' || state.view === 'projects') ? 'task' : 'event');
 };
 $('dataBtn').onclick = openDataPanel;
 $('automBtn').onclick = openAutoms;
