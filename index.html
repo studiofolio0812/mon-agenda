@@ -3792,21 +3792,32 @@
     .mm-dow { display: grid; grid-template-columns: repeat(7, 1fr); }
     .mm-dow span { text-align: center; font-size: 10.5px; text-transform: uppercase;
       letter-spacing: .03em; color: var(--text-faint); padding: 4px 0 6px; }
+    /* Nouvelle grille mensuelle (tâche B) : cases plus hautes, numéro + pastilles d'habitudes
+       en haut, puis pastilles d'événements non répétitifs. La grille peut défiler. */
+    .cal-swipe { touch-action: pan-y; }   /* on gère le glissement horizontal nous-mêmes, le vertical défile */
     .mm-weeks { display: grid; grid-template-columns: repeat(7, 1fr); }
     .mm-cell {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 4px 0 5px; border: none; background: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+      min-height: 58px; padding: 3px 2px 4px; border: none; background: none; cursor: pointer;
+      text-align: left; overflow: hidden; border-top: 1px solid var(--border);
     }
+    .mm-cell-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 22px; }
     .mm-num {
-      font-size: 14px; width: 32px; height: 32px; display: grid; place-items: center;
-      border-radius: 50%; color: var(--text);
+      font-size: 12.5px; width: 22px; height: 22px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--text); flex: none;
     }
-    .mm-cell.out .mm-num { color: var(--text-faint); opacity: .45; }
+    .mm-cell.out { opacity: .5; }
+    .mm-cell.out .mm-num { color: var(--text-faint); }
     .mm-cell.today .mm-num { color: var(--accent); font-weight: 700; }
     .mm-cell.sel .mm-num { background: var(--accent); color: #fff; font-weight: 600; }
-    .mm-dots { display: flex; gap: 2px; height: 5px; align-items: center; }
-    .mm-dot { width: 5px; height: 5px; border-radius: 50%; }
-    .mm-cell.sel .mm-dots { visibility: hidden; }   /* le jour sélectionné : pastille pleine, dots redondants */
+    /* pastilles d'habitudes à côté du numéro : pleines = faites, contour = à faire */
+    .mm-habits { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; max-width: 44%; }
+    .mm-hd { width: 6px; height: 6px; border-radius: 50%; border: 1.2px solid; box-sizing: border-box; }
+    /* pastilles d'événements non répétitifs, empilées */
+    .mm-pills { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .mm-pill { font-size: 9px; line-height: 1.3; padding: 1px 4px; border-radius: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mm-pmore { font-size: 8.5px; color: var(--text-faint); padding: 0 3px; }
     .mm-day { padding: 14px 14px 30px; }
     .mm-day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .mm-day-title { font-size: 15.5px; font-weight: 600; }
@@ -15906,6 +15917,9 @@ function seriesMembers(coll, sid) {
     .sort((a, b) => (a[dateKey] || '').localeCompare(b[dateKey] || ''));
 }
 const isSeries = rec => !!(rec && rec.seriesId);
+// « répétitif » = fait partie d'une série OU porte une règle de récurrence (work/food/transport…).
+// Sert à masquer ces événements dans la nouvelle grille mensuelle mobile (gain de place).
+const isRecurringEv = e => isSeries(e) || !!(e && e.recur && e.recur.freq);
 
 /* ---------- Références DOM ---------- */
 const $ = id => document.getElementById(id);
@@ -16506,6 +16520,36 @@ function dayDots(d) {
     .map(c => `<span class="mm-dot" style="background:${c}"></span>`).join('');
 }
 
+/* Nouvelle grille mensuelle mobile (tâche B, 2026-12-27), inspirée de l'appli « Agenda » :
+   dans chaque case, les habitudes du jour en petites pastilles (pleines = faites) À CÔTÉ du
+   numéro, puis les ÉVÉNEMENTS NON RÉPÉTITIFS en pastilles colorées empilées (les récurrents
+   work/food/transport sont masqués pour gagner de la place). Détail complet au tap (liste en bas). */
+function mmHabitDots(d, k) {
+  const occs = habitsOn(d);
+  if (!occs.length) return '';
+  const dots = occs.slice(0, 4).map(occ => {
+    const h = occ.habit, done = habitIsDone(h.id, k, occ.time), col = dotOf(h.color || '#c9c6c0');
+    return `<span class="mm-hd ${done ? 'done' : ''}" style="border-color:${col};${done ? `background:${col}` : ''}"></span>`;
+  }).join('');
+  return `<span class="mm-habits">${dots}</span>`;
+}
+function mmEventPills(d) {
+  const evs = eventsOn(d).filter(e => !isRecurringEv(e));
+  if (!evs.length) return '';
+  const MAX = 3;
+  const pill = e => {
+    const look = eventLook(e);
+    // repli neutre si l'événement n'a ni agenda ni couleur (sinon « background:undefined »)
+    const style = (look.style && look.style.indexOf('undefined') === -1)
+      ? look.style
+      : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
+    return `<span class="mm-pill" style="${style}">${esc(e.title)}</span>`;
+  };
+  let pills = evs.slice(0, MAX).map(pill).join('');
+  if (evs.length > MAX) pills += `<span class="mm-pmore">+${evs.length - MAX}</span>`;
+  return `<span class="mm-pills">${pills}</span>`;
+}
+
 function renderMonthMobile() {
   const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
   const gridStart = startOfWeek(first);
@@ -16520,8 +16564,8 @@ function renderMonthMobile() {
     const cls = ['mm-cell', d.getMonth() === curMonth ? '' : 'out',
       k === selKey ? 'sel' : '', isToday(d) ? 'today' : ''].filter(Boolean).join(' ');
     grid += `<button class="${cls}" onclick="selectMonthDay('${k}')">
-      <span class="mm-num">${d.getDate()}</span>
-      <span class="mm-dots">${dayDots(d)}</span>
+      <span class="mm-cell-top"><span class="mm-num">${d.getDate()}</span>${mmHabitDots(d, k)}</span>
+      ${mmEventPills(d)}
     </button>`;
   }
   grid += '</div>';
@@ -16533,7 +16577,7 @@ function renderMonthMobile() {
     : `<div class="mm-empty">Rien ce jour-là. Touche <b>+</b> pour ajouter un événement ou une tâche.</div>`;
 
   canvas.innerHTML = `<div class="mm-wrap">
-    <div class="mm-cal">${grid}</div>
+    <div class="mm-cal cal-swipe">${grid}</div>
     <div class="mm-day">
       <div class="mm-day-head">
         <span class="mm-day-title">${titre.charAt(0).toUpperCase() + titre.slice(1)}</span>
@@ -17213,7 +17257,8 @@ function renderTimeGrid(nDays) {
     </div>`;
     wireDayAside();
   } else {
-    canvas.innerHTML = `${strip}${gridHtml}`;
+    // Téléphone / vues Semaine et N jours : zone glissable pour changer de période (navigate).
+    canvas.innerHTML = `<div class="cal-swipe">${strip}${gridHtml}</div>`;
   }
   wireDayDrop();
   wireTimeDrag();
@@ -29981,6 +30026,60 @@ document.addEventListener('touchcancel', swipeEnd, { passive: true });
 document.addEventListener('click', e => {
   if (swipeSuppressClick) { e.stopPropagation(); e.preventDefault(); swipeSuppressClick = false; }
 }, true);
+
+/* ============================================================
+   GLISSER LE CALENDRIER POUR CHANGER DE PÉRIODE (tactile) — tâche B, 2026-12-27
+   ------------------------------------------------------------
+   Sur une zone .cal-swipe (grille du mois, bandeau de dates), un glissement
+   horizontal franc appelle navigate(±1) : mois suivant/précédent en vue Mois,
+   semaine suivante/précédente en vue Semaine / N jours. Le mouvement vertical
+   laisse défiler. Un tap après le geste est neutralisé (swipeSuppressClick).
+   ============================================================ */
+let calNavState = null;
+const CAL_SWIPE_COMMIT = 58;
+document.addEventListener('touchstart', e => {
+  if (calNavState || swipeState || e.touches.length !== 1) return;
+  const zone = e.target.closest('.cal-swipe');
+  if (!zone) return;
+  const t = e.touches[0];
+  calNavState = { x0: t.clientX, y0: t.clientY, dx: 0, dy: 0, decided: false, horiz: false };
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  const s = calNavState; if (!s) return;
+  const t = e.touches[0];
+  s.dx = t.clientX - s.x0; s.dy = t.clientY - s.y0;
+  if (!s.decided) {
+    if (Math.abs(s.dx) < 10 && Math.abs(s.dy) < 10) return;
+    s.decided = true;
+    s.horiz = Math.abs(s.dx) > Math.abs(s.dy) * 1.3;   // horizontal franc seulement
+    if (!s.horiz) { calNavState = null; return; }       // vertical : on laisse défiler
+  }
+  if (s.horiz && e.cancelable) e.preventDefault();
+}, { passive: false });
+function calNavEnd() {
+  const s = calNavState; calNavState = null;
+  if (!s || !s.horiz) return;
+  swipeSuppressClick = true;                             // neutralise le tap qui suit le geste
+  setTimeout(() => { swipeSuppressClick = false; }, 450);
+  if (Math.abs(s.dx) >= CAL_SWIPE_COMMIT) navigate(s.dx < 0 ? 1 : -1);  // gauche = suivant
+}
+document.addEventListener('touchend', calNavEnd, { passive: true });
+document.addEventListener('touchcancel', calNavEnd, { passive: true });
+
+/* Ordinateur : Maj + molette = période précédente / suivante (comme Notion). Un cran = une
+   période. Seulement dans les vues calendrier, et pas au-dessus d'une modale ou d'un menu. */
+let calWheelLock = 0;
+document.addEventListener('wheel', e => {
+  if (!e.shiftKey) return;
+  if (!['month', 'week', 'days', 'agenda'].includes(state.view)) return;
+  if (e.target.closest && e.target.closest('.overlay.show, select, .styled-menu')) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now - calWheelLock < 260) return;                 // un seul saut par cran
+  calWheelLock = now;
+  const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;  // Maj transforme souvent Y en X
+  navigate(delta > 0 ? 1 : -1);
+}, { passive: false });
 
 /* ============================================================
    GLISSER-DÉPOSER : tâche → jour du calendrier
