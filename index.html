@@ -1452,6 +1452,11 @@
     box-shadow: 0 4px 18px rgba(0,0,0,.22); opacity: 0; pointer-events: none;
     transition: opacity .18s, transform .18s; max-width: 90vw; text-align: center; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* Toast avec « Annuler » : cliquable (le toast simple reste pointer-events:none) */
+  .toast.has-undo { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 9px 10px 9px 18px; }
+  .toast-undo { border: none; background: rgba(255,255,255,.16); color: var(--bg); font: inherit; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .toast-undo:active { background: rgba(255,255,255,.28); }
 
   /* glisser pour cocher : la ligne (.ag-swipe-fg) coulisse au-dessus d'une zone verte « ✓ » */
   .ag-item.task.swiping { position: relative; overflow: hidden; }
@@ -17777,14 +17782,31 @@ function rescheduleOverdue() {
 
 /* ---- Petit toast de confirmation (partagé) ---- */
 let toastTimer = null;
-function showToast(msg) {
+// Toast simple, ou toast avec bouton « Annuler » quand on passe une fonction d'annulation
+// (ex. après un glissement de tâche). Avec Annuler, il reste affiché ~5 s et devient cliquable.
+let toastUndoFn = null;
+function showToast(msg, undoFn) {
   let el = $('appToast');
   if (!el) { el = document.createElement('div'); el.id = 'appToast'; el.className = 'toast'; document.body.appendChild(el); }
-  el.textContent = msg;
+  toastUndoFn = (typeof undoFn === 'function') ? undoFn : null;
+  if (toastUndoFn) {
+    el.innerHTML = `<span class="toast-msg"></span><button class="toast-undo" type="button">Annuler</button>`;
+    el.querySelector('.toast-msg').textContent = msg;
+    el.querySelector('.toast-undo').onclick = () => { const fn = toastUndoFn; toastUndoFn = null; hideToast(); if (fn) fn(); };
+    el.classList.add('has-undo');
+  } else {
+    el.textContent = msg;               // réinitialise aussi tout bouton précédent
+    el.classList.remove('has-undo');
+  }
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => { el.classList.remove('show'); toastUndoFn = null; }, toastUndoFn ? 5200 : 2400);
 }
+function hideToast() {
+  const el = $('appToast'); if (el) el.classList.remove('show');
+  clearTimeout(toastTimer); toastUndoFn = null;
+}
+window.hideToast = hideToast;
 
 /* ============================================================
    ACCUEIL — TABLEAU DE BORD (ORDINATEUR)
@@ -29849,6 +29871,32 @@ function rescheduleTaskTomorrow(id) {
   showToast(`« ${t.title} » reporté à demain`);
 }
 
+/* Glissement avec ANNULATION (demandé le 2026-12-27) : un geste raté coche/reporte une tâche
+   sans filet. On prend un instantané des champs touchés avant d'agir, puis le toast propose
+   « Annuler » pendant ~5 s pour tout remettre en place. (Les automatisations de tâche, si une
+   complétion en déclenche, ne sont pas annulées — restauration des champs de la tâche seule.) */
+function taskSnapshot(t) { return { done: t.done, doneAt: t.doneAt, cancelled: t.cancelled, due: t.due, inbox: t.inbox }; }
+function restoreTaskSnap(id, snap) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return;
+  t.done = snap.done; t.doneAt = snap.doneAt; t.cancelled = snap.cancelled; t.due = snap.due;
+  if (snap.inbox) t.inbox = snap.inbox; else delete t.inbox;
+  save(); render();
+}
+function swipeCompleteTask(id) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return;
+  const snap = taskSnapshot(t);
+  setTaskDone(t, !t.done); save(); render();
+  showToast(t.done ? 'Tâche terminée' : 'Tâche rouverte', () => restoreTaskSnap(id, snap));
+}
+function swipeSnoozeTask(id) {
+  const t = state.tasks.find(x => x.id === id); if (!t) return;
+  const snap = taskSnapshot(t);
+  t.due = ymd(addDays(new Date(), 1));
+  if (t.inbox) delete t.inbox;
+  save(); render();
+  showToast(`« ${t.title} » reporté à demain`, () => restoreTaskSnap(id, snap));
+}
+
 /* ============================================================
    GLISSER POUR COCHER (→) / REPORTER À DEMAIN (←) — tactile, listes du jour
    ------------------------------------------------------------
@@ -29919,8 +29967,9 @@ function swipeEnd() {
     const right = s.dx >= 0;
     s.fg.style.transition = 'transform .16s ease-out';
     s.fg.style.transform = `translateX(${right ? innerWidth : -innerWidth}px)`;
-    // droite = cocher/décocher · gauche = reporter à demain (render() reconstruit la liste)
-    setTimeout(() => right ? toggleTask(s.id) : rescheduleTaskTomorrow(s.id), 120);
+    // droite = cocher/décocher · gauche = reporter à demain (render() reconstruit la liste).
+    // Versions avec « Annuler » dans le toast (le geste peut être raté).
+    setTimeout(() => right ? swipeCompleteTask(s.id) : swipeSnoozeTask(s.id), 120);
   } else {
     s.fg.style.transition = 'transform .16s ease-out';
     s.fg.style.transform = 'translateX(0)';
