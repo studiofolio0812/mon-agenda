@@ -3740,6 +3740,21 @@
     .ho-chip:active { transform: scale(.97); }
     .ho-chip-health { color: var(--accent); border-color: var(--accent-soft); }
     .ho-chip-on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    /* Pastilles rondes des habitudes du jour (couleur + icône, cochables) — 2026-12-27 */
+    .ho-habdots { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 11px; }
+    .ho-habdot { position: relative; width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--border); display: grid; place-items: center; cursor: pointer;
+      padding: 0; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .1s; }
+    .ho-habdot:active { transform: scale(.92); }
+    .ho-habdot-ic { display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; line-height: 1; }
+    .ho-habdot-ic svg { width: 18px; height: 18px; }
+    .ho-habdot.done { color: #fff; }
+    .ho-habdot.done .ho-habdot-ic { opacity: .9; }
+    /* petit badge de confirmation quand l'habitude est faite */
+    .ho-habdot-chk { position: absolute; right: -3px; bottom: -3px; width: 17px; height: 17px;
+      background: var(--surface); border-radius: 50%; display: grid; place-items: center;
+      font-size: 10px; font-weight: 700; color: #3a9d5d; box-shadow: 0 0 0 1.5px var(--surface); }
     .ho-next { margin-top: 14px; background: var(--accent-soft); border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer; }
     .ho-next-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); margin-bottom: 5px; }
     .ho-next-row { display: flex; align-items: center; gap: 9px; }
@@ -16299,11 +16314,13 @@ function eventChecklistBlockHtml(e) {
       <span class="evc-txt" onclick="openEdit('task','${t.id}',event)">${esc(t.title)}</span></div>`; }).join('') + `</div>`;
 }
 
-function dayEntries(d, styled) {
+function dayEntries(d, styled, opts) {
+  opts = opts || {};
   const k = ymd(d);
   const entrees = [];
-  // habitudes (avec heure) — inchangé : la coche prime sur la couleur
-  habitsOn(d).forEach(occ => {
+  // habitudes (avec heure) — inchangé : la coche prime sur la couleur.
+  // skipHabits : l'accueil mobile les montre en pastilles colorées au-dessus, pas dans la liste.
+  if (!opts.skipHabits) habitsOn(d).forEach(occ => {
     const h = occ.habit, done = habitIsDone(h.id, k, occ.time), col = h.color || '#eae8e4';
     entrees.push({ t: occ.time, html:
       `<div class="ag-item habit ${done ? 'done' : ''}" onclick="toggleHabitDone('${h.id}','${k}','${occ.time}',event)">
@@ -16395,14 +16412,14 @@ function renderHomeMobile() {
   const healthNoted = hlog.moodVal != null || !!hlog.mood || hlog.energy != null || hlog.sleepHours != null
     || !!hlog.bedTime || !!hlog.wakeTime || !!hlog.note || (Array.isArray(hlog.signals) && hlog.signals.length);
   const reglesOn = !!hlog.cycle;
-  const habRest = Math.max(0, habDue - habDone);
   const chips = [];
   if (!healthNoted) chips.push(`<button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">+ Noter ma journée santé</button>`);
   if (!healthNoted) chips.push(reglesOn
     ? `<button class="ho-chip ho-chip-on" onclick="event.stopPropagation(); toggleCycleToday()" title="Retirer : je n\u2019ai pas mes règles aujourd\u2019hui">\u2713 Règles notées</button>`
     : `<button class="ho-chip" onclick="event.stopPropagation(); toggleCycleToday()">Règles aujourd\u2019hui ?</button>`);
-  if (habRest) chips.push(`<button class="ho-chip ho-chip-hab" onclick="openSpace('habits')">${habRest} habitude${habRest > 1 ? 's' : ''} à cocher</button>`);
   const chipsHtml = chips.length ? `<div class="ho-chips">${chips.join('')}</div>` : '';
+  // Les habitudes du jour sont des pastilles colorées (couleur + icône), cochables d'un tap.
+  const habDotsHtml = homeHabitDots(today, tk);
   const periodHtml = (() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })();
 
   let html = `<div class="home">
@@ -16412,6 +16429,7 @@ function renderHomeMobile() {
     </div>
     ${summaryHtml}
     ${chipsHtml}
+    ${habDotsHtml}
     ${periodHtml}`;
 
   // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
@@ -16423,7 +16441,7 @@ function renderHomeMobile() {
   // Le planning du jour est remonté juste après les compteurs (demandé le 2026-12-27 :
   // on ne devait plus scroller longtemps avant de le voir). L'ajout rapide + la boîte de
   // réception passent EN DESSOUS de la liste.
-  const entrees = dayEntries(today, true);
+  const entrees = dayEntries(today, true, { skipHabits: true });
   html += `<div class="ho-sec-title">Aujourd'hui</div>`;
   html += entrees.length
     ? `<div class="ag-items ho-list">${entrees.map(e => e.html).join('')}</div>`
@@ -16560,6 +16578,26 @@ function habitChip(occ, k) {
     ${iconOf(h, 'habits', 11)}<span class="habit-time">${occ.time}</span>
     <span class="habit-name">${esc(h.name)}</span>
   </div>`;
+}
+
+/* Pastilles rondes des habitudes du jour pour l'accueil mobile (2026-12-27) : couleur choisie
+   + icône, sans le nom (gain de place), un tap pour cocher/décocher. Elles remplacent la bulle
+   « N habitudes à cocher » ET les habitudes de la liste « Aujourd'hui ». Le nom reste en
+   infobulle. Pleine = faite, contour clair = à faire. */
+function homeHabitDots(d, k) {
+  const occs = habitsOn(d);
+  if (!occs.length) return '';
+  const dots = occs.map(occ => {
+    const h = occ.habit, done = habitIsDone(h.id, k, occ.time);
+    const raw = h.color || '#c9c6c0', border = dotOf(raw);
+    const bg = done ? border : lighten(raw);
+    const ic = iconOf(h, 'habits', 17) || '';
+    return `<button class="ho-habdot ${done ? 'done' : ''}" style="background:${bg};border-color:${border}"
+      onclick="toggleHabitDone('${h.id}','${k}','${occ.time}',event)" aria-pressed="${done}"
+      title="${esc(h.name)}${occ.time ? ' · ' + occ.time : ''} — ${done ? 'fait, clique pour décocher' : 'clique pour marquer fait'}">
+      <span class="ho-habdot-ic">${ic}</span>${done ? '<span class="ho-habdot-chk">\u2713</span>' : ''}</button>`;
+  }).join('');
+  return `<div class="ho-habdots">${dots}</div>`;
 }
 
 /* ============================================================
