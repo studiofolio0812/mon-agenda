@@ -4063,14 +4063,23 @@
   .mail-stack { display: flex; flex-direction: column; gap: 14px; padding: 4px 0; }
   .mail-stk-lane { border-radius: 12px; }
   .mail-stk-lane.as-cards { padding: 10px 12px; }
-  .mail-stk-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px; font-size: 13px; font-weight: 600; color: var(--text); }
-  .mail-stk-title { }
+  .mail-stk-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; }
+  .mail-stk-lane.collapsed .mail-stk-head { padding-bottom: 2px; }
+  .mail-stk-toggle { background: transparent; border: none; cursor: pointer; color: var(--text-soft); font-size: 12px; line-height: 1; padding: 2px 2px; transform: rotate(90deg); transition: transform .12s; }
+  .mail-stk-toggle.collapsed { transform: rotate(0deg); }
   .mail-stk-head .mail-group-n { margin-left: 2px; }
   .mail-stk-lines { display: flex; flex-direction: column; gap: 4px; }
-  .mail-stk-row { display: grid; grid-template-columns: 26px 170px 1fr 86px; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 8px; background: var(--row-tint); cursor: pointer; font-size: 13px; }
+  .mail-stk-row { display: grid; grid-template-columns: 22px 26px 170px 1fr 86px; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 8px; background: var(--row-tint); cursor: pointer; font-size: 13px; }
   .mail-stk-row:hover { filter: brightness(0.97); }
   .mail-stk-row.unread { font-weight: 600; }
   .mail-stk-row.unread .mail-stk-subj i { font-weight: 400; }
+  .mail-stk-check { width: 16px; height: 16px; border: 1px solid var(--border-strong); border-radius: 4px; display: grid; place-items: center; font-size: 11px; color: var(--accent); cursor: pointer; background: var(--bg); opacity: .55; }
+  .mail-stk-row:hover .mail-stk-check, .mail-kan-card:hover .mail-stk-check, .mail-stk-check.on { opacity: 1; }
+  .mail-stk-check.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .mail-stk-row.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mail-stk-cards .mail-kan-card.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mail-stk-cards .mail-kan-from .mail-stk-check { flex: none; }
+  .mail-stk-bulk { margin-bottom: 10px; }
   .mail-stk-from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-stk-subj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-stk-subj b { font-weight: inherit; }
@@ -37183,6 +37192,7 @@ async function gmailBulkTrash() {
       body: JSON.stringify({ ids, addLabelIds: ['TRASH'], removeLabelIds: ['INBOX'] })
     });
     gmailList = gmailList.filter(x => !gmailSelected.has(x.id));
+    gmailKanbanPrune(ids);
     gmailSelected.clear();
     renderMailSpace();
     showToast(ids.length + ' mail' + (ids.length > 1 ? 's mis' : ' mis') + ' à la corbeille');
@@ -37200,6 +37210,11 @@ async function gmailBulkMove(labelId, ev) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ids, addLabelIds: [labelId], removeLabelIds: ['INBOX'] })
     });
+    // kanban : déplacer les cartes vers la bande cible (et les retirer des autres)
+    const moved = ids.map(id => Object.values(gmailKanban || {}).flat().find(x => x.id === id) || gmailList.find(x => x.id === id)).filter(Boolean);
+    gmailKanbanPrune(ids);
+    const tkey = 'label:' + labelId;
+    if (gmailKanban && gmailKanban[tkey]) moved.forEach(m => { m.labels = (m.labels || []).filter(l => l !== 'INBOX'); if (m.labels.indexOf(labelId) < 0) m.labels.push(labelId); gmailKanban[tkey].unshift(m); });
     if (gmailFilter === 'inbox') gmailList = gmailList.filter(x => !gmailSelected.has(x.id));
     const n = ids.length; const lab = gmailLabels.find(l => l.id === labelId);
     gmailSelected.clear();
@@ -37224,12 +37239,36 @@ async function gmailBulkCreateFolderAndMove(ev) {
   } catch (e) { showToast('Impossible de créer le dossier : ' + e.message); }
 }
 
+// retire des lignes/cartes du kanban les ids donnés (après corbeille / archivage / déplacement)
+function gmailKanbanPrune(ids) {
+  Object.keys(gmailKanban || {}).forEach(k => { gmailKanban[k] = (gmailKanban[k] || []).filter(m => ids.indexOf(m.id) < 0); });
+}
+// Archiver = retirer de la boîte de réception (le mail reste dans Gmail / ses libellés)
+async function gmailBulkArchive() {
+  const ids = Array.from(gmailSelected);
+  if (!ids.length) return;
+  try {
+    await gmailApi('/messages/batchModify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids, removeLabelIds: ['INBOX'] })
+    });
+    if (gmailFilter === 'inbox') gmailList = gmailList.filter(x => !gmailSelected.has(x.id));
+    gmailList.forEach(m => { if (gmailSelected.has(m.id)) m.labels = (m.labels || []).filter(l => l !== 'INBOX'); });
+    // dans le kanban : on les sort de la bande « Boîte de réception »
+    if (gmailKanban && gmailKanban['inbox']) gmailKanban['inbox'] = gmailKanban['inbox'].filter(m => !gmailSelected.has(m.id));
+    const n = ids.length;
+    gmailSelected.clear();
+    renderMailSpace();
+    showToast(n + ' mail' + (n > 1 ? 's archivés' : ' archivé'));
+  } catch (e) { showToast('Erreur : ' + e.message); }
+}
 window.gmailToggleSelect = gmailToggleSelect;
 window.gmailSelectAllVisible = gmailSelectAllVisible;
 window.gmailClearSelection = gmailClearSelection;
 window.gmailToggleBulkMenu = gmailToggleBulkMenu;
 window.gmailBulkTrash = gmailBulkTrash;
 window.gmailBulkMove = gmailBulkMove;
+window.gmailBulkArchive = gmailBulkArchive;
 window.gmailBulkCreateFolderAndMove = gmailBulkCreateFolderAndMove;
 
 function gmailBulkMoveMenuHtml() {
@@ -38068,39 +38107,98 @@ function gmailSetKanLayout(v) { state.mailKanLayout = v; save(); renderMailSpace
 function gmailSetStackStyle(v) { state.mailKanStackStyle = v; save(); renderMailSpace(); }
 window.gmailSetKanLayout = gmailSetKanLayout;
 window.gmailSetStackStyle = gmailSetStackStyle;
+/* ---- Sélection multiple au clic dans la vue empilée (Ctrl/Cmd + clic, Maj + clic, cases) ---- */
+let gmailSelAnchor = null;
+function gmailStkRowClick(id, colKey, ev) {
+  if (ev && (ev.ctrlKey || ev.metaKey)) { ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); gmailSelAnchor = id; gmailToggleSelect(id); return; }
+  if (ev && ev.shiftKey) { ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); gmailStkRangeSelect(colKey, id); return; }
+  gmailOpenMessage(id);
+}
+function gmailStkRangeSelect(colKey, id) {
+  const arr = (gmailKanban[colKey] || []).map(m => m.id);
+  const i2 = arr.indexOf(id);
+  let i1 = gmailSelAnchor ? arr.indexOf(gmailSelAnchor) : -1;
+  if (i1 < 0) i1 = i2;
+  const a = Math.min(i1, i2), b = Math.max(i1, i2);
+  for (let i = a; i <= b; i++) gmailSelected.add(arr[i]);
+  gmailSelAnchor = id;
+  renderMailSpace();
+}
+window.gmailStkRowClick = gmailStkRowClick;
+// repli d'une bande (toggle)
+function gmailToggleLaneCollapse(key) { if (!state.mailStkCollapsed) state.mailStkCollapsed = {}; state.mailStkCollapsed[key] = !state.mailStkCollapsed[key]; save(); renderMailSpace(); }
+window.gmailToggleLaneCollapse = gmailToggleLaneCollapse;
+// barre d'actions groupées (vue empilée) — visible dès qu'un mail est sélectionné
+function gmailStackBulkBarHtml() {
+  const n = gmailSelected.size;
+  if (!n) return '';
+  return '<div class="mail-bulkbar mail-stk-bulk">'
+    + '<span class="mail-bulk-count">' + n + ' sélectionné' + (n > 1 ? 's' : '') + '</span>'
+    + '<span style="flex:1"></span>'
+    + '<button class="btn ghost" onclick="gmailBulkArchive()" title="Retirer de la boîte de réception">Archiver</button>'
+    + '<span class="mail-move-wrap"><button class="btn ghost" onclick="gmailToggleBulkMenu(event)">Déplacer vers…</button>'
+    + (gmailBulkMenuOpen ? gmailBulkMoveMenuHtml() : '') + '</span>'
+    + '<button class="btn danger" onclick="gmailBulkTrash()">Supprimer</button>'
+    + '<button class="mail-bulk-close" onclick="gmailClearSelection()" title="Tout désélectionner">✕</button>'
+    + '</div>';
+}
+// la petite case à cocher d'une ligne / carte
+function gmailStkCheckHtml(m) {
+  const sel = gmailSelected.has(m.id);
+  return '<span class="mail-stk-check' + (sel ? ' on' : '') + '" onclick="gmailToggleSelect(\'' + m.id + '\',event)" title="Sélectionner">' + (sel ? '✓' : '') + '</span>';
+}
 // une ligne de mail dans la vue empilée « lignes » (fond = teinte du dossier)
 function gmailStackLineHtml(m, colKey) {
-  return '<div class="mail-stk-row' + (m.unread ? ' unread' : '') + '" draggable="true"'
+  const sel = gmailSelected.has(m.id);
+  return '<div class="mail-stk-row' + (m.unread ? ' unread' : '') + (sel ? ' selected' : '') + '" draggable="true"'
     + ' ondragstart="gmailDragMsg=\'' + m.id + '\';event.dataTransfer.effectAllowed=\'move\'"'
-    + ' onclick="gmailOpenMessage(\'' + m.id + '\')">'
+    + ' onclick="gmailStkRowClick(\'' + m.id + '\',\'' + colKey + '\',event)">'
+    + gmailStkCheckHtml(m)
     + gmailAvatar(m.from, { sm: true, pick: true })
     + '<span class="mail-stk-from">' + (m.starred ? '★ ' : '') + esc(gmailCleanFrom(m.from)) + '</span>'
     + '<span class="mail-stk-subj"><b>' + esc(m.subject) + '</b><i>' + esc(m.snippet) + '</i></span>'
     + '<span class="mail-stk-date">' + esc(gmailFmtDate(m.date)) + '</span>'
     + '</div>';
 }
+// une carte de mail dans la vue empilée « cartes » (avec sélection)
+function gmailStackCardHtml(m, colKey) {
+  const sel = gmailSelected.has(m.id);
+  return '<div class="mail-kan-card' + (m.unread ? ' unread' : '') + (sel ? ' selected' : '') + '" draggable="true"'
+    + ' ondragstart="gmailDragMsg=\'' + m.id + '\';event.dataTransfer.effectAllowed=\'move\'"'
+    + ' onclick="gmailStkRowClick(\'' + m.id + '\',\'' + colKey + '\',event)">'
+    + '<div class="mail-kan-from">' + gmailStkCheckHtml(m) + gmailAvatar(m.from, { sm: true, pick: true }) + '<span class="mail-kan-fnm">' + (m.starred ? '★ ' : '') + esc(gmailCleanFrom(m.from)) + '</span></div>'
+    + '<div class="mail-kan-subj">' + esc(m.subject) + '</div>'
+    + '<div class="mail-kan-date">' + esc(gmailFmtDate(m.date)) + '</div>'
+    + '</div>';
+}
 function gmailKanbanStackHtml() {
   const cols = gmailKanbanCols();
   const cartes = (state.mailKanStackStyle === 'cards');
-  return '<div class="mail-stack">' + cols.map(col => {
+  const collapsedMap = state.mailStkCollapsed || {};
+  const stack = '<div class="mail-stack">' + cols.map(col => {
     const arr = gmailKanban[col.key] || [];
+    const collapsed = !!collapsedMap[col.key];
     const dot = col.color ? '<span class="mail-rail-dot" style="background:' + dotOf(col.color) + '"></span>' : '';
-    const laneTint = cartes ? gmailStkTint(col.color, 16) : 'transparent';
-    const head = '<div class="mail-stk-head">' + dot
+    const laneTint = (cartes && !collapsed) ? gmailStkTint(col.color, 16) : 'transparent';
+    const chev = '<button class="mail-stk-toggle' + (collapsed ? ' collapsed' : '') + '" onclick="event.stopPropagation();gmailToggleLaneCollapse(\'' + col.key + '\')" title="' + (collapsed ? 'Déplier' : 'Replier') + '">▸</button>';
+    const head = '<div class="mail-stk-head" onclick="gmailToggleLaneCollapse(\'' + col.key + '\')">' + chev + dot
       + '<span class="mail-stk-title">' + esc(col.label) + '</span>'
       + '<span class="mail-group-n">' + arr.length + '</span></div>';
-    let body;
-    if (cartes) {
-      body = '<div class="mail-stk-cards">' + (arr.length ? arr.map(m => gmailKanbanCardHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
-    } else {
-      const rowTint = gmailStkTint(col.color, 13);
-      body = '<div class="mail-stk-lines" style="--row-tint:' + rowTint + '">'
-        + (arr.length ? arr.map(m => gmailStackLineHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
+    let body = '';
+    if (!collapsed) {
+      if (cartes) {
+        body = '<div class="mail-stk-cards">' + (arr.length ? arr.map(m => gmailStackCardHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
+      } else {
+        const rowTint = gmailStkTint(col.color, 13);
+        body = '<div class="mail-stk-lines" style="--row-tint:' + rowTint + '">'
+          + (arr.length ? arr.map(m => gmailStackLineHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
+      }
     }
-    return '<div class="mail-stk-lane' + (cartes ? ' as-cards' : '') + '" style="background:' + laneTint + '"'
+    return '<div class="mail-stk-lane' + (cartes ? ' as-cards' : '') + (collapsed ? ' collapsed' : '') + '" style="background:' + laneTint + '"'
       + ' ondragover="event.preventDefault()" ondrop="gmailKanbanDrop(\'' + col.key + '\',event)">'
       + head + body + '</div>';
   }).join('') + '</div>';
+  return gmailStackBulkBarHtml() + stack;
 }
 async function gmailKanbanDrop(colKey, ev) {
   if (ev) ev.preventDefault();
@@ -38210,6 +38308,7 @@ function renderMailSpace() {
       + '<span style="flex:1"></span>'
       + '<span class="mail-move-wrap"><button class="btn ghost" onclick="gmailToggleBulkMenu(event)">Ranger dans…</button>'
       + (gmailBulkMenuOpen ? gmailBulkMoveMenuHtml() : '') + '</span>'
+      + '<button class="btn ghost" onclick="gmailBulkArchive()" title="Retirer de la boîte de réception">Archiver</button>'
       + '<button class="btn danger" onclick="gmailBulkTrash()">Corbeille</button>'
       + '<button class="mail-bulk-close" onclick="gmailClearSelection()" title="Annuler la sélection">✕</button>'
       + '</div>' : '';
