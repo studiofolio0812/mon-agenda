@@ -3723,9 +3723,24 @@
 
     /* --- Accueil « Aujourd'hui » --- */
     .home { padding: 16px 14px 30px; }
-    .ho-head { margin-bottom: 14px; }
+    .ho-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .ho-head-main { min-width: 0; }
     .ho-hello { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
     .ho-date { font-size: 13.5px; color: var(--text-faint); margin-top: 2px; }
+    /* Bulle « i » (prédiction des règles), petite, en haut à droite : cachée, montrée au clic/survol. */
+    .ho-info-wrap { position: relative; flex: none; margin-top: 2px; }
+    .ho-info { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+      background: var(--surface); color: var(--text-soft); display: grid; place-items: center; cursor: pointer; padding: 0; }
+    .ho-info:active { transform: scale(.93); }
+    .ho-info-pop { position: absolute; top: 32px; right: 0; width: 210px; max-width: 72vw;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md); padding: 10px 12px; font-size: 13px; line-height: 1.42;
+      color: var(--text); z-index: 60; cursor: pointer; display: none; }
+    .ho-info-pop::after { content: ''; position: absolute; top: -6px; right: 8px; width: 11px; height: 11px;
+      background: var(--surface); border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+      transform: rotate(45deg); }
+    .ho-info-pop.open { display: block; }
+    .ho-info-wrap:hover .ho-info-pop { display: block; }
     /* Ligne de synthèse compacte (remplace les 4 tuiles le 2026-12-27) : une seule ligne,
        le planning du jour remonte d'autant. */
     .ho-summary { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
@@ -3749,6 +3764,7 @@
     .ho-habdot-ic { display: inline-flex; align-items: center; justify-content: center;
       font-size: 18px; line-height: 1; }
     .ho-habdot-ic svg { width: 18px; height: 18px; }
+    .ho-habdot-emo { font-size: 18px; line-height: 1; }
     .ho-habdot.done { color: #fff; }
     .ho-habdot.done .ho-habdot-ic { opacity: .9; }
     /* petit badge de confirmation quand l'habitude est faite */
@@ -16420,17 +16436,28 @@ function renderHomeMobile() {
   const chipsHtml = chips.length ? `<div class="ho-chips">${chips.join('')}</div>` : '';
   // Les habitudes du jour sont des pastilles colorées (couleur + icône), cochables d'un tap.
   const habDotsHtml = homeHabitDots(today, tk);
-  const periodHtml = (() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })();
+  // La prédiction des règles (« Tes règles devraient arriver dans X jours… ») passe dans une
+  // petite bulle « i » en haut à droite (2026-12-27) : cachée par défaut, montrée au clic / au
+  // survol, pour ne pas prendre de place. Le tap sur le texte ouvre la section Santé.
+  const cyc = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
+  const infoHtml = cyc ? `<div class="ho-info-wrap">
+      <button class="ho-info" onclick="toggleHomeInfo(event)" aria-label="Infos cycle" title="Infos cycle">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.3v4.7"/><circle cx="12" cy="7.8" r="0.5" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <div class="ho-info-pop" id="homeInfoPop" onclick="openSpace('health')">${esc(cyc.text)}</div>
+    </div>` : '';
 
   let html = `<div class="home">
     <div class="ho-head">
-      <div class="ho-hello">${greet}</div>
-      <div class="ho-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
+      <div class="ho-head-main">
+        <div class="ho-hello">${greet}</div>
+        <div class="ho-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
+      </div>
+      ${infoHtml}
     </div>
     ${summaryHtml}
     ${chipsHtml}
-    ${habDotsHtml}
-    ${periodHtml}`;
+    ${habDotsHtml}`;
 
   // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
   html += overdueBarHtml();
@@ -16591,7 +16618,13 @@ function homeHabitDots(d, k) {
     const h = occ.habit, done = habitIsDone(h.id, k, occ.time);
     const raw = h.color || '#c9c6c0', border = dotOf(raw);
     const bg = done ? border : lighten(raw);
-    const ic = iconOf(h, 'habits', 17) || '';
+    // Couleur de l'icône : BLANC quand la pastille est pleine (faite), sinon la couleur forte de
+    // l'habitude. (Avant, iconOf la dessinait toujours dans la couleur de l'habitude → invisible
+    // sur une pastille cochée du même ton.) Repli texte pour une éventuelle ancienne icône emoji.
+    const icColor = done ? '#ffffff' : border;
+    let ic = '';
+    if (h.icon && ICON_LIB[h.icon]) ic = iconSvg(h.icon, 17, icColor);
+    else if (h.icon && /[^\x00-\x7F]/.test(h.icon)) ic = `<span class="ho-habdot-emo">${esc(h.icon)}</span>`;
     return `<button class="ho-habdot ${done ? 'done' : ''}" style="background:${bg};border-color:${border}"
       onclick="toggleHabitDone('${h.id}','${k}','${occ.time}',event)" aria-pressed="${done}"
       title="${esc(h.name)}${occ.time ? ' · ' + occ.time : ''} — ${done ? 'fait, clique pour décocher' : 'clique pour marquer fait'}">
@@ -16599,6 +16632,19 @@ function homeHabitDots(d, k) {
   }).join('');
   return `<div class="ho-habdots">${dots}</div>`;
 }
+
+// Bulle « i » de l'accueil : ouvre/ferme l'info cycle ; se referme si on tape ailleurs.
+function toggleHomeInfo(ev) {
+  if (ev) ev.stopPropagation();
+  const pop = document.getElementById('homeInfoPop');
+  if (!pop) return;
+  const open = pop.classList.toggle('open');
+  if (open) {
+    const close = e => { if (!e.target.closest('.ho-info-wrap')) { pop.classList.remove('open'); document.removeEventListener('click', close); } };
+    setTimeout(() => document.addEventListener('click', close), 0);
+  }
+}
+window.toggleHomeInfo = toggleHomeInfo;
 
 /* ============================================================
    ESPACE HABITUDES — séries (streaks) + vue de la semaine
