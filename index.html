@@ -3929,6 +3929,15 @@
   .space-back { background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 10px; color: var(--text); }
   .space-back:hover { background: var(--bg-soft); }
   .mail-loading, .mail-empty { padding: 40px; text-align: center; color: var(--text-soft); font-size: 13px; }
+  /* bulles d'expéditeur (globales : listes bureau + kanban + liste mobile) */
+  .mmail-ava { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 16px; }
+  .mmail-ava.sm { width: 26px; height: 26px; font-size: 12px; }
+  .mmail-ava.pickable { cursor: pointer; }
+  .mail-from-nm, .mail-kan-fnm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msc-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.28); z-index: 9000; display: flex; align-items: center; justify-content: center; }
+  .msc-sheet { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; width: 84%; max-width: 300px; box-shadow: 0 12px 40px rgba(0,0,0,.2); }
+  .msc-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+  .msc-sw { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .mail-row { display: grid; grid-template-columns: 24px 180px 1fr 90px 28px; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 13px; }
   .mail-row:hover { background: var(--bg-soft); }
   .mail-row.unread { font-weight: 600; }
@@ -3936,7 +3945,7 @@
   .mail-star { text-align: center; color: var(--border-strong); font-size: 15px; cursor: pointer; }
   .mail-star:hover { color: #e6b800; }
   .mail-star.on { color: #e6b800; }
-  .mail-from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail-from { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
   .mail-subj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-subj b { font-weight: inherit; }
   .mail-subj i { color: var(--text-soft); font-weight: 400; font-style: normal; margin-left: 8px; }
@@ -4046,7 +4055,7 @@
   .mail-kan-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; cursor: pointer; }
   .mail-kan-card:hover { border-color: var(--border-strong); }
   .mail-kan-card.unread { border-left: 3px solid var(--accent); }
-  .mail-kan-from { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail-kan-from { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; overflow: hidden; }
   .mail-kan-subj { font-size: 12.5px; color: var(--text); margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-kan-date { font-size: 11px; color: var(--text-faint); }
   .mail-kan-empty { font-size: 12px; color: var(--text-faint); text-align: center; padding: 16px 8px; border: 1px dashed var(--border); border-radius: var(--radius-sm); }
@@ -35783,6 +35792,7 @@ $('hexInput').onchange = e => {
   save();
   if (colorCtx.startsWith('prio:')) { if (!state.prioColors) state.prioColors = { ...PRIO_COLOR }; state.prioColors[colorCtx.slice(5)] = c; save(); renderPrioColors(); render(); }
   else if (colorCtx.startsWith('mailfolder:')) { gmailSetFolderColor(colorCtx.slice(11), c); }
+  else if (colorCtx.startsWith('mailsender:')) { gmailSetSenderColor(colorCtx.slice(11), c); }
   else if (colorCtx === 'item') { draft.color = c; renderColorPicker(); }
   else if (colorCtx === 'cat') { catDraft.color = c; catDraft.inherit = false; renderCatPicker(); syncCatIcon(); }
   else if (colorCtx === 'cattext') { catDraft.textColor = c; renderCatTextPicker(); }
@@ -37768,7 +37778,7 @@ function gmailRowHtml(m) {
   return '<div class="mail-row' + (m.unread ? ' unread' : '') + (checked ? ' selected' : '') + '" onclick="gmailOpenMessage(\'' + m.id + '\')">'
     + '<span class="mail-check' + (checked ? ' on' : '') + '" onclick="gmailToggleSelect(\'' + m.id + '\',event)" title="Sélectionner">' + (checked ? '✓' : '') + '</span>'
     + '<span class="mail-star' + (m.starred ? ' on' : '') + '" onclick="gmailToggleStar(\'' + m.id + '\',event)" title="' + (m.starred ? 'Retirer l\'étoile' : 'Ajouter une étoile') + '">' + (m.starred ? '★' : '☆') + '</span>'
-    + '<span class="mail-from" title="' + esc(m.from) + '">' + esc(gmailCleanFrom(m.from)) + '</span>'
+    + '<span class="mail-from" title="' + esc(m.from) + '">' + gmailAvatar(m.from, { sm: true, pick: true }) + '<span class="mail-from-nm">' + esc(gmailCleanFrom(m.from)) + '</span></span>'
     + '<span class="mail-subj"><b>' + esc(m.subject) + '</b><i>' + esc(m.snippet) + '</i></span>'
     + '<span class="mail-date">' + esc(gmailFmtDate(m.date)) + '</span>'
     + '<span class="mail-move-wrap">'
@@ -37785,16 +37795,64 @@ function gmailRowHtml(m) {
    Liste à avatars + aperçu 2 lignes + étoile, tiroir de dossiers au hamburger,
    barre de recherche et bouton flottant « Nouveau ». (Le bureau garde renderMailSpace.)
    ============================================================ */
-const GMAIL_AVA_COLORS = ['#e38aa6', '#8ab0e3', '#9ccca6', '#e3c07a', '#b79ce0', '#e0968a', '#6fc3c0', '#d9a3c7', '#c7b08a', '#8ac0a0'];
-function gmailAvatar(from) {
+// palette DOUCE (tons pastel harmonieux) attribuée automatiquement par expéditeur
+const GMAIL_AVA_COLORS = ['#E4C9D2', '#C8D7E6', '#CDD9C1', '#E6D6BC', '#D5CBE4', '#E6CFBE', '#BFD9D4', '#DEC7D9', '#D9C9B0', '#C2D6C9'];
+// clé stable d'un expéditeur (adresse mail de préférence, sinon nom), pour retrouver sa couleur
+function gmailSenderKey(from) { return (gmailFromEmail(from) || gmailCleanFrom(from) || '?').trim().toLowerCase(); }
+// couleur d'un expéditeur : choix manuel (state.mailSenderColors) sinon couleur douce automatique (hash de la clé)
+function gmailSenderColor(from) {
+  const key = gmailSenderKey(from);
+  const manual = (state.mailSenderColors || {})[key];
+  if (manual) return manual;
+  let h = 0; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return GMAIL_AVA_COLORS[h % GMAIL_AVA_COLORS.length];
+}
+// bulle ronde initiale + couleur. opts.sm = petite (listes bureau / kanban), opts.pick = cliquable (ouvre le nuancier)
+function gmailAvatar(from, opts) {
+  opts = opts || {};
   const name = (gmailCleanFrom(from) || gmailFromEmail(from) || '?').trim();
   const ch = (name.replace(/^[^\p{L}\p{N}]+/u, '')[0] || name[0] || '?').toUpperCase();
-  let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-  return `<span class="mmail-ava" style="background:${GMAIL_AVA_COLORS[h % GMAIL_AVA_COLORS.length]}">${esc(ch)}</span>`;
+  const col = gmailSenderColor(from);
+  const kEsc = gmailSenderKey(from).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const cls = 'mmail-ava' + (opts.sm ? ' sm' : '') + (opts.pick ? ' pickable' : '');
+  const click = opts.pick ? ` onclick="gmailOpenSenderColor('${kEsc}',event)" title="Changer la couleur de cet expéditeur"` : '';
+  return `<span class="${cls}" style="background:${col};color:${inkOn(col)}"${click}>${esc(ch)}</span>`;
 }
+/* ---- Choix manuel de la couleur d'un expéditeur (nuancier réutilisé) ---- */
+function gmailCloseSenderColor() { const o = document.getElementById('mailSenderColorOverlay'); if (o) o.remove(); }
+function gmailOpenSenderColor(key, ev) {
+  if (ev) ev.stopPropagation();
+  gmailCloseSenderColor();
+  const cur = (state.mailSenderColors || {})[key] || '';
+  const kEsc = String(key).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const sw = FOLDER_PALETTE.map(c =>
+    `<button class="gc-swatch${cur === c ? ' on' : ''}" title="Choisir cette couleur" style="background:${dotOf(c)}" onclick="gmailSetSenderColor('${kEsc}','${c}')"></button>`
+  ).join('');
+  const ov = document.createElement('div');
+  ov.id = 'mailSenderColorOverlay';
+  ov.className = 'msc-overlay';
+  ov.onclick = e => { if (e.target === ov) gmailCloseSenderColor(); };
+  ov.innerHTML = '<div class="msc-sheet" onclick="event.stopPropagation()">'
+    + '<div class="msc-title">Couleur de cet expéditeur</div>'
+    + '<div class="msc-sw">' + sw
+    + `<button class="gc-custom" title="Couleur personnalisée…" onclick="gmailSenderCustom('${kEsc}')"></button>`
+    + `<button class="gc-none" title="Revenir à la couleur automatique" onclick="gmailSetSenderColor('${kEsc}','')">∅</button>`
+    + '</div></div>';
+  document.body.appendChild(ov);
+}
+function gmailSetSenderColor(key, color) {
+  if (!state.mailSenderColors) state.mailSenderColors = {};
+  if (color) state.mailSenderColors[key] = color; else delete state.mailSenderColors[key];
+  save(); gmailCloseSenderColor(); renderMailSpace();
+}
+function gmailSenderCustom(key) { gmailCloseSenderColor(); addCustomColor('mailsender:' + key); }
+window.gmailOpenSenderColor = gmailOpenSenderColor;
+window.gmailCloseSenderColor = gmailCloseSenderColor;
+window.gmailSetSenderColor = gmailSetSenderColor;
+window.gmailSenderCustom = gmailSenderCustom;
 function gmailRowMobileHtml(m) {
   return `<div class="mmail-row${m.unread ? ' unread' : ''}" onclick="gmailOpenMessage('${m.id}')">`
-    + gmailAvatar(m.from)
+    + gmailAvatar(m.from, { pick: true })
     + '<div class="mmail-body">'
     + '<div class="mmail-l1"><span class="mmail-from">' + esc(gmailCleanFrom(m.from) || '(inconnu)') + '</span>'
     + '<span class="mmail-date">' + esc(gmailFmtDate(m.date)) + '</span></div>'
@@ -37964,7 +38022,7 @@ function gmailKanbanCardHtml(m, colKey) {
   return '<div class="mail-kan-card' + (m.unread ? ' unread' : '') + '" draggable="true"'
     + ' ondragstart="gmailDragMsg=\'' + m.id + '\';event.dataTransfer.effectAllowed=\'move\'"'
     + ' onclick="gmailOpenMessage(\'' + m.id + '\')">'
-    + '<div class="mail-kan-from">' + (m.starred ? '★ ' : '') + esc(gmailCleanFrom(m.from)) + '</div>'
+    + '<div class="mail-kan-from">' + gmailAvatar(m.from, { sm: true, pick: true }) + '<span class="mail-kan-fnm">' + (m.starred ? '★ ' : '') + esc(gmailCleanFrom(m.from)) + '</span></div>'
     + '<div class="mail-kan-subj">' + esc(m.subject) + '</div>'
     + '<div class="mail-kan-date">' + esc(gmailFmtDate(m.date)) + '</div>'
     + '</div>';
