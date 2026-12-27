@@ -1184,17 +1184,38 @@
   .hs-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
   .hw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; }
-  /* Tableau de bord en deux zones : rail de gauche (santé/habitudes/coréen) + zone principale.
-     La bascule 1↔2 colonnes dépend de la largeur RÉELLE du tableau de bord (requête de
-     conteneur), pas de la fenêtre : la barre latérale de l'app est ainsi prise en compte. */
+  /* Tableau de bord réarrangeable : rail de gauche (santé/habitudes/coréen) + zone principale
+     (Focus fixe en haut, puis grille souple). La bascule 1↔2 colonnes dépend de la largeur
+     RÉELLE du tableau de bord (requête de conteneur), pas de la fenêtre : la barre latérale
+     de l'app est ainsi prise en compte. */
   .home-space { container-type: inline-size; container-name: home; }
   .hw-layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
   .hw-rail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .hw-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  .hw-below { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+  /* Grille souple des widgets de la zone principale : 12 colonnes, chaque widget occupe
+     ⅓, ½, ⅔ ou toute la largeur selon son réglage (data-w). */
+  .hw-flow { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: start; }
+  .hw-flow > .hw { grid-column: span 12; }
+  .hw-flow > .hw[data-w="third"] { grid-column: span 4; }
+  .hw-flow > .hw[data-w="half"] { grid-column: span 6; }
+  .hw-flow > .hw[data-w="twothirds"] { grid-column: span 8; }
+  .hw-flow > .hw[data-w="full"] { grid-column: span 12; }
   @container home (min-width: 740px) {
-    .hw-layout:not(.solo) { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+    .hw-layout { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
   }
+  /* En dessous de 740px (fenêtre étroite), tout s'empile sur une colonne. */
+  @container home (max-width: 739px) {
+    .hw-flow > .hw { grid-column: 1 / -1 !important; }
+  }
+  /* Retours visuels du glisser-déposer */
+  .hw-grip-btn { cursor: grab; }
+  .hw-grip-btn:active { cursor: grabbing; }
+  .hw-wbtn { font-size: 13px; min-width: 20px; }
+  .hw.hw-dragging { opacity: .45; }
+  .hw.hw-dragover { outline: 2px dashed var(--accent); outline-offset: -2px; }
+  .hw-railhint { font-size: 12px; line-height: 1.45; color: var(--text-faint); text-align: center;
+    padding: 20px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
+  .hw-flow > .hw-railhint { grid-column: 1 / -1; }
   .hw { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm); overflow: hidden; }
   .hw-wide { grid-column: 1 / -1; }
@@ -1534,7 +1555,14 @@
   .dl-health-btn .dlh-lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dl-health-btn .dlh-state { flex: none; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--surface-2); color: var(--text-soft); }
   .dl-health-btn .dlh-state.on { background: #2F9E5BBF; color: #fbfaf7; }
-  .home .dl-health-btn { margin: 16px 0 2px; }
+  /* Accueil mobile : bloc santé compacté le 2026-12-27 (bouton « ma journée », case règles,
+     phrase du cycle) pour gagner de la hauteur avant le planning du jour. */
+  .home .dl-health-btn { margin: 14px 0 2px; padding: 7px 10px; font-size: 12.5px; }
+  .home .dl-health-btn svg { width: 14px; height: 14px; }
+  .home .dl-health-btn .dlh-state { font-size: 10px; padding: 1px 6px; }
+  .home .cyc-today-btn { margin-top: 6px; padding: 7px 11px; font-size: 12.5px; gap: 8px; }
+  .home .cyc-today-box { width: 17px; height: 17px; }
+  .home .ho-cycle { margin-top: 6px; padding: 7px 11px; font-size: 12.5px; }
   .tg-head { display: grid; position: sticky; top: -18px; background: var(--bg); z-index: 5; }
   .tg-head .corner { }
   .tg-col-head { text-align: center; padding: 8px 4px; border-left: 1px solid var(--border); }
@@ -16347,17 +16375,8 @@ function renderHomeMobile() {
   // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
   html += overdueBarHtml();
 
-  if (nextEv) {
-    const look = eventLook(nextEv);
-    html += `<div class="ho-next" onclick="openEdit('event','${nextEv.id}',event)">
-      <div class="ho-next-lbl">Prochain événement</div>
-      <div class="ho-next-row">
-        <span class="ho-next-dot" style="background:${look.dot}"></span>
-        <span class="ho-next-title">${esc(nextEv.title)}</span>
-        <span class="ho-next-time">${nextEv.start}</span>
-      </div>
-    </div>`;
-  }
+  // L'encadré « prochain événement » a été retiré de l'accueil mobile le 2026-12-27 :
+  // le déroulé complet de la journée juste en dessous montre déjà les événements à venir.
 
   // Le planning du jour est remonté juste après les compteurs (demandé le 2026-12-27 :
   // on ne devait plus scroller longtemps avant de le voir). L'ajout rapide + la boîte de
@@ -17627,7 +17646,7 @@ const HOME_WIDGETS = {
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
   korean:   { label: 'Langue du jour',            body: () => hwKorean() },
 };
-const HOME_ORDER_DEFAUT = ['focus', 'projects', 'habits', 'korean', 'horoscope', 'zodiac', 'humandesign', 'health', 'notes', 'bilan'];
+const HOME_ORDER_DEFAUT = ['health', 'habits', 'korean', 'focus', 'projects', 'horoscope', 'zodiac', 'humandesign', 'notes', 'bilan'];
 // largeurs (px) des colonnes du Focus du jour — ajustables à la souris, mémorisées dans state.home.cols
 const HOME_COLS_DEFAUT = { projet: 152, agenda: 132, prio: 102, due: 96 };
 const HOME_COL_MIN = 62, HOME_COL_MAX = 340;
@@ -17642,6 +17661,19 @@ function homeCfg() {
   if (!c.collapsed || typeof c.collapsed !== 'object') c.collapsed = {};
   // widgets « quotidiens » ajoutés par l'utilisatrice (chacun lit une note), clé 'feed:<id>'
   if (!Array.isArray(c.feeds)) c.feeds = [];
+  // tableau de bord réarrangeable (2026-12-27) : zone de chaque widget (colonne de gauche ou
+  // zone principale) et largeur dans la zone principale. Vides au départ = valeurs par défaut.
+  if (!c.zone || typeof c.zone !== 'object') c.zone = {};
+  if (!c.sizes || typeof c.sizes !== 'object') c.sizes = {};
+  // Migration unique vers le tableau de bord réarrangeable : on pose un ordre de base sain
+  // (Suivi santé en haut de la colonne de gauche, comme validé), puis l'utilisatrice réarrange
+  // librement — ses déplacements sont ensuite respectés.
+  if (!c._dashV2) {
+    c._dashV2 = true;
+    const base = ['health', 'habits', 'korean', 'focus', 'projects', 'horoscope', 'zodiac', 'humandesign', 'notes', 'bilan'];
+    const rest = (Array.isArray(c.order) ? c.order : []).filter(k => !base.includes(k));
+    c.order = base.concat(rest);
+  }
   // largeurs des colonnes du Focus, ajustables à la souris
   if (!c.cols || typeof c.cols !== 'object') c.cols = {};
   Object.keys(HOME_COLS_DEFAUT).forEach(k => {
@@ -17774,24 +17806,34 @@ function hwCard(key, opts) {
   const c = homeCfg(), w = homeW(key);
   if (!w) return '';
   const replie = !!c.collapsed[key];
-  const vis = homeVisibleOrder(), i = vis.indexOf(key);
   // widget intégré → « masquer » (revient via les pastilles) ; widget quotidien ajouté → « retirer »
   const closeBtn = w.feed
     ? `<button class="hw-tool" onclick="homeRemoveFeed('${w.feed.id}',event)" title="Retirer ce widget">✕</button>`
     : `<button class="hw-tool" onclick="homeHide('${key}',event)" title="Masquer ce widget">✕</button>`;
-  // Dans les zones fixes du tableau de bord (colonne de gauche, Focus), les flèches de
-  // déplacement n'ont pas de sens : on les masque (le widget reste masquable / repliable).
-  const moveBtns = opts.noMove ? '' :
-    `<button class="hw-tool" onclick="homeMove('${key}',-1,event)" ${i <= 0 ? 'disabled' : ''} title="Monter">↑</button>
-     <button class="hw-tool" onclick="homeMove('${key}',1,event)" ${i >= vis.length - 1 ? 'disabled' : ''} title="Descendre">↓</button>`;
-  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''}">
+  // Poignée de glissement (sauf pour le Focus, épinglé). Seule la poignée est "draggable"
+  // pour ne pas gêner la sélection de texte / les clics dans le corps du widget.
+  const grip = opts.drag
+    ? `<button class="hw-tool hw-grip-btn" draggable="true" title="Glisser pour déplacer ce widget"
+         ondragstart="hwDragStart('${key}',event)" ondragend="hwDragEnd(event)">⠿</button>`
+    : '';
+  // Bouton de largeur (uniquement dans la zone principale) : ⅓ → ½ → ⅔ → pleine largeur.
+  const widthBtn = opts.sized
+    ? `<button class="hw-tool hw-wbtn" onclick="hwCycleWidth('${key}',event)" title="Largeur du widget (clique pour changer)">${HW_SIZE_LBL[hwSizeOf(key)]}</button>`
+    : '';
+  // Attributs de dépôt : une carte déplaçable accepte qu'on dépose un widget avant elle.
+  const dropAttrs = opts.drag
+    ? `ondragover="hwCardOver(event)" ondragleave="hwCardLeave(event)" ondrop="hwCardDrop('${key}',event)"`
+    : '';
+  const sizeAttr = opts.sized ? ` data-w="${hwSizeOf(key)}"` : '';
+  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''}"${sizeAttr} ${dropAttrs}>
     <header class="hw-head">
+      ${grip}
       <button class="hw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
       <span class="hw-title">${w.label}</span>
       <span class="hw-tools">
-        ${moveBtns}
+        ${widthBtn}
         ${closeBtn}
       </span>
     </header>
@@ -18529,30 +18571,90 @@ function hwBilan() {
   </div>`;
 }
 
-/* Disposition du tableau de bord (ordinateur) en deux zones, demandée par Clémence :
-   - COLONNE DE GAUCHE (étroite) : les widgets « vie quotidienne » = Suivi santé (en haut,
-     une des premières choses regardées), puis Habitudes, puis Coréen.
-   - ZONE PRINCIPALE (large) : le Focus du jour en haut (tâches + événements), puis en
-     dessous les widgets « gadget » (horoscope, météo via feeds…) et le reste.
-   L'ordre de la colonne de gauche est fixe (zone), celui de la zone du bas suit l'ordre
-   que l'utilisatrice règle avec les flèches. Les widgets masqués/repliés restent gérés
-   comme avant. */
-const HOME_RAIL_KEYS = ['health', 'habits', 'korean'];
+/* ---- Tableau de bord RÉARRANGEABLE (ordinateur), 2026-12-27 ----
+   Disposition en deux zones :
+   - COLONNE DE GAUCHE (étroite) : au départ Suivi santé (en haut), Habitudes, Coréen.
+   - ZONE PRINCIPALE (large) : le Focus du jour en haut (FIXE, ne bouge pas), puis en
+     dessous une grille souple des autres widgets.
+   Chaque widget (sauf le Focus) se GLISSE-DÉPOSE où on veut, y compris d'une zone à l'autre,
+   et dans la zone principale sa LARGEUR se règle (⅓ ½ ⅔ pleine largeur) — on peut ainsi
+   élargir l'horoscope / la météo et les empiler en pleine largeur sous le Focus.
+   Mémorisé dans state.home.zone (rail|main par widget) et state.home.sizes (largeur). */
+const HOME_RAIL_DEFAULT = ['health', 'habits', 'korean'];
+const HW_SIZES = ['third', 'half', 'twothirds', 'full'];
+const HW_SIZE_LBL = { third: '⅓', half: '½', twothirds: '⅔', full: '■' };
+function homeZoneOf(key) {
+  if (key === 'focus') return 'main';
+  const c = homeCfg();
+  return c.zone[key] || (HOME_RAIL_DEFAULT.includes(key) ? 'rail' : 'main');
+}
+function hwSizeOf(key) { const c = homeCfg(); return HW_SIZES.includes(c.sizes[key]) ? c.sizes[key] : 'third'; }
+function hwCycleWidth(key, ev) {
+  if (ev) ev.stopPropagation();
+  const c = homeCfg();
+  c.sizes[key] = HW_SIZES[(HW_SIZES.indexOf(hwSizeOf(key)) + 1) % HW_SIZES.length];
+  save(); render();
+}
+window.hwCycleWidth = hwCycleWidth;
+
+// --- Glisser-déposer des widgets ---
+let _hwDrag = null;
+function hwDragStart(key, ev) {
+  _hwDrag = key;
+  try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', key); } catch (e) {}
+  const s = ev.target && ev.target.closest('.hw'); if (s) s.classList.add('hw-dragging');
+}
+function hwDragEnd() {
+  _hwDrag = null;
+  document.querySelectorAll('.hw-dragging').forEach(e => e.classList.remove('hw-dragging'));
+  document.querySelectorAll('.hw-dragover').forEach(e => e.classList.remove('hw-dragover'));
+}
+function hwCardOver(ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); const s = ev.currentTarget; if (!s.classList.contains('hw-dragging')) s.classList.add('hw-dragover'); }
+function hwCardLeave(ev) { ev.currentTarget.classList.remove('hw-dragover'); }
+function hwCardDrop(key, ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); hwMoveBefore(_hwDrag, key); }
+function hwZoneOver(ev) { if (_hwDrag) ev.preventDefault(); }
+function hwZoneDrop(zone, ev) { if (!_hwDrag) return; ev.preventDefault(); hwMoveToZoneEnd(_hwDrag, zone); }
+window.hwDragStart = hwDragStart; window.hwDragEnd = hwDragEnd;
+window.hwCardOver = hwCardOver; window.hwCardLeave = hwCardLeave; window.hwCardDrop = hwCardDrop;
+window.hwZoneOver = hwZoneOver; window.hwZoneDrop = hwZoneDrop;
+
+function hwMoveBefore(from, to) {
+  if (!from || from === to || from === 'focus') return;
+  const c = homeCfg(); if (!homeW(from) || !homeW(to)) return;
+  c.zone[from] = homeZoneOf(to);                 // on rejoint la zone de la cible
+  const ord = c.order.filter(k => k !== from);
+  let ti = ord.indexOf(to); if (ti < 0) ti = ord.length;
+  ord.splice(ti, 0, from);                        // inséré juste avant la cible
+  c.order = ord; save(); render();
+}
+function hwMoveToZoneEnd(from, zone) {
+  if (!from || from === 'focus') return;
+  const c = homeCfg(); if (!homeW(from)) return;
+  c.zone[from] = zone;
+  const ord = c.order.filter(k => k !== from);
+  let lastIdx = -1;
+  ord.forEach((k, i) => { if (k !== 'focus' && homeZoneOf(k) === zone) lastIdx = i; });
+  ord.splice(lastIdx + 1, 0, from);               // placé en fin de zone
+  c.order = ord; save(); render();
+}
+
 function homeLayoutHtml() {
   const vis = homeVisibleOrder();
-  const railKeys = HOME_RAIL_KEYS.filter(k => vis.includes(k));
-  const mainKeys = vis.filter(k => !HOME_RAIL_KEYS.includes(k));
-  const focusKeys = mainKeys.filter(k => k === 'focus');
-  const belowKeys = mainKeys.filter(k => k !== 'focus');
-  const mainHtml = `<div class="hw-main">
-      ${focusKeys.map(k => hwCard(k, { noMove: true })).join('')}
-      ${belowKeys.length ? `<div class="hw-below">${belowKeys.map(k => hwCard(k)).join('')}</div>` : ''}
-    </div>`;
-  // si la colonne de gauche est vide (tout masqué), on n'ouvre pas une colonne vide
-  if (!railKeys.length) return `<div class="hw-layout solo">${mainHtml}</div>`;
+  const railKeys = vis.filter(k => k !== 'focus' && homeZoneOf(k) === 'rail');
+  const mainKeys = vis.filter(k => k !== 'focus' && homeZoneOf(k) === 'main');
+  const focusHtml = vis.includes('focus') ? hwCard('focus', { pinned: true }) : '';
+  const railInner = railKeys.length
+    ? railKeys.map(k => hwCard(k, { drag: true })).join('')
+    : `<div class="hw-railhint">Glisse un widget ici<br>pour le mettre dans cette colonne</div>`;
+  const flowInner = mainKeys.length
+    ? mainKeys.map(k => hwCard(k, { drag: true, sized: true })).join('')
+    : `<div class="hw-railhint">Glisse un widget ici<br>pour le placer sous le Focus</div>`;
   return `<div class="hw-layout">
-    <aside class="hw-rail">${railKeys.map(k => hwCard(k, { noMove: true })).join('')}</aside>
-    ${mainHtml}
+    <aside class="hw-rail" ondragover="hwZoneOver(event)" ondrop="hwZoneDrop('rail',event)">${railInner}</aside>
+    <div class="hw-main">
+      ${focusHtml}
+      <div class="hw-flow" ondragover="hwZoneOver(event)" ondrop="hwZoneDrop('main',event)">${flowInner}</div>
+    </div>
   </div>`;
 }
 
