@@ -3786,39 +3786,45 @@
     .ho-list .ag-item { padding: 10px 8px; border-bottom: 1px solid var(--border); border-radius: 0; }
     .ho-list .ag-item:last-child { border-bottom: none; }
 
-    /* --- Vue Mois mobile : calendrier compact + liste du jour --- */
+    /* --- Vue Mois mobile : grande grille (plein écran) + liste du jour en dessous --- */
     .mm-wrap { display: flex; flex-direction: column; }
-    .mm-cal { padding: 8px 8px 12px; border-bottom: 1px solid var(--border); }
+    .mm-cal { padding: 6px 6px 0; }
     .mm-dow { display: grid; grid-template-columns: repeat(7, 1fr); }
     .mm-dow span { text-align: center; font-size: 10.5px; text-transform: uppercase;
-      letter-spacing: .03em; color: var(--text-faint); padding: 4px 0 6px; }
-    /* Nouvelle grille mensuelle (tâche B) : cases plus hautes, numéro + pastilles d'habitudes
-       en haut, puis pastilles d'événements non répétitifs. La grille peut défiler. */
+      letter-spacing: .03em; color: var(--text-faint); padding: 2px 0 4px; }
+    /* Grille mensuelle (tâche B) : la hauteur est posée en JS (sizeMonthGrid) pour remplir
+       l'écran ; 6 semaines qui se partagent la hauteur, chacune avec barres continues + pastilles. */
     .cal-swipe { touch-action: pan-y; }   /* on gère le glissement horizontal nous-mêmes, le vertical défile */
-    .mm-weeks { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .mm-cell {
-      display: flex; flex-direction: column; align-items: stretch; gap: 2px;
-      min-height: 58px; padding: 3px 2px 4px; border: none; background: none; cursor: pointer;
-      text-align: left; overflow: hidden; border-top: 1px solid var(--border);
-    }
-    .mm-cell-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 22px; }
-    .mm-num {
-      font-size: 12.5px; width: 22px; height: 22px; display: grid; place-items: center;
-      border-radius: 50%; color: var(--text); flex: none;
-    }
-    .mm-cell.out { opacity: .5; }
-    .mm-cell.out .mm-num { color: var(--text-faint); }
-    .mm-cell.today .mm-num { color: var(--accent); font-weight: 700; }
-    .mm-cell.sel .mm-num { background: var(--accent); color: #fff; font-weight: 600; }
+    .mm-grid { display: flex; flex-direction: column; }
+    .mmw { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border); }
+    .mmw:last-child { border-bottom: 1px solid var(--border); }
+    .mmw-bg { cursor: pointer; border-left: 1px solid transparent; }
+    .mmw-bg + .mmw-bg, .mmw-bg:not(:first-child) { box-shadow: -1px 0 0 color-mix(in srgb, var(--border) 55%, transparent); }
+    .mmw-bg.out { background: color-mix(in srgb, var(--text-faint) 7%, transparent); }
+    .mmw-bg.sel { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .mmw-head { display: flex; align-items: center; justify-content: space-between; gap: 2px;
+      padding: 2px 3px 0; pointer-events: none; min-height: 20px; }
+    .mm-num { font-size: 12px; min-width: 19px; height: 19px; padding: 0 2px; display: grid; place-items: center;
+      border-radius: 10px; color: var(--text); }
+    .mm-num.dim { color: var(--text-faint); opacity: .6; }
+    .mm-num.today { color: var(--accent); font-weight: 700; }
+    .mm-num.sel { background: var(--accent); color: #fff; font-weight: 600; }
+    /* le fond du jour porte la teinte hors-mois / sélection ; aujourd'hui = numéro accent */
+    .mmw-bar { font-size: 9px; line-height: 15px; height: 15px; padding: 0 5px; margin: 0 1px;
+      border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      align-self: center; cursor: pointer; }
+    .mmw-bar.cut-l { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; }
+    .mmw-bar.cut-r { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
     /* pastilles d'habitudes à côté du numéro : pleines = faites, contour = à faire */
-    .mm-habits { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; max-width: 44%; }
+    .mm-habits { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-end; max-width: 46%; }
     .mm-hd { width: 6px; height: 6px; border-radius: 50%; border: 1.2px solid; box-sizing: border-box; }
-    /* pastilles d'événements non répétitifs, empilées */
-    .mm-pills { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .mm-pill { font-size: 9px; line-height: 1.3; padding: 1px 4px; border-radius: 4px;
+    /* pastilles d'événements d'un seul jour, empilées sous les barres */
+    .mmw-chips { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 1px 2px 2px; overflow: hidden; }
+    .mm-pill { font-size: 9px; line-height: 1.3; padding: 1px 4px; border-radius: 4px; cursor: pointer;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mm-pmore { font-size: 8.5px; color: var(--text-faint); padding: 0 3px; }
-    .mm-day { padding: 14px 14px 30px; }
+    .mm-pmore { font-size: 8.5px; color: var(--text-faint); padding: 0 3px; cursor: pointer; }
+    .mm-day { padding: 14px 14px 30px; border-top: 1px solid var(--border); }
     .mm-day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .mm-day-title { font-size: 15.5px; font-weight: 600; }
     .mm-add {
@@ -16533,21 +16539,96 @@ function mmHabitDots(d, k) {
   }).join('');
   return `<span class="mm-habits">${dots}</span>`;
 }
-function mmEventPills(d) {
-  const evs = eventsOn(d).filter(e => !isRecurringEv(e));
+// pastilles d'un SEUL jour (les événements de plusieurs jours deviennent des barres, voir mmWeekHtml) :
+// événements d'un seul jour, non répétitifs ; les récurrents (work/food/transport) restent masqués.
+function mmDayChips(d, k) {
+  const evs = state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isRecurringEv(e))
+    .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   if (!evs.length) return '';
   const MAX = 3;
-  const pill = e => {
+  const chip = e => {
     const look = eventLook(e);
-    // repli neutre si l'événement n'a ni agenda ni couleur (sinon « background:undefined »)
     const style = (look.style && look.style.indexOf('undefined') === -1)
       ? look.style
       : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
-    return `<span class="mm-pill" style="${style}">${esc(e.title)}</span>`;
+    return `<span class="mm-pill" style="${style}" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${esc(e.title)}</span>`;
   };
-  let pills = evs.slice(0, MAX).map(pill).join('');
-  if (evs.length > MAX) pills += `<span class="mm-pmore">+${evs.length - MAX}</span>`;
-  return `<span class="mm-pills">${pills}</span>`;
+  let pills = evs.slice(0, MAX).map(chip).join('');
+  if (evs.length > MAX) pills += `<span class="mm-pmore" onclick="event.stopPropagation();goToDay('${k}')">+${evs.length - MAX}</span>`;
+  return pills;
+}
+
+/* Une semaine de la grille mensuelle mobile : mêmes barres continues multi-jours que
+   l'ordinateur (projets planifiés + événements de plusieurs jours, empilés sans se chevaucher),
+   plus le numéro + pastilles d'habitudes en tête et les événements d'un seul jour en pastilles. */
+function mmWeekHtml(weekStart, selKey, curMonth) {
+  const days = [...Array(7)].map((_, i) => addDays(weekStart, i));
+  const debut = ymd(days[0]), fin = ymd(days[6]);
+  const idxOf = key => days.findIndex(d => ymd(d) === key);
+
+  const barres = [];
+  state.projects.filter(p => projMonthVisible(p.id) && projScheduled(p) && projStart(p) <= fin && projEnd(p) >= debut)
+    .sort((a, b) => projStart(a).localeCompare(projStart(b)))
+    .forEach(p => {
+      const s = projStart(p) < debut ? 0 : idxOf(projStart(p));
+      const e = projEnd(p) > fin ? 6 : idxOf(projEnd(p));
+      if (s < 0 || e < 0) return;
+      barres.push({ s, e, cut: { l: projStart(p) < debut, r: projEnd(p) > fin },
+        style: `background:${lighten(p.color)};border:1px solid ${dotOf(p.color)};color:var(--text)`,
+        open: `openPage('projects','${p.id}')`, label: esc(p.name) });
+    });
+  state.events.filter(e => catVisible(e.catId) && evEnd(e) > evStart(e) && evStart(e) <= fin && evEnd(e) >= debut)
+    .sort((a, b) => evStart(a).localeCompare(evStart(b)))
+    .forEach(ev => {
+      const s = evStart(ev) < debut ? 0 : idxOf(evStart(ev));
+      const e = evEnd(ev) > fin ? 6 : idxOf(evEnd(ev));
+      if (s < 0 || e < 0) return;
+      const look = eventLook(ev);
+      const style = (look.style && look.style.indexOf('undefined') === -1)
+        ? look.style
+        : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
+      barres.push({ s, e, cut: { l: evStart(ev) < debut, r: evEnd(ev) > fin },
+        style, open: `openEdit('event','${ev.id}',event)`, label: esc(ev.title) });
+    });
+
+  // empilement : deux barres qui se croisent ne se superposent pas
+  const lignes = [];
+  barres.forEach(b => {
+    let l = lignes.findIndex(occ => occ.every(([s, e]) => b.e < s || b.s > e));
+    if (l < 0) { lignes.push([]); l = lignes.length - 1; }
+    lignes[l].push([b.s, b.e]); b.lane = l;
+  });
+  const nLanes = lignes.length;
+  const rows = `auto ${nLanes ? `repeat(${nLanes}, 15px) ` : ''}1fr`;
+  const chipsRow = nLanes + 2;
+
+  let html = `<div class="mmw" style="grid-template-rows:${rows}">`;
+  // fonds de jour (cible du tap pour sélectionner / ouvrir), sur toute la hauteur
+  days.forEach((d, i) => {
+    const k = ymd(d);
+    const cls = ['mmw-bg', d.getMonth() === curMonth ? '' : 'out', k === selKey ? 'sel' : '', isToday(d) ? 'today' : ''].filter(Boolean).join(' ');
+    html += `<div class="${cls}" style="grid-column:${i + 1};grid-row:1/-1" onclick="selectMonthDay('${k}')"></div>`;
+  });
+  // numéro + pastilles d'habitudes
+  days.forEach((d, i) => {
+    const k = ymd(d);
+    const numCls = ['mm-num', d.getMonth() === curMonth ? '' : 'dim',
+      k === selKey ? 'sel' : '', isToday(d) ? 'today' : ''].filter(Boolean).join(' ');
+    html += `<div class="mmw-head" style="grid-column:${i + 1};grid-row:1">
+      <span class="${numCls}">${d.getDate()}</span>${mmHabitDots(d, k)}</div>`;
+  });
+  // barres continues multi-jours
+  barres.forEach(b => {
+    html += `<div class="mmw-bar ${b.cut.l ? 'cut-l' : ''} ${b.cut.r ? 'cut-r' : ''}"
+      style="grid-column:${b.s + 1}/${b.e + 2};grid-row:${b.lane + 2};${b.style}"
+      onclick="event.stopPropagation();${b.open}">${b.label}</div>`;
+  });
+  // pastilles d'un seul jour
+  days.forEach((d, i) => {
+    const chips = mmDayChips(d, ymd(d));
+    if (chips) html += `<div class="mmw-chips" style="grid-column:${i + 1};grid-row:${chipsRow}">${chips}</div>`;
+  });
+  return html + '</div>';
 }
 
 function renderMonthMobile() {
@@ -16557,17 +16638,8 @@ function renderMonthMobile() {
   const curMonth = cursor.getMonth();
 
   const dows = [...Array(7)].map((_, i) => DOW_SHORT[(state.weekStart + i) % 7]);
-  let grid = '<div class="mm-dow">' + dows.map(x => `<span>${x.charAt(0).toUpperCase()}</span>`).join('') + '</div><div class="mm-weeks">';
-  for (let n = 0; n < 42; n++) {
-    const d = addDays(gridStart, n);
-    const k = ymd(d);
-    const cls = ['mm-cell', d.getMonth() === curMonth ? '' : 'out',
-      k === selKey ? 'sel' : '', isToday(d) ? 'today' : ''].filter(Boolean).join(' ');
-    grid += `<button class="${cls}" onclick="selectMonthDay('${k}')">
-      <span class="mm-cell-top"><span class="mm-num">${d.getDate()}</span>${mmHabitDots(d, k)}</span>
-      ${mmEventPills(d)}
-    </button>`;
-  }
+  let grid = '<div class="mm-dow">' + dows.map(x => `<span>${x.charAt(0).toUpperCase()}</span>`).join('') + '</div><div class="mm-grid">';
+  for (let w = 0; w < 6; w++) grid += mmWeekHtml(addDays(gridStart, w * 7), selKey, curMonth);
   grid += '</div>';
 
   const titre = `${DOW_LONG[cursor.getDay()]} ${cursor.getDate()} ${MONTHS[cursor.getMonth()]}`;
@@ -16589,7 +16661,19 @@ function renderMonthMobile() {
     </div>
   </div>`;
   wireItemDrag();
+  sizeMonthGrid();
 }
+// La grille du mois remplit la hauteur restante de l'écran : le détail du jour passe sous
+// la ligne de flottaison (on le voit en scrollant une fois), demandé le 2026-12-27.
+function sizeMonthGrid() {
+  const g = document.querySelector('.mm-grid');
+  if (!g) return;
+  const top = g.getBoundingClientRect().top;
+  const h = Math.max(300, window.innerHeight - top - 4);
+  g.style.height = h + 'px';
+}
+// recalage à la rotation / redimensionnement quand on est sur la vue Mois mobile
+window.addEventListener('resize', () => { if (state.view === 'month' && document.querySelector('.mm-grid')) sizeMonthGrid(); });
 // toucher un jour : le sélectionner ; toucher le jour déjà sélectionné : ouvrir la vue Jour
 function selectMonthDay(k) {
   if (ymd(cursor) === k) { goToDay(k); return; }
