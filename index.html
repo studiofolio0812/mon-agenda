@@ -1184,6 +1184,17 @@
   .hs-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
   .hw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+  /* Tableau de bord en deux zones : rail de gauche (santé/habitudes/coréen) + zone principale.
+     La bascule 1↔2 colonnes dépend de la largeur RÉELLE du tableau de bord (requête de
+     conteneur), pas de la fenêtre : la barre latérale de l'app est ainsi prise en compte. */
+  .home-space { container-type: inline-size; container-name: home; }
+  .hw-layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+  .hw-rail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .hw-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .hw-below { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+  @container home (min-width: 740px) {
+    .hw-layout:not(.solo) { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+  }
   .hw { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm); overflow: hidden; }
   .hw-wide { grid-column: 1 / -1; }
@@ -3670,11 +3681,13 @@
     .ho-head { margin-bottom: 14px; }
     .ho-hello { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
     .ho-date { font-size: 13.5px; color: var(--text-faint); margin-top: 2px; }
-    .ho-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ho-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 14px 16px; box-shadow: var(--shadow-sm); }
-    .ho-val { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
-    .ho-lbl { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+    /* Compteurs compacts : une rangée de 4 petites cases (demandé le 2026-12-27, elles
+       prenaient trop de place) ; libellés courts, chiffre lisible mais moins imposant. */
+    .ho-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .ho-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 6px; box-shadow: var(--shadow-sm); text-align: center; }
+    .ho-val { font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+    .ho-lbl { font-size: 10px; color: var(--text-soft); margin-top: 1px; line-height: 1.15; }
     .ho-tile.warn .ho-val { color: #b4544f; }
     .ho-next { margin-top: 14px; background: var(--accent-soft); border-radius: var(--radius-md); padding: 12px 14px; cursor: pointer; }
     .ho-next-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-soft); margin-bottom: 5px; }
@@ -16322,16 +16335,17 @@ function renderHomeMobile() {
       <div class="ho-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
     </div>
     <div class="ho-tiles">
-      ${tile(tasksToday.length, tasksToday.length > 1 ? 'tâches du jour' : 'tâche du jour')}
+      ${tile(tasksToday.length, tasksToday.length > 1 ? 'tâches' : 'tâche')}
       ${tile(habDue ? `${habDone}/${habDue}` : '—', 'habitudes')}
-      ${tile(evToday.length, evToday.length > 1 ? 'événements' : 'événement')}
+      ${tile(evToday.length, 'évén.')}
       ${tile(overdue.length, 'en retard', overdue.length > 0)}
     </div>
     ${healthDayBtnHtml(tk)}
     ${(typeof cycleQuickToggleHtml === 'function') ? cycleQuickToggleHtml() : ''}
     ${(() => { const p = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null; return p ? `<div class="ho-cycle cyc-pred-${p.key}" onclick="openSpace('health')">${esc(p.text)}</div>` : ''; })()}`;
 
-  html += quickAddHtml('qaHome') + overdueBarHtml() + inboxBlockHtml();
+  // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
+  html += overdueBarHtml();
 
   if (nextEv) {
     const look = eventLook(nextEv);
@@ -16345,14 +16359,16 @@ function renderHomeMobile() {
     </div>`;
   }
 
-  // (Les « Relances du jour » ont été retirées de l'accueil le 2026-12-25 : elles restent
-  // disponibles dans la section CRM, bandeau « À relancer ».)
-
+  // Le planning du jour est remonté juste après les compteurs (demandé le 2026-12-27 :
+  // on ne devait plus scroller longtemps avant de le voir). L'ajout rapide + la boîte de
+  // réception passent EN DESSOUS de la liste.
   const entrees = dayEntries(today, true);
   html += `<div class="ho-sec-title">Aujourd'hui</div>`;
   html += entrees.length
     ? `<div class="ag-items ho-list">${entrees.map(e => e.html).join('')}</div>`
     : `<div class="mm-empty">Rien de prévu aujourd'hui. Touche <b>+</b> pour ajouter.</div>`;
+
+  html += quickAddHtml('qaHome') + inboxBlockHtml();
 
   html += `</div>`;
   canvas.innerHTML = html;
@@ -17753,7 +17769,8 @@ window.homeColResizeStart = homeColResizeStart; window.homeColReset = homeColRes
 const hwEmpty = (msg, cta, action) =>
   `<div class="hw-empty"><p>${msg}</p>${cta ? `<button class="hw-cta" onclick="${action}">${cta}</button>` : ''}</div>`;
 
-function hwCard(key) {
+function hwCard(key, opts) {
+  opts = opts || {};
   const c = homeCfg(), w = homeW(key);
   if (!w) return '';
   const replie = !!c.collapsed[key];
@@ -17762,6 +17779,11 @@ function hwCard(key) {
   const closeBtn = w.feed
     ? `<button class="hw-tool" onclick="homeRemoveFeed('${w.feed.id}',event)" title="Retirer ce widget">✕</button>`
     : `<button class="hw-tool" onclick="homeHide('${key}',event)" title="Masquer ce widget">✕</button>`;
+  // Dans les zones fixes du tableau de bord (colonne de gauche, Focus), les flèches de
+  // déplacement n'ont pas de sens : on les masque (le widget reste masquable / repliable).
+  const moveBtns = opts.noMove ? '' :
+    `<button class="hw-tool" onclick="homeMove('${key}',-1,event)" ${i <= 0 ? 'disabled' : ''} title="Monter">↑</button>
+     <button class="hw-tool" onclick="homeMove('${key}',1,event)" ${i >= vis.length - 1 ? 'disabled' : ''} title="Descendre">↓</button>`;
   return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''}">
     <header class="hw-head">
       <button class="hw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}">
@@ -17769,8 +17791,7 @@ function hwCard(key) {
       </button>
       <span class="hw-title">${w.label}</span>
       <span class="hw-tools">
-        <button class="hw-tool" onclick="homeMove('${key}',-1,event)" ${i <= 0 ? 'disabled' : ''} title="Monter">↑</button>
-        <button class="hw-tool" onclick="homeMove('${key}',1,event)" ${i >= vis.length - 1 ? 'disabled' : ''} title="Descendre">↓</button>
+        ${moveBtns}
         ${closeBtn}
       </span>
     </header>
@@ -18508,6 +18529,33 @@ function hwBilan() {
   </div>`;
 }
 
+/* Disposition du tableau de bord (ordinateur) en deux zones, demandée par Clémence :
+   - COLONNE DE GAUCHE (étroite) : les widgets « vie quotidienne » = Suivi santé (en haut,
+     une des premières choses regardées), puis Habitudes, puis Coréen.
+   - ZONE PRINCIPALE (large) : le Focus du jour en haut (tâches + événements), puis en
+     dessous les widgets « gadget » (horoscope, météo via feeds…) et le reste.
+   L'ordre de la colonne de gauche est fixe (zone), celui de la zone du bas suit l'ordre
+   que l'utilisatrice règle avec les flèches. Les widgets masqués/repliés restent gérés
+   comme avant. */
+const HOME_RAIL_KEYS = ['health', 'habits', 'korean'];
+function homeLayoutHtml() {
+  const vis = homeVisibleOrder();
+  const railKeys = HOME_RAIL_KEYS.filter(k => vis.includes(k));
+  const mainKeys = vis.filter(k => !HOME_RAIL_KEYS.includes(k));
+  const focusKeys = mainKeys.filter(k => k === 'focus');
+  const belowKeys = mainKeys.filter(k => k !== 'focus');
+  const mainHtml = `<div class="hw-main">
+      ${focusKeys.map(k => hwCard(k, { noMove: true })).join('')}
+      ${belowKeys.length ? `<div class="hw-below">${belowKeys.map(k => hwCard(k)).join('')}</div>` : ''}
+    </div>`;
+  // si la colonne de gauche est vide (tout masqué), on n'ouvre pas une colonne vide
+  if (!railKeys.length) return `<div class="hw-layout solo">${mainHtml}</div>`;
+  return `<div class="hw-layout">
+    <aside class="hw-rail">${railKeys.map(k => hwCard(k, { noMove: true })).join('')}</aside>
+    ${mainHtml}
+  </div>`;
+}
+
 function renderHomeSpace() {
   const c = homeCfg();
   const today = new Date(), tk = ymd(today);
@@ -18543,7 +18591,7 @@ function renderHomeSpace() {
     </div>
     ${overdueBarHtml()}
     ${inboxBlockHtml()}
-    <div class="hw-grid">${homeVisibleOrder().map(k => hwCard(k)).join('')}</div>
+    ${homeLayoutHtml()}
     <div class="hw-addrow">
       <button class="hw-cta" onclick="homeAddFeedMenu(event)" title="Ajouter un widget alimenté chaque matin par une routine Claude">＋ Widget quotidien</button>
     </div>`;
