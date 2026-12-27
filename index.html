@@ -4059,6 +4059,27 @@
   .mail-kan-subj { font-size: 12.5px; color: var(--text); margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mail-kan-date { font-size: 11px; color: var(--text-faint); }
   .mail-kan-empty { font-size: 12px; color: var(--text-faint); text-align: center; padding: 16px 8px; border: 1px dashed var(--border); border-radius: var(--radius-sm); }
+  /* Kanban « inversé » : dossiers empilés à l'horizontale, teintés */
+  .mail-stack { display: flex; flex-direction: column; gap: 14px; padding: 4px 0; }
+  .mail-stk-lane { border-radius: 12px; }
+  .mail-stk-lane.as-cards { padding: 10px 12px; }
+  .mail-stk-head { display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+  .mail-stk-title { }
+  .mail-stk-head .mail-group-n { margin-left: 2px; }
+  .mail-stk-lines { display: flex; flex-direction: column; gap: 4px; }
+  .mail-stk-row { display: grid; grid-template-columns: 26px 170px 1fr 86px; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 8px; background: var(--row-tint); cursor: pointer; font-size: 13px; }
+  .mail-stk-row:hover { filter: brightness(0.97); }
+  .mail-stk-row.unread { font-weight: 600; }
+  .mail-stk-row.unread .mail-stk-subj i { font-weight: 400; }
+  .mail-stk-from { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail-stk-subj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mail-stk-subj b { font-weight: inherit; }
+  .mail-stk-subj i { color: var(--text-soft); font-weight: 400; font-style: normal; margin-left: 8px; }
+  .mail-stk-date { text-align: right; color: var(--text-soft); font-size: 12px; }
+  .mail-stk-cards { display: flex; flex-wrap: wrap; gap: 10px; }
+  .mail-stk-cards .mail-kan-card { width: 210px; }
+  .mail-stk-cards .mail-kan-empty { width: 100%; }
+  .mail-kanseg { margin-right: 8px; }
   .gmail-color-menu { left: 0; right: auto; }
   /* Barre de recherche */
   .mail-searchbar { position: relative; padding: 10px 12px 0; }
@@ -38029,6 +38050,7 @@ function gmailKanbanCardHtml(m, colKey) {
 }
 function gmailKanbanViewHtml() {
   if (gmailKanbanLoading && !Object.keys(gmailKanban).length) return '<div class="mail-loading">Chargement du tableau…</div>';
+  if ((state.mailKanLayout || 'stack') === 'stack') return gmailKanbanStackHtml();
   const cols = gmailKanbanCols();
   return '<div class="mail-kanban">' + cols.map(col => {
     const arr = gmailKanban[col.key] || [];
@@ -38037,6 +38059,47 @@ function gmailKanbanViewHtml() {
       + '<div class="mail-kan-colhead">' + dot + '<span class="mail-kan-coltitle">' + esc(col.label) + '</span><span class="mail-group-n">' + arr.length + '</span></div>'
       + '<div class="mail-kan-cards">' + (arr.length ? arr.map(m => gmailKanbanCardHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>'
       + '</div>';
+  }).join('') + '</div>';
+}
+/* ---- Kanban « inversé » : dossiers empilés à l'horizontale, teintés de leur couleur ---- */
+// teinte pâle (transparente) d'un dossier, pour le fond des lignes / bandes
+function gmailStkTint(col, pct) { return col ? `color-mix(in oklab, ${dotOf(col)} ${pct}%, var(--bg))` : 'transparent'; }
+function gmailSetKanLayout(v) { state.mailKanLayout = v; save(); renderMailSpace(); }
+function gmailSetStackStyle(v) { state.mailKanStackStyle = v; save(); renderMailSpace(); }
+window.gmailSetKanLayout = gmailSetKanLayout;
+window.gmailSetStackStyle = gmailSetStackStyle;
+// une ligne de mail dans la vue empilée « lignes » (fond = teinte du dossier)
+function gmailStackLineHtml(m, colKey) {
+  return '<div class="mail-stk-row' + (m.unread ? ' unread' : '') + '" draggable="true"'
+    + ' ondragstart="gmailDragMsg=\'' + m.id + '\';event.dataTransfer.effectAllowed=\'move\'"'
+    + ' onclick="gmailOpenMessage(\'' + m.id + '\')">'
+    + gmailAvatar(m.from, { sm: true, pick: true })
+    + '<span class="mail-stk-from">' + (m.starred ? '★ ' : '') + esc(gmailCleanFrom(m.from)) + '</span>'
+    + '<span class="mail-stk-subj"><b>' + esc(m.subject) + '</b><i>' + esc(m.snippet) + '</i></span>'
+    + '<span class="mail-stk-date">' + esc(gmailFmtDate(m.date)) + '</span>'
+    + '</div>';
+}
+function gmailKanbanStackHtml() {
+  const cols = gmailKanbanCols();
+  const cartes = (state.mailKanStackStyle === 'cards');
+  return '<div class="mail-stack">' + cols.map(col => {
+    const arr = gmailKanban[col.key] || [];
+    const dot = col.color ? '<span class="mail-rail-dot" style="background:' + dotOf(col.color) + '"></span>' : '';
+    const laneTint = cartes ? gmailStkTint(col.color, 16) : 'transparent';
+    const head = '<div class="mail-stk-head">' + dot
+      + '<span class="mail-stk-title">' + esc(col.label) + '</span>'
+      + '<span class="mail-group-n">' + arr.length + '</span></div>';
+    let body;
+    if (cartes) {
+      body = '<div class="mail-stk-cards">' + (arr.length ? arr.map(m => gmailKanbanCardHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
+    } else {
+      const rowTint = gmailStkTint(col.color, 13);
+      body = '<div class="mail-stk-lines" style="--row-tint:' + rowTint + '">'
+        + (arr.length ? arr.map(m => gmailStackLineHtml(m, col.key)).join('') : '<div class="mail-kan-empty">Glisse un mail ici</div>') + '</div>';
+    }
+    return '<div class="mail-stk-lane' + (cartes ? ' as-cards' : '') + '" style="background:' + laneTint + '"'
+      + ' ondragover="event.preventDefault()" ondrop="gmailKanbanDrop(\'' + col.key + '\',event)">'
+      + head + body + '</div>';
   }).join('') + '</div>';
 }
 async function gmailKanbanDrop(colKey, ev) {
@@ -38154,10 +38217,28 @@ function renderMailSpace() {
     // sélecteur de vue + densité
     const seg = [['list', 'Liste'], ['kanban', 'Kanban'], ['date', 'Par date'], ['sender', 'Par expéditeur']]
       .map(([v, l]) => '<button class="mvseg' + (view === v ? ' on' : '') + '" onclick="gmailSetView(\'' + v + '\')">' + l + '</button>').join('');
+    let kanCtrls = '';
+    if (view === 'kanban') {
+      const layout = (state.mailKanLayout || 'stack');
+      const stackStyle = (state.mailKanStackStyle || 'lines');
+      // disposition : colonnes côte à côte OU dossiers empilés
+      kanCtrls += '<div class="mail-viewseg mail-kanseg">'
+        + '<button class="mvseg' + (layout === 'cols' ? ' on' : '') + '" onclick="gmailSetKanLayout(\'cols\')" title="Colonnes côte à côte">Colonnes</button>'
+        + '<button class="mvseg' + (layout === 'stack' ? ' on' : '') + '" onclick="gmailSetKanLayout(\'stack\')" title="Dossiers empilés">Dossiers empilés</button>'
+        + '</div>';
+      // si empilé : lignes OU cartes
+      if (layout === 'stack') {
+        kanCtrls += '<div class="mail-viewseg mail-kanseg">'
+          + '<button class="mvseg' + (stackStyle === 'lines' ? ' on' : '') + '" onclick="gmailSetStackStyle(\'lines\')" title="Mails en lignes">Lignes</button>'
+          + '<button class="mvseg' + (stackStyle === 'cards' ? ' on' : '') + '" onclick="gmailSetStackStyle(\'cards\')" title="Mails en cartes">Cartes</button>'
+          + '</div>';
+      }
+      kanCtrls += '<button class="btn ghost" onclick="gmailFetchKanban()" title="Actualiser le tableau">↻ Actualiser</button>';
+    }
     const viewBar = '<div class="mail-viewbar">'
       + '<div class="mail-viewseg">' + seg + '</div>'
       + '<span style="flex:1"></span>'
-      + (view === 'kanban' ? '<button class="btn ghost" onclick="gmailFetchKanban()" title="Actualiser le tableau">↻ Actualiser</button>'
+      + (view === 'kanban' ? kanCtrls
         : '<button class="btn ghost' + (gmailIsCompact() ? ' on' : '') + '" onclick="gmailToggleCompact()" title="Affichage plus dense">Compact</button>')
       + '</div>';
 
