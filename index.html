@@ -240,6 +240,9 @@
   .cat-add { opacity: 0; color: var(--text-soft); font-size: 13px; flex-shrink: 0; line-height: 1; }
   .cat-row:hover .cat-add { opacity: 1; }
   .cat-add:hover { color: var(--accent); }
+  .cat-edit { opacity: 0; color: var(--text-soft); flex-shrink: 0; display: grid; place-items: center; padding: 2px; border-radius: 5px; }
+  .cat-row:hover .cat-edit { opacity: 1; }
+  .cat-edit:hover { color: var(--accent); background: var(--surface); }
   .cat-count { font-size: 11px; color: var(--text-faint); flex-shrink: 0; }
   .cat-eye[disabled] { opacity: .3; cursor: default; }
 
@@ -3919,7 +3922,7 @@
     .nav-item { padding: 12px 10px; }
     .cat-row, .proj-row, .note-row, .habit-row { padding: 10px 8px; }
     /* pas de survol au doigt : le ＋ « ajouter une liste » reste visible */
-    .cat-add { opacity: 1; }
+    .cat-add, .cat-edit { opacity: 1; }
   }
   /* ---------- Espace Mail (Gmail) ---------- */
   .mail-account { font-size: 12px; color: var(--text-soft); background: var(--surface-2); padding: 3px 10px; border-radius: 999px; margin-left: 10px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -20750,7 +20753,7 @@ function catRowHtml(c, sub) {
   const enfants = sub ? [] : subCats(c.id);
   const replie = (state.catCollapsed || []).includes(c.id);
   const chev = enfants.length
-    ? `<button class="cat-chev ${replie ? '' : 'open'}" onclick="toggleCatCollapse('${c.id}',event)" title="${replie ? 'Déplier les listes' : 'Replier les listes'}">${ICON_CHEV}</button>`
+    ? `<button class="cat-chev ${replie ? '' : 'open'}" onclick="toggleCatCollapse('${c.id}',event)" title="${replie ? 'Déplier les libellés' : 'Replier les libellés'}">${ICON_CHEV}</button>`
     : `<span class="cat-chev-gap"></span>`;
   // une liste peut porter une icône ; à défaut, la pastille de couleur habituelle
   const marque = (c.icon && ICON_LIB[c.icon])
@@ -20761,8 +20764,9 @@ function catRowHtml(c, sub) {
     <button class="cat-eye" ${parentOff ? 'disabled title="Son agenda est masqué"' : `title="${off ? 'Afficher dans le calendrier' : 'Masquer du calendrier'}"`} onclick="toggleCatVisible('${c.id}',event)">${off ? ICON_EYE_OFF : ICON_EYE}</button>
     ${marque}
     <div class="name" onclick="openPage('cats','${c.id}')" title="Ouvrir la page de cet agenda">${esc(c.name)}</div>
-    ${(!sub && replie && enfants.length) ? `<span class="cat-count" title="${enfants.length} liste${enfants.length > 1 ? 's' : ''}">${enfants.length}</span>` : ''}
-    ${sub ? '' : `<button class="cat-add" onclick="openCatModal(null,'${c.id}',event)" title="Ajouter une liste dans cet agenda">＋</button>`}
+    ${(!sub && replie && enfants.length) ? `<span class="cat-count" title="${enfants.length} libellé${enfants.length > 1 ? 's' : ''}">${enfants.length}</span>` : ''}
+    <button class="cat-edit" onclick="editCat('${c.id}')" title="${sub ? 'Modifier ce libellé' : 'Modifier cet agenda'}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    ${sub ? '' : `<button class="cat-add" onclick="openCatModal(null,'${c.id}',event)" title="Ajouter un libellé dans cet agenda">＋</button>`}
     <button class="del" onclick="deleteCat('${c.id}')" title="Supprimer">✕</button>
   </div>`;
 }
@@ -24265,8 +24269,8 @@ function renderBilanSpace() {
       </div>
       <div class="bl-donut-box">
         <div class="bl-donut-head">
-          <span class="space-sort-lbl">Répartition par ${state.bilanBySub ? 'sous-agenda' : 'agenda'}</span>
-          <label class="bl-sub-toggle" title="Afficher chaque sous-agenda avec sa propre couleur"><input type="checkbox" ${state.bilanBySub ? 'checked' : ''} onchange="toggleBilanBySub()"> Détailler les sous-agendas</label>
+          <span class="space-sort-lbl">Répartition par ${state.bilanBySub ? 'libellé' : 'agenda'}</span>
+          <label class="bl-sub-toggle" title="Afficher chaque libellé avec sa propre couleur"><input type="checkbox" ${state.bilanBySub ? 'checked' : ''} onchange="toggleBilanBySub()"> Détailler les libellés</label>
         </div>
         ${bilanDonutHtml(donutGroups, donutTotal)}
         <div class="bl-legend">${legend}</div>
@@ -31251,8 +31255,8 @@ function openCatModal(id, parentId, ev) {
   const c = isEdit ? catById(id) : null;
   const par = c ? (c.parentId || '') : (parentId || '');
   const parRec = catById(par);
-  $('catModalTitle').textContent = isEdit ? (par ? 'Modifier la liste' : "Modifier l'agenda")
-                                         : (par ? 'Nouvelle liste' : 'Nouvel agenda');
+  $('catModalTitle').textContent = isEdit ? (par ? 'Modifier le libellé' : "Modifier l'agenda")
+                                         : (par ? 'Nouveau libellé' : 'Nouvel agenda');
   $('saveCatBtn').textContent = isEdit ? 'Enregistrer' : 'Ajouter';
   $('deleteCatBtn').classList.toggle('hidden', !isEdit);
   catDraft = {
@@ -31286,9 +31290,9 @@ function syncCatParent() {
   const btn = $('catParentBtn');
   const bloque = !!editingCat && hasSubCats(editingCat);
   const p = catById(catDraft.parentId);
-  btn.textContent = bloque ? 'Contient des listes' : (p ? p.name : 'Aucun (agenda principal)');
+  btn.textContent = bloque ? 'Contient des libellés' : (p ? p.name : 'Aucun (agenda principal)');
   btn.disabled = bloque;
-  btn.title = bloque ? "Un agenda qui contient des listes ne peut pas être rangé dans un autre (2 niveaux maximum)." : '';
+  btn.title = bloque ? "Un agenda qui contient des libellés ne peut pas être rangé dans un autre (2 niveaux maximum)." : '';
 }
 function renderCatPicker() {
   const par = catById(catDraft.parentId);
@@ -31356,8 +31360,8 @@ function deleteCat(id) {
   if (enfants.length) {
     const c = catById(id);
     askChoice('Supprimer cet agenda ?',
-      `« ${c ? c.name : ''} » contient ${enfants.length} liste${enfants.length > 1 ? 's' : ''}.`,
-      'Garder les listes', 'Tout supprimer',
+      `« ${c ? c.name : ''} » contient ${enfants.length} libellé${enfants.length > 1 ? 's' : ''}.`,
+      'Garder les libellés', 'Tout supprimer',
       choix => {
         if (choix === 'one') enfants.forEach(s => { s.parentId = ''; if (!s.color) s.color = catColor(c); });
         else enfants.forEach(s => removeCat(s.id));
@@ -32007,7 +32011,7 @@ function builtinField(c, rec, f) {
   if (f.kind === 'cat')   return `<select onchange="updDataR(${b},this.value)">${optsCats(v)}</select>`;
   // agenda d'accueil d'une liste : uniquement des agendas de 1er niveau, jamais lui-même
   if (f.kind === 'catparent') return hasSubCats(rec.id)
-    ? `<span style="color:var(--text-soft);font-size:13px">Contient des listes</span>`
+    ? `<span style="color:var(--text-soft);font-size:13px">Contient des libellés</span>`
     : `<select onchange="updDataR(${b},this.value)">${optsCatParents(v, rec.id)}</select>`;
   if (f.kind === 'proj')  return `<select onchange="updDataR(${b},this.value)">${optsProjs(v)}</select>`;
   if (f.kind === 'task')  return `<select onchange="updDataR(${b},this.value)">${optsParent(v, rec.id)}</select>`;
