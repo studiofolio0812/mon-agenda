@@ -2445,6 +2445,66 @@
   #notifChoiceBox .health-check, #morningBox .health-check, #habitOverlay .health-check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--text); }
   #notifChoiceBox .health-check input, #morningBox .health-check input, #habitOverlay .health-check input { width: auto; flex: none; margin: 0; }
   #notifChoiceBox .morning-row span, #morningBox .morning-row span { white-space: nowrap; }
+  /* fiche à onglets (événement, session, tâche) */
+  .ft-only { display: none; }
+  #pageOverlay.ft .ft-only { display: grid; place-items: center; }
+  #pageOverlay.ft #pageDupBtn, #pageOverlay.ft #pageModeBtn, #pageOverlay.ft #pageDelBtn { display: none; }
+  #pageOverlay.ft:not(.side) .page-panel { max-width: 540px; height: auto; min-height: min(560px, 86vh); max-height: 88vh; border-radius: 18px; }
+  .ft .page-head { border-bottom: none; padding: 14px 16px 4px 26px; }
+  .ft .page-crumb { display: flex; align-items: center; gap: 7px; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text-soft); }
+  .ft #ftEditBtn.on { color: var(--accent); background: var(--surface-2); }
+  .ft .page-body, #pageOverlay.side.ft .page-body { padding: 4px 26px 28px; }
+  .ft .page-title, #pageOverlay.side.ft .page-title { font-size: 23px; margin-bottom: 0; overflow-wrap: anywhere; }
+  .ft #ftDone:empty { display: none; }
+  .ft #ftDone .task-check { width: 20px; height: 20px; padding: 0; }
+  .ft-sub { margin: 2px 0 14px; font-size: 14px; color: var(--text-soft); }
+  .ft-tabs { display: flex; gap: 2px; padding: 3px; margin-bottom: 12px; background: var(--surface-2); border-radius: 10px; }
+  .ft-tabs button { flex: 1 1 auto; padding: 7px 8px; font-size: 13px; font-weight: 500; color: var(--text-soft); border-radius: 8px; white-space: nowrap; }
+  .ft-tabs button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px oklch(22% 0.015 260 / .12); }
+  .ft-tabs span { margin-left: 5px; font-size: 11.5px; font-weight: 400; color: var(--text-soft); }
+  .ft-tip { display: flex; align-items: center; gap: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.45; color: var(--text-soft); background: var(--surface-2); border-radius: 10px; }
+  .ft-tip .btn-primary { flex: none; width: auto; margin: 0; padding: 7px 14px; font-size: 13px; }
+  .ft .page-props { gap: 0; }
+  .ft .prop-row.ft-row { flex-wrap: nowrap; gap: 12px; padding: 7px 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+  .ft .ft-row:hover { background: none; }
+  .ft .ft-row.off .ft-main, .ft .ft-row.off .ft-ico { opacity: .45; }
+  .ft-ico { flex: none; display: grid; color: var(--text-soft); }
+  .ft-main { flex: 1; min-width: 0; }
+  .ft .ft-main .prop-val { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; flex-basis: auto; order: 0; }
+  .ft .ft-main .prop-val > * { max-width: 100%; }
+  .ft .ft-main .prop-val input, .ft .ft-main .prop-val select { padding: 3px 6px; margin-left: -6px; font-size: 14.5px; }
+  .ft .ft-main .prop-val select { margin-left: -10px; }
+  .ft .ft-main .prop-val input[type="date"], .ft .ft-main .prop-val input[type="time"] { width: auto; }
+  .ft .ft-main .prop-val input[type="checkbox"] { width: 17px; height: 17px; margin: 0; flex: none; }
+  .ft .ft-main .prop-val input[type="color"] { width: 44px; height: 26px; padding: 2px; }
+  .ft .ft-main .prop-textarea { padding: 3px 6px; margin-left: -6px; }
+  .ft .ft-main #pgTagsBox { flex: 1; }
+  .ft-hrs { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-soft); }
+  .ft-hrs input { margin-left: 0 !important; }
+  .ft-cap { font-size: 12px; color: var(--text-soft); margin-top: 1px; }
+  .ft .ft-row.chk .ft-main { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; min-height: 30px; }
+  .ft .ft-row.chk .prop-val { flex: none; }
+  .ft .ft-row.chk .ft-cap { font-size: 14.5px; color: var(--text); margin: 0; }
+  .ft .ft-row .prop-grip { opacity: 1; margin: 0; }
+  .ft-b { flex: none; color: var(--text-soft); }
+  .ft .ft-b.on { color: var(--text); background: var(--surface-2); }
+  .ft-b.on svg { fill: currentColor; }
+  .ft-plus { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; }
+  .ft-plus button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; font-size: 12.5px; color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; }
+  .ft-plus button:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); }
+  #pageExtra[data-ft="t"] .page-section-title, #pageExtra[data-ft="n"] .page-section-title, #pageExtra[data-ft="l"] .page-section-title { display: none; }
+  #pageExtra[data-ft="n"] { padding-top: 12px; }
+  .ft #pageHiddenRow { display: none; }
+  .ft .evc-add { flex-wrap: wrap; margin-top: 10px; }
+  .ft .evc-add-input { flex: 1 1 60%; min-width: 0; }
+  .ft .evc-add .btn-ghost { white-space: nowrap; }
+  @media (max-width: 640px) {
+    #pageOverlay.ft:not(.side) .page-panel { min-height: 74vh; }
+    .ft .page-head { padding: 12px 10px 2px 18px; }
+    .ft .page-body, #pageOverlay.side.ft .page-body { padding: 4px 18px 24px; }
+    .ft-tabs button { padding: 9px 4px; }
+    .ft-plus button { padding: 9px 13px; }
+  }
   .hm-tag.abs { background: #dfe8f3; color: #2f4d70; }
   .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; background: #57805f; font-family: inherit; }
   .hm-punch.out { background: #b0504a; }
@@ -5463,6 +5523,8 @@
     <div class="page-head">
       <span class="page-crumb" id="pageCrumb"></span>
       <div style="display:flex;align-items:center;gap:2px">
+        <button class="icon-btn ft-only" id="ftEditBtn" onclick="ftToggleEdit()"></button>
+        <button class="icon-btn ft-only" id="ftMoreBtn" onclick="ftMenu(this)" title="Plus d'actions" aria-label="Plus d'actions"></button>
         <button class="icon-btn hidden" id="pageTplBtn" title="Modèles"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></button>
         <button class="icon-btn hidden" id="pageShareBtn" title="Partager (lien lecture seule)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
         <button class="icon-btn" id="pageDupBtn" title="Dupliquer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -5473,6 +5535,7 @@
     </div>
     <div class="page-body">
       <div class="page-title-row">
+        <span class="ft-only" id="ftDone"></span>
         <button class="page-ico-btn hidden" id="pageIcoBtn" title="Ajouter une icône"></button>
         <h1 class="page-title" id="pageTitle" contenteditable="true" spellcheck="false"></h1>
       </div>
@@ -32783,7 +32846,7 @@ function closeModals() {
   // idem pour le panneau base de données après édition d'une colonne
   if (reopenData) { reopenData = false; $('dataOverlay').classList.add('show'); renderDataPanel(); applyDataMax(); }
   // idem pour une page d'enregistrement (ex. après avoir ajouté une tâche depuis un projet)
-  if (reopenPage) { const p = reopenPage; reopenPage = null; openPage(p.coll, p.id); }
+  if (reopenPage) { const p = reopenPage; reopenPage = null; ftKeep = true; openPage(p.coll, p.id); ftKeep = false; }
   // fin d'édition d'un modèle : nettoyer le bandeau/état et rouvrir le gestionnaire de modèles
   const noteStillOpen = $('noteOverlay').classList.contains('show');
   if (noteTplEdit && !noteStillOpen) { noteTplEdit = null; $('noteTplBanner').classList.add('hidden'); }
@@ -32820,24 +32883,13 @@ const PAGE_BUILTINS = {
 const BUILTIN_ICO = { date:'--:--', time:'--:--', color:'◉', text:'Aa', longtext:'Aa', check:'✓', cat:'◉', proj:'⇄', prio:'◉', task:'⇄', people:'@' };
 // sections des fiches (comme le CRM) : regroupe les champs par thème (les colonnes perso vont dans « Divers »)
 const PAGE_SECTIONS = {
-  tasks: [
-    { t: 'État & priorité', c: '#16a766', keys: ['done', 'cancelled', 'prio'] },
-    { t: 'Dates', c: '#4a86e8', keys: ['start', 'due', 'dueTime', 'dueEnd'] },
-    { t: 'Classement', c: '#a479e2', keys: ['catId', 'projectId', 'parentId'] },
-    { t: 'Contenu', c: '#ffad47', keys: ['note', 'tags'] },
-  ],
-  events: [
-    { t: 'Dates & horaires', c: '#4a86e8', keys: ['date', 'endDate', 'allDay', 'start', 'end', 'notify', 'isBlock', 'travelBefore', 'travelAfter'] },
-    { t: 'Classement', c: '#a479e2', keys: ['catId', 'projectId', 'people'] },
-    { t: 'Contenu', c: '#ffad47', keys: ['color', 'note', 'tags'] },
-  ],
   projects: [
     { t: 'Dates', c: '#4a86e8', keys: ['start', 'end'] },
     { t: 'Classement', c: '#a479e2', keys: ['people'] },
     { t: 'Contenu', c: '#ffad47', keys: ['color', 'tags'] },
   ],
 };
-const PAGE_DIVERS = { projects: 'Propriétés du projet', tasks: 'Autres', events: 'Autres' };
+const PAGE_DIVERS = { projects: 'Propriétés du projet' };
 // repli des sections de fiche (mémorisé par collection + titre de section)
 function pageSecFolded(coll, title) { return !!((state.pageSecFold || {})[coll + '|' + title]); }
 function togglePageSec(coll, title) {
@@ -33010,6 +33062,8 @@ function openPage(coll, id) {
   // ouverte depuis l'éditeur de note (bloc base de données) : la fiche passe AU-DESSUS de la note, et on y revient en la fermant
   if ($('noteOverlay').classList.contains('show')) { reopenNoteAfterPage = true; $('pageOverlay').classList.add('over-note'); }
   else { reopenNoteAfterPage = false; $('pageOverlay').classList.remove('over-note'); }
+  // la fiche rouvre sur « Détails », sauf si on revient sur la même (tâche ajoutée, sous-formulaire refermé…)
+  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = 'd'; ftEdit = false; ftShown.clear(); }
   pageCtx = { coll, id };
   renderPage();
   $('pageOverlay').classList.add('show');
@@ -33028,6 +33082,161 @@ function applyPageMode() {
   $('pageModeBtn').title = side ? 'Afficher en fenêtre' : 'Afficher en panneau latéral';
 }
 window.openPage = openPage;
+
+/* ============================================================
+   FICHE À ONGLETS (préfixe ft) : événements, sessions et tâches
+   ------------------------------------------------------------
+   Mêmes données et mêmes réglages que l'ancienne fiche (pagePins, pageHidden, pageOrder) :
+   • épinglé  = toujours affiché, en haut, même vide ;
+   • rempli   = affiché ; vide = petit bouton « ＋ » en bas ; masqué = visible seulement dans « Personnaliser ».
+   Les projets, contacts et habitudes gardent la fiche d'origine.
+   ============================================================ */
+const FT_COLLS = ['events', 'tasks'];
+let ftTab = 'd', ftEdit = false, ftKeep = false, ftShown = new Set();   // ftShown : champs vides ouverts à la main
+const ftSvg = p => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const FT_ICO = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>', car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2M17 16v2"/>',
+  folder: '<path d="M4 6h5l2 2h9v11H4z"/>', users: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5M18 14.5c2 .7 3 2.300 3 4.500"/>',
+  palette: '<circle cx="12" cy="12" r="8.500"/><path d="M8 10h.01M12 8h.01M16 10h.01"/>', tag: '<path d="M4 4h8l8 8-8 8-8-8zM8 8h.01"/>',
+  flag: '<path d="M6 21V4h11l-2 4 2 4H6"/>', focus: '<circle cx="12" cy="12" r="3"/><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/>',
+  up: '<path d="M6 20h7a3 3 0 0 0 3-3V5M12 9l4-4 4 4"/>', text: '<path d="M5 7h14M5 12h14M5 17h9"/>', ban: '<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>',
+  img: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-4 4 3 3-2 4 3"/>', check: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+  sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.600"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+};
+const FT_KEY_ICO = { date: 'clock', endDate: 'cal', allDay: 'cal', notify: 'bell', isBlock: 'focus', travelBefore: 'car', travelAfter: 'car', catId: 'cal', projectId: 'folder', people: 'users', color: 'palette', note: 'text', tags: 'tag',
+  due: 'cal', dueTime: 'clock', start: 'cal', prio: 'flag', parentId: 'up', cancelled: 'ban' };
+// champs réunis sur une seule ligne : le premier porte la ligne, les autres suivent (masquer / épingler agit sur tout le groupe)
+const FT_GROUP = { events: { date: ['date', 'start', 'end'] }, tasks: { dueTime: ['dueTime', 'dueEnd'] } };
+const FT_LABEL = { events: { date: 'Date et heure', isBlock: 'Session' }, tasks: { dueTime: 'Heure' } };
+const ftKeys = (coll, key) => (FT_GROUP[coll] || {})[key] || [key];
+
+function ftFields(coll) {
+  const joined = Object.values(FT_GROUP[coll] || {}).flatMap(k => k.slice(1));
+  return orderedPageFields(coll).filter(f => !joined.includes(f.key) && !(coll === 'tasks' && f.key === 'done'))   // « Terminée » = la case devant le titre
+    .map(f => ({ ...f, label: (FT_LABEL[coll] || {})[f.key] || f.label.replace(' (min)', '') }));
+}
+function ftFilled(coll, rec, f) {
+  if (f.prop) {
+    if (f.kind === 'rollup' || f.kind === 'formula') return true;
+    const v = (rec.props || {})[f.key];
+    return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== '' && v !== false;
+  }
+  const v = rec[f.key];
+  if (f.key === 'date' || f.key === 'prio') return true;
+  if (f.key === 'due') return true;
+  if (f.key === 'endDate') return !!v && v !== rec.date;
+  if (f.key === 'color') return !rec.catId && !rec.projectId;   // sinon la couleur vient du projet ou de l'agenda
+  if (f.key === 'tags') return tagsOf(rec).length > 0;
+  return Array.isArray(v) ? v.length > 0 : !!v || v === 0 && f.key === 'notify';
+}
+const ftDay = k => { const d = parseYmd(k); return `${DOW_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''}`; };
+function ftSummary(coll, rec) {
+  if (coll === 'tasks') {
+    if (rec.cancelled) return 'Ne sera pas fait';
+    return (rec.due ? `Pour ${ftDay(rec.due)}${rec.dueTime ? ` à ${rec.dueTime}` : ''}` : 'Sans échéance') + ({ high: ', priorité haute', low: ', priorité basse' }[rec.prio] || '');
+  }
+  if (!rec.date) return 'Sans date';
+  if (rec.endDate && rec.endDate > rec.date) return `Du ${ftDay(rec.date)} au ${ftDay(rec.endDate)}`;
+  return cap1(ftDay(rec.date)) + (rec.allDay || !rec.start ? ', journée entière' : `, ${rec.start}${rec.end ? ` à ${rec.end}` : ''}`);
+}
+function ftCaption(rec, f) {   // précision sous le nom d'un champ
+  const tr = (f.key === 'travelBefore' || f.key === 'travelAfter') && evTravel(rec);
+  if (tr && f.key === 'travelBefore' && tr.before) return `${f.label} en minutes, départ à ${tr.depStr}${tr.depPrevDay ? ' la veille' : ''}`;
+  if (tr && f.key === 'travelAfter' && tr.after) return `${f.label} en minutes, retour à ${tr.retStr}`;
+  return f.kind === 'num' ? `${f.label} en minutes` : f.label;
+}
+function ftControl(coll, rec, f) {
+  if (f.prop) return customField(coll, rec, f.prop);
+  const parts = ftKeys(coll, f.key).map(k => PAGE_BUILTINS[coll].find(b => b[0] === k)).map(([key, label, kind]) => ({ key, label, kind }));
+  if (f.key === 'cancelled') return `<input type="checkbox" ${rec.cancelled ? 'checked' : ''} onchange="ficheSetCancel('${rec.id}',this.checked)">`;
+  const off = pageHiddenOf(coll), ctl = p => builtinField(coll, rec, p).replace(/^<(input|select)/, `<$1 aria-label="${esc(p.label)}"`);
+  if (f.key === 'date') return ctl(parts[0]) + (rec.allDay ? '' : `<span class="ft-hrs">${parts.slice(1).filter(p => ftEdit || !off.includes(p.key)).map(ctl).join('<span>à</span>')}</span>`);
+  if (f.key === 'dueTime') return `<span class="ft-hrs">${parts.map(ctl).join('<span>à</span>')}</span>`;
+  return ctl(f);
+}
+function ftRow(coll, rec, f) {
+  const pinOn = pagePinsOf(coll).includes(f.key), off = pageHiddenOf(coll).includes(f.key), check = f.kind === 'check' || f.kind === 'cancelcheck' || f.kind === 'checkbox';
+  return `<div class="prop-row ft-row ${off ? 'off' : ''} ${check ? 'chk' : ''}" data-k="${esc(f.key)}" ${ftEdit ? `ondragover="propRowOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="propRowDrop(event,'${coll}','${f.key}',this)"` : ''}>
+    ${ftEdit ? `<span class="prop-grip" draggable="true" ondragstart="propDragStart(event,'${f.key}',this)" ondragend="propDragEnd(this)" title="Glisser pour réordonner">⋮⋮</span>` : ''}
+    <span class="ft-ico">${ftSvg(FT_ICO[FT_KEY_ICO[f.key]] || FT_ICO[f.kind === 'date' ? 'cal' : check ? 'check' : f.kind === 'relation' ? 'folder' : 'text'])}</span>
+    <div class="ft-main"><div class="prop-val">${ftControl(coll, rec, f)}</div><div class="ft-cap">${esc(ftCaption(rec, f))}</div></div>
+    ${ftEdit ? `<button class="icon-btn ft-b ${pinOn ? 'on' : ''}" onclick="togglePagePin('${coll}','${f.key}')" aria-pressed="${pinOn}" title="${pinOn ? 'Désépingler' : 'Épingler en haut'}" aria-label="${pinOn ? 'Désépingler' : 'Épingler'} ${esc(f.label)}">${ICON_PIN}</button>
+    <button class="icon-btn ft-b" onclick="ftHide('${coll}','${f.key}')" aria-pressed="${off}" title="${off ? 'Afficher' : 'Masquer'}" aria-label="${off ? 'Afficher' : 'Masquer'} ${esc(f.label)}">${off ? ICON_EYE_OFF : ICON_EYE}</button>` : ''}
+  </div>`;
+}
+function ftHide(coll, key) {
+  const l = pageHiddenOf(coll), keys = ftKeys(coll, key), on = l.includes(key);
+  keys.forEach(k => { const i = l.indexOf(k); if (on && i >= 0) l.splice(i, 1); else if (!on && i < 0) l.push(k); });
+  save(); renderPage();
+}
+function ftSetTab(t) { ftTab = t; renderPage(); $('pageOverlay').querySelector('.page-body').scrollTop = 0; }
+function ftToggleEdit() { ftEdit = !ftEdit; ftTab = 'd'; ftShown.clear(); renderPage(); }
+/* Bouton « ＋ champ » : ouvre le champ et y place le curseur. Une case à cocher sans risque se coche directement. */
+function ftAdd(key) {
+  const { coll, id } = pageCtx;
+  if (key === '__img') return addImageTo(coll, id);
+  if (key === 'allDay' || key === 'isBlock') return updDataR(coll, id, key, true);
+  ftShown.add(key); renderPage();
+  const el = $('pageProps').querySelector(`[data-k="${CSS.escape(key)}"]`), c = el && el.querySelector('input,select,textarea,button');
+  if (el) el.scrollIntoView({ block: 'nearest' });
+  if (c) c.focus();
+}
+function ftMenu(btn) {
+  const { coll, id } = pageCtx, rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
+  const it = (value, label) => ({ value, label, action: true });
+  openStyledMenu(btn, [{ items: [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône'), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] }, { items: [it('del', 'Supprimer…')] }], null, v => {
+    if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'del') deleteCurrentPage();
+  });
+}
+// le résumé sous le titre et l'heure de départ suivent la saisie sans redessiner la fiche (le curseur reste en place)
+function ftRefreshHead() {
+  if (!pageCtx || !FT_COLLS.includes(pageCtx.coll) || !$('ftSub')) return;
+  const { coll, id } = pageCtx, rec = collArr(coll).find(x => x.id === id); if (!rec) return;
+  $('ftSub').textContent = ftSummary(coll, rec);
+  ftFields(coll).filter(f => f.kind === 'num').forEach(f => { const c = $('pageProps').querySelector(`[data-k="${f.key}"] .ft-cap`); if (c) c.textContent = ftCaption(rec, f); });
+}
+function ftRender(coll, rec) {
+  const ev = coll === 'events', id = rec.id, bloc = ev && isBlockEv(rec);
+  $('pageCrumb').innerHTML = ftSvg(FT_ICO[ev ? (bloc ? 'focus' : 'cal') : 'check']) + (ev ? (bloc ? 'Session' : 'Événement') : 'Tâche');
+  $('pageIcoBtn').classList.toggle('hidden', !rec.icon);
+  $('ftDone').innerHTML = ev ? '' : `<button class="task-check ${rec.done ? 'done' : ''}" onclick="togglePageTask('${id}')" role="checkbox" aria-checked="${!!rec.done}" aria-label="Tâche terminée" title="Cocher / décocher"></button>`;
+  $('ftEditBtn').innerHTML = ftEdit ? ftSvg(FT_ICO.ok) : ftSvg(FT_ICO.sliders);
+  $('ftEditBtn').title = ftEdit ? 'Terminer la personnalisation' : 'Personnaliser les champs';
+  $('ftEditBtn').setAttribute('aria-label', $('ftEditBtn').title);
+  $('ftEditBtn').classList.toggle('on', ftEdit);
+
+  const tks = ev ? evLinkedTasks(rec) : subtasksOf(id), notes = ev ? notesForEvent(id) : notesForTask(id), links = linksOf(coll, id).map(refResolve).filter(Boolean);
+  const pins = pagePinsOf(coll), off = pageHiddenOf(coll), all = ftFields(coll), noteF = all.find(f => f.key === 'note');
+  const noteIn = noteF && !off.includes('note') && !pins.includes('note');   // épinglée, la note passe dans « Détails »
+  const tabs = [['d', 'Détails', ''], ['t', ev ? 'Tâches' : 'Sous-tâches', tks.length ? `${tks.filter(t => t.done).length}/${tks.length}` : ''],
+    ['n', 'Notes', notes.length + (noteIn && rec.note ? 1 : 0) || ''], ['l', 'Liens', links.length || '']];
+  $('pageTop').innerHTML = `<p class="ft-sub" id="ftSub">${esc(ftSummary(coll, rec))}</p>` + (ftEdit
+    ? `<div class="ft-tip">Épingle un champ pour le garder en haut. Masque ceux qui ne te servent pas : rien n'est effacé.<button class="btn-primary" onclick="ftToggleEdit()">Terminé</button></div>`
+    : `<div class="ft-tabs" role="group" aria-label="Parties de la fiche">${tabs.map(([k, l, n]) => `<button class="${ftTab === k ? 'on' : ''}" aria-pressed="${ftTab === k}" onclick="ftSetTab('${k}')">${l}${n ? `<span>${n}</span>` : ''}</button>`).join('')}</div>`);
+
+  const det = ftTab === 'd', sorted = all.filter(f => pins.includes(f.key)).concat(all.filter(f => !pins.includes(f.key)));
+  let rows = [], plus = [];
+  if (ftEdit) rows = sorted;
+  else if (det) {
+    // la note a son onglet : elle n'apparaît ici que si elle est épinglée
+    const vis = sorted.filter(f => !off.includes(f.key) && !(f.key === 'note' && !pins.includes('note')));
+    const show = f => pins.includes(f.key) || ftShown.has(f.key) || ftFilled(coll, rec, f);
+    rows = vis.filter(show); plus = vis.filter(f => !show(f)).filter(f => !(f.key === 'notify' && (rec.allDay || rec.isBlock)));
+  } else if (ftTab === 'n' && noteIn) rows = [noteF];
+  $('pageRecur').classList.toggle('hidden', !det);
+  $('pageProps').innerHTML = rows.map(f => ftRow(coll, rec, f)).join('')
+    + (det && !ftEdit && (plus.length || ev) ? `<div class="ft-plus">${plus.map(f => `<button onclick="ftAdd('${f.key}')">${ICON_PLUS} ${esc(f.label)}</button>`).join('')}${ev && !(rec.images || []).length ? `<button onclick="ftAdd('__img')">${ICON_PLUS} Image</button>` : ''}</div>` : '');
+  $('pageProps').querySelectorAll('.ft-row').forEach(r => r.querySelectorAll('input:not([aria-label]),select:not([aria-label]),textarea').forEach(c => c.setAttribute('aria-label', all.find(f => f.key === r.dataset.k).label)));
+  $$('#pageProps .prop-textarea').forEach(autoGrow);
+  if ($('pgTagsBox')) tagFieldOpen('pgTagsBox', tagsOf(rec), { coll, id });
+  $('pageHiddenRow').innerHTML = '';
+  $('pageExtra').dataset.ft = ftEdit ? 'e' : ftTab;
+  $('pageExtra').innerHTML = ftEdit ? '' : det ? (ev && (rec.images || []).length ? imagesSectionHtml(coll, rec) : '')
+    : ftTab === 't' ? (ev ? eventChecklistSectionHtml(rec) : subtasksSectionHtml(rec))
+    : ftTab === 'n' ? notesSectionHtml(ev ? 'e' : 't', id) : linksSectionHtml(coll, id);
+}
+Object.assign(window, { ftHide, ftSetTab, ftToggleEdit, ftAdd, ftMenu });
 
 function renderPage() {
   if (!pageCtx) return;
@@ -33069,6 +33278,12 @@ function renderPage() {
     tplBtn.classList.toggle('hidden', coll !== 'projects');
     tplBtn.onclick = () => openTplMenuProjDetail(tplBtn, id);
   }
+
+  // événements, sessions et tâches : fiche à onglets
+  const ft = FT_COLLS.includes(coll);
+  $('pageOverlay').classList.toggle('ft', ft);
+  if (ft) { $('ftMoreBtn').innerHTML = ftSvg(FT_ICO.dots); ftRender(coll, rec); return; }
+  $('pageRecur').classList.remove('hidden'); delete $('pageExtra').dataset.ft;
 
   const hidden = pageHiddenOf(coll);
   const fields = orderedPageFields(coll);
@@ -33177,10 +33392,8 @@ function renderPage() {
 
   // carte d'identité du contact tout en haut de la fiche (le reste va dans pageExtra)
   if ($('pageTop')) $('pageTop').innerHTML = isPeopleColl(coll) ? contactCardHtml(coll, rec) : '';
-  // extra : projet → avancement + tâches ; tâche → ses sous-tâches ; événement → ses notes
+  // extra : projet → avancement + tâches
   $('pageExtra').innerHTML = (coll === 'projects') ? projectPageExtra(rec)
-                           : (coll === 'tasks')    ? taskPageExtra(rec)
-                           : (coll === 'events')   ? eventPageExtra(rec)
                            : isPeopleColl(coll)    ? contactPageExtra(coll, rec) : '';
   wirePageExtraFolding(coll);
 }
@@ -33281,12 +33494,11 @@ function projectPageExtra(p) {
     ${notesSectionHtml('p', p.id)}
     ${linksSectionHtml('projects', p.id)}`;
 }
-// un événement n'a pas de sous-éléments : sa page se prolonge juste de ses notes
 function eventChecklistSectionHtml(e) {
   const tks = evLinkedTasks(e);
   const list = tks.length ? `<div class="evc-edit-list">${tks.map(t => { const pc = prioCol(t.prio || 'med');
     return `<div class="evc-edit-item ${t.done ? 'done' : ''}">
-      <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
+      <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="togglePageTask('${t.id}')" title="Cocher / décocher"></span>
       <span class="evc-edit-txt" onclick="openEdit('task','${t.id}',event)">${esc(t.title)}${(t.due && t.due !== e.date) ? ` <span class="evc-when">${esc(fmtDateShort(t.due))}</span>` : ''}</span>
       <button class="evc-del" title="Retirer (la tâche reste dans l'agenda)" onclick="evUnlinkTask('${e.id}','${t.id}',event)">✕</button></div>`; }).join('')}</div>` : '';
   const projBtn = e.projectId ? `<button class="btn-ghost" onclick="evAddProjectTasks('${e.id}',event)">${ICON_PLUS} Tâches du projet</button>` : '';
@@ -33296,7 +33508,6 @@ function eventChecklistSectionHtml(e) {
     + `<div class="evc-add"><input type="text" id="evChkInput" class="evc-add-input" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter'){event.preventDefault();evChecklistAddFromInput('${e.id}')}">
        <button class="btn-ghost" onclick="evChecklistAddFromInput('${e.id}')">${ICON_PLUS} Ajouter</button>${projBtn}${agBtn}</div>`;
 }
-function eventPageExtra(e) { return imagesSectionHtml('events', e) + eventChecklistSectionHtml(e) + notesSectionHtml('e', e.id) + linksSectionHtml('events', e.id); }
 
 /* Fiche contact : une carte d'identité en tête (coordonnées cliquables) puis tout ce qui
    relie ce contact au reste de l'application. Les liens ne sont pas de nouvelles données :
@@ -34198,7 +34409,7 @@ function iconCell(c, rec) {
 
 /* Section « Sous-tâches » de la fiche d'une tâche.
    C'est ici qu'une tâche ordinaire devient une phase : on lui ajoute des enfants. */
-function taskPageExtra(t) {
+function subtasksSectionHtml(t) {
   const enfants = subtasksOf(t.id).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
   const pr = subProgress(t.id);
   const today = ymd(new Date());
@@ -34220,9 +34431,7 @@ function taskPageExtra(t) {
         </div>`;
       }).join('')
       : `<div class="hint-txt">Aucune sous-tâche. Découpe cette tâche en étapes si elle est trop grosse.</div>`)
-    + `<button class="btn-ghost" style="margin-top:14px" onclick="addSubtask('${t.id}')">${ICON_PLUS} Ajouter une sous-tâche</button>`
-    + notesSectionHtml('t', t.id)
-    + linksSectionHtml('tasks', t.id);
+    + `<button class="btn-ghost" style="margin-top:14px" onclick="addSubtask('${t.id}')">${ICON_PLUS} Ajouter une sous-tâche</button>`;
 }
 
 /* Crée une sous-tâche : on rouvrira la fiche du parent après l'ajout. */
@@ -34674,7 +34883,7 @@ function updData(c, id, field, value) {
   const rec = collArr(c).find(x => x.id === id);
   if (!rec) return;
   rec[field] = value;
-  save(); render();
+  save(); render(); ftRefreshHead();
 }
 window.updData = updData;
 // bascule « Ne sera pas fait » depuis la fiche d'une tâche (passe par setTaskCancelled, jamais rec.cancelled brut)
