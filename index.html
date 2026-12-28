@@ -1605,7 +1605,7 @@
     box-shadow: var(--shadow-sm);
   }
   .ev-block .t { font-weight: 500; }
-  /* bloc de temps : zone claire posée DERRIÈRE les événements et tâches du même créneau */
+  /* session (« bloc » dans le code) : posée DERRIÈRE les événements et tâches du même créneau */
   .ev-block.is-tblock { z-index: 1; box-shadow: none; }
   .ev-block.on-tblock { left: 46%; }   /* moitié droite : le titre et les tâches du bloc restent lisibles */
   .bt-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
@@ -4908,7 +4908,7 @@
       <div class="type-toggle" id="typeToggle">
         <button data-type="event" class="active"> Événement</button>
         <button data-type="task"> Tâche</button>
-        <button data-type="block"> Bloc de temps</button>
+        <button data-type="block"> Session</button>
       </div>
 
       <label>Titre</label>
@@ -4995,7 +4995,7 @@
       </div>
 
       <div id="blockTasksField" class="hidden">
-        <label>Tâches à faire pendant ce bloc</label>
+        <label>Tâches à faire pendant cette session</label>
         <div class="bt-list" id="btList"></div>
         <div class="bt-add">
           <input id="btInput" placeholder="Nouvelle tâche…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();btAddNew()}">
@@ -16283,7 +16283,7 @@ const catVisible = catId => {
 const evStart = e => e.date;
 const evEnd = e => e.endDate || e.date;
 const isAllDayEv = e => !!e.allDay || evEnd(e) > evStart(e);
-/* Bloc de temps : un événement marqué `isBlock` (« je consacre ce créneau à ce travail »).
+/* Session (« bloc » dans le code) : un événement marqué `isBlock` (« je consacre ce créneau à ce travail »).
    Tout le reste (glisser, étirer, répéter, tâches liées) est celui des événements ; seuls changent
    le look (eventLook), sa place derrière les autres, son absence de la vue Mois et le bilan. */
 const isBlockEv = e => !!(e && e.isBlock) && !isAllDayEv(e);
@@ -16346,9 +16346,16 @@ function projectsOn(d) {
 function eventLook(e) {
   const p = e.projectId ? projById(e.projectId) : null;
   if (isBlockEv(e)) {
-    const c = e.catId ? catById(e.catId) : null;
-    const dot = dotOf(p ? p.color : c ? catColor(c) : e.color);
-    return { style: `background:color-mix(in oklab, ${dot} 18%, var(--surface));border:1px dashed color-mix(in oklab, ${dot} 60%, var(--surface));border-left:3px solid ${dot};color:var(--text)`, dot, ink: 'var(--text)', isProject: false };
+    // une session suit la règle des événements de projet (fond éclairci, contour soutenu, encre foncée),
+    // avec la couleur du projet, sinon de l'agenda, sinon la sienne
+    const c = !p && e.catId ? catById(e.catId) : null;
+    const base = p ? p.color : c ? catColor(c) : e.color;
+    // couleur de texte choisie sur le projet ; celle d'un agenda est prévue pour un aplat plein :
+    // on ne la garde que si elle est assez foncée pour rester lisible sur le fond éclairci
+    const txt = p ? p.textColor : c ? catTextColor(c) : '';
+    const custom = txt && (p || relLum(txt) < 0.4) ? txt : '';
+    const ink = custom || 'var(--ink-on-pastel)';
+    return { style: `background:${lighten(base)};border:1.5px solid ${dotOf(base)};color:${ink}${custom ? `;--ev-ink:${custom}` : ''}`, dot: dotOf(base), ink, isProject: true };
   }
   if (p) {
     // look « projet » : fond éclairci ; encre foncée par défaut, ou la couleur de texte choisie sur le projet
@@ -16677,7 +16684,7 @@ function renderHomeMobile() {
   if (habDue) sumSeg.push(`<b>${habDone}/${habDue}</b> habitudes`);
   const nBlocs = evToday.filter(isBlockEv).length, nEvts = evToday.length - nBlocs;
   sumSeg.push(`<b>${nEvts}</b> ${nEvts > 1 ? 'événements' : 'événement'}`);
-  if (nBlocs) sumSeg.push(`<b>${nBlocs}</b> ${nBlocs > 1 ? 'blocs' : 'bloc'} de temps`);
+  if (nBlocs) sumSeg.push(`<b>${nBlocs}</b> ${nBlocs > 1 ? 'sessions' : 'session'}`);
   if (overdue.length) sumSeg.push(`<span class="ho-sum-warn"><b>${overdue.length}</b> en retard</span>`);
   const summaryHtml = `<div class="ho-summary">${sumSeg.join('<span class="ho-sum-sep">·</span>')}</div>`;
 
@@ -19253,7 +19260,7 @@ function renderHomeSpace() {
   const bouts = [];
   if (nTaches) bouts.push(`<b>${nTaches}</b> tâche${nTaches > 1 ? 's' : ''} pour aujourd'hui`);
   if (nEv) bouts.push(`<b>${nEv}</b> événement${nEv > 1 ? 's' : ''}`);
-  if (nBloc) bouts.push(`<b>${nBloc}</b> bloc${nBloc > 1 ? 's' : ''} de temps`);
+  if (nBloc) bouts.push(`<b>${nBloc}</b> session${nBloc > 1 ? 's' : ''}`);
   if (habRest) bouts.push(`<b>${habRest}</b> habitude${habRest > 1 ? 's' : ''} à cocher`);
   const resume = bouts.length ? bouts.join(', ') + '.' : 'Rien de prévu : la journée est à toi.';
 
@@ -30552,7 +30559,7 @@ function wireDayDrop() {
             // lâchée sur un bloc de temps → elle rejoint les tâches du bloc
             const y = Math.round((e.clientY - cell.getBoundingClientRect().top) / 48 * 60);
             const bloc = timedEventsOn(parseYmd(date)).find(b => isBlockEv(b) && timeToMin(b.start) <= y && y < timeToMin(b.end));
-            if (bloc) { attachTaskToBlock(t, bloc); showToast(`« ${t.title} » ajoutée au bloc « ${bloc.title} »`); }
+            if (bloc) { attachTaskToBlock(t, bloc); showToast(`« ${t.title} » ajoutée à la session « ${bloc.title} »`); }
           }
         }
       } else if (dragItem.kind === 'project') {
@@ -30603,7 +30610,7 @@ function shiftLinkedTasksOnEventMove(ev, oldDate, oldStart) {
   const minDelta = bothTimed ? (timeToMin(ev.start) - timeToMin(oldStart)) : 0;
   if (dayDelta === 0 && minDelta === 0) return;
   const n = linked.length;
-  if (!confirm(`Déplacer aussi ${n} tâche${n > 1 ? 's' : ''} liée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'ce bloc de temps' : 'cet événement'} ?`)) return;
+  if (!confirm(`Déplacer aussi ${n} tâche${n > 1 ? 's' : ''} liée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'cette session' : 'cet événement'} ?`)) return;
   linked.forEach(t => {
     if (t.dueTime) {
       const base = timeToMin(t.dueTime) + minDelta;
@@ -30618,7 +30625,7 @@ function shiftLinkedTasksOnEventMove(ev, oldDate, oldStart) {
     }
   });
   save(); render();
-  showToast(`${n} tâche${n > 1 ? 's' : ''} déplacée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'le bloc' : "l'événement"}`);
+  showToast(`${n} tâche${n > 1 ? 's' : ''} déplacée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'la session' : "l'événement"}`);
 }
 
 /* ---------- Créer un événement en glissant sur une plage horaire ---------- */
@@ -32215,7 +32222,7 @@ const titleFieldOf = c => TITLE_FIELD[c] || 'title';
 
 // propriétés intégrées affichées dans la page (hors titre)
 const PAGE_BUILTINS = {
-  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['isBlock','Bloc de temps','check'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
+  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   projects: [['start','Début','date'],['end','Fin','date'],['people','Personnes','people'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor'],['tags','Étiquettes','tags']],
   cats:     [['parentId','Rangé dans','catparent'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor']],
@@ -32695,7 +32702,7 @@ function eventChecklistSectionHtml(e) {
       <button class="evc-del" title="Retirer (la tâche reste dans l'agenda)" onclick="evUnlinkTask('${e.id}','${t.id}',event)">✕</button></div>`; }).join('')}</div>` : '';
   const projBtn = e.projectId ? `<button class="btn-ghost" onclick="evAddProjectTasks('${e.id}',event)">${ICON_PLUS} Tâches du projet</button>` : '';
   const agBtn = e.catId ? `<button class="btn-ghost" onclick="evAddAgendaTasks('${e.id}',event)">${ICON_PLUS} Tâches de l'agenda</button>` : '';
-  return `<div class="page-section-title">${isBlockEv(e) ? 'Tâches du bloc' : "Tâches de l'événement"}${tks.length ? ` <span class="grp-n">· ${tks.filter(t => t.done).length}/${tks.length}</span>` : ''}</div>`
+  return `<div class="page-section-title">${isBlockEv(e) ? 'Tâches de la session' : "Tâches de l'événement"}${tks.length ? ` <span class="grp-n">· ${tks.filter(t => t.done).length}/${tks.length}</span>` : ''}</div>`
     + list
     + `<div class="evc-add"><input type="text" id="evChkInput" class="evc-add-input" placeholder="Ajouter une tâche…" onkeydown="if(event.key==='Enter'){event.preventDefault();evChecklistAddFromInput('${e.id}')}">
        <button class="btn-ghost" onclick="evChecklistAddFromInput('${e.id}')">${ICON_PLUS} Ajouter</button>${projBtn}${agBtn}</div>`;
