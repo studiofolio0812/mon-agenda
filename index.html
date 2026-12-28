@@ -4226,6 +4226,7 @@
     #printArea .hrpt-kpi { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 8px; text-align: center; }
     #printArea .hrpt-kpi b { display: block; font-size: 17px; }
     #printArea .hrpt-kpi span { font-size: 10.5px; color: #666; }
+    #printArea .hrpt-sec { font-size: 15.5px; font-weight: 700; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #e5e5e5; break-after: avoid; }
     #printArea .hrpt-h, #printArea .hrpt-chart h3, #printArea .hrpt-notes h3 { font-size: 13.5px; font-weight: 700; margin: 16px 0 6px; }
     #printArea .hrpt-chart { margin: 6px 0 4px; break-inside: avoid; }
     #printArea .hrpt-chart svg { width: 100%; height: auto; }
@@ -4237,6 +4238,7 @@
     #printArea .hrpt-foot { font-size: 10.5px; color: #888; margin-top: 18px; border-top: 1px solid #ddd; padding-top: 8px; }
     #printArea .health-card { border: 1px solid #ddd !important; box-shadow: none !important; margin: 10px 0; padding: 12px; }
     #printArea .hr-expand, #printArea .hr-quad-help-btn, #printArea .hrpt-actions { display: none !important; }
+    #printArea button { display: none !important; }   /* bilan imprimé = document figé, pas de boutons d'action */
     @page { margin: 14mm; }
   }
   /* bouton « Bilan pour mon médecin » (écran) */
@@ -4748,12 +4750,6 @@
       <div class="nav-panel" data-panel="health">
         <div id="healthPreview"></div>
       </div>
-
-      <!-- Étiquettes : ouvre une section plein cadre (vue transversale de tous les domaines) -->
-      <button class="tags-nav-btn" id="tagsNavBtn" onclick="openTagsSpace()" title="Étiquettes transversales">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.4"/></svg>
-        <span>Étiquettes</span>
-      </button>
 
       <!-- Bilan -->
       <button class="nav-item" data-section="bilan">
@@ -22472,11 +22468,26 @@ function healthReportHtml(days) {
     <p class="hrpt-period">Période : ${esc(label)}</p>
     ${kpis}
     ${healthReadingCardHtml()}
-    <h3 class="hrpt-h">Signaux relevés sur la période</h3>${sigList}
-    ${chart('Humeur et énergie', healthMoodEnergyChartHtml(days))}
-    ${chart('Tendance dépression ↔ hypomanie (estimée)', healthMoodChartHtml(days))}
-    ${chart('Sommeil', healthSleepChartHtml(days))}
+
+    <h2 class="hrpt-sec">Humeur et énergie</h2>
+    ${chart('Ma ligne de vie', healthMoodEnergyChartHtml(days))}
+    ${chart('Carte des journées', healthQuadrantChartHtml(days))}
+
+    <h2 class="hrpt-sec">Sommeil</h2>
+    ${chart('Durée de sommeil', healthSleepChartHtml(days))}
+    ${chart('Régularité des horaires', healthScheduleChartHtml(days))}
+
+    <h2 class="hrpt-sec">Signaux</h2>
+    ${chart('De quel côté penchent mes signaux ?', healthSignalLeanHtml(days))}
+    ${sigList}
+
+    <h2 class="hrpt-sec">Cycle</h2>
+    ${chart('Mon humeur selon le jour du cycle', healthCycleMoodChartHtml(days))}
     ${chart('Traitement et cycle', healthCycleMedChartHtml(days))}
+
+    <h2 class="hrpt-sec">Traitement</h2>
+    ${chart('Lithémie', healthLithemieHtml())}
+
     ${notesBlock}
     <p class="hrpt-foot">Document généré depuis « Mon Agenda » le ${esc(fmtDateShort(ymd(new Date())))}. Relevé personnel d'auto-observation, sans valeur de diagnostic.</p>
   </div>`;
@@ -30469,6 +30480,7 @@ function wireTimeDrag() {
         b = Math.min(b, 1425);                 // borne à 23:45
         openModal('event');
         $('fDate').value = col.dataset.date;
+        $('fEndDate').value = col.dataset.date;   // même jour : sinon l'événement passe « sur plusieurs jours » et file dans le bandeau
         $('fStart').value = fmtMin(a);
         $('fEnd').value = fmtMin(b);
       };
@@ -31214,10 +31226,10 @@ function deleteItem() {
 function openEdit(kind, id, ev) { ev && ev.stopPropagation(); openPage(kind === 'event' ? 'events' : 'tasks', id); }
 window.openEdit = openEdit;
 
-function quickAdd(dateStr, ev) { ev && ev.stopPropagation(); openModal('event'); $('fDate').value = dateStr; }
+function quickAdd(dateStr, ev) { ev && ev.stopPropagation(); openModal('event'); $('fDate').value = dateStr; $('fEndDate').value = dateStr; }
 window.quickAdd = quickAdd;
 function quickAddAt(dateStr, hour) {
-  openModal('event'); $('fDate').value = dateStr;
+  openModal('event'); $('fDate').value = dateStr; $('fEndDate').value = dateStr;
   $('fStart').value = String(hour).padStart(2,'0')+':00';
   $('fEnd').value = String((hour+1)%24).padStart(2,'0')+':00';
 }
@@ -31552,7 +31564,7 @@ const GO_ALIAS = {
   accueil: 'home', dashboard: 'home',
   widgets: 'daily', sante: 'health', santé: 'health',
   objectifs: 'objectives', projets: 'projects', taches: 'tasks', tâches: 'tasks',
-  etiquettes: 'tags', étiquettes: 'tags', mails: 'mail', calendrier: 'cal'
+  mails: 'mail', calendrier: 'cal'
 };
 const GO_CAL_VIEWS = ['month', 'week', 'day', 'agenda'];   // vues du calendrier (haut de l'écran)
 function handleLaunchAction() {
