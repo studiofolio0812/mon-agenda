@@ -1595,9 +1595,24 @@
   .tg-col-head .dow-num { font-size: 20px; font-weight: 500; color: var(--text); width: 38px; height: 38px; margin: 3px auto 0; display: grid; place-items: center; border-radius: 50%; }
   .tg-col-head.today .dow-num { background: var(--accent); color: #fff; }
   .tg-body { display: grid; position: relative; }
-  .hour-label { font-size: 11px; color: var(--text-soft); text-align: right; padding: 0 8px; transform: translateY(-7px); height: 48px; }
-  .tg-cell { border-top: 1px solid var(--border); border-left: 1px solid var(--border); height: 48px; position: relative; }
+  .hour-label { font-size: 11px; color: var(--text-soft); text-align: right; padding: 0 8px; transform: translateY(-7px); height: var(--hour-h, 48px); }
+  .tg-cell { border-top: 1px solid var(--border); border-left: 1px solid var(--border); height: var(--hour-h, 48px); position: relative; }
   .tg-cell:hover { background: var(--surface-2); }
+  /* vue Semaine compacte : heures resserrées, blocs courts sur une seule ligne */
+  .time-grid.is-compact { min-height: 0; height: auto; }
+  .time-grid.is-compact .hour-label { font-size: 10px; }
+  .time-grid.is-compact .ev-block { padding: 2px 6px; font-size: 11px; line-height: 1.25; }
+  .time-grid.is-compact .ev-block .h { font-size: 10px; }
+  .time-grid.is-compact .evg-list { margin-top: 1px; gap: 0; }
+  .time-grid.is-compact .task-block { min-height: 0; padding: 1px 5px; line-height: 1.2; }
+  .time-grid.is-compact .is-short { display: flex; align-items: center; gap: 5px; padding-top: 0; padding-bottom: 0; }
+  .time-grid.is-compact .is-short .t, .time-grid.is-compact .is-short .tk-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .time-grid.is-compact .is-short .h { flex: none; white-space: nowrap; }
+  .time-grid.is-compact .is-short .evg-list, .time-grid.is-compact .is-short .ev-people { display: none; }
+  .time-grid.is-compact .ev-resize { height: 5px; }
+  .tg-head .corner:has(#weekCompactBtn) { display: grid; place-items: center; }
+  #weekCompactBtn { padding: 3px 5px; font-size: 11px; color: var(--text-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); white-space: nowrap; }
+  #weekCompactBtn.on { background: var(--accent-soft); color: var(--text); border-color: var(--border-strong); }
   /* événement : fond pastel doux + texte encre fixe (design system, valable dans les deux thèmes) */
   .ev-block {
     position: absolute; left: 4px; right: 4px; border-radius: var(--radius-sm); padding: 6px 8px;
@@ -17485,7 +17500,18 @@ function dayStripHtml() {
   return `<div class="day-strip">${cells}</div>`;
 }
 
+/* Hauteur d'une heure dans la grille (px). 48 partout, sauf en vue Semaine compacte (state.weekCompact,
+   ordinateur) où les 24 h sont ajustées à la fenêtre. Fixée au rendu ; TOUS les calculs minutes ↔ pixels
+   (blocs, glisser, étirer, sélection) doivent passer par gridHourPx. */
+let gridHourPx = 48;
+function toggleWeekCompact() { state.weekCompact = !state.weekCompact; lastGridKey = null; save(); render(); }
+window.toggleWeekCompact = toggleWeekCompact;
+const weekCompactOn = () => state.view === 'week' && !!state.weekCompact && !isMobile();
 function renderTimeGrid(nDays) {
+  const compact = weekCompactOn();
+  gridHourPx = compact ? Math.max(24, Math.min(40, Math.floor((canvas.clientHeight - 150) / 24))) : 48;
+  const minH = compact ? 15 : 22;                                    // hauteur mini d'un bloc
+  const shortCls = h => compact && h < 32 ? 'is-short' : '';         // bloc court → une seule ligne
   // seule la vue Semaine se cale sur le début de semaine ; les autres partent du jour courant
   const start = state.view === 'week' ? startOfWeek(cursor) : new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
   const days = [...Array(nDays)].map((_,i) => addDays(start, i));
@@ -17493,7 +17519,8 @@ function renderTimeGrid(nDays) {
   const colTemplate = `64px repeat(${nDays}, minmax(0, 1fr))`;
 
   // en-tête
-  let head = `<div class="tg-head" style="grid-template-columns:${colTemplate}"><div class="corner"></div>`;
+  let head = `<div class="tg-head" style="grid-template-columns:${colTemplate}"><div class="corner">${(state.view === 'week' && !isMobile())
+    ? `<button type="button" id="weekCompactBtn" class="${compact ? 'on' : ''}" aria-pressed="${compact}" onclick="toggleWeekCompact()" title="${compact ? 'Revenir aux heures normales' : 'Resserrer les heures pour voir toute la journée'}">Compact</button>` : ''}</div>`;
   days.forEach(d => {
     head += `<div class="tg-col-head ${isToday(d)?'today':''}" data-date="${ymd(d)}">
       <div class="dow-name">${DOW_SHORT[d.getDay()]}</div>
@@ -17522,7 +17549,7 @@ function renderTimeGrid(nDays) {
         const a = Math.max(0, startMin), b = Math.min(1440, startMin + mins);   // coupe à minuit
         if (b <= a) return '';
         const lbl = (b - a) >= 20 ? `${TRAIN_ICO}<span>${fmtMinutes(mins, true)}</span>` : '';
-        return `<div class="ev-travel" style="top:${a*48/60}px;height:${(b-a)*48/60}px;background:${tint}">${lbl}</div>`;
+        return `<div class="ev-travel" style="top:${a*gridHourPx/60}px;height:${(b-a)*gridHourPx/60}px;background:${tint}">${lbl}</div>`;
       };
       if (tr.before) body += band(tr.depMin, tr.before);
       if (tr.after)  body += band(tr.endMin, tr.after);
@@ -17535,13 +17562,13 @@ function renderTimeGrid(nDays) {
     dayBlocks.concat(dayEvs.filter(e => !isBlockEv(e))).forEach(e => {
       const [sh, sm] = (e.start||'09:00').split(':').map(Number);
       const [eh, em] = (e.end||'10:00').split(':').map(Number);
-      const top = (sh*60 + sm) * 48/60;
-      const height = Math.max(22, ((eh*60+em) - (sh*60+sm)) * 48/60);
+      const top = (sh*60 + sm) *gridHourPx/60;
+      const height = Math.max(minH, ((eh*60+em) - (sh*60+sm)) *gridHourPx/60);
       const look = eventLook(e);
       evLinkedTasks(e).forEach(t => evTaskIds.add(t.id));
-      body += `<div class="ev-block ${look.isProject?'as-project':''} ${isBlockEv(e)?'is-tblock':''} ${overBlock(e)?'on-tblock':''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" style="top:${top}px;height:${height}px;${look.style}" onclick="openEdit('event','${e.id}',event)">
+      body += `<div class="ev-block ${look.isProject?'as-project':''} ${isBlockEv(e)?'is-tblock':''} ${overBlock(e)?'on-tblock':''} ${shortCls(height)}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" style="top:${top}px;height:${height}px;${look.style}" onclick="openEdit('event','${e.id}',event)">
         <div class="ev-resize top" data-edge="top"></div>
-        <div class="t">${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}</div><div class="h">${e.start||''} – ${e.end||''}</div>
+        <div class="t">${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}</div><div class="h">${e.start||''}${shortCls(height) ? '' : ` – ${e.end||''}`}</div>
         ${eventPeopleHtml(e)}
         ${eventGridChecklistHtml(e)}
         <div class="ev-resize bottom" data-edge="bottom"></div>
@@ -17555,9 +17582,9 @@ function renderTimeGrid(nDays) {
       const label = `<span class="tk-tick ${t.cancelled?'cancelled':''}" onclick="toggleTask('${t.id}',event)" title="${t.cancelled?'Réactiver':'Cocher / décocher'}">${t.cancelled?'✕':(t.done?'✓':'○')}</span><span class="tk-title">${repIco(t)}${iconOf(t,'tasks',12)}${esc(t.title)}${cancelTag(t)}</span>`;
       const startMin = timeToMin(t.dueTime);
       const endMin = Math.max(startMin + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1440, startMin + 30))));
-      const top = startMin * 48/60;
-      const height = Math.max(22, (endMin - startMin) * 48/60);
-      body += `<div class="task-block ${t.done?'done':''} ${t.cancelled?'cancelled':''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}" style="top:${top}px;height:${height}px;border-left:3px solid ${border}" onclick="openEdit('task','${t.id}',event)" title="${esc(t.title)} · ${t.dueTime}–${fmtMin(endMin)}">
+      const top = startMin *gridHourPx/60;
+      const height = Math.max(minH, (endMin - startMin) *gridHourPx/60);
+      body += `<div class="task-block ${shortCls(height)} ${t.done?'done':''} ${t.cancelled?'cancelled':''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}" style="top:${top}px;height:${height}px;border-left:3px solid ${border}" onclick="openEdit('task','${t.id}',event)" title="${esc(t.title)} · ${t.dueTime}–${fmtMin(endMin)}">
         <div class="ev-resize top" data-edge="top"></div>
         ${label}
         <div class="ev-resize bottom" data-edge="bottom"></div>
@@ -17566,13 +17593,13 @@ function renderTimeGrid(nDays) {
     // habitudes du jour : une pastille posée à son heure
     habitsOn(d).forEach(occ => {
       const [hh, mm] = occ.time.split(':').map(Number);
-      const top = (hh * 60 + mm) * 48 / 60;
+      const top = (hh * 60 + mm) *gridHourPx/60;
       body += `<div class="tg-habit" style="top:${top}px">${habitChip(occ, ymd(d))}</div>`;
     });
     // ligne "maintenant"
     if (isToday(d)) {
       const now = new Date();
-      const top = (now.getHours()*60 + now.getMinutes()) * 48/60;
+      const top = (now.getHours()*60 + now.getMinutes()) *gridHourPx/60;
       body += `<div class="now-line" style="top:${top}px"></div>`;
     }
     body += '</div>';
@@ -17582,7 +17609,7 @@ function renderTimeGrid(nDays) {
   const allDay = renderAllDayRow(days, colTemplate);
   // téléphone, vue Jour : bandeau de dates horizontal pour changer de jour au pouce
   const strip = (nDays === 1) ? dayStripHtml() : '';
-  const gridHtml = `<div class="time-grid">${head}${allDay}${body}</div>`;
+  const gridHtml = `<div class="time-grid ${compact?'is-compact':''}" style="--hour-h:${gridHourPx}px">${head}${allDay}${body}</div>`;
   // Vue Jour sur ordinateur : colonne de droite (widgets du jour), largeur ajustable à la souris.
   // La grille reste seule sur téléphone et pour les vues Semaine / N jours.
   if (state.view === 'day' && !isMobile()) {
@@ -17613,7 +17640,7 @@ function renderTimeGrid(nDays) {
   const key = state.view + '|' + ymd(days[0]);
   if (key !== lastGridKey) {
     lastGridKey = key;
-    requestAnimationFrame(() => requestAnimationFrame(() => { canvas.scrollTop = 7 * 48; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { canvas.scrollTop = 7 * gridHourPx; }));
   }
 }
 
@@ -30500,7 +30527,7 @@ function wireItemDrag() {
       let grabMin = 0;
       if (el.classList.contains('ev-block') || el.classList.contains('task-block')) {
         const r = el.getBoundingClientRect();
-        grabMin = Math.max(0, Math.round((e.clientY - r.top) / 48 * 60));
+        grabMin = Math.max(0, Math.round((e.clientY - r.top) / gridHourPx * 60));
       }
       // Alt enfoncé = on duplique au lieu de déplacer (comme dans les agendas classiques)
       dragItem = { kind: el.dataset.dragKind, id: el.dataset.dragId, grabMin, copy: e.altKey };
@@ -30539,7 +30566,7 @@ function wireDayDrop() {
       let mins = null;
       if (cell.classList.contains('tg-day-col')) {
         const rect = cell.getBoundingClientRect();
-        const raw = (e.clientY - rect.top) / 48 * 60 - (dragItem.grabMin || 0);
+        const raw = (e.clientY - rect.top) / gridHourPx * 60 - (dragItem.grabMin || 0);
         mins = Math.max(0, Math.min(1425, Math.round(raw / 15) * 15));
       }
       // Alt pendant le glisser : on travaille sur une copie, l'original reste en place
@@ -30557,7 +30584,7 @@ function wireDayDrop() {
             t.dueTime = fmtMin(mins);
             t.dueEnd = fmtMin(Math.min(1440, mins + dur));
             // lâchée sur un bloc de temps → elle rejoint les tâches du bloc
-            const y = Math.round((e.clientY - cell.getBoundingClientRect().top) / 48 * 60);
+            const y = Math.round((e.clientY - cell.getBoundingClientRect().top) / gridHourPx * 60);
             const bloc = timedEventsOn(parseYmd(date)).find(b => isBlockEv(b) && timeToMin(b.start) <= y && y < timeToMin(b.end));
             if (bloc) { attachTaskToBlock(t, bloc); showToast(`« ${t.title} » ajoutée à la session « ${bloc.title} »`); }
           }
@@ -30635,7 +30662,7 @@ function wireTimeDrag() {
     col.addEventListener('mousedown', e => {
       if (e.button !== 0 || e.target.closest('.ev-block, .task-block, .tg-habit')) return; // ignore un clic sur un élément déjà posé (événement, tâche, habitude)
       const rect = col.getBoundingClientRect();
-      const toMin = y => Math.max(0, Math.min(1440, Math.round((y / 48 * 60) / 15) * 15));
+      const toMin = y => Math.max(0, Math.min(1440, Math.round((y / gridHourPx * 60) / 15) * 15));
       const sMin = toMin(e.clientY - rect.top);
       let eMin = sMin, moved = false;
       const sel = document.createElement('div');
@@ -30643,8 +30670,8 @@ function wireTimeDrag() {
       col.appendChild(sel);
       const place = () => {
         const a = Math.min(sMin, eMin), b = Math.max(sMin, eMin);
-        sel.style.top = (a * 48 / 60) + 'px';
-        sel.style.height = Math.max(6, (b - a) * 48 / 60) + 'px';
+        sel.style.top = (a * gridHourPx / 60) + 'px';
+        sel.style.height = Math.max(6, (b - a) * gridHourPx / 60) + 'px';
       };
       place();
       const move = ev => { eMin = toMin(ev.clientY - rect.top); if (eMin !== sMin) moved = true; place(); };
@@ -30691,17 +30718,17 @@ function wireEventResize() {
       const endMin = isTask
         ? Math.max(startMin + 15, timeToMin(ev.dueEnd || fmtMin(Math.min(1440, startMin + 30))))
         : timeToMin(ev.end || '10:00');
-      const toMin = y => Math.max(0, Math.min(1440, Math.round((y / 48 * 60) / 15) * 15));
+      const toMin = y => Math.max(0, Math.min(1440, Math.round((y / gridHourPx * 60) / 15) * 15));
       let newStart = startMin, newEnd = endMin;
       const move = mv => {
         const m = toMin(mv.clientY - colRect.top);
         if (edge === 'bottom') {
           newEnd = Math.max(startMin + 15, m);
-          block.style.height = ((newEnd - startMin) * 48 / 60) + 'px';
+          block.style.height = ((newEnd - startMin) * gridHourPx / 60) + 'px';
         } else {
           newStart = Math.min(endMin - 15, m);
-          block.style.top = (newStart * 48 / 60) + 'px';
-          block.style.height = ((endMin - newStart) * 48 / 60) + 'px';
+          block.style.top = (newStart * gridHourPx / 60) + 'px';
+          block.style.height = ((endMin - newStart) * gridHourPx / 60) + 'px';
         }
       };
       const up = () => {
