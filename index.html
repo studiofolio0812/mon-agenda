@@ -2467,6 +2467,19 @@
   .hm-bar { height: 7px; border-radius: 4px; background: var(--border); overflow: hidden; margin-top: 8px; }
   .hm-bar div { height: 100%; background: #6f9e78; border-radius: 4px; }
   .hm-carry { margin-top: 14px; }
+  .hm-chart { position: relative; margin-top: 10px; --eff: #2f8550; }
+  html[data-theme="dark"] .hm-chart { --eff: #4fa56c; }
+  .hm-chart svg { display: block; width: 100%; overflow: visible; }
+  .hm-chart text { font-family: var(--font-sans); font-size: 11px; fill: var(--text-soft); }
+  .hm-chart text.v { font-size: 12px; font-weight: 600; fill: var(--text); }
+  .hm-chart .pt { cursor: pointer; outline: none; }
+  .hm-chart .pt:hover .dot, .hm-chart .pt:focus-visible .dot { stroke-width: 5; }
+  .hm-chart .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1.5; }
+  .hm-tip { position: absolute; pointer-events: none; transform: translate(-50%, -100%); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 7px 10px; font-size: 12px; line-height: 1.45; color: var(--text); white-space: nowrap; z-index: 3; }
+  .hm-tip[hidden] { display: none; }
+  .hm-tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .hm-tbl th, .hm-tbl td { text-align: right; padding: 6px 4px; border-top: 1px solid var(--border); font-weight: 400; color: var(--text); }
+  .hm-tbl th { color: var(--text-soft); border-top: none; font-size: 12px; } .hm-tbl th:first-child, .hm-tbl td:first-child { text-align: left; }
   @media (max-width: 640px) { .hm-punch { width: 100%; } .hm-in { font-size: 16px; } }
 
   /* ---- Espace Coréen ---- */
@@ -25488,10 +25501,67 @@ function hmPunchHtml() {
   return `<div class="hm-cols"><div class="hm-col">${punch}${week}</div><div class="hm-col">${month}${off}</div></div>`;
 }
 
-function hmOrdoHtml() {
-  const o = ordoData(), lines = ordoLines(hmMonth), P = tcMonthMin(hmMonth), off = tcMonthOff(hmMonth), prod = P - off;
+/* Chiffres d'un mois ; eff = null s'il n'y a pas de commande ou pas d'heures productives. */
+function ordoStats(mk) {
+  const lines = ordoLines(mk), P = tcMonthMin(mk), off = tcMonthOff(mk), prod = P - off;
   const need = lines.reduce((s, l) => s + l.h * l.qty, 0) * 60, done = lines.reduce((s, l) => s + l.h * ordoDone(l.id), 0) * 60;
-  const eff = prod > 0 && lines.length ? Math.round(done / prod * 100) + ' %' : '—';
+  return { mk, lines, P, off, prod, need, done, eff: prod > 0 && lines.length ? Math.round(done / prod * 100) : null };
+}
+/* Suite continue de mois (12 au plus) du premier mois mesuré jusqu'au mois en cours ; les mois sans chiffre restent (trou dans la courbe). */
+function ordoSerie() {
+  const all = []; for (let i = 11; i >= 0; i--) all.push(ordoStats(monthShift(curMonth(), -i)));
+  const a = all.findIndex(x => x.eff !== null);
+  return a < 0 ? [] : all.slice(a);
+}
+/* Mois tracés : dès deux mois terminés, le mois en cours (provisoire, bas en début de mois) sort de la courbe. */
+function ordoChartSerie() {
+  const s = ordoSerie();
+  return s.filter(x => x.eff !== null && x.mk !== curMonth()).length >= 2 ? s.filter(x => x.mk !== curMonth()) : s;
+}
+function ordoTrendHtml() {
+  const serie = ordoSerie(), pts = serie.filter(x => x.eff !== null), full = pts.filter(x => x.mk !== curMonth());
+  let msg = '';
+  if (full.length >= 2) {
+    const [a, b] = full.slice(-2), d = b.eff - a.eff;
+    msg = `${cap1(monthName(b.mk))} : ${b.eff} %, ${d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} point${Math.abs(d) > 1 ? 's' : ''} par rapport à ${monthName(a.mk)}` : `comme en ${monthName(a.mk)}`}`;
+  } else msg = pts.length > 1 ? '' : pts.length ? 'La courbe se dessinera à partir du deuxième mois rempli.' : 'La courbe apparaîtra dès que tu auras une commande et des heures pointées sur un même mois.';
+  return `<div class="tc-card"><div class="hm-t">Mon efficience, mois par mois</div>${msg ? `<div class="hm-s" style="margin-top:4px">${msg}</div>` : ''}
+    ${pts.length ? `<div class="hm-chart" id="ordoChart"></div><div class="hm-s" style="margin-top:6px">${full.length >= 2 ? 'Le mois en cours rejoindra la courbe une fois terminé.' : pts.some(x => x.mk === curMonth()) ? 'Point creux : mois en cours, chiffre provisoire.' : ''}</div>
+    <details style="margin-top:10px"><summary class="hm-s" style="cursor:pointer">Voir les chiffres</summary><table class="hm-tbl"><tr><th>Mois</th><th>Livrées</th><th>Productives</th><th>Efficience</th></tr>${pts.slice().reverse().map(x => `<tr><td>${cap1(monthName(x.mk))}${x.mk === curMonth() ? ' (provisoire)' : ''}</td><td>${tcFmtHM(x.done)}</td><td>${tcFmtHM(x.prod)}</td><td>${x.eff} %</td></tr>`).join('')}</table></details>` : ''}</div>`;
+}
+function drawOrdoChart() {
+  const box = $('ordoChart'); if (!box) return;
+  const S = ordoChartSerie(), pts = S.map((x, i) => ({ ...x, i })).filter(x => x.eff !== null), W = Math.max(220, Math.round(box.clientWidth)), H = 190;
+  const L = 44, R = 26, T = 22, B = 26, vals = pts.map(x => x.eff);
+  const lo = Math.max(0, Math.floor((Math.min(...vals) - 5) / 20) * 20), hi = Math.max(100, Math.ceil((Math.max(...vals) + 1) / 20) * 20);
+  const x = i => S.length === 1 ? L + (W - L - R) / 2 : L + 8 + i * (W - L - R - 8) / (S.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const step = hi - lo > 100 ? 40 : 20; let g = '';
+  for (let v = lo; v <= hi; v += step) g += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border${v === 100 ? '-strong' : ''})"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v} %</text>`;
+  const every = Math.ceil(S.length * 38 / (W - L - R));
+  S.forEach((m, i) => { if ((S.length - 1 - i) % every === 0) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][Number(m.mk.slice(5)) - 1]}</text>`; });
+  pts.forEach((p, n) => { const q = pts[n - 1]; if (q && q.i === p.i - 1) g += `<line x1="${x(q.i)}" y1="${y(q.eff)}" x2="${x(p.i)}" y2="${y(p.eff)}" stroke="var(--eff)" stroke-width="2" stroke-linecap="round" ${p.mk === curMonth() ? 'stroke-dasharray="4 5"' : ''}/>`; });
+  const best = pts.reduce((a, p) => p.eff > a.eff ? p : a, pts[0]), few = pts.length <= 6;
+  pts.forEach((p, n) => {
+    const now = p.mk === curMonth(), X = x(p.i), Y = y(p.eff), near = [pts[n - 1], pts[n + 1]].filter(Boolean), dip = near.length && near.every(q => q.eff > p.eff) && Y < H - B - 20;
+    g += `<g class="pt" tabindex="0" role="button" data-n="${n}" aria-label="${monthName(p.mk)}, ${p.eff} %${now ? ', provisoire' : ''}"><circle class="hit" cx="${X}" cy="${Y}" r="16" fill="transparent"/><circle class="dot" cx="${X}" cy="${Y}" r="4.5" fill="${now ? 'var(--surface)' : 'var(--eff)'}" stroke="${now ? 'var(--eff)' : 'var(--surface)'}" stroke-width="2"/>${few || p === best || n === pts.length - 1 ? `<text class="v" x="${X}" y="${dip ? Y + 20 : Y - 11}" text-anchor="middle">${p.eff} %</text>` : ''}</g>`;
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Courbe de l'efficience mois par mois">${g}</svg><div class="hm-tip" hidden></div>`;
+  const tip = box.querySelector('.hm-tip');
+  box.querySelectorAll('.pt').forEach(el => {
+    const p = pts[Number(el.dataset.n)], go = () => { hmMonth = p.mk; renderTimeclockSpace(); };
+    const show = () => {
+      tip.innerHTML = `<b>${cap1(monthName(p.mk))} : ${p.eff} %</b><br>${tcFmtHM(p.done)} livrées, ${tcFmtHM(p.prod)} productives`;
+      tip.hidden = false; const w = tip.offsetWidth / 2, h = tip.offsetHeight, below = y(p.eff) - 28 - h < -40;
+      tip.style.left = Math.max(w, Math.min(W - w, x(p.i))) + 'px'; tip.style.top = (below ? y(p.eff) + 30 + h : y(p.eff) - 28) + 'px';
+    };
+    el.onmouseenter = el.onfocus = show; el.onmouseleave = el.onblur = () => { tip.hidden = true; };
+    el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+}
+window.addEventListener('resize', () => { if (state.view === 'timeclock') drawOrdoChart(); });
+
+function hmOrdoHtml() {
+  const o = ordoData(), st = ordoStats(hmMonth), { lines, P, off, prod, need, done } = st, eff = st.eff === null ? '—' : st.eff + ' %';
   const r = hmMonth === curMonth() ? ordoLeft() : null;
   const carry = r ? `<div class="tc-card hm-carry hm-r"><span class="hm-g">Non livré en ${monthName(r.prev)} : ${r.left.map(x => `${x.n} × ${esc(x.l.name)}`).join(', ')}</span><button class="hm-btn pri" onclick="ordoCarry(true)">Reporter en ${MONTHS[new Date().getMonth()]}</button><button class="hm-btn" onclick="ordoCarry(false)">Ne pas reporter</button></div>` : '';
   const sum = `<div class="tc-card">${hmMonthHead()}<div class="hm-kpis">
@@ -25518,7 +25588,7 @@ function hmOrdoHtml() {
   const dl = o.deliveries.filter(d => d.month === hmMonth).map((d, i) => ({ d, i, l: lines.find(l => l.id === d.lineId) })).filter(x => x.l).sort((a, b) => a.d.date < b.d.date ? 1 : a.d.date > b.d.date ? -1 : b.i - a.i);
   const hist = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Mes livraisons</div>${dl.map(({ d, l }) => `<div class="hm-li hm-r"><span class="hm-g">${esc(l.name)} <span class="hm-s">${tcFmtHM(l.h * 60)}</span></span><input class="hm-in" type="date" value="${esc(d.date)}" min="${hmMonth}-01" max="${monthLast(hmMonth)}" aria-label="Date de livraison, ${esc(l.name)}" onchange="ordoDelivDate('${d.id}',this.value)"><button class="hm-x" onclick="ordoDelivDel('${d.id}')" aria-label="Retirer cette livraison">✕</button></div>`).join('') || '<div class="hm-s">Aucune livraison ce mois-ci. Appuie sur + à côté d\'un modèle.</div>'}</div>`;
   const models = o.models.length ? `<div class="tc-card"><button class="hm-link hm-t" onclick="ordoModelsToggle()" aria-expanded="${ordoModelsOpen}">Mes modèles (${o.models.length})</button>${ordoModelsOpen ? `<div class="hm-s" style="margin:8px 0">Changer les heures ne modifie pas les mois passés.</div>${o.models.map(m => `<div class="hm-li hm-r"><input class="hm-in hm-g" value="${esc(m.name)}" aria-label="Nom du modèle" onchange="ordoModelSet('${m.id}','name',this.value)"><input class="hm-in" style="width:70px" inputmode="decimal" value="${String(m.h).replace('.', ',')}" aria-label="Heures par produit" onchange="ordoModelSet('${m.id}','h',this.value)"><span class="hm-s">h</span><button class="hm-x" onclick="ordoModelDel('${m.id}')" aria-label="Retirer ${esc(m.name)}">✕</button></div>`).join('')}` : ''}</div>` : '';
-  return `${carry}<div class="hm-cols"><div class="hm-col">${sum}${order}</div><div class="hm-col">${hist}${models}</div></div>`;
+  return `${carry}<div class="hm-cols"><div class="hm-col">${sum}${order}</div><div class="hm-col">${ordoTrendHtml()}${hist}${models}</div></div>`;
 }
 
 function renderTimeclockSpace() {
@@ -25531,6 +25601,7 @@ function renderTimeclockSpace() {
   canvas.innerHTML = `<div class="space wide"><div class="space-head"><span class="space-title">${title}</span><span style="flex:1"></span></div>
     <div class="ko-tabs"><button class="ko-tab ${tab === 'punch' ? 'on' : ''}" aria-pressed="${tab === 'punch'}" onclick="hmTab('punch')">Pointages</button><button class="ko-tab ${tab === 'ordo' ? 'on' : ''}" aria-pressed="${tab === 'ordo'}" onclick="hmTab('ordo')">Ordo</button></div>
     ${tab === 'ordo' ? hmOrdoHtml() : hmPunchHtml()}</div>`;
+  if (tab === 'ordo') drawOrdoChart();
   canvas.scrollTop = y;
 }
 window.renderTimeclockSpace = renderTimeclockSpace;
