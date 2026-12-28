@@ -461,6 +461,19 @@
   .sm-lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sm-sub { display: block; font-size: 11px; color: var(--text-faint); }
   .sm-check { color: var(--accent); }
+  .sm-item.kb { background: var(--surface-2); }
+  .sm-lbl.sous { padding-left: 16px; }
+  .sm-lbl .sm-sub { margin-top: 2px; }
+  /* étiquette de choix : rectangle légèrement arrondi, de la couleur de l'agenda, du projet… */
+  .etq { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; line-height: 1.4; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); }
+  .etq.vide { background: transparent; color: var(--text-soft); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .etq-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .etq-c { flex: none; width: 6px; height: 6px; margin-top: -3px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); opacity: .6; }
+  .etq-btn { display: inline-flex; max-width: 100%; padding: 0; border-radius: 6px; cursor: pointer; }
+  .etq-btn:hover .etq { box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+  .etq-btn:hover .etq.vide { box-shadow: inset 0 0 0 1px var(--text-soft); }
+  .etq-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #fCatEtq .etq, #fProjEtq .etq { padding: 7px 12px; font-size: 14px; }
   /* fenêtre dossier : aperçu + onglets Couleur/Icône */
   .folder-preview { display: grid; place-items: center; padding: 8px 0 6px; }
   .folder-name-input { display: block; width: 70%; margin: 0 auto 4px; text-align: center; font-size: 15px; }
@@ -1696,10 +1709,6 @@
   .pin-card.drop-hover { outline: 2px solid var(--accent); outline-offset: -2px; }
   .pin-card.dragging { opacity: .45; }
   /* pastilles de couleur dans les sélecteurs Agenda / Projet */
-  .dot-select { position: relative; }
-  .dot-select select { width: 100%; padding-left: 27px; }
-  .ds-dot { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%; pointer-events: none; background: transparent; }
-  .ds-dot.vide { box-shadow: inset 0 0 0 1.5px var(--border, #d9d6d1); }
 
   #projDetailOverlay { z-index: 49; } /* passe sous la fiche tâche / la fiche projet */
   #pageOverlay { z-index: 55; }        /* la page d'un enregistrement passe au-dessus du panneau base de données */
@@ -2479,6 +2488,8 @@
   .ft .ft-main .prop-val input[type="color"] { width: 44px; height: 26px; padding: 2px; }
   .ft .ft-main .prop-textarea { padding: 3px 6px; margin-left: -6px; }
   .ft .ft-main #pgTagsBox { flex: 1; }
+  .ft .ft-main .etq-btn { margin: 2px 0; }
+  .ft .ft-main .mpill { border-radius: 6px; padding: 4px 6px 4px 9px; font-size: 13px; font-weight: 500; }
   .ft-hrs { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-soft); }
   .ft-hrs input { margin-left: 0 !important; }
   .ft-cap { font-size: 12px; color: var(--text-soft); margin-top: 1px; }
@@ -5131,11 +5142,11 @@
       </div>
 
       <label>Agenda</label>
-      <div class="dot-select"><span class="ds-dot vide" id="fCatDot"></span><select id="fCat"></select></div>
+      <div id="fCatEtq"></div><select id="fCat" class="hidden" aria-hidden="true"></select>
 
       <div id="projField" class="hidden">
         <label>Projet</label>
-        <div class="dot-select"><span class="ds-dot vide" id="fProjDot"></span><select id="fProj"></select></div>
+        <div id="fProjEtq"></div><select id="fProj" class="hidden" aria-hidden="true"></select>
       </div>
 
       <div id="blockTasksField" class="hidden">
@@ -21377,8 +21388,8 @@ function openStyledMenu(anchor, groups, current, onPick, opts) {
     `<div class="sm-grp-wrap">` +
     (g.label ? `<div class="sm-group">${esc(g.label)}</div>` : '') +
     g.items.map(it => `<div class="sm-item ${it.value === current ? 'on' : ''} ${it.action ? 'sm-action' : ''}" data-v="${esc(it.value)}" data-lbl="${esc(((it.label || '') + ' ' + (it.sub || '')).toLowerCase())}">
-      ${it.icon || (it.dot !== undefined ? `<span class="sm-dot" style="background:${it.dot || 'transparent'};${it.dot ? '' : 'border:1.5px solid var(--border-strong)'}"></span>` : '<span class="sm-dot" style="background:transparent"></span>')}
-      <span class="sm-lbl">${esc(it.label)}${it.sub ? `<span class="sm-sub">${esc(it.sub)}</span>` : ''}</span>${it.value === current ? '<span class="sm-check">✓</span>' : ''}
+      ${it.etq !== undefined ? '' : it.icon || (it.dot !== undefined ? `<span class="sm-dot" style="background:${it.dot || 'transparent'};${it.dot ? '' : 'border:1.5px solid var(--border-strong)'}"></span>` : '<span class="sm-dot" style="background:transparent"></span>')}
+      <span class="sm-lbl ${it.sous ? 'sous' : ''}">${it.etq !== undefined ? `<span class="etq ${it.etq ? '' : 'vide'}" style="${it.etq}"><span class="etq-t">${esc(it.label)}</span></span>` : esc(it.label)}${it.sub ? `<span class="sm-sub">${esc(it.sub)}</span>` : ''}</span>${it.value === current ? '<span class="sm-check">✓</span>' : ''}
     </div>`).join('') + `</div>`).join('');
   menu.innerHTML = (opts.search ? `<input id="smSearch" class="sm-search" placeholder="${esc(opts.placeholder || 'Rechercher…')}" autocomplete="off">` : '') + `<div id="smBody">${body}</div>`;
   menu.classList.toggle('has-search', !!opts.search);
@@ -31356,18 +31367,11 @@ function fillProjSelect() {
   $('fProj').innerHTML = '<option value="">— Aucun —</option>' +
     state.projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
 }
-/* Pastilles de couleur à gauche des sélecteurs Agenda / Projet de la fiche :
-   un <option> natif ne peut pas contenir de HTML, alors la pastille vit à côté
-   du menu et suit la sélection. Anneau creux quand rien n'est choisi. */
+/* Étiquettes colorées Agenda / Projet : elles suivent les <select> cachés, à rappeler après toute écriture de leur valeur. */
 function syncDotSelects() {
-  const cd = $('fCatDot'), pd = $('fProjDot');
-  if (!cd || !pd) return;
-  const c = catById($('fCat').value);
-  cd.style.background = c ? dotOf(catColor(c)) : 'transparent';
-  cd.classList.toggle('vide', !c);
-  const p = projById($('fProj').value);
-  pd.style.background = p ? dotOf(p.color) : 'transparent';
-  pd.classList.toggle('vide', !p);
+  const c = catById($('fCat').value), p = projById($('fProj').value);
+  $('fCatEtq').innerHTML = etqButton(c && { ...etqCat(c), long: catPath(c) }, 'Agenda', "etqFormPick(this,'fCat','cat')");
+  $('fProjEtq').innerHTML = etqButton(p && etqProj(p), 'Projet', "etqFormPick(this,'fProj','proj')");
 }
 $('fCat').addEventListener('change', syncDotSelects);
 $('fProj').addEventListener('change', syncDotSelects);
@@ -31816,7 +31820,7 @@ function setType(type) {
   $('dateLabel').textContent = type === 'task' ? 'Échéance (facultatif)' : 'Date';
   $('taskStartRow').classList.toggle('hidden', type === 'event');   // début : tâches seulement
   // nouvelle tâche pendant qu'un projet est filtré → on l'y rattache par défaut
-  if (type === 'task' && !editing && projectFilter && !$('fProj').value) $('fProj').value = projectFilter;
+  if (type === 'task' && !editing && projectFilter && !$('fProj').value) { $('fProj').value = projectFilter; syncDotSelects(); }
 }
 /* La couleur d'un événement n'est modifiable que s'il est libre :
    rattaché à un projet ou à un agenda, il en hérite (c'est ce qui rend la lecture cohérente). */
@@ -32946,24 +32950,88 @@ function builtinField(c, rec, f) {
   if (f.kind === 'num')   return `<input type="number" step="any" value="${v==null?'':v}" onchange="updDataNum(${b},this.value)">`;
   if (f.kind === 'mood')  return `<select onchange="updDataNum(${b},this.value)"><option value="">—</option>${MOOD_SCALE.map(m => `<option value="${m.v}" ${v===m.v?'selected':''}>${esc(m.label)}</option>`).join('')}</select>`;
   if (f.kind === 'hfreq') return `<select onchange="updDataR(${b},this.value)"><option value="days" ${v!=='week'?'selected':''}>Jours fixes</option><option value="week" ${v==='week'?'selected':''}>Objectif hebdo</option></select>`;
-  if (f.kind === 'cat')   return `<select onchange="updDataR(${b},this.value)">${optsCats(v)}</select>`;
+  if (['cat', 'proj', 'task', 'prio'].includes(f.kind)) return etqField(c, rec, f);
   // agenda d'accueil d'une liste : uniquement des agendas de 1er niveau, jamais lui-même
   if (f.kind === 'catparent') return hasSubCats(rec.id)
     ? `<span style="color:var(--text-soft);font-size:13px">Contient des libellés</span>`
     : `<select onchange="updDataR(${b},this.value)">${optsCatParents(v, rec.id)}</select>`;
-  if (f.kind === 'proj')  return `<select onchange="updDataR(${b},this.value)">${optsProjs(v)}</select>`;
-  if (f.kind === 'task')  return `<select onchange="updDataR(${b},this.value)">${optsParent(v, rec.id)}</select>`;
   if (f.kind === 'people') return peopleFieldHtml(c, rec);
   // étiquettes : le champ est monté après coup par renderPage (il enregistre à chaque ajout)
   if (f.kind === 'tags') return `<div id="pgTagsBox"></div>`;
-  if (f.kind === 'prio')  return `<select onchange="updDataR(${b},this.value)">
-      <option value="low" ${v==='low'?'selected':''}>Basse</option>
-      <option value="med" ${v==='med'?'selected':''}>Moyenne</option>
-      <option value="high" ${v==='high'?'selected':''}>Haute</option></select>`;
   if (f.kind === 'longtext')
     return `<textarea class="prop-textarea" rows="1" placeholder="Écris ici…" oninput="autoGrow(this)" onchange="updData(${b},this.value)">${esc(v==null?'':v)}</textarea>`;
   return `<input value="${esc(v==null?'':v)}" onchange="updData(${b},this.value)">`;
 }
+
+/* ---- Étiquettes de choix (préfixe etq) ----
+   Agenda, projet, priorité, tâche parente et listes personnalisées : le choix en cours est une étiquette
+   de sa couleur, et le menu montre chaque option dans la sienne (un <select> natif ne sait pas le faire).
+   Une option = { value, label, color, ink, sub }. */
+const etqStyle = o => `background:${o.color};color:${o.ink || inkOn(o.color)}`;
+const etqCat = c => ({ value: c.id, label: c.name, color: catColor(c), ink: catTextColor(c), sous: !!catParent(c) });
+const etqProj = p => ({ value: p.id, label: p.name, color: p.color || '#eae8e4', ink: p.textColor || '' });
+const etqTask = t => ({ value: t.id, label: t.title || 'Sans titre', color: taskColor(t) });
+// couleur d'un événement telle qu'on la voit dans le calendrier : projet, sinon agenda, sinon la sienne
+function etqEvent(e) {
+  const p = e.projectId && projById(e.projectId), c = e.catId && catById(e.catId);
+  return p ? etqProj(p) : c ? etqCat(c) : { color: e.color || '#eae8e4', ink: '' };
+}
+function etqOptions(kind, selfId) {
+  if (kind === 'cat') return topCats().flatMap(c => [c].concat(subCats(c.id))).map(etqCat);
+  if (kind === 'proj') return state.projects.map(etqProj);
+  if (kind === 'prio') return ['high', 'med', 'low'].map(p => ({ value: p, label: PRIO_LABEL[p], color: PRIO_PASTEL[p] }));
+  if (kind === 'task') return state.tasks.filter(t => t.id !== selfId && canBeParent(selfId, t.id)).map(etqTask);
+  return [];
+}
+function etqButton(o, champ, onclickExpr) {
+  return `<button type="button" class="etq-btn" aria-haspopup="listbox" aria-label="${esc(champ)} : ${esc(o ? o.label : 'aucun choix')}" onclick="${onclickExpr}"><span class="etq ${o ? '' : 'vide'}" ${o ? `style="${etqStyle(o)}"` : ''}><span class="etq-t">${esc(o ? (o.long || o.label) : 'Choisir')}</span><span class="etq-c" aria-hidden="true"></span></span></button>`;
+}
+function etqMenu(anchor, options, cur, aucun, cb) {
+  const items = options.map(o => ({ value: o.value, label: o.label, etq: etqStyle(o), sous: o.sous }));
+  openStyledMenu(anchor, [{ items: (aucun ? [{ value: '', label: aucun, etq: '' }] : []).concat(items) }], cur || '', cb, { search: options.length > 9 });
+}
+const ETQ_AUCUN = { cat: 'Aucun agenda', proj: 'Aucun projet', task: 'Aucune tâche parente' };
+function etqField(c, rec, f) {
+  const v = rec[f.key], o = f.kind === 'cat' ? (catById(v) && { ...etqCat(catById(v)), long: catPath(catById(v)) })
+    : f.kind === 'proj' ? (projById(v) && etqProj(projById(v)))
+    : f.kind === 'task' ? (t => t && etqTask(t))(state.tasks.find(t => t.id === v)) : etqOptions('prio').find(x => x.value === v);
+  return etqButton(o, f.label, `etqPick(event,'${c}','${rec.id}','${f.key}','${f.kind}')`);
+}
+// après un choix, la fiche est redessinée : on rend la main au même champ
+function etqRefocus(key) { const b = document.querySelector(`#pageProps [data-k="${CSS.escape(key)}"] .etq-btn`); if (b) b.focus({ preventScroll: true }); }
+function etqPick(ev, c, id, key, kind) {
+  ev.stopPropagation();
+  const rec = collArr(c).find(x => x.id === id); if (!rec) return;
+  etqMenu(ev.currentTarget, etqOptions(kind, id), rec[key], ETQ_AUCUN[kind], v => { updDataR(c, id, key, v); etqRefocus(key); });
+}
+function etqPropPick(ev, c, id, pid) {
+  ev.stopPropagation();
+  const prop = schemaOf(c).find(p => p.id === pid), rec = collArr(c).find(x => x.id === id); if (!prop || !rec) return;
+  etqMenu(ev.currentTarget, (prop.options || []).map(etqOpt), (rec.props || {})[pid], 'Aucun choix', v => { updProp(c, id, pid, v); renderPage(); etqRefocus(pid); });
+}
+const etqOpt = o => ({ value: o.id, label: o.label, color: o.color || '#eae8e4' });
+// formulaire de création : le <select> reste la source de vérité, caché derrière l'étiquette
+function etqFormPick(btn, selId, kind) {
+  const sel = $(selId);
+  etqMenu(btn, etqOptions(kind), sel.value, ETQ_AUCUN[kind], v => { sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); const b = $(selId + 'Etq').querySelector('button'); if (b) b.focus(); });
+}
+Object.assign(window, { etqPick, etqPropPick, etqFormPick });
+// au clavier : flèches, Entrée et Échap dans un menu ouvert depuis une étiquette
+document.addEventListener('keydown', e => {
+  if (!styledMenuCb || !styledMenuAnchor || !styledMenuAnchor.classList.contains('etq-btn')) return;
+  const its = [...$('styledMenu').querySelectorAll('.sm-item')].filter(x => x.style.display !== 'none');
+  let i = its.findIndex(x => x.classList.contains('kb'));
+  if (e.key === 'Escape' || e.key === 'Tab') { const a = styledMenuAnchor; closeStyledMenu(); a.focus(); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!its.length) return;
+    if (i < 0) i = its.findIndex(x => x.classList.contains('on'));
+    i = (i + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length;
+    $('styledMenu').querySelectorAll('.kb').forEach(x => x.classList.remove('kb'));
+    its[i].classList.add('kb'); its[i].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && i >= 0) its[i].click();
+  else return;
+  e.preventDefault(); e.stopPropagation();
+}, true);
 
 /* ---- propriétés masquées sur la page (par table, comme dans Notion) ---- */
 function pageHiddenOf(c) {
@@ -33147,6 +33215,10 @@ function ftCaption(rec, f) {   // précision sous le nom d'un champ
   return f.kind === 'num' ? `${f.label} en minutes` : f.label;
 }
 function ftControl(coll, rec, f) {
+  if (f.prop && f.prop.type === 'select') {
+    const o = (f.prop.options || []).find(x => x.id === (rec.props || {})[f.key]);
+    return etqButton(o && etqOpt(o), f.label, `etqPropPick(event,'${coll}','${rec.id}','${f.key}')`);
+  }
   if (f.prop) return customField(coll, rec, f.prop);
   const parts = ftKeys(coll, f.key).map(k => PAGE_BUILTINS[coll].find(b => b[0] === k)).map(([key, label, kind]) => ({ key, label, kind }));
   if (f.key === 'cancelled') return `<input type="checkbox" ${rec.cancelled ? 'checked' : ''} onchange="ficheSetCancel('${rec.id}',this.checked)">`;
@@ -33736,9 +33808,9 @@ function collLabel(coll) {
 function refResolve(key) {
   const [coll, id] = splitRef(key);
   if (coll === 'notes')    { const n = (state.notes || []).find(x => x.id === id); return n && { coll, id, title: n.title || 'Sans titre', color: n.color || '#eae8e4', open: () => openNote(id) }; }
-  if (coll === 'events')   { const e = (state.events || []).find(x => x.id === id); return e && { coll, id, title: e.title || 'Sans titre', color: catColor(e.catId) || e.color || '#eae8e4', open: () => openPage('events', id) }; }
-  if (coll === 'tasks')    { const t = (state.tasks || []).find(x => x.id === id); return t && { coll, id, title: t.title || 'Sans titre', color: '#c8c6c0', open: () => openPage('tasks', id) }; }
-  if (coll === 'projects') { const p = projById(id); return p && { coll, id, title: p.name || 'Sans titre', color: p.color || '#eae8e4', open: () => openPage('projects', id) }; }
+  if (coll === 'events')   { const e = (state.events || []).find(x => x.id === id); return e && { coll, id, title: e.title || 'Sans titre', ...(({ color, ink }) => ({ color, ink }))(etqEvent(e)), open: () => openPage('events', id) }; }
+  if (coll === 'tasks')    { const t = (state.tasks || []).find(x => x.id === id); return t && { coll, id, title: t.title || 'Sans titre', color: taskColor(t), open: () => openPage('tasks', id) }; }
+  if (coll === 'projects') { const p = projById(id); return p && { coll, id, title: p.name || 'Sans titre', color: p.color || '#eae8e4', ink: p.textColor || '', open: () => openPage('projects', id) }; }
   const rec = (collArr(coll) || []).find(x => x.id === id);
   return rec && { coll, id, title: rec.title || 'Sans titre', color: '#c8c6c0', open: () => openPage(coll, id) };
 }
@@ -33770,7 +33842,7 @@ function openLinkPicker(coll, id, ev) {
       value: c + '::' + r.id,
       label: linkTargetTitle(c, r),
       sub: c === 'events' ? fmtDateShort(r.date) : c === 'tasks' ? fmtDateShort(r.due) : '',
-      dot: dotOf(c === 'projects' ? (r.color || '#eae8e4') : c === 'events' ? (catColor(r.catId) || r.color || '#eae8e4') : '#c8c6c0')
+      etq: etqStyle(c === 'projects' ? etqProj(r) : c === 'events' ? etqEvent(r) : c === 'tasks' ? etqTask(r) : { color: r.color || '#eae8e4' })
     }));
     if (items.length) groups.push({ label, items });
   });
@@ -33798,9 +33870,8 @@ function linksSectionHtml(coll, id) {
   return `<div class="page-section-title">Lié à</div>`
     + (refs.length ? `<div class="lk-list">` + refs.map(r =>
         `<div class="lk-item" onclick="openLinkRef('${r.coll}','${r.id}')">
-          <span class="pill-dot" style="background:${dotOf(r.color)}"></span>
+          <span class="lk-title"><span class="etq" style="${etqStyle(r)}"><span class="etq-t">${esc(r.title)}</span></span></span>
           <span class="lk-type">${esc(collLabel(r.coll))}</span>
-          <span class="lk-title">${esc(r.title)}</span>
           <button class="lk-x" onclick="unlinkFromPage('${coll}','${id}','${r.coll}','${r.id}',event)" title="Retirer ce lien">×</button>
         </div>`).join('') + `</div>`
       : `<div class="hint-txt">Aucun lien pour l'instant.</div>`)
