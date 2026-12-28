@@ -1600,6 +1600,7 @@
   .tg-cell:hover { background: var(--surface-2); }
   /* vue Semaine compacte : heures resserrées, blocs courts sur une seule ligne */
   .time-grid.is-compact { min-height: 0; height: auto; }
+  .time-grid.is-compact .tg-allday { box-shadow: 0 -10px 0 var(--bg); }   /* bouche l'interstice sous l'en-tête collant */
   .time-grid.is-compact .hour-label { font-size: 10px; }
   .time-grid.is-compact .ev-block { padding: 2px 6px; font-size: 11px; line-height: 1.25; }
   .time-grid.is-compact .ev-block .h { font-size: 10px; }
@@ -2421,6 +2422,53 @@
   .tc-wk-diff.over { color: #5f8e68; }
   .tc-target-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--text-soft); }
   .tc-target-row input { width: 64px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 7px; font-size: 13px; background: var(--surface); color: var(--text); }
+  /* ---- Section travail : onglets Pointages + Ordo (préfixe hm-) ---- */
+  .hm-name { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: 2px 8px; max-width: 260px; }
+  .hm-ren { background: none; border: none; color: var(--text-faint); font-size: 12.5px; cursor: pointer; margin-left: 10px; padding: 4px 6px; border-radius: 6px; }
+  .hm-ren:hover { background: var(--surface-2); color: var(--text); }
+  .hm-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; align-items: start; }
+  .hm-col { display: grid; gap: 16px; min-width: 0; }
+  @media (max-width: 900px) { .hm-cols { grid-template-columns: minmax(0, 1fr); } }
+  .hm-r { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hm-g { flex: 1; min-width: 90px; }
+  .hm-t { font-size: 14px; font-weight: 600; color: var(--text); }
+  .hm-s { font-size: 12.5px; color: var(--text-soft); }
+  .hm-big { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.25; }
+  .hm-big small { font-size: 13px; font-weight: 400; color: var(--text-faint); }
+  .hm-li { padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; color: var(--text); }
+  .hm-day { width: 100%; background: none; border: none; border-top: 1px solid var(--border); text-align: left; font-family: inherit; cursor: pointer; }
+  .hm-day:hover { background: var(--surface-2); }
+  .hm-day .d::first-letter { text-transform: uppercase; }
+  .hm-day.today .d { font-weight: 600; }
+  .hm-h { font-weight: 600; }
+  .hm-tag { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #fbe7c2; color: #7a5b12; }
+  .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; background: #57805f; font-family: inherit; }
+  .hm-punch.out { background: #b0504a; }
+  .hm-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .hm-btn:hover { border-color: var(--accent); }
+  .hm-btn.pri { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+  .hm-btn.sq { width: 34px; height: 34px; padding: 0; font-size: 17px; }
+  .hm-x { border: none; background: none; color: var(--text-faint); cursor: pointer; padding: 6px 8px; border-radius: 6px; font-size: 13px; }
+  .hm-x:hover { color: #b0504a; background: var(--surface-2); }
+  .hm-link { border: none; background: none; padding: 0; color: var(--text); text-decoration: underline; cursor: pointer; font: inherit; }
+  .hm-in { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 8px; font-size: 14px; background: var(--surface); color: var(--text); font-family: inherit; min-width: 0; }
+  .hm-ed { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px; }
+  .hm-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .hm-cols label { text-transform: none; letter-spacing: 0; margin: 0; font-weight: 400; }
+  .hm-r .hm-in { width: auto; }
+  .hm-cnt { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  #ordoModel { min-width: 170px; }
+  .hm-slots label { font-size: 12px; color: var(--text-soft); display: grid; gap: 3px; }
+  .hm-slots .hm-in.miss { border-color: #c99a3a; }
+  .hm-err { font-size: 13px; color: #b0504a; }
+  html[data-theme="dark"] .hm-err { color: #e59a94; }
+  .hm-err:not(:empty) { margin-top: 8px; }
+  .hm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
+  .hm-bar { height: 7px; border-radius: 4px; background: var(--border); overflow: hidden; margin-top: 8px; }
+  .hm-bar div { height: 100%; background: #6f9e78; border-radius: 4px; }
+  .hm-carry { margin-top: 14px; }
+  @media (max-width: 640px) { .hm-punch { width: 100%; } .hm-in { font-size: 16px; } }
+
   /* ---- Espace Coréen ---- */
   .ko-tabs { display: flex; gap: 6px; margin: 16px 0 4px; flex-wrap: wrap; }
   .ko-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-md); padding: 8px 14px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
@@ -4824,7 +4872,7 @@
       <!-- Heures de travail (pointeuse) -->
       <button class="nav-item" data-section="timeclock">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span class="nav-label">Heures de travail</span>
+        <span class="nav-label" id="navTimeclock">Heures de travail</span>
       </button>
 
       <!-- Langues -->
@@ -16161,6 +16209,7 @@ function render() {
   document.documentElement.style.setProperty('--accent', state.accent);
   document.documentElement.style.setProperty('--accent-soft', state.accent + '33');
   $('appTitle').textContent = state.title;
+  $('navTimeclock').textContent = tcName();   // nom choisi par l'utilisatrice
   // logo : l'image choisie, à défaut l'initiale du titre
   const logo = $('logo');
   logo.classList.toggle('has-img', !!state.logo);
@@ -17501,15 +17550,41 @@ function dayStripHtml() {
 }
 
 /* Hauteur d'une heure dans la grille (px). 48 partout, sauf en vue Semaine compacte (state.weekCompact,
-   ordinateur) où les 24 h sont ajustées à la fenêtre. Fixée au rendu ; TOUS les calculs minutes ↔ pixels
+   ordinateur) où la plage 5 h – 22 h remplit exactement la fenêtre (le reste se voit en défilant). Fixée au rendu ; TOUS les calculs minutes ↔ pixels
    (blocs, glisser, étirer, sélection) doivent passer par gridHourPx. */
 let gridHourPx = 48;
+const COMPACT_FROM = 5, COMPACT_TO = 22;   // plage visible sans défiler
+let compactHourPx = 32;                    // dernière hauteur mesurée (voir fitWeekCompact)
 function toggleWeekCompact() { state.weekCompact = !state.weekCompact; lastGridKey = null; save(); render(); }
 window.toggleWeekCompact = toggleWeekCompact;
 const weekCompactOn = () => state.view === 'week' && !!state.weekCompact && !isMobile();
+/* Après le rendu : mesure la place sous l'en-tête et le bandeau « journée ». Si la hauteur d'heure
+   ne convient plus (fenêtre, bandeau), on redessine une seule fois. Renvoie true si on a redessiné. */
+let compactFitting = false;
+// hauteur occupée en haut par ce qui reste collé au défilement (en-tête + bandeau « journée »)
+function gridStuckPx() {
+  const head = canvas.querySelector('.tg-head'), all = canvas.querySelector('.tg-allday');
+  const pad = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
+  return all ? pad + (parseFloat(getComputedStyle(all).top) || 0) + all.offsetHeight : head ? head.offsetHeight : 0;
+}
+function fitWeekCompact(nDays) {
+  const h = Math.max(18, Math.min(64, Math.floor((canvas.clientHeight - gridStuckPx() - 10) / (COMPACT_TO - COMPACT_FROM) * 10) / 10));
+  if (compactFitting || Math.abs(h - compactHourPx) < 0.1) return false;
+  compactHourPx = h; lastGridKey = null;
+  compactFitting = true; try { renderTimeGrid(nDays); } finally { compactFitting = false; }
+  return true;
+}
+// 05:00 juste sous l'en-tête collant (8 px de marge pour lire l'heure)
+function scrollWeekCompact() {
+  const col = canvas.querySelector('.tg-body'); if (!col) return;
+  canvas.scrollTop = 0;
+  canvas.scrollTop = col.getBoundingClientRect().top - canvas.getBoundingClientRect().top - gridStuckPx() + COMPACT_FROM * gridHourPx - 8;
+}
+// fenêtre redimensionnée : on recale
+new ResizeObserver(() => { if (weekCompactOn() && canvas.querySelector('.time-grid.is-compact') && !canvas.querySelector('.dragging')) fitWeekCompact(viewDayCount()); }).observe(document.getElementById('canvas'));
 function renderTimeGrid(nDays) {
   const compact = weekCompactOn();
-  gridHourPx = compact ? Math.max(24, Math.min(40, Math.floor((canvas.clientHeight - 150) / 24))) : 48;
+  gridHourPx = compact ? compactHourPx : 48;
   const minH = compact ? 15 : 22;                                    // hauteur mini d'un bloc
   const shortCls = h => compact && h < 32 ? 'is-short' : '';         // bloc court → une seule ligne
   // seule la vue Semaine se cale sur le début de semaine ; les autres partent du jour courant
@@ -17520,7 +17595,7 @@ function renderTimeGrid(nDays) {
 
   // en-tête
   let head = `<div class="tg-head" style="grid-template-columns:${colTemplate}"><div class="corner">${(state.view === 'week' && !isMobile())
-    ? `<button type="button" id="weekCompactBtn" class="${compact ? 'on' : ''}" aria-pressed="${compact}" onclick="toggleWeekCompact()" title="${compact ? 'Revenir aux heures normales' : 'Resserrer les heures pour voir toute la journée'}">Compact</button>` : ''}</div>`;
+    ? `<button type="button" id="weekCompactBtn" class="${compact ? 'on' : ''}" aria-pressed="${compact}" onclick="toggleWeekCompact()" title="${compact ? 'Revenir aux heures normales' : 'Voir de 5 h à 22 h sans défiler'}">Compact</button>` : ''}</div>`;
   days.forEach(d => {
     head += `<div class="tg-col-head ${isToday(d)?'today':''}" data-date="${ymd(d)}">
       <div class="dow-name">${DOW_SHORT[d.getDay()]}</div>
@@ -17543,8 +17618,9 @@ function renderTimeGrid(nDays) {
     timedEventsOn(d).forEach(e => {
       const tr = evTravel(e); if (!tr) return;
       const look = eventLook(e);
-      // bande = couleur de l'événement très éclaircie (se fond dans le thème clair comme sombre)
-      const tint = `color-mix(in oklab, ${look.dot} 24%, var(--bg))`;
+      // bande = fond à peine teinté + fines hachures diagonales, dans la couleur de l'événement (thème clair comme sombre)
+      const mix = p => `color-mix(in oklab, ${look.dot} ${p}%, var(--bg))`;
+      const tint = `repeating-linear-gradient(135deg, ${mix(15)} 0 1px, ${mix(4)} 1px 8px)`;
       const band = (startMin, mins) => {
         const a = Math.max(0, startMin), b = Math.min(1440, startMin + mins);   // coupe à minuit
         if (b <= a) return '';
@@ -17637,10 +17713,12 @@ function renderTimeGrid(nDays) {
   wireAllDayResize(days);
   // On cadre sur 7h — mais uniquement quand on change de vue ou de période,
   // sinon chaque modification ferait remonter la vue sous les doigts.
+  if (compact && fitWeekCompact(nDays)) return;
   const key = state.view + '|' + ymd(days[0]);
   if (key !== lastGridKey) {
     lastGridKey = key;
-    requestAnimationFrame(() => requestAnimationFrame(() => { canvas.scrollTop = 7 * gridHourPx; }));
+    if (compact) { scrollWeekCompact(); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!weekCompactOn()) canvas.scrollTop = 7 * gridHourPx; }));
   }
 }
 
@@ -19632,7 +19710,7 @@ function renderTabbar() {
   $('tabbar').innerHTML = TABBAR_PAGES[tabbarPage].map(([tab, label]) =>
     `<button class="tab ${tab === cur ? 'on' : ''}" data-tab="${tab}">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TB_ICO[tab]}</svg>
-      <span>${label}</span>
+      <span>${tab === 'timeclock' && tcData().name ? esc(tcData().name) : label}</span>
     </button>`).join('');
 }
 window.openSpace = openSpace;
@@ -25156,97 +25234,304 @@ function tcDayMin(k) {
 function tcFmtHM(min) { min = Math.max(0, Math.round(min)); const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`; }
 const tcFmtCent = min => (Math.max(0, min) / 60).toFixed(2).replace('.', ',');
 
-let tcSelDay = null;      // jour dont on édite le détail (défaut : aujourd'hui)
 let tcWeekCursor = null;  // une date de la semaine affichée
 
-function tcPunch() { const k = ymd(new Date()); const p = tcPunches(k).slice(); p.push(tcNowHHMM()); tcSetPunches(k, p); tcSelDay = k; tcWeekCursor = new Date(); renderTimeclockSpace(); }
-function tcEditPunch(k, idx, val) { if (!/^\d{1,2}:\d{2}$/.test(val)) return; const p = tcPunches(k).slice(); p[idx] = val; tcSetPunches(k, p); renderTimeclockSpace(); }
-function tcDelPunch(k, idx) { const p = tcPunches(k).slice(); p.splice(idx, 1); tcSetPunches(k, p); renderTimeclockSpace(); }
-function tcAddPunch(k) { const p = tcPunches(k).slice(); p.push(tcNowHHMM()); tcSetPunches(k, p); renderTimeclockSpace(); }
-function tcSelectDay(k) { tcSelDay = k; renderTimeclockSpace(); }
-function tcWeekShift(d) { tcWeekCursor = addDays(tcWeekCursor || new Date(), d * 7); renderTimeclockSpace(); }
+function tcPunch() { const k = ymd(new Date()); const p = tcPunches(k).slice(); p.push(tcNowHHMM()); tcSetPunches(k, p); if (tcDraft && tcDraft.k === k) tcDraft = null; tcWeekCursor = new Date(); renderTimeclockSpace(); }
+function tcWeekShift(d) { tcDraft = null; tcWeekCursor = addDays(tcWeekCursor || new Date(), d * 7); renderTimeclockSpace(); }
 function tcSetTarget(v) { const n = Number(v); if (!Number.isNaN(n) && n >= 0 && n <= 168) { tcData().weekTargetH = n; save(); renderTimeclockSpace(); } }
-window.tcPunch = tcPunch; window.tcEditPunch = tcEditPunch; window.tcDelPunch = tcDelPunch;
-window.tcAddPunch = tcAddPunch; window.tcSelectDay = tcSelectDay; window.tcWeekShift = tcWeekShift; window.tcSetTarget = tcSetTarget;
+window.tcPunch = tcPunch; window.tcWeekShift = tcWeekShift; window.tcSetTarget = tcSetTarget;
+
+/* ---- Section travail : nom choisi par l'utilisatrice, onglets « Pointages » et « Ordo » ----
+   ⚠ Le code de l'app est PUBLIC : ni nom d'employeur, ni modèles, ni heures en dur ici.
+   Tout vit dans les données :
+     state.timeclock.name  = nom de la section ; .tab = 'punch' | 'ordo'
+     state.timeclock.off   = [{ id, date, label, min }]            heures hors production
+     state.ordo = { models: [{ id, name, h }],
+                    months: { 'AAAA-MM': { lines: [{ id, modelId, name, h, qty, carried }], carry, carriedTo } },
+                    deliveries: [{ id, month, lineId, date }] }
+   Une ligne garde sa copie du nom et des heures : changer un modèle ne réécrit pas les mois passés. */
+const TC_DEFAULT_NAME = 'Heures de travail';
+const tcName = () => tcData().name || TC_DEFAULT_NAME;
+function tcOff() { const t = tcData(); if (!Array.isArray(t.off)) t.off = []; return t.off; }
+function ordoData() {
+  if (!state.ordo || typeof state.ordo !== 'object') state.ordo = {};
+  const o = state.ordo;
+  if (!Array.isArray(o.models)) o.models = [];
+  if (!o.months || typeof o.months !== 'object') o.months = {};
+  if (!Array.isArray(o.deliveries)) o.deliveries = [];
+  return o;
+}
+const ordoMonth = mk => { const o = ordoData(); if (!o.months[mk]) o.months[mk] = { lines: [] }; return o.months[mk]; };
+const ordoLines = mk => (ordoData().months[mk] || {}).lines || [];
+const ordoDone = id => ordoData().deliveries.filter(d => d.lineId === id).length;
+const monthKey = d => ymd(d).slice(0, 7);
+const curMonth = () => monthKey(new Date());
+const monthName = mk => { const [y, m] = mk.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; };
+const monthShift = (mk, n) => { const [y, m] = mk.split('-').map(Number); return monthKey(new Date(y, m - 1 + n, 1)); };
+const monthLast = mk => { const [y, m] = mk.split('-').map(Number); return ymd(new Date(y, m, 0)); };
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+let hmMonth = null;       // mois affiché (commun aux deux onglets)
+let tcDraft = null;       // jour en cours de correction : { k, v: ['08:00', '', …] } (jamais enregistré tel quel)
+let tcErr = '', ordoErr = '', hmRenaming = false, ordoModelsOpen = false;
+
+const tcMissing = k => k < ymd(new Date()) && tcPunches(k).length % 2 === 1;
+/* Place les pointages dans des cases Arrivée / (Pause / Reprise)… / Sortie, toujours en nombre pair (4 au moins). */
+function tcSlots(k) {
+  const p = tcPunches(k), past = k < ymd(new Date());
+  if (p.length === 2 && past) return [p[0], '', '', p[1]];
+  const v = p.slice(); while (v.length < 4 || v.length % 2) v.push('');
+  return v;
+}
+const tcSlotLabel = (i, n) => i === 0 ? 'Arrivée' : i === n - 1 ? 'Sortie' : (i % 2 ? 'Pause' : 'Reprise');
+/* Renvoie un message si les cases ne forment pas une journée cohérente, sinon ''. */
+function tcCheck(v) {
+  const last = v.reduce((a, x, i) => x ? i : a, -1);
+  if (last < 0) return '';
+  if (!v[0]) return "Il manque l'heure d'arrivée.";
+  for (let i = 1; i < last; i += 2) 
+    if (!!v[i] !== !!v[i + 1]) return v[i] ? "Il manque l'heure de reprise." : "Il manque l'heure de pause.";
+  const f = v.filter(Boolean);
+  for (let i = 1; i < f.length; i++) if (tcMinOf(f[i]) <= tcMinOf(f[i - 1])) return 'Les heures ne se suivent pas.';
+  return '';
+}
+const tcMonthMin = mk => Object.keys(tcData().days).reduce((s, k) => k.slice(0, 7) === mk ? s + tcDayMin(k) : s, 0);
+const tcMonthOff = mk => tcOff().reduce((s, o) => (o.date || '').slice(0, 7) === mk ? s + (Number(o.min) || 0) : s, 0);
+
+function hmTab(t) { tcData().tab = t; tcErr = ordoErr = ''; save(); renderTimeclockSpace(); }
+function hmMonthNav(n) { hmMonth = n ? monthShift(hmMonth || curMonth(), n) : curMonth(); ordoErr = ''; renderTimeclockSpace(); }
+function hmRename() { hmRenaming = true; renderTimeclockSpace(); const i = $('hmName'); if (i) { i.focus(); i.select(); } }
+function hmRenameEnd(v, keep) {
+  if (!hmRenaming) return;
+  hmRenaming = false;
+  if (keep) { const n = v.trim().slice(0, 30); if (n && n !== TC_DEFAULT_NAME) tcData().name = n; else delete tcData().name; save(); }
+  render();
+}
+function tcOpenDay(k) {
+  tcDraft = tcDraft && tcDraft.k === k ? null : { k, v: tcSlots(k) };
+  tcErr = ''; tcWeekCursor = parseYmd(k); renderTimeclockSpace();
+}
+function tcDraftSet(i, val) { if (tcDraft) { tcDraft.v[i] = val; tcErr = ''; const e = $('tcErr'); if (e) e.textContent = ''; } }
+function tcDraftPause() { if (tcDraft) { tcDraft.v.splice(tcDraft.v.length - 1, 0, '', ''); renderTimeclockSpace(); } }
+function tcDraftSave() {
+  if (!tcDraft) return;
+  tcErr = tcCheck(tcDraft.v);
+  if (!tcErr) {
+    const k = tcDraft.k, old = tcPunches(k).slice();
+    tcSetPunches(k, tcDraft.v.filter(Boolean)); tcDraft = null;
+    showToast('Journée enregistrée', () => { tcSetPunches(k, old); if (state.view === 'timeclock') renderTimeclockSpace(); });
+  }
+  renderTimeclockSpace();
+}
+function tcOffAdd(k) {
+  const label = $('tcOffLabel').value.trim().slice(0, 40), min = Number($('tcOffMin').value);
+  if (!label) { tcErr = 'Indique le motif (réunion, infirmerie…).'; $('tcErr').textContent = tcErr; return; }
+  tcOff().push({ id: uid(), date: k, label, min }); tcErr = ''; save(); renderTimeclockSpace();
+}
+function tcOffDel(id) {
+  const o = tcOff().find(x => x.id === id); if (!o) return;
+  tcData().off = tcOff().filter(x => x.id !== id); save(); renderTimeclockSpace();
+  showToast('Temps hors production supprimé', () => { tcOff().push(o); save(); if (state.view === 'timeclock') renderTimeclockSpace(); });
+}
+function tcShowWeek(k) { tcWeekCursor = parseYmd(k); tcDraft = null; renderTimeclockSpace(); }
+
+/* — Ordo — chaque action garde une copie pour « Annuler » */
+function ordoUndoable(msg, fn) {
+  const before = JSON.stringify(ordoData());
+  fn(); save(); renderTimeclockSpace();
+  if (msg) showToast(msg, () => { state.ordo = JSON.parse(before); save(); if (state.view === 'timeclock') renderTimeclockSpace(); });
+}
+function ordoFail(m) { ordoErr = m; const e = $('ordoErr'); if (e) e.textContent = m; }
+function ordoPickModel() { const n = $('ordoModel').value === 'new'; $('ordoNew').style.display = n ? '' : 'none'; ordoFail(''); }
+function ordoAdd() {
+  const o = ordoData(), qty = Number($('ordoQty').value);
+  let m = o.models.find(x => x.id === $('ordoModel').value);
+  if (!m) {
+    const name = $('ordoName').value.trim().slice(0, 60), h = Number(String($('ordoHours').value).replace(',', '.'));
+    if (!name) return ordoFail('Indique le nom du modèle.');
+    if (!(h > 0 && h <= 1000)) return ordoFail("Indique le nombre d'heures d'un produit.");
+    if (o.models.some(x => x.name.toLowerCase() === name.toLowerCase())) return ordoFail('Ce modèle existe déjà : choisis-le dans la liste.');
+    m = { id: uid(), name, h };
+  }
+  if (!Number.isInteger(qty) || qty < 1 || qty > 9999) return ordoFail('Indique une quantité.');
+  ordoErr = '';
+  ordoUndoable('', () => {
+    if (!o.models.includes(m)) o.models.push(m);
+    const lines = ordoMonth(hmMonth).lines, l = lines.find(x => x.modelId === m.id);
+    if (l) l.qty += qty; else lines.push({ id: uid(), modelId: m.id, name: m.name, h: m.h, qty });
+  });
+}
+function ordoDeliver(id, n) {
+  const o = ordoData(), l = ordoLines(hmMonth).find(x => x.id === id), done = ordoDone(id), today = ymd(new Date());
+  if (!l) return;
+  if (n > 0) {
+    if (hmMonth > curMonth()) return showToast("Ce mois n'a pas encore commencé");
+    const to = (o.months[hmMonth] || {}).carriedTo;
+    if (to) return showToast(`Le reste a été reporté en ${monthName(to)}`);
+    if (done >= l.qty) return showToast('Tout est livré. Augmente la quantité si besoin.');
+    ordoUndoable('', () => o.deliveries.push({ id: uid(), month: hmMonth, lineId: id, date: hmMonth === curMonth() ? today : monthLast(hmMonth) }));
+  } else if (done) {
+    const last = o.deliveries.filter(d => d.lineId === id).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).pop();
+    ordoUndoable('Livraison retirée', () => { o.deliveries = o.deliveries.filter(d => d !== last); });
+  }
+}
+function ordoDelivDate(id, v) {
+  const d = ordoData().deliveries.find(x => x.id === id); if (!d) return;
+  if (!v || v.slice(0, 7) !== d.month) showToast(`Choisis une date en ${monthName(d.month)}`);
+  else { d.date = v; save(); }
+  renderTimeclockSpace();
+}
+function ordoDelivDel(id) { ordoUndoable('Livraison retirée', () => { const o = ordoData(); o.deliveries = o.deliveries.filter(d => d.id !== id); }); }
+function ordoQty(id, v) {
+  const l = ordoLines(hmMonth).find(x => x.id === id), n = Number(v); if (!l) return;
+  if (!Number.isInteger(n) || n < 1 || n > 9999) showToast('Indique une quantité entière');
+  else if (n < ordoDone(id)) showToast(`${ordoDone(id)} déjà livrés : retire d'abord des livraisons`);
+  else { l.qty = n; if (l.carried > n) l.carried = n; save(); }
+  renderTimeclockSpace();
+}
+function ordoLineDel(id) {
+  ordoUndoable('Ligne supprimée', () => { const o = ordoData(), m = ordoMonth(hmMonth); m.lines = m.lines.filter(l => l.id !== id); o.deliveries = o.deliveries.filter(d => d.lineId !== id); });
+}
+function ordoModelsToggle() { ordoModelsOpen = !ordoModelsOpen; renderTimeclockSpace(); }
+function ordoModelSet(id, key, v) {
+  const o = ordoData(), m = o.models.find(x => x.id === id); if (!m) return;
+  if (key === 'name') {
+    const n = v.trim().slice(0, 60);
+    if (n) { m.name = n; Object.values(o.months).forEach(mo => mo.lines.forEach(l => { if (l.modelId === id) l.name = n; })); }
+  } else {
+    const h = Number(String(v).replace(',', '.'));
+    if (h > 0 && h <= 1000) { m.h = h; Object.keys(o.months).forEach(mk => { if (mk >= curMonth()) o.months[mk].lines.forEach(l => { if (l.modelId === id) l.h = h; }); }); }
+    else showToast("Indique un nombre d'heures");
+  }
+  save(); renderTimeclockSpace();
+}
+function ordoModelDel(id) { ordoUndoable('Modèle retiré de la liste', () => { const o = ordoData(); o.models = o.models.filter(m => m.id !== id); }); }
+/* Reste du dernier mois rempli, proposé une seule fois dans le mois en cours. */
+function ordoLeft() {
+  const o = ordoData(), cur = curMonth();
+  if ((o.months[cur] || {}).carry) return null;
+  const prev = Object.keys(o.months).filter(k => k < cur && o.months[k].lines.length).sort().pop();
+  if (!prev) return null;
+  const left = o.months[prev].lines.map(l => ({ l, n: l.qty - ordoDone(l.id) })).filter(x => x.n > 0);
+  return left.length ? { prev, left } : null;
+}
+function ordoCarry(yes) {
+  const r = ordoLeft(); if (!r) return;
+  ordoUndoable(yes ? 'Produits reportés' : 'Report ignoré', () => {
+    const cur = ordoMonth(curMonth()); cur.carry = yes ? 'yes' : 'no';
+    if (!yes) return;
+    ordoData().months[r.prev].carriedTo = curMonth();
+    r.left.forEach(({ l, n }) => {
+      const x = cur.lines.find(y => y.modelId === l.modelId);
+      if (x) { x.qty += n; x.carried = (x.carried || 0) + n; }
+      else cur.lines.push({ id: uid(), modelId: l.modelId, name: l.name, h: l.h, qty: n, carried: n });
+    });
+  });
+}
+Object.assign(window, { hmTab, hmMonthNav, hmRename, hmRenameEnd, tcOpenDay, tcDraftSet, tcDraftPause, tcDraftSave, tcOffAdd, tcOffDel, tcShowWeek,
+  ordoPickModel, ordoAdd, ordoDeliver, ordoDelivDate, ordoDelivDel, ordoQty, ordoLineDel, ordoModelsToggle, ordoModelSet, ordoModelDel, ordoCarry });
+
+const hmMonthHead = () => `<div class="hm-r" style="margin-bottom:10px"><button class="tc-nav" onclick="hmMonthNav(-1)" aria-label="Mois précédent">‹</button><span class="hm-t">${cap1(monthName(hmMonth))}</span><button class="tc-nav" onclick="hmMonthNav(1)" aria-label="Mois suivant">›</button>${hmMonth !== curMonth() ? '<button class="hm-link hm-s" onclick="hmMonthNav(0)">Revenir à ce mois-ci</button>' : ''}</div>`;
+const tcDayName = k => { const d = parseYmd(k); return `${DOW_LONG[d.getDay()]} ${d.getDate()}`; };
+
+function hmPunchHtml() {
+  const t = tcData(), today = new Date(), todayK = ymd(today), pT = tcPunches(todayK), on = pT.length % 2 === 1, min = tcDayMin(todayK);
+  const missing = Object.keys(t.days).filter(k => tcMissing(k) && k >= ymd(addDays(today, -31))).sort();
+  const punch = `<div class="tc-card"><div class="hm-r">
+      <div class="hm-g"><div class="hm-s">${on ? `En poste depuis ${esc(pT[pT.length - 1])}` : pT.length ? `Hors poste depuis ${esc(pT[pT.length - 1])}` : "Pas encore pointé aujourd'hui"}</div>
+        <div class="hm-big">${tcFmtHM(min)} <small>aujourd'hui (${tcFmtCent(min)})</small></div></div>
+      <button class="hm-punch ${on ? 'out' : ''}" onclick="tcPunch()">${on ? 'Pointer la sortie' : pT.length ? 'Pointer la reprise' : "Pointer l'arrivée"}</button>
+    </div>${missing.length ? `<div class="hm-s" style="margin-top:12px"><span class="hm-tag">Sortie oubliée</span> ${missing.slice(-3).map(k => `<button class="hm-link" onclick="tcDraft=null;tcOpenDay('${k}')">${tcDayName(k)} ${MONTHS[parseYmd(k).getMonth()]}</button>`).join(', ')}</div>` : ''}</div>`;
+
+  if (!tcWeekCursor) tcWeekCursor = today;
+  const ws = startOfWeek(tcWeekCursor), we = addDays(ws, 6), keys = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(ws, i)));
+  let wMin = 0;
+  const rows = keys.map(k => {
+    const m = tcDayMin(k), wk = parseYmd(k).getDay(), offs = tcOff().filter(o => o.date === k), open = tcDraft && tcDraft.k === k;
+    wMin += m;
+    if ((wk === 0 || wk === 6) && !tcPunches(k).length && !offs.length && !open && k !== todayK)
+      return `<button class="hm-li hm-r hm-day" onclick="tcOpenDay('${k}')" aria-expanded="false"><span class="hm-g d hm-s">${tcDayName(k)}</span><span class="hm-s">—</span></button>`;
+    let ed = '';
+    if (open) {
+      const v = tcDraft.v, n = v.length;
+      ed = `<div class="hm-ed"><div class="hm-slots">${v.map((x, i) => `<label>${tcSlotLabel(i, n)}<input type="time" class="hm-in ${i === n - 1 && !x && tcMissing(k) ? 'miss' : ''}" value="${esc(x)}" aria-describedby="tcErr" onchange="tcDraftSet(${i},this.value)"></label>`).join('')}</div>
+        <div class="hm-r"><button class="hm-btn pri" onclick="tcDraftSave()">Enregistrer</button><button class="hm-btn" onclick="tcDraftPause()">Ajouter une pause</button></div>
+        <div class="hm-r" style="margin-top:14px"><span class="hm-s" style="flex-basis:100%">Temps hors production ce jour-là</span>
+          <input class="hm-in hm-g" id="tcOffLabel" list="tcOffList" placeholder="Réunion, infirmerie…" aria-label="Motif" aria-describedby="tcErr" maxlength="40">
+          <datalist id="tcOffList">${[...new Set(['Réunion', 'Infirmerie (SST)', 'Formation', ...tcOff().map(o => o.label)])].map(l => `<option value="${esc(l)}">`).join('')}</datalist>
+          <select class="hm-in" id="tcOffMin" aria-label="Durée">${Array.from({ length: 32 }, (_, i) => (i + 1) * 15).map(x => `<option value="${x}" ${x === 60 ? 'selected' : ''}>${x < 60 ? x + ' min' : tcFmtHM(x)}</option>`).join('')}</select>
+          <button class="hm-btn" onclick="tcOffAdd('${k}')">Ajouter</button></div>
+        <div class="hm-err" id="tcErr" aria-live="polite">${esc(tcErr)}</div></div>`;
+    }
+    return `<button class="hm-li hm-r hm-day ${k === todayK ? 'today' : ''}" onclick="tcOpenDay('${k}')" aria-expanded="${!!open}"><span class="hm-g d">${tcDayName(k)}${k === todayK ? ", aujourd'hui" : ''}</span>${tcMissing(k) ? '<span class="hm-tag">Sortie oubliée</span>' : ''}${offs.length ? `<span class="hm-s">dont ${tcFmtHM(offs.reduce((s, o) => s + o.min, 0))} hors prod.</span>` : ''}<span class="hm-h">${m ? tcFmtHM(m) : '—'}</span></button>${ed}`;
+  }).join('');
+  const diff = wMin - t.weekTargetH * 60;
+  const week = `<div class="tc-card"><div class="hm-r" style="margin-bottom:10px"><button class="tc-nav" onclick="tcWeekShift(-1)" aria-label="Semaine précédente">‹</button><span class="hm-t hm-g">Du ${ws.getDate()}${ws.getMonth() !== we.getMonth() ? ' ' + MONTHS[ws.getMonth()] : ''} au ${we.getDate()} ${MONTHS[we.getMonth()]}</span><button class="tc-nav" onclick="tcWeekShift(1)" aria-label="Semaine suivante">›</button></div>
+    ${rows}
+    <div class="hm-li hm-r"><span class="hm-g hm-t">Total</span><span><b>${tcFmtHM(wMin)}</b> <span class="hm-s">(${tcFmtCent(wMin)})</span></span></div>
+    <div class="hm-r hm-s"><label class="hm-g">Objectif <input class="hm-in" style="width:70px" type="number" min="0" max="168" step="0.5" value="${t.weekTargetH}" onchange="tcSetTarget(this.value)"> h par semaine</label><span>${diff >= 0 ? '+' + tcFmtHM(diff) : tcFmtHM(-diff) + ' restantes'}</span></div></div>`;
+
+  // --- mois, découpé en semaines ; l'objectif d'une semaine à cheval est compté au prorata des jours ouvrés du mois ---
+  const last = monthLast(hmMonth); let mRows = '', mDiff = 0, hasDiff = false;
+  for (let s = startOfWeek(parseYmd(hmMonth + '-01')); ymd(s) <= last; s = addDays(s, 7)) {
+    const ks = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(s, i))).filter(k => k.slice(0, 7) === hmMonth);
+    const m = ks.reduce((a, k) => a + tcDayMin(k), 0), wd = ks.filter(k => { const g = parseYmd(k).getDay(); return g > 0 && g < 6; }).length;
+    let d = '';
+    if (m && ymd(addDays(s, 6)) < todayK) { const x = Math.round(m - t.weekTargetH * 60 * wd / 5); mDiff += x; hasDiff = true; d = (x < 0 ? '−' : '+') + tcFmtHM(Math.abs(x)); }
+    else if (ks.includes(todayK)) d = 'en cours';
+    mRows += `<button class="hm-li hm-r hm-day" onclick="tcShowWeek('${ks[0]}')"><span class="hm-g">${ks.length > 1 ? `Du ${Number(ks[0].slice(8))} au ${Number(ks[ks.length - 1].slice(8))}` : `Le ${Number(ks[0].slice(8))}`}</span><span class="hm-s">${d}</span><span class="hm-h">${m ? tcFmtHM(m) : '—'}</span></button>`;
+  }
+  const month = `<div class="tc-card">${hmMonthHead()}${mRows}<div class="hm-li hm-r"><span class="hm-g hm-t">Total pointé</span><b>${tcFmtHM(tcMonthMin(hmMonth))}</b></div>${hasDiff ? `<div class="hm-s">${mDiff < 0 ? '−' : '+'}${tcFmtHM(Math.abs(mDiff))} par rapport à l'objectif, sur les semaines terminées</div>` : ''}</div>`;
+  const offs = tcOff().filter(o => (o.date || '').slice(0, 7) === hmMonth).sort((a, b) => a.date < b.date ? 1 : -1);
+  const off = `<div class="tc-card"><div class="hm-r" style="margin-bottom:10px"><span class="hm-t hm-g">Hors production en ${MONTHS[Number(hmMonth.slice(5)) - 1]}</span><b>${tcFmtHM(tcMonthOff(hmMonth))}</b></div>
+    ${offs.map(o => `<div class="hm-li hm-r"><span class="hm-g">${esc(o.label)} <span class="hm-s">${tcDayName(o.date)}</span></span><span>${tcFmtHM(o.min)}</span><button class="hm-x" onclick="tcOffDel('${o.id}')" aria-label="Supprimer ${esc(o.label)}">✕</button></div>`).join('') || '<div class="hm-s">Rien pour ce mois. Touche un jour de la semaine pour en ajouter.</div>'}</div>`;
+  return `<div class="hm-cols"><div class="hm-col">${punch}${week}</div><div class="hm-col">${month}${off}</div></div>`;
+}
+
+function hmOrdoHtml() {
+  const o = ordoData(), lines = ordoLines(hmMonth), P = tcMonthMin(hmMonth), off = tcMonthOff(hmMonth), prod = P - off;
+  const need = lines.reduce((s, l) => s + l.h * l.qty, 0) * 60, done = lines.reduce((s, l) => s + l.h * ordoDone(l.id), 0) * 60;
+  const eff = prod > 0 && lines.length ? Math.round(done / prod * 100) + ' %' : '—';
+  const r = hmMonth === curMonth() ? ordoLeft() : null;
+  const carry = r ? `<div class="tc-card hm-carry hm-r"><span class="hm-g">Non livré en ${monthName(r.prev)} : ${r.left.map(x => `${x.n} × ${esc(x.l.name)}`).join(', ')}</span><button class="hm-btn pri" onclick="ordoCarry(true)">Reporter en ${MONTHS[new Date().getMonth()]}</button><button class="hm-btn" onclick="ordoCarry(false)">Ne pas reporter</button></div>` : '';
+  const sum = `<div class="tc-card">${hmMonthHead()}<div class="hm-kpis">
+      <div><div class="hm-s">À livrer</div><div class="hm-big">${tcFmtHM(need)}</div></div>
+      <div><div class="hm-s">Livrées</div><div class="hm-big">${tcFmtHM(done)}</div></div>
+      <div><div class="hm-s">Efficience${hmMonth === curMonth() ? ' provisoire' : ''}</div><div class="hm-big">${eff}</div></div></div>
+    <div class="hm-bar"><div style="width:${need ? Math.min(100, done / need * 100) : 0}%"></div></div>
+    <div class="hm-s" style="margin-top:10px">${prod > 0 ? `${tcFmtHM(done)} livrées ÷ (${tcFmtHM(P)} pointées − ${tcFmtHM(off)} hors production)` : "L'efficience s'affiche dès que tu as des heures pointées ce mois-ci."}</div></div>`;
+  const rows = lines.map(l => {
+    const n = ordoDone(l.id), nm = esc(l.name);
+    return `<div class="hm-li"><div class="hm-r"><div class="hm-g">${nm}<div class="hm-s">${tcFmtHM(l.h * 60)} par produit · ${tcFmtHM(l.h * l.qty * 60)} à livrer</div></div>
+      ${l.carried ? `<span class="hm-tag">dont ${l.carried} reporté${l.carried > 1 ? 's' : ''}</span>` : ''}
+      <div class="hm-cnt"><button class="hm-btn sq" onclick="ordoDeliver('${l.id}',-1)" aria-label="Retirer une livraison, ${nm}">−</button>
+      <span>${n} sur <input class="hm-in" style="width:58px" type="number" min="1" step="1" value="${l.qty}" aria-label="Quantité à livrer, ${nm}" onchange="ordoQty('${l.id}',this.value)"></span>
+      <button class="hm-btn sq" onclick="ordoDeliver('${l.id}',1)" aria-label="Ajouter une livraison, ${nm}">+</button>
+      <button class="hm-x" onclick="ordoLineDel('${l.id}')" aria-label="Supprimer la ligne ${nm}">✕</button></div></div>
+      <div class="hm-bar"><div style="width:${Math.min(100, n / l.qty * 100)}%"></div></div></div>`;
+  }).join('');
+  const order = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Ma commande du mois</div>${rows || '<div class="hm-s" style="margin-bottom:10px">Rien pour ce mois. Ajoute un premier modèle ci-dessous.</div>'}
+    <div class="hm-li hm-r"><select class="hm-in hm-g" id="ordoModel" aria-label="Modèle" onchange="ordoPickModel()">${o.models.map(m => `<option value="${m.id}">${esc(m.name)} (${tcFmtHM(m.h * 60)})</option>`).join('')}<option value="new">Nouveau modèle…</option></select>
+      <span id="ordoNew" class="hm-r" style="${o.models.length ? 'display:none' : ''}"><input class="hm-in" id="ordoName" placeholder="Nom du modèle" aria-label="Nom du modèle" aria-describedby="ordoErr" maxlength="60" style="width:150px" oninput="ordoFail('')"><input class="hm-in" id="ordoHours" inputmode="decimal" placeholder="Heures" aria-label="Heures par produit" aria-describedby="ordoErr" style="width:80px" oninput="ordoFail('')"></span>
+      <label class="hm-s">Quantité <input class="hm-in" id="ordoQty" type="number" min="1" step="1" value="1" aria-describedby="ordoErr" style="width:64px" oninput="ordoFail('')"></label>
+      <button class="hm-btn pri" onclick="ordoAdd()">Ajouter</button></div><div class="hm-err" id="ordoErr" aria-live="polite">${esc(ordoErr)}</div></div>`;
+  const dl = o.deliveries.filter(d => d.month === hmMonth).map((d, i) => ({ d, i, l: lines.find(l => l.id === d.lineId) })).filter(x => x.l).sort((a, b) => a.d.date < b.d.date ? 1 : a.d.date > b.d.date ? -1 : b.i - a.i);
+  const hist = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Mes livraisons</div>${dl.map(({ d, l }) => `<div class="hm-li hm-r"><span class="hm-g">${esc(l.name)} <span class="hm-s">${tcFmtHM(l.h * 60)}</span></span><input class="hm-in" type="date" value="${esc(d.date)}" min="${hmMonth}-01" max="${monthLast(hmMonth)}" aria-label="Date de livraison, ${esc(l.name)}" onchange="ordoDelivDate('${d.id}',this.value)"><button class="hm-x" onclick="ordoDelivDel('${d.id}')" aria-label="Retirer cette livraison">✕</button></div>`).join('') || '<div class="hm-s">Aucune livraison ce mois-ci. Appuie sur + à côté d\'un modèle.</div>'}</div>`;
+  const models = o.models.length ? `<div class="tc-card"><button class="hm-link hm-t" onclick="ordoModelsToggle()" aria-expanded="${ordoModelsOpen}">Mes modèles (${o.models.length})</button>${ordoModelsOpen ? `<div class="hm-s" style="margin:8px 0">Changer les heures ne modifie pas les mois passés.</div>${o.models.map(m => `<div class="hm-li hm-r"><input class="hm-in hm-g" value="${esc(m.name)}" aria-label="Nom du modèle" onchange="ordoModelSet('${m.id}','name',this.value)"><input class="hm-in" style="width:70px" inputmode="decimal" value="${String(m.h).replace('.', ',')}" aria-label="Heures par produit" onchange="ordoModelSet('${m.id}','h',this.value)"><span class="hm-s">h</span><button class="hm-x" onclick="ordoModelDel('${m.id}')" aria-label="Retirer ${esc(m.name)}">✕</button></div>`).join('')}` : ''}</div>` : '';
+  return `${carry}<div class="hm-cols"><div class="hm-col">${sum}${order}</div><div class="hm-col">${hist}${models}</div></div>`;
+}
 
 function renderTimeclockSpace() {
-  const t = tcData();
-  const todayK = ymd(new Date());
-  const pT = tcPunches(todayK);
-  const clockedIn = pT.length % 2 === 1;
-  const btnLabel = clockedIn ? '■ Pointer une sortie' : (pT.length ? '▶ Pointer une entrée' : "▶ Pointer l'arrivée");
-  const stateTxt = clockedIn
-    ? `En poste depuis <b>${esc(pT[pT.length - 1])}</b>.`
-    : (pT.length ? 'En pause — pointe une entrée pour reprendre.' : "Pas encore pointé aujourd'hui.");
-  const todayMin = tcDayMin(todayK);
-
-  // --- détail du jour sélectionné (éditable) ---
-  const selK = tcSelDay || todayK;
-  const pSel = tcPunches(selK);
-  const selIsToday = selK === todayK;
-  const selDate = parseYmd(selK);
-  const selTitle = `${DOW_LONG[selDate.getDay()]} ${selDate.getDate()} ${MONTHS[selDate.getMonth()]}`;
-  let detail = `<div class="tc-detail-t">Détail — ${esc(selTitle.charAt(0).toUpperCase() + selTitle.slice(1))}</div><div class="tc-punches">`;
-  if (pSel.length) {
-    detail += pSel.map((h, i) => {
-      const isIn = i % 2 === 0;
-      const lbl = isIn ? (i === 0 ? 'Arrivée' : 'Reprise') : 'Sortie';
-      let dur = '';
-      if (!isIn) dur = `<span class="tc-seg-dur">${tcFmtHM(tcMinOf(h) - tcMinOf(pSel[i - 1]))}</span>`;
-      return `<div class="tc-punch"><span class="tc-punch-lbl ${isIn ? 'in' : 'out'}">${lbl}</span><input type="time" value="${esc(h)}" onchange="tcEditPunch('${selK}',${i},this.value)">${dur}<button class="tc-del" onclick="tcDelPunch('${selK}',${i})" title="Supprimer ce pointage">✕</button></div>`;
-    }).join('');
-    if (pSel.length % 2 === 1 && selIsToday) detail += `<div class="tc-ongoing">Poste en cours depuis ${esc(pSel[pSel.length - 1])}…</div>`;
-  } else {
-    detail += `<div class="tc-state" style="margin:0">Aucun pointage ce jour-là.</div>`;
-  }
-  detail += `<button class="tc-add" onclick="tcAddPunch('${selK}')">＋ Ajouter un horaire</button></div>`;
-
-  // --- vue semaine ---
-  if (!tcWeekCursor) tcWeekCursor = new Date();
-  const wkStart = startOfWeek(tcWeekCursor);
-  let weekMin = 0;
-  let rows = '';
-  for (let i = 0; i < 7; i++) {
-    const d = addDays(wkStart, i);
-    const k = ymd(d);
-    const min = tcDayMin(k);
-    weekMin += min;
-    const isToday = k === todayK;
-    const isSel = k === selK;
-    rows += `<div class="tc-row ${isToday ? 'today' : ''} ${isSel ? 'sel' : ''}" onclick="tcSelectDay('${k}')">
-        <span class="tc-row-day">${DOW_LONG[d.getDay()]} <span>${d.getDate()}/${d.getMonth() + 1}</span></span>
-        <span class="tc-row-h">${min ? tcFmtHM(min) : '—'}</span>
-        <span class="tc-row-c">${min ? tcFmtCent(min) : ''}</span>
-      </div>`;
-  }
-  const wkEnd = addDays(wkStart, 6);
-  const targetMin = t.weekTargetH * 60;
-  const diff = weekMin - targetMin;
-  const diffTxt = diff >= 0
-    ? `<span class="tc-wk-diff over">+${tcFmtHM(diff)} au-dessus</span>`
-    : `<span class="tc-wk-diff under">${tcFmtHM(-diff)} restantes</span>`;
-  const week = `<div class="tc-card">
-    <div class="tc-week-head">
-      <button class="tc-nav" onclick="tcWeekShift(-1)" title="Semaine précédente">‹</button>
-      <span class="tc-week-title">Semaine du ${wkStart.getDate()}/${wkStart.getMonth() + 1} au ${wkEnd.getDate()}/${wkEnd.getMonth() + 1}</span>
-      <button class="tc-nav" onclick="tcWeekShift(1)" title="Semaine suivante">›</button>
-    </div>
-    ${rows}
-    <div class="tc-wk-foot">
-      <div class="tc-wk-sum"><span>Total de la semaine</span><b>${tcFmtHM(weekMin)} <span class="tc-cent">(${tcFmtCent(weekMin)})</span></b></div>
-      <div class="tc-wk-sum"><span>Objectif</span><span>${t.weekTargetH}h · ${diffTxt}</span></div>
-      <div class="tc-target-row">Objectif hebdo : <input type="number" min="0" max="168" step="0.5" value="${t.weekTargetH}" onchange="tcSetTarget(this.value)"> heures</div>
-    </div>
-  </div>`;
-
-  const head = `<div class="space-head"><span class="space-title">Heures de travail</span><span style="flex:1"></span></div>`;
-  const left = `<div class="tc-card">
-    <div class="tc-state">${stateTxt}</div>
-    <button class="tc-btn ${clockedIn ? 'out' : 'in'}" onclick="tcPunch()">${btnLabel}</button>
-    <div class="tc-total">Aujourd'hui : <b>${tcFmtHM(todayMin)}</b> <span class="tc-cent">(${tcFmtCent(todayMin)} centièmes)</span></div>
-    ${detail}
-  </div>`;
-  canvas.innerHTML = `<div class="space wide">${head}<div class="tc-wrap">${left}${week}</div></div>`;
+  if (!hmMonth) hmMonth = curMonth();
+  const tab = tcData().tab === 'ordo' ? 'ordo' : 'punch';
+  const title = hmRenaming
+    ? `<input id="hmName" class="hm-name" value="${esc(tcName())}" maxlength="30" aria-label="Nom de la section" onblur="hmRenameEnd(this.value,true)" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){event.stopPropagation();hmRenameEnd('',false)}">`
+    : `${esc(tcName())}<button class="hm-ren" onclick="hmRename()">Renommer</button>`;
+  const y = canvas.scrollTop;
+  canvas.innerHTML = `<div class="space wide"><div class="space-head"><span class="space-title">${title}</span><span style="flex:1"></span></div>
+    <div class="ko-tabs"><button class="ko-tab ${tab === 'punch' ? 'on' : ''}" aria-pressed="${tab === 'punch'}" onclick="hmTab('punch')">Pointages</button><button class="ko-tab ${tab === 'ordo' ? 'on' : ''}" aria-pressed="${tab === 'ordo'}" onclick="hmTab('ordo')">Ordo</button></div>
+    ${tab === 'ordo' ? hmOrdoHtml() : hmPunchHtml()}</div>`;
+  canvas.scrollTop = y;
 }
 window.renderTimeclockSpace = renderTimeclockSpace;
 
@@ -39011,7 +39296,8 @@ if (_partageSlug) {
   // pointeuse : si un poste est en cours, rafraîchit le total à la minute (sauf si on édite un horaire)
   setInterval(() => {
     if (state.view !== 'timeclock') return;
-    if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.tc-punches')) return;
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.space input, .space select')) return;
+    if (tcDraft || hmRenaming || tcData().tab === 'ordo') return;
     if (tcPunches(ymd(new Date())).length % 2 === 1) renderTimeclockSpace();
   }, 60000);
 }
