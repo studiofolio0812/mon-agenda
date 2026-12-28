@@ -5095,6 +5095,21 @@
 
   /* le bouton de couleur d'un dossier ne prend sa place qu'au survol : le nom s'affiche en entier */
   .trois .mail-rail-item:not(:hover) .mail-rail-color:not(:focus-visible) { width: 0; padding: 0; margin-left: -8px; overflow: hidden; opacity: 0; }
+
+  /* Nuancier : au-dessus de tout */
+  .nuan { position: fixed; z-index: 9500; width: min(268px, calc(100vw - 16px)); padding: 12px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 14px 44px rgba(0,0,0,.28); user-select: none; }
+  .nuan.hidden { display: none; }
+  .nuan-sv { position: relative; height: 168px; border-radius: 9px; cursor: crosshair; touch-action: none; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--t, red)); }
+  .nuan-h { position: relative; height: 14px; margin: 14px 0 12px; border-radius: 7px; cursor: pointer; touch-action: none; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+  .nuan i { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2.500px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+  .nuan-h i { top: 50%; }
+  .nuan-sv:focus-visible, .nuan-h:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nuan-l { display: flex; align-items: center; gap: 8px; }
+  .nuan-ap { width: 28px; height: 28px; flex: none; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .nuan .nuan-hex { flex: 1; min-width: 0; width: 0; height: 34px; padding: 0 8px; margin: 0; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); }
+  .nuan-pip { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
+  .nuan-pip:hover { background: var(--surface-2); }
+  .nuan-ok { height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -31957,7 +31972,86 @@ function renderColorPicker() { $('colorPicker').innerHTML = paletteHtml(draft.co
 function pickColor(c) { draft.color = c; rememberColor(c); renderColorPicker(); }
 window.pickColor = pickColor;
 
-/* ---- Couleur personnalisée via le sélecteur natif (code hex) ---- */
+/* ---- Nuancier de l'app : dégradé, teinte, pipette, code ----
+   Remplace celui du navigateur, qui s'ouvrait où il voulait (parfois derrière la fenêtre).
+   Il sert un champ caché : « input » pendant le réglage, « change » à la validation. */
+let nuan = null;   // { champ, h, s, v, depart }
+const hsvHex = (h, s, v) => '#' + [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+function hexHsv(hex) {
+  const [r, g, b] = hexRgb(hex).map(x => x / 255), M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+  const h = !d ? 0 : M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: h * 60, s: M ? d / M : 0, v: M };
+}
+function nuanBox() {
+  let p = document.getElementById('nuancier'); if (p) return p;
+  p = document.createElement('div'); p.id = 'nuancier'; p.className = 'nuan hidden';
+  p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choisir une couleur');
+  p.innerHTML = '<div class="nuan-sv" tabindex="0" role="slider" aria-label="Saturation et luminosité"><i></i></div>'
+    + '<div class="nuan-h" tabindex="0" role="slider" aria-label="Teinte"><i></i></div>'
+    + '<div class="nuan-l"><span class="nuan-ap"></span><input type="text" class="nuan-hex" maxlength="7" spellcheck="false" aria-label="Code de la couleur">'
+    + (window.EyeDropper ? '<button type="button" class="nuan-pip" title="Pipette : prendre une couleur à l\'écran" aria-label="Pipette"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7l4 4M11.500 8.500L4.500 15.500 4 20l4.500-.5 7-7M14 6l1.800-1.800a2.500 2.500 0 0 1 4 4L18 10l1 1-2 2-6-6 2-2z"/></svg></button>' : '')
+    + '<button type="button" class="nuan-ok">Choisir</button></div>';
+  document.body.appendChild(p);
+  // rien de ce qui se passe ici ne doit fermer la fenêtre ou le panneau d'en dessous
+  ['mousedown', 'click', 'touchstart'].forEach(t => p.addEventListener(t, e => e.stopPropagation()));
+  const glisse = (el, f) => {
+    const pos = e => { const r = el.getBoundingClientRect(), b = x => Math.max(0, Math.min(1, x)); f(b((e.clientX - r.left) / r.width), b((e.clientY - r.top) / r.height)); nuanSync(true); };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); el.focus(); try { el.setPointerCapture(e.pointerId); } catch (err) {} el.dataset.on = '1'; pos(e); });
+    el.addEventListener('pointermove', e => { if (el.dataset.on) pos(e); });
+    ['pointerup', 'pointercancel'].forEach(t => el.addEventListener(t, () => { delete el.dataset.on; }));
+  };
+  const sv = p.querySelector('.nuan-sv'), th = p.querySelector('.nuan-h'), hx = p.querySelector('.nuan-hex'), borne = x => Math.max(0, Math.min(1, x));
+  glisse(sv, (x, y) => { nuan.s = x; nuan.v = 1 - y; });
+  glisse(th, x => { nuan.h = Math.min(359.9, x * 360); });
+  sv.addEventListener('keydown', e => { const d = { ArrowLeft: [-.02, 0], ArrowRight: [.02, 0], ArrowUp: [0, .02], ArrowDown: [0, -.02] }[e.key]; if (d) { e.preventDefault(); nuan.s = borne(nuan.s + d[0]); nuan.v = borne(nuan.v + d[1]); nuanSync(true); } });
+  th.addEventListener('keydown', e => { const d = { ArrowLeft: -3, ArrowRight: 3 }[e.key]; if (d) { e.preventDefault(); nuan.h = Math.max(0, Math.min(359.9, nuan.h + d)); nuanSync(true); } });
+  hx.addEventListener('input', () => { const v = '#' + hx.value.replace(/[^0-9a-f]/gi, ''); if (v.length === 7) { Object.assign(nuan, hexHsv(v)); nuanSync(true, true); } });
+  p.querySelector('.nuan-ok').onclick = () => fermerNuancier(true);
+  const pip = p.querySelector('.nuan-pip');
+  if (pip) pip.onclick = async () => { try { const r = await new EyeDropper().open(); if (nuan) { Object.assign(nuan, hexHsv(r.sRGBHex)); nuanSync(true); } } catch (e) {} };
+  return p;
+}
+function nuanSync(previens, garderCode) {
+  const p = nuanBox(), hex = hsvHex(nuan.h, nuan.s, nuan.v);
+  p.querySelector('.nuan-sv').style.setProperty('--t', hsvHex(nuan.h, 1, 1));
+  const a = p.querySelector('.nuan-sv i'), b = p.querySelector('.nuan-h i');
+  a.style.left = nuan.s * 100 + '%'; a.style.top = (1 - nuan.v) * 100 + '%'; a.style.background = hex;
+  b.style.left = nuan.h / 3.6 + '%'; b.style.background = hsvHex(nuan.h, 1, 1);
+  p.querySelector('.nuan-sv').setAttribute('aria-valuetext', hex); p.querySelector('.nuan-h').setAttribute('aria-valuenow', Math.round(nuan.h));
+  p.querySelector('.nuan-ap').style.background = hex;
+  if (!garderCode) p.querySelector('.nuan-hex').value = hex;
+  if (previens) { nuan.champ.value = hex; nuan.champ.dispatchEvent(new Event('input')); }
+}
+function ouvrirNuancier(champ) {
+  const el = window.event && window.event.target, r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { width: 0 };
+  const p = nuanBox();
+  nuan = { champ, depart: champ.value, ...hexHsv(champ.value) };
+  p.classList.remove('hidden'); nuanSync();
+  const w = p.offsetWidth, h = p.offsetHeight;
+  let x = (innerWidth - w) / 2, y = (innerHeight - h) / 2;
+  if (r.width && r.width < innerWidth / 2) { x = r.left; y = r.bottom + 8; if (y + h > innerHeight - 8) y = r.top - h - 8; }
+  p.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
+  p.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+}
+function fermerNuancier(valider) {
+  if (!nuan) return;
+  const { champ, depart } = nuan, fini = champ.value;
+  nuan = null; nuanBox().classList.add('hidden');
+  if (valider) champ.dispatchEvent(new Event('change'));
+  else if (fini !== depart) { champ.value = depart; if (champ.id === 'hexInput' && colorCtx === 'icon') icoReglSync(); }
+}
+// clic à côté = garder la couleur si elle a bougé ; Échap = annuler. La fenêtre d'en dessous reste ouverte.
+window.addEventListener('mousedown', e => {
+  if (!nuan || nuanBox().contains(e.target)) return;
+  e.preventDefault(); e.stopPropagation();
+  fermerNuancier(nuan.champ.value !== nuan.depart);
+}, true);
+window.addEventListener('keydown', e => {
+  if (!nuan || !['Escape', 'Enter'].includes(e.key) || (e.key === 'Enter' && e.target.closest && e.target.closest('.nuan-pip'))) return;
+  e.preventDefault(); e.stopPropagation(); fermerNuancier(e.key === 'Enter');
+}, true);
+
+/* ---- Couleur personnalisée via le nuancier (code hex) ---- */
 let colorCtx = 'item';
 function addCustomColor(ctx) {
   colorCtx = ctx;
@@ -31970,7 +32064,7 @@ function addCustomColor(ctx) {
             : ctx === 'projtpl' ? projTplEditColor : ctx === 'icon' ? (icoT.get().iconColor || icoT.auto()) : state.accent;
   const hx = $('hexInput');
   hx.value = /^#[0-9a-fA-F]{6}$/.test(cur) ? cur : DEFAULT_ACCENT;
-  hx.click();
+  ouvrirNuancier(hx);
 }
 window.addCustomColor = addCustomColor;
 
@@ -38202,8 +38296,8 @@ document.querySelectorAll('#noteBubble .nb-btn, #noteBubble button').forEach(b =
 document.querySelectorAll('#noteBubble .nb-btn[data-cmd]').forEach(b => {
   b.onclick = () => { noteCmd(b.dataset.cmd); showBubble(); };
 });
-$('nbColor').onclick = () => { savedRange = currentRange(); $('ntFontColorInput').click(); };
-$('nbHilite').onclick = () => { savedRange = currentRange(); $('ntHiliteInput').click(); };
+$('nbColor').onclick = () => { savedRange = currentRange(); ouvrirNuancier($('ntFontColorInput')); };
+$('nbHilite').onclick = () => { savedRange = currentRange(); ouvrirNuancier($('ntHiliteInput')); };
 $('nbBox').onclick = () => { noteToggleBox(); hideBubble(); };
 $('nbClear').onclick = () => { noteClearFormat(); hideBubble(); };
 $('ntFontColorInput').onchange = e => { restoreRange(); noteTextColor(e.target.value); };
