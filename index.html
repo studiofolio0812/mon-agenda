@@ -2442,6 +2442,9 @@
   .hm-day.today .d { font-weight: 600; }
   .hm-h { font-weight: 600; }
   .hm-tag { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #fbe7c2; color: #7a5b12; }
+  #notifChoiceBox .health-check, #morningBox .health-check, #habitOverlay .health-check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--text); }
+  #notifChoiceBox .health-check input, #morningBox .health-check input, #habitOverlay .health-check input { width: auto; flex: none; margin: 0; }
+  #notifChoiceBox .morning-row span, #morningBox .morning-row span { white-space: nowrap; }
   .hm-tag.abs { background: #dfe8f3; color: #2f4d70; }
   .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; background: #57805f; font-family: inherit; }
   .hm-punch.out { background: #b0504a; }
@@ -5025,6 +5028,10 @@
             </div>
           </div>
         </div>
+        <div id="notifyRow">
+          <label for="fNotify">Me prévenir</label>
+          <select id="fNotify"></select>
+        </div>
         <div id="taskTimeField" class="hidden">
           <div class="row-2">
             <div><label>Heure (facultative)</label><input type="time" id="fDueTime"></div>
@@ -5371,6 +5378,7 @@
         <button class="btn-ghost" id="habitAddTime" style="margin-top:6px;font-size:12px;padding:5px 10px">＋ Ajouter un horaire</button>
         <label style="margin-top:16px">Quels jours</label>
         <div class="dow-picker" id="habitDows"></div>
+        <label class="health-check" style="margin-top:16px"><input type="checkbox" id="habitNotify"> Me prévenir à chaque horaire</label>
       </div>
       <div id="habitWeekBlock" class="hidden">
         <label style="margin-top:16px">Combien de fois par semaine</label>
@@ -5779,6 +5787,7 @@
 
       <label style="margin-top:20px;">Notifications</label>
       <div id="notifBox"></div>
+      <div id="notifChoiceBox"></div>
       <div id="morningBox"></div>
 
       <label style="margin-top:20px;">Données</label>
@@ -15719,7 +15728,7 @@ const defaultState = () => ({
   // abonnements aux notifications (un par appareil) : lus par la fonction serveur pour envoyer les rappels
   pushSubscriptions: [],
   // résumé du matin : une notification quotidienne à l'heure choisie (lu par la fonction serveur)
-  morningSummary: { enabled: false, time: '08:00' },
+  morningSummary: { on: false, time: '08:00' },
   // modèles enregistrés (tâches/événements/projets/notes), par type
   templates: {},
   // propriétés épinglées / ordre des propriétés / « afficher plus » sur les fiches, par table
@@ -21095,6 +21104,7 @@ function openHabitModal(id) {
     : { color: PALETTE[1], icon: '', times: ['08:00'], days: [1, 2, 3, 4, 5, 6, 0], freq: 'days', weekTarget: 3 };
   $('habitName').value = h ? h.name : '';
   $('habitTrackHealth').checked = !!(h && h.trackHealth);
+  $('habitNotify').checked = !!(h && h.notify);
   renderHabitFreq();
   renderHabitTimes();
   renderHabitDows();
@@ -21156,7 +21166,7 @@ $('habitAddTime') && ($('habitAddTime').onclick = () => { habitDraft.times.push(
 function saveHabit() {
   const name = $('habitName').value.trim();
   if (!name) { $('habitName').focus(); return; }
-  const data = { name, times: habitDraft.times.slice().sort(), days: habitDraft.days.slice().sort(), color: habitDraft.color, icon: habitDraft.icon, trackHealth: $('habitTrackHealth').checked, freq: habitDraft.freq, weekTarget: habitDraft.weekTarget };
+  const data = { name, times: habitDraft.times.slice().sort(), days: habitDraft.days.slice().sort(), color: habitDraft.color, icon: habitDraft.icon, trackHealth: $('habitTrackHealth').checked, notify: $('habitNotify').checked, freq: habitDraft.freq, weekTarget: habitDraft.weekTarget };
   if (editingHabit) Object.assign(state.habits.find(x => x.id === editingHabit), data);
   else state.habits.push({ id: uid(), ...data });
   save(); closeModals(); render();
@@ -31360,6 +31370,7 @@ function tplDataFromForm(kind) {
     note: $('fNote').value.trim(), color: draft.color,
     travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0,
     isBlock: !!draft.block,
+    notify: $('fNotify').value === '' ? null : Number($('fNotify').value),
   };
   return {   // tâche
     title: $('fTitle').value.trim(), prio: draft.prio,
@@ -31398,6 +31409,7 @@ function applyTpl(kind, tpl) {
     $('fStart').value = d.start || '09:00';
     $('fEnd').value = d.end || '10:00';
     travelDraft = { before: d.travelBefore || 0, after: d.travelAfter || 0 };
+    fillNotify(d.notify);
     setType('event');   // réapplique la visibilité (ligne horaire + trajet) après le changement de journée entière
     syncTravelRow();
     if (d.color) { draft.color = d.color; renderColorPicker(); }
@@ -31713,6 +31725,11 @@ function btSaveInto(b) {
 }
 
 /* 'block' = un événement avec draft.block : le reste du formulaire le traite comme un événement. */
+/* Rappel d'un événement : `e.notify` = minutes avant le début (0 = à l'heure), null/absent = aucun rappel.
+   Lu par la fonction serveur (notifications/). Rien n'est envoyé sans choix explicite. */
+const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
+const notifyOptsHtml = v => NOTIFY_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
+function fillNotify(v) { $('fNotify').innerHTML = notifyOptsHtml(v); }
 function setType(type) {
   if (type === 'block') { draft.block = true; type = 'event'; }
   else if (type === 'task') draft.block = false;
@@ -31727,6 +31744,7 @@ function setType(type) {
   $('timeRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
   // le trajet n'a de sens que pour un événement avec créneau (ni tâche, ni journée entière)
   $('travelRow').classList.toggle('hidden', type === 'task' || bloc || $('fAllDay').checked);
+  $('notifyRow').classList.toggle('hidden', type === 'task' || bloc || $('fAllDay').checked);   // rappel : événement avec une heure seulement
   $('taskTimeField').classList.toggle('hidden', type === 'event');
   $('prioField').classList.toggle('hidden', type === 'event');
   // le champ Projet vaut aussi pour les événements : un créneau « je bosse sur ce projet »
@@ -31903,6 +31921,7 @@ function openModal(kind, id, opts) {
   recurDraft = { days: [], touched: false };
   draftParent = '';
   btDraft = []; $('btInput').value = ''; btRender();
+  fillNotify(id && kind === 'event' ? (state.events.find(x => x.id === id) || {}).notify : null);
   $('fRecur').value = 'none';
   $('fRecurUntil').value = '';
 
@@ -31995,7 +32014,8 @@ function saveItem() {
       start: $('fStart').value, end: $('fEnd').value, color: draft.color, catId,
       projectId: $('fProj').value, note,
       travelBefore: draft.block ? 0 : (travelDraft.before || 0), travelAfter: draft.block ? 0 : (travelDraft.after || 0),
-      isBlock: !!draft.block };
+      isBlock: !!draft.block,
+      notify: draft.block || $('fAllDay').checked || $('fNotify').value === '' ? null : Number($('fNotify').value) };
   } else {
     data = { title, due: $('fDate').value || '', start: $('fTaskStart').value || '', dueTime: $('fDueTime').value || '',
       dueEnd: $('fDueEnd').value || '', prio: draft.prio, catId, projectId: $('fProj').value, note };
@@ -32240,6 +32260,7 @@ function openSettings() {
   renderAccountBox();
   renderInstallBox();
   renderNotifBox();
+  renderNotifChoiceBox();
   renderMorningBox();
   renderStorageBox();
   renderBackupBox();
@@ -32601,7 +32622,7 @@ async function renderNotifBox() {
       <button class="btn-ghost" style="width:100%;margin-top:6px" onclick="disableNotifs()">Désactiver sur cet appareil</button>`;
   } else {
     box.innerHTML = `<button class="btn-primary" style="width:100%" onclick="enableNotifs()">Activer les rappels</button>
-      <p class="hint-txt">Pour tes habitudes, tâches et événements à heure fixe — même app fermée.</p>`;
+      <p class="hint-txt">Pour ce que tu as choisi : événements, habitudes, oubli de pointage. Même app fermée.</p>`;
   }
 }
 
@@ -32609,17 +32630,35 @@ async function renderNotifBox() {
    Une notification quotidienne à l'heure choisie (panorama de la journée). Le réglage
    vit dans `state.morningSummary` (donc synchronisé) ; c'est la fonction serveur qui
    l'envoie — l'app ne fait que régler l'heure et l'activation. */
+/* Ce qui notifie, réuni au même endroit. Les événements se règlent un par un dans leur fiche. */
+const punchReminder = () => Object.assign({ enabled: true, time: '19:00' }, state.punchReminder);   // mêmes valeurs par défaut côté serveur
+function renderNotifChoiceBox() {
+  const box = $('notifChoiceBox'); if (!box) return;
+  if (!cloudReady()) { box.innerHTML = ''; return; }
+  const hs = (state.habits || []).filter(h => h.freq !== 'week' && habitTimes(h).length), pr = punchReminder();
+  box.innerHTML = `${hs.length ? `<p class="hint-txt" style="margin-top:14px">Habitudes qui te préviennent :</p>${hs.map(h => `<label class="health-check" style="margin-top:6px"><input type="checkbox" ${h.notify ? 'checked' : ''} onchange="setHabitNotify('${h.id}', this.checked)"> ${esc(h.name)} <span style="color:var(--text-soft)">${habitTimes(h).join(' · ')}</span></label>`).join('')}` : ''}
+    <label class="health-check" style="margin-top:14px"><input type="checkbox" ${pr.enabled ? 'checked' : ''} onchange="setPunchReminder('enabled', this.checked)"> Oubli de pointage</label>
+    <div class="morning-row ${pr.enabled ? '' : 'dim'}"><span>Vérifier à</span><input type="time" value="${esc(pr.time)}" onchange="setPunchReminder('time', this.value)"></div>
+    <p class="hint-txt">Une notification seulement si tu as pointé ton arrivée sans pointer ta sortie. Pour un événement, choisis « Me prévenir » dans sa fiche.</p>`;
+}
+function setHabitNotify(id, on) { const h = state.habits.find(x => x.id === id); if (h) { h.notify = on; save(); } }
+function setPunchReminder(field, value) {
+  if (field === 'time' && !value) return renderNotifChoiceBox();
+  state.punchReminder = { ...punchReminder(), [field]: value };
+  save(); renderNotifChoiceBox();
+}
+Object.assign(window, { setHabitNotify, setPunchReminder });
 function renderMorningBox() {
   const box = $('morningBox'); if (!box) return;
   if (!cloudReady()) { box.innerHTML = ''; return; }   // sans synchro, la fonction serveur ne lit rien
-  const ms = state.morningSummary || { enabled: false, time: '08:00' };
-  box.innerHTML = `<label class="health-check" style="margin-top:12px"><input type="checkbox" ${ms.enabled ? 'checked' : ''} onchange="setMorningSummary('enabled', this.checked)"> Résumé du matin</label>
-    <div class="morning-row ${ms.enabled ? '' : 'dim'}"><span>Chaque jour à</span><input type="time" value="${ms.time || '08:00'}" onchange="setMorningSummary('time', this.value)"></div>
+  const ms = state.morningSummary || { on: false, time: '08:00' };
+  box.innerHTML = `<label class="health-check" style="margin-top:12px"><input type="checkbox" ${ms.on ? 'checked' : ''} onchange="setMorningSummary('on', this.checked)"> Résumé du matin</label>
+    <div class="morning-row ${ms.on ? '' : 'dim'}"><span>Chaque jour à</span><input type="time" value="${ms.time || '08:00'}" onchange="setMorningSummary('time', this.value)"></div>
     <p class="hint-txt">Une notification chaque matin : tes tâches, rendez-vous et habitudes du jour. Nécessite les rappels activés ci-dessus, sur au moins un appareil.</p>`;
 }
 window.renderMorningBox = renderMorningBox;
 function setMorningSummary(field, value) {
-  if (!state.morningSummary) state.morningSummary = { enabled: false, time: '08:00' };
+  if (!state.morningSummary) state.morningSummary = { on: false, time: '08:00' };
   state.morningSummary[field] = value;
   save(); renderMorningBox();
 }
@@ -32771,11 +32810,11 @@ const titleFieldOf = c => TITLE_FIELD[c] || 'title';
 
 // propriétés intégrées affichées dans la page (hors titre)
 const PAGE_BUILTINS = {
-  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
+  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['notify','Me prévenir','notify'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   projects: [['start','Début','date'],['end','Fin','date'],['people','Personnes','people'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor'],['tags','Étiquettes','tags']],
   cats:     [['parentId','Rangé dans','catparent'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor']],
-  habits:   [['freq','Fréquence','hfreq'],['weekTarget','Objectif hebdo','num'],['color','Couleur','color']],
+  habits:   [['notify','Me prévenir','check'],['freq','Fréquence','hfreq'],['weekTarget','Objectif hebdo','num'],['color','Couleur','color']],
   health:   [['date','Date','date'],['mood','Humeur','mood'],['sleepHours','Sommeil (h)','num'],['cycle','Règles','check'],['note','Note','longtext']],
 };
 const BUILTIN_ICO = { date:'--:--', time:'--:--', color:'◉', text:'Aa', longtext:'Aa', check:'✓', cat:'◉', proj:'⇄', prio:'◉', task:'⇄', people:'@' };
@@ -32788,7 +32827,7 @@ const PAGE_SECTIONS = {
     { t: 'Contenu', c: '#ffad47', keys: ['note', 'tags'] },
   ],
   events: [
-    { t: 'Dates & horaires', c: '#4a86e8', keys: ['date', 'endDate', 'allDay', 'start', 'end', 'isBlock', 'travelBefore', 'travelAfter'] },
+    { t: 'Dates & horaires', c: '#4a86e8', keys: ['date', 'endDate', 'allDay', 'start', 'end', 'notify', 'isBlock', 'travelBefore', 'travelAfter'] },
     { t: 'Classement', c: '#a479e2', keys: ['catId', 'projectId', 'people'] },
     { t: 'Contenu', c: '#ffad47', keys: ['color', 'note', 'tags'] },
   ],
@@ -32850,6 +32889,7 @@ function builtinField(c, rec, f) {
     return `<span class="pg-tc"><span class="cat-tc-preview" style="background:${bg};color:${eff}">Aa</span><button type="button" class="cat-tc-btn ${!v?'on':''}" onclick="updDataR(${b},'')">Auto</button><input type="color" value="${v||'#333333'}" onchange="updDataR(${b},this.value)" title="Choisir la couleur du texte"></span>`;
   }
   if (f.kind === 'check') return `<input type="checkbox" ${v?'checked':''} onchange="updDataR(${b},this.checked)">`;
+  if (f.kind === 'notify') return rec.isBlock || rec.allDay ? `<span style="color:var(--text-soft);font-size:13px">Seulement pour un événement avec une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${notifyOptsHtml(v)}</select>`;
   if (f.kind === 'cancelcheck') return `<label class="fiche-cancel"><input type="checkbox" ${v?'checked':''} onchange="ficheSetCancel('${rec.id}',this.checked)"> <span>marquer abandonnée (sort des listes « à faire »)</span></label>`;
   if (f.kind === 'num')   return `<input type="number" step="any" value="${v==null?'':v}" onchange="updDataNum(${b},this.value)">`;
   if (f.kind === 'mood')  return `<select onchange="updDataNum(${b},this.value)"><option value="">—</option>${MOOD_SCALE.map(m => `<option value="${m.v}" ${v===m.v?'selected':''}>${esc(m.label)}</option>`).join('')}</select>`;
