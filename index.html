@@ -1237,6 +1237,10 @@
     .hw-layout { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
   }
   /* En dessous de 740px (fenêtre étroite), tout s'empile sur une colonne. */
+  /* trois widgets de front n'ont la place de rien dire sous 1000 px : deux par ligne */
+  @container home (min-width: 740px) and (max-width: 1000px) {
+    .hw-flow > .hw[data-w="third"] { grid-column: span 6; }
+  }
   @container home (max-width: 739px) {
     .hw-flow > .hw { grid-column: 1 / -1 !important; }
   }
@@ -1284,16 +1288,16 @@
   .hw-tl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* Tâches du Focus : vraie grille alignée (colonnes fixes, sans filets verticaux).
      L'intitulé prend TOUTE la place restante ; chaque pilule s'abrège dans sa colonne. */
-  .hw-tasks { display: flex; flex-direction: column; position: relative; }
+  .hw-tasks { display: flex; flex-direction: column; position: relative; container-type: inline-size; }
   .hw-task { display: grid;
-    grid-template-columns: 18px minmax(0, 1fr) var(--c-projet, 152px) var(--c-agenda, 132px) var(--c-prio, 102px) var(--c-due, 96px);
+    grid-template-columns: 18px minmax(170px, 1fr) var(--c-projet, 152px) var(--c-agenda, 132px) var(--c-prio, 102px) var(--c-due, 96px);
     align-items: center; gap: 12px; padding: 9px 4px; border-top: 1px solid var(--border); }
   .hw-task:first-child { border-top: none; }
   /* poignées invisibles pour ajuster la largeur des colonnes (un filet apparaît au survol).
      TOUT l'overlay est transparent aux clics SAUF une fine bande au bord de chaque colonne
      (le ::before) : les cases dessous restent donc entièrement cliquables. */
   .hw-grips { position: absolute; inset: 0; display: grid; gap: 12px; padding: 0 4px; pointer-events: none;
-    grid-template-columns: 18px minmax(0, 1fr) var(--c-projet, 152px) var(--c-agenda, 132px) var(--c-prio, 102px) var(--c-due, 96px); }
+    grid-template-columns: 18px minmax(170px, 1fr) var(--c-projet, 152px) var(--c-agenda, 132px) var(--c-prio, 102px) var(--c-due, 96px); }
   .hw-grip { position: relative; pointer-events: none; }        /* la case entière NE capte PAS le curseur */
   .hw-grip::before { content: ''; position: absolute; top: 0; bottom: 0; left: -9px; width: 14px;
     pointer-events: auto; cursor: col-resize; }                 /* seule cette fine bande est active */
@@ -1312,14 +1316,19 @@
     border: 1px solid transparent; border-radius: var(--radius-sm); padding: 3px 4px; cursor: pointer; }
   .hw-due:hover { border-color: var(--border-strong); }
   .hw-due.late { color: #a4463f; font-weight: 600; }
-  /* écran moins large : on sacrifie l'agenda puis le projet, jamais l'intitulé */
-  @media (max-width: 1180px) {
-    .hw-task, .hw-grips { grid-template-columns: 18px minmax(0, 1fr) var(--c-projet, 152px) var(--c-prio, 102px) var(--c-due, 96px); }
+  /* cadre moins large : on sacrifie l'agenda, puis le projet, puis la priorité, jamais l'intitulé.
+     On mesure le CADRE et non l'écran : la barre latérale et la taille du widget changent la place réelle. */
+  @container (max-width: 760px) {
+    .hw-task, .hw-grips { grid-template-columns: 18px minmax(150px, 1fr) var(--c-projet, 152px) var(--c-prio, 102px) var(--c-due, 96px); }
     .hw-c-agenda, .hw-grips > *:nth-child(4) { display: none; }
   }
-  @media (max-width: 960px) {
-    .hw-task, .hw-grips { grid-template-columns: 18px minmax(0, 1fr) var(--c-prio, 102px) var(--c-due, 96px); }
+  @container (max-width: 600px) {
+    .hw-task, .hw-grips { grid-template-columns: 18px minmax(120px, 1fr) var(--c-prio, 102px) var(--c-due, 96px); }
     .hw-c-projet, .hw-grips > *:nth-child(3) { display: none; }
+  }
+  @container (max-width: 380px) {
+    .hw-task, .hw-grips { grid-template-columns: 18px minmax(0, 1fr) var(--c-due, 96px); }
+    .hw-c-prio, .hw-grips > *:nth-child(5) { display: none; }
   }
 
   /* Projets */
@@ -1674,11 +1683,6 @@
   .time-grid:has(.dragging) .ev-travel { display: none; }
 
   /* ---- Bloc « Trajet » du formulaire d'événement ---- */
-  .trav-row { margin-top: 10px; }
-  .trav-toggle { font-size: 13px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
-  .trav-toggle:hover { color: var(--accent); }
-  .trav-toggle.on .trav-plus { transform: rotate(45deg); }
-  .trav-plus { display: inline-block; transition: transform .15s; font-size: 15px; line-height: 1; }
   .trav-detail { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
   .trav-leg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .trav-leg-head label { margin: 0; text-transform: none; font-size: 12.5px; }
@@ -1739,6 +1743,23 @@
   .btn-danger { color: #e74c3c; }
   .row-2 { display: flex; gap: 10px; }
   .row-2 > div { flex: 1; }
+  /* messages de l'app : au-dessus de tout, sans fermer la fenêtre du dessous (d'où « .ask » et pas « .overlay ») */
+  .ask { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.42); }
+  .ask.show { display: flex; }
+  .ask-card { width: 100%; max-width: 380px; max-height: 86vh; overflow-y: auto; padding: 24px; background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); }
+  .ask-ico { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; border-radius: 12px; background: var(--surface-2); color: var(--text-soft); }
+  .ask.danger .ask-ico { background: color-mix(in oklab, #c2453d 14%, var(--surface)); color: color-mix(in oklab, #c2453d 82%, var(--text)); }
+  .ask h2 { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; }
+  .ask p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--text-soft); white-space: pre-line; overflow-wrap: anywhere; }
+  .ask p:empty { display: none; }
+  .ask input { margin-top: 14px; }
+  .ask-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .ask-foot button { width: auto; flex: none; padding: 10px 18px; }
+  .ask.danger #askYes { background: #b93f38; border-color: #b93f38; color: #fff; }
+  .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .more-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 78px; padding: 10px 4px; border-radius: 14px; background: var(--surface-2); color: var(--text); font-size: 13px; }
+  .more-grid button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .more-grid button.on { color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
   .type-toggle { display: flex; background: var(--surface-2); border-radius: 10px; padding: 3px; margin-bottom: 4px; }
   .type-toggle button { flex: 1; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--text-soft); }
   .type-toggle button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -1765,7 +1786,7 @@
   .prio-swatch:hover { transform: scale(1.08); }
   .prio-picker { display: flex; gap: 8px; }
   .prio-picker button { flex: 1; padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 500; color: var(--text); }
-  .prio-picker button.sel { border-color: transparent; }
+  .prio-picker button.sel { border-color: transparent; color: var(--ink-on-pastel); }
 
   /* ---- Espaces de travail « Mes tâches » / « Projets » ----
      Ils remplacent le calendrier dans la zone principale. Volontairement plus
@@ -1786,6 +1807,14 @@
   .space-bar { display: flex; align-items: center; gap: 12px; padding: 12px 0 10px; border-bottom: 1px solid var(--border); }
   .space-add { font-size: 13px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 6px; }
   .space-add:hover { color: var(--accent); }
+  .crm-bar { flex-wrap: wrap; row-gap: 8px; }
+  .crm-bar .space-add { flex: none; white-space: nowrap; }
+  .crm-bar .pill-select { width: auto; flex: 0 1 auto; min-width: 0; }
+  @media (max-width: 760px) {
+    .crm-bar .space-add { flex: 1 0 100%; padding: 4px 0; }
+    .crm-bar .space-sep { display: none; }
+    .crm-bar .pill-select { flex: 1 1 40%; }
+  }
 
   /* ---- Espace Bilan ---- */
   .bl-kpis { display: flex; gap: 12px; margin: 14px 0 4px; flex-wrap: wrap; }
@@ -1842,8 +1871,8 @@
   .bl-chart-box { flex: 1 1 440px; min-width: 300px; }
   .bl-donut-box { flex: 0 0 290px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .bl-donut-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; flex-wrap: wrap; }
-  .bl-sub-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); cursor: pointer; }
-  .bl-sub-toggle input { cursor: pointer; }
+  .bl-sub-toggle { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 12.5px; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--text-soft); cursor: pointer; }
+  .bl-sub-toggle input { width: 15px; height: 15px; margin: 0; flex: none; cursor: pointer; }
   .bl-break-tabs { display: inline-flex; gap: 4px; }
   /* hauteur fixe plutôt que "auto" : avec un viewBox très large en vue Mois (~30 barres),
      "auto" calcule la hauteur depuis le ratio largeur/hauteur du viewBox et écrase le
@@ -2457,7 +2486,7 @@
   /* fiche à onglets (événement, session, tâche) */
   .ft-only { display: none; }
   #pageOverlay.ft .ft-only { display: grid; place-items: center; }
-  #pageOverlay.ft #pageDupBtn, #pageOverlay.ft #pageModeBtn, #pageOverlay.ft #pageDelBtn { display: none; }
+  #pageOverlay.ft #pageDupBtn, #pageOverlay.ft #pageModeBtn, #pageOverlay.ft #pageDelBtn, #pageOverlay.ft #pageTplBtn, #pageOverlay.ft #pageShareBtn { display: none; }
   #pageOverlay.ft:not(.side) .page-panel { max-width: 540px; height: auto; min-height: min(560px, 86vh); max-height: 88vh; border-radius: 18px; }
   .ft .page-head { border-bottom: none; padding: 14px 16px 4px 26px; }
   .ft .page-crumb { display: flex; align-items: center; gap: 7px; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text-soft); }
@@ -2467,6 +2496,11 @@
   .ft #ftDone:empty { display: none; }
   .ft #ftDone .task-check { width: 20px; height: 20px; padding: 0; }
   .ft-sub { margin: 2px 0 14px; font-size: 14px; color: var(--text-soft); }
+  .ft-prog { margin: -4px 0 14px; }
+  .ft-prog .proj-bar { margin: 0 0 7px; }
+  .ft-prog p { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; color: var(--text-soft); }
+  .ft-prog .late { color: #b4544f; }
+  .ft-dates { flex-wrap: wrap; }
   .ft-tabs { display: flex; gap: 2px; padding: 3px; margin-bottom: 12px; background: var(--surface-2); border-radius: 10px; }
   .ft-tabs button { flex: 1 1 auto; padding: 7px 8px; font-size: 13px; font-weight: 500; color: var(--text-soft); border-radius: 8px; white-space: nowrap; }
   .ft-tabs button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px oklch(22% 0.015 260 / .12); }
@@ -2501,6 +2535,35 @@
   .ft .ft-b.on { color: var(--text); background: var(--surface-2); }
   .ft-b.on svg { fill: currentColor; }
   .ft-plus { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; }
+  .ft-plus:empty { display: none; }
+  /* ---------- Fenêtre « Nouveau » : mêmes lignes que la fiche à onglets ---------- */
+  .nv .modal { max-width: 480px; }
+  .nv .modal-head { padding: 14px 16px 6px 24px; gap: 4px; }
+  .nv .modal-head h2 { flex: 1; font-size: 13px; font-weight: 500; color: var(--text-soft); }
+  .nv .modal-body { padding: 4px 24px 8px; }
+  .nv .modal-foot { justify-content: flex-end; padding: 12px 24px 20px; }
+  .nv .modal-foot .btn-primary { flex: none; width: auto; padding: 10px 24px; }
+  .nv .modal-foot #deleteBtn { margin-right: auto; }
+  .nv .type-toggle button { font-weight: 500; font-size: 13.5px; padding: 8px; }
+  .nv .nv-title, .nv .nv-title:focus { margin: 10px 0 6px; padding: 6px 0; font-size: 21px; font-weight: 600; background: none; border: none; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+  .nv .nv-title:focus { border-bottom-color: var(--accent); }
+  .nv .nv-title::placeholder { color: var(--text-faint); font-weight: 400; }
+  .nv-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .nv-row.nv-top { align-items: flex-start; }
+  .nv-row.nv-top > .ft-ico { margin-top: 7px; }
+  .nv-row.nv-off { display: none; }
+  .nv-main { flex: 1; min-width: 0; }
+  .nv-line, .nv-hrs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; color: var(--text-soft); }
+  .nv-row input, .nv-row select { padding: 5px 8px; font-size: 14.5px; }
+  .nv-row input[type="date"], .nv-row input[type="time"], .nv-row select { width: auto; max-width: 100%; }
+  .nv-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; flex: none; }
+  .nv label.nv-cap { margin: 4px 0 0; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-soft); }
+  .nv label.nv-check { flex: 1; margin: 0; font-size: 14.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text); cursor: pointer; }
+  .nv-main:has(> .nv-check) { display: flex; align-items: center; min-height: 32px; }
+  .nv #recurDetail { padding-bottom: 4px; }
+  .nv #recurDetail label { margin: 12px 0 5px; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-soft); }
+  .nv .trav-detail { margin-top: 0; }
+  .nv #colorInheritHint { display: none; }   /* l'étiquette colorée de l'agenda ou du projet le montre déjà */
   .ft-plus button { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; font-size: 12.5px; color: var(--text-soft); border: 1px solid var(--border); border-radius: 999px; }
   .ft-plus button:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); }
   #pageExtra[data-ft="t"] .page-section-title, #pageExtra[data-ft="n"] .page-section-title, #pageExtra[data-ft="l"] .page-section-title { display: none; }
@@ -3877,12 +3940,18 @@
     .tabbar .tab {
       flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       padding: 7px 1px 6px; background: none; border: none; cursor: pointer;
-      color: var(--text-faint); font-size: 9.5px; line-height: 1.2;
+      color: var(--text-soft); font-size: 11px; line-height: 1.2;
     }
     /* libellés sur une ligne, jamais coupés en deux (garde une hauteur de barre stable) */
     .tabbar .tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tabbar .tab.on { color: var(--accent); }
     .tabbar .tab svg { display: block; }
+    /* panneau « Plus » : monte du bas de l'écran, sous le pouce */
+    #moreOverlay { align-items: flex-end; padding: 0; }
+    #moreOverlay .modal { width: 100%; max-width: none !important; margin: 0; border-radius: 20px 20px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    #moreOverlay .modal-head { padding: 16px 14px 8px 22px; }
+    #moreOverlay .modal-head h2 { font-size: 16px; }
+    #moreOverlay .modal-body { padding: 0 14px; }
 
     /* bouton d'ajout flottant : toujours accessible au pouce, au-dessus de la barre du bas */
     .fab {
@@ -5025,7 +5094,7 @@
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
-  <!-- Barre de navigation du bas (téléphone uniquement) — deux pages, remplie par renderTabbar() -->
+  <!-- Barre de navigation du bas (téléphone uniquement), remplie par renderTabbar() ; « Plus » ouvre #moreOverlay -->
   <nav class="tabbar" id="tabbar"></nav>
 </div>
 
@@ -5047,8 +5116,27 @@
   </div>
 </div>
 
+<!-- ============ Confirmation / question / message (askConfirm, askPrompt, askInfo) ============ -->
+<div class="ask" id="askBox" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
+  <div class="ask-card">
+    <span class="ask-ico" id="askIco"></span>
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <input id="askInput" class="hidden" autocomplete="off">
+    <div class="ask-foot"><button class="btn-ghost" id="askNo">Annuler</button><button class="btn-primary" id="askYes"></button></div>
+  </div>
+</div>
+
+<!-- ============ « Plus » : les autres sections (téléphone) ============ -->
+<div class="overlay" id="moreOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2>Toutes les sections</h2><button class="icon-btn" data-close aria-label="Fermer">✕</button></div>
+    <div class="modal-body"><div class="more-grid" id="moreGrid"></div></div>
+  </div>
+</div>
+
 <!-- ============ MODAL: EVENT / TASK ============ -->
-<div class="overlay" id="itemOverlay">
+<div class="overlay nv" id="itemOverlay">
   <div class="modal">
     <div class="modal-head">
       <h2 id="modalTitle">Nouveau</h2>
@@ -5062,31 +5150,21 @@
         <button data-type="block"> Session</button>
       </div>
 
-      <label>Titre</label>
-      <input id="fTitle" placeholder="Ex : Rendez-vous client…" autocomplete="off">
+      <input id="fTitle" class="nv-title" aria-label="Titre" placeholder="Ex : Rendez-vous client…" autocomplete="off">
 
+      <!-- Une ligne = icône + réponse + nom du champ. Les lignes marquées data-nv sont repliées
+           derrière un bouton « + … » tant qu'elles sont vides (voir NV_FIELDS / nvSync). -->
       <div id="dateFields">
-        <div id="taskStartRow" class="hidden">
-          <label>Début (facultatif)</label>
-          <input type="date" id="fTaskStart">
-          <p class="hint-txt" style="margin-top:6px">Avec un début ET une échéance, la tâche s'affiche en barre dans la chronologie. Avec une seule date, elle s'affiche en losange (un jalon).</p>
-        </div>
-        <label id="dateLabel">Date</label>
-        <input type="date" id="fDate">
+        <div class="nv-row" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><div class="nv-main"><div class="nv-line"><input type="date" id="fDate">
+          <span id="timeRow" class="nv-hrs"><input type="time" id="fStart" value="09:00" aria-label="Début" oninput="onTravelTimeChange()"><span>à</span><input type="time" id="fEnd" value="10:00" aria-label="Fin" oninput="onTravelTimeChange()"></span></div><label class="nv-cap" for="fDate" id="dateLabel">Date</label></div></div>
+        <div id="taskTimeField" class="hidden"><div class="nv-row" data-nv="time"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="nv-main"><span class="nv-hrs"><input type="time" id="fDueTime" aria-label="Heure"><span>à</span><input type="time" id="fDueEnd" aria-label="Fin"></span><label class="nv-cap" for="fDueTime">Heure</label></div></div></div>
+        <div id="taskStartRow" class="hidden"><div class="nv-row" data-nv="start"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16"/><path d="M9 12h11M16 8l4 4-4 4"/></svg></span><div class="nv-main"><input type="date" id="fTaskStart"><label class="nv-cap" for="fTaskStart">Début : la tâche s'affiche en barre dans la chronologie, du début à l'échéance</label></div></div></div>
         <div id="evAllDayRow">
-          <label class="check-row" style="margin-top:12px;">
-            <input type="checkbox" id="fAllDay"> Sans créneau horaire (journée entière)
-          </label>
-          <label>Dernier jour (pour un événement sur plusieurs jours)</label>
-          <input type="date" id="fEndDate">
+          <div class="nv-row" data-nv="allday"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><div class="nv-main"><label class="nv-check" for="fAllDay">Journée entière</label><input type="checkbox" id="fAllDay"></div></div>
+          <div class="nv-row" data-nv="end"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><div class="nv-main"><input type="date" id="fEndDate"><label class="nv-cap" for="fEndDate">Dernier jour</label></div></div>
         </div>
-        <div class="row-2" id="timeRow">
-          <div><label>Début</label><input type="time" id="fStart" value="09:00" oninput="onTravelTimeChange()"></div>
-          <div><label>Fin</label><input type="time" id="fEnd" value="10:00" oninput="onTravelTimeChange()"></div>
-        </div>
-        <div id="travelRow" class="trav-row hidden">
-          <button type="button" class="trav-toggle" id="travToggle" onclick="toggleTravelOpen()"><span class="trav-plus">＋</span> Trajet</button>
-          <div id="travelDetail" class="trav-detail hidden">
+        <div id="notifyRow"><div class="nv-row" data-nv="notify"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><div class="nv-main"><select id="fNotify"></select><label class="nv-cap" for="fNotify">Me prévenir</label></div></div></div>
+        <div id="travelRow" class="hidden"><div class="nv-row nv-top" data-nv="travel"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l1.7-4.6A2 2 0 0 1 8.6 6h6.8a2 2 0 0 1 1.9 1.4L19 12"/><rect x="3" y="12" width="18" height="6" rx="2"/><path d="M6 18v2M18 18v2"/></svg></span><div class="nv-main">          <div id="travelDetail" class="trav-detail">
             <div class="trav-leg">
               <div class="trav-leg-head"><label>Trajet aller</label><span class="trav-dep" id="travDepTxt"></span></div>
               <div class="trav-quick" id="travBeforeChips"></div>
@@ -5097,30 +5175,17 @@
               <div class="trav-quick" id="travAfterChips"></div>
               <div class="trav-free"><input type="number" min="0" max="23" id="travAfterH" placeholder="0" oninput="travelFreeChange('after')"><span>h</span><input type="number" min="0" max="59" id="travAfterM" placeholder="0" oninput="travelFreeChange('after')"><span>min</span></div>
             </div>
-          </div>
-        </div>
-        <div id="notifyRow">
-          <label for="fNotify">Me prévenir</label>
-          <select id="fNotify"></select>
-        </div>
-        <div id="taskTimeField" class="hidden">
-          <div class="row-2">
-            <div><label>Heure (facultative)</label><input type="time" id="fDueTime"></div>
-            <div><label>Fin</label><input type="time" id="fDueEnd"></div>
-          </div>
-        </div>
+          </div></div></div></div>
       </div>
 
-      <div id="recurField">
-        <label>Répéter</label>
-        <select id="fRecur">
+      <div id="recurField"><div class="nv-row nv-top" data-nv="recur"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></span><div class="nv-main"><select id="fRecur">
           <option value="none">Ne se répète pas</option>
           <option value="day">Chaque jour</option>
           <option value="week">Chaque semaine</option>
           <option value="week2">Une semaine sur deux</option>
           <option value="month">Chaque mois</option>
           <option value="year">Chaque année</option>
-        </select>
+        </select><label class="nv-cap" for="fRecur">Répéter</label>
         <div id="recurDetail" class="hidden">
           <div id="recurDowRow" class="hidden">
             <label>Quels jours</label>
@@ -5129,47 +5194,31 @@
           <label>Jusqu'au</label>
           <input type="date" id="fRecurUntil">
           <p class="hint-txt" id="recurHint"></p>
-        </div>
-      </div>
+        </div></div></div></div>
 
-      <div id="prioField" class="hidden">
-        <label>Priorité</label>
-        <div class="prio-picker" id="prioPicker">
+      <div id="prioField" class="hidden"><div class="nv-row" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg></span><div class="nv-main"><div class="prio-picker" id="prioPicker">
           <button data-prio="low">Basse</button>
           <button data-prio="med" class="sel">Moyenne</button>
           <button data-prio="high">Haute</button>
-        </div>
-      </div>
+        </div><label class="nv-cap">Priorité</label></div></div></div>
 
-      <label>Agenda</label>
-      <div id="fCatEtq"></div><select id="fCat" class="hidden" aria-hidden="true"></select>
+      <div class="nv-row" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg></span><div class="nv-main"><div id="fCatEtq"></div><select id="fCat" class="hidden" aria-hidden="true"></select><label class="nv-cap">Agenda</label></div></div>
 
-      <div id="projField" class="hidden">
-        <label>Projet</label>
-        <div id="fProjEtq"></div><select id="fProj" class="hidden" aria-hidden="true"></select>
-      </div>
+      <div id="projField" class="hidden"><div class="nv-row" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div class="nv-main"><div id="fProjEtq"></div><select id="fProj" class="hidden" aria-hidden="true"></select><label class="nv-cap">Projet</label></div></div></div>
 
-      <div id="blockTasksField" class="hidden">
-        <label>Tâches à faire pendant cette session</label>
-        <div class="bt-list" id="btList"></div>
+      <div id="blockTasksField" class="hidden"><div class="nv-row nv-top" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l2 2 3.5-3.5"/><path d="M4 17.5l2 2 3.5-3.5"/><path d="M13 7h7M13 18h7"/></svg></span><div class="nv-main"><div class="bt-list" id="btList"></div>
         <div class="bt-add">
-          <input id="btInput" placeholder="Nouvelle tâche…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();btAddNew()}">
+          <input id="btInput" aria-label="Nouvelle tâche" placeholder="Nouvelle tâche…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();btAddNew()}">
           <button type="button" class="btn-ghost" onclick="btAddNew()">Ajouter</button>
           <button type="button" class="btn-ghost" onclick="btPick(this)">Choisir une tâche existante</button>
-        </div>
-      </div>
+        </div><label class="nv-cap">Tâches à faire pendant cette session</label></div></div></div>
 
-      <div id="colorField">
-        <label>Couleur</label>
-        <div class="color-picker" id="colorPicker"></div>
-      </div>
+      <div id="colorField"><div class="nv-row nv-top" data-nv="color"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><circle cx="7.500" cy="11" r=".8"/><circle cx="11" cy="7.500" r=".8"/><circle cx="16" cy="9" r=".8"/></svg></span><div class="nv-main"><div class="color-picker" id="colorPicker"></div><label class="nv-cap">Couleur</label></div></div></div>
       <p class="hint-txt hidden" id="colorInheritHint"></p>
 
-      <label>Note (facultatif)</label>
-      <textarea id="fNote" rows="2" placeholder="Détails…"></textarea>
-
-      <label>Étiquettes</label>
-      <div id="fTagsBox"></div>
+      <div class="nv-row nv-top" data-nv="note"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10"/></svg></span><div class="nv-main"><textarea id="fNote" rows="2" placeholder="Détails…"></textarea><label class="nv-cap" for="fNote">Note</label></div></div>
+      <div class="nv-row nv-top" data-nv="tags"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V4a1 1 0 0 1 1-1h7l10 10-8 8z"/><circle cx="7.500" cy="7.500" r="1.2"/></svg></span><div class="nv-main"><div id="fTagsBox"></div><label class="nv-cap">Étiquettes</label></div></div>
+      <div class="ft-plus" id="nvPlus"></div>
     </div>
     <div class="modal-foot">
       <button class="btn-ghost btn-danger hidden" id="deleteBtn">Supprimer</button>
@@ -18539,8 +18588,8 @@ function dayAddWidgetMenu(ev) {
   });
   (c.feeds || []).forEach(f => { const k = 'feed:' + f.id; if (!present.has(k)) items.push({ value: k, label: f.label }); });
   items.push({ value: '__custom__', label: '✎ Nouveau widget-note (nom personnalisé)' });
-  openStyledMenu(ev.currentTarget, [{ label: 'Ajouter un widget à la vue Jour', items }], '', v => {
-    if (v === '__custom__') { const nom = prompt('Nom du widget (ce sera aussi le titre de la note que ta routine réécrira chaque matin) :'); if (nom) { const key = homeAddFeed(nom); if (key) dayAsideAdd(key); } }
+  openStyledMenu(ev.currentTarget, [{ label: 'Ajouter un widget à la vue Jour', items }], '', async v => {
+    if (v === '__custom__') { const nom = await askPrompt('Nom du widget\nCe sera aussi le titre de la note que ta routine réécrira chaque matin.', '', 'Créer'); if (nom) { const key = homeAddFeed(nom); if (key) dayAsideAdd(key); } }
     else if (v) dayAsideAdd(v);
   });
 }
@@ -18669,7 +18718,7 @@ function hwTaskRow(t, tk) {
     <span class="hw-cell hw-c-agenda" onclick="tblOpenCat('${t.id}',event)" title="Changer l'agenda">${c
       ? `<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span><span class="pill-txt">${esc(c.name)}</span></span>`
       : '<span class="hw-dim">agenda</span>'}</span>
-    <span class="hw-cell" onclick="tblOpenPrio('${t.id}',event)" title="Changer la priorité"><span class="prio-pill" style="background:${tblTint(pc, .2)};color:${dotOf(pc)}"><span class="pill-dot" style="background:${pc}"></span><span class="pill-txt">${PRIO_LABEL[pr]}</span></span></span>
+    <span class="hw-cell hw-c-prio" onclick="tblOpenPrio('${t.id}',event)" title="Changer la priorité"><span class="prio-pill" style="background:${tblTint(pc, .2)};color:${dotOf(pc)}"><span class="pill-dot" style="background:${pc}"></span><span class="pill-txt">${PRIO_LABEL[pr]}</span></span></span>
     <input type="date" class="hw-due ${late ? 'late' : ''}" value="${t.due || ''}" onchange="tblSetDue('${t.id}',event)" onclick="event.stopPropagation()" title="Changer l'échéance">
   </div>`;
 }
@@ -19335,8 +19384,8 @@ function homeAddFeedMenu(ev) {
   const existing = new Set((homeCfg().feeds || []).map(f => f.note.trim().toLowerCase()).concat('horoscope du jour'));
   const items = FEED_SUGGESTIONS.filter(s => !existing.has(s.toLowerCase())).map(s => ({ value: s, label: s }));
   items.push({ value: '__custom__', label: '✎ Autre… (nom personnalisé)' });
-  openStyledMenu(ev.currentTarget, [{ label: 'Ajouter un widget quotidien', items }], '', v => {
-    if (v === '__custom__') { const nom = prompt('Nom du widget (ce sera aussi le titre de la note que ta routine réécrira chaque matin) :'); if (nom) homeAddFeed(nom); }
+  openStyledMenu(ev.currentTarget, [{ label: 'Ajouter un widget quotidien', items }], '', async v => {
+    if (v === '__custom__') { const nom = await askPrompt('Nom du widget\nCe sera aussi le titre de la note que ta routine réécrira chaque matin.', '', 'Créer'); if (nom) homeAddFeed(nom); }
     else if (v) homeAddFeed(v);
   });
 }
@@ -19761,19 +19810,18 @@ function openSpace(name) {
   if (name === 'notes') notesOpenFolder = null;   // on revient toujours à l'accueil des notes
   save(); render();
 }
-/* Onglets du bas (téléphone) : deux pages. La 1re = le quotidien ; « Plus » bascule
-   sur la 2de (destinations moins fréquentes), « Retour » revient. Pas de tiroir
-   latéral pour naviguer — le tiroir (☰) ne sert plus qu'aux réglages/agendas. */
+/* Onglets du bas (téléphone) : quatre destinations du quotidien + « Plus », qui ouvre un
+   panneau avec toutes les autres. Le tiroir (☰) ne sert qu'aux réglages/agendas. */
 let lastCalView = 'month';   // dernière vue calendrier utilisée, pour y revenir
-let tabbarPage = 0;
 const TB_ICO = {
   home:   '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/>',
   cal:    '<rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
   tasks:  '<path d="M4 6.5l2 2 3.5-3.5"/><path d="M4 17.5l2 2 3.5-3.5"/><path d="M13 7h7M13 18h7"/>',
   habits: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
   health: '<circle cx="12" cy="12" r="9"/><path d="M7 12h2l1.5-4 3 8 1.5-4H17"/>',
+  mail:   '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  tags:   '<path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8 8h.01"/>',
   more:   '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
-  back:   '<path d="M15 18l-6-6 6-6"/>',
   projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   notes:  '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   bilan:  '<path d="M4 20V10M12 20V4M20 20v-6"/>',
@@ -19783,32 +19831,30 @@ const TB_ICO = {
   timeclock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   korean: '<path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10h8M8 12.5h5"/>',
 };
-const TABBAR_PAGES = [
-  [ ['home',"Aujourd'hui"], ['cal','Calendrier'], ['tasks','Tâches'], ['habits','Habitudes'], ['health','Santé'], ['more','Plus'] ],
-  [ ['back','Retour'], ['projects','Projets'], ['notes','Notes'], ['objectives','Objectifs'], ['timeclock','Heures'], ['korean','Langues'], ['daily','Widgets'], ['bilan','Bilan'], ['crm','CRM'] ],
-];
-// sur quelle page se trouve une destination (pour afficher la bonne page au chargement)
-function tabbarPageOf(view) {
-  const cur = isSpaceView(view) ? view : 'cal';
-  return TABBAR_PAGES[1].some(([t]) => t === cur) ? 1 : 0;
-}
+const TABBAR = [['home', 'Accueil'], ['cal', 'Agenda'], ['tasks', 'Tâches'], ['notes', 'Notes'], ['more', 'Plus']];
+const TABBAR_MORE = [['projects', 'Projets'], ['habits', 'Habitudes'], ['objectives', 'Objectifs'], ['timeclock', 'Heures'], ['health', 'Santé'], ['korean', 'Langues'],
+  ['bilan', 'Bilan'], ['crm', 'CRM'], ['mail', 'Mails'], ['daily', 'Widgets'], ['tags', 'Étiquettes']];
+const tbSvg = (tab, n = 22) => `<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TB_ICO[tab]}</svg>`;
+const tbCur = () => isSpaceView(state.view) ? state.view : 'cal';
 function goTab(tab) {
   closeDrawer();
-  if (tab === 'more') { tabbarPage = 1; renderTabbar(); return; }
-  if (tab === 'back') { tabbarPage = 0; renderTabbar(); return; }
+  if (tab === 'more') { openMoreTabs(); return; }
+  if ($('moreOverlay').classList.contains('show')) closeModals();
   if (tab === 'cal') { state.view = lastCalView || 'month'; }
   else { state.view = tab; if (tab === 'notes') notesOpenFolder = null; }
-  tabbarPage = tabbarPageOf(state.view);
   save(); render();
 }
 window.goTab = goTab;
+function openMoreTabs() {
+  const cur = tbCur();
+  $('moreGrid').innerHTML = TABBAR_MORE.map(([tab, label]) =>
+    `<button class="${tab === cur ? 'on' : ''}" onclick="goTab('${tab}')" ${tab === cur ? 'aria-current="page"' : ''}>${tbSvg(tab, 24)}<span>${tab === 'timeclock' && tcData().name ? esc(tcData().name) : label}</span></button>`).join('');
+  $('moreOverlay').classList.add('show');
+}
 function renderTabbar() {
-  const cur = isSpaceView(state.view) ? state.view : 'cal';
-  $('tabbar').innerHTML = TABBAR_PAGES[tabbarPage].map(([tab, label]) =>
-    `<button class="tab ${tab === cur ? 'on' : ''}" data-tab="${tab}">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${TB_ICO[tab]}</svg>
-      <span>${tab === 'timeclock' && tcData().name ? esc(tcData().name) : label}</span>
-    </button>`).join('');
+  const cur = tbCur(), on = TABBAR.some(([t]) => t === cur) ? cur : 'more';   // section du panneau ouverte → « Plus » reste allumé
+  $('tabbar').innerHTML = TABBAR.map(([tab, label]) =>
+    `<button class="tab ${tab === on ? 'on' : ''}" data-tab="${tab}" ${tab === on ? 'aria-current="page"' : ''}>${tbSvg(tab)}<span>${label}</span></button>`).join('');
 }
 window.openSpace = openSpace;
 
@@ -21245,10 +21291,10 @@ function saveHabit() {
   else state.habits.push({ id: uid(), ...data });
   save(); closeModals(); render();
 }
-function deleteHabit(id, ev) {
+async function deleteHabit(id, ev) {
   if (ev) ev.stopPropagation();
   const h = state.habits.find(x => x.id === id);
-  if (!confirm(`Supprimer l'habitude « ${h ? h.name : ''} » ?\nCette action est définitive.`)) return;
+  if (!(await askConfirm(`Supprimer l'habitude « ${h ? h.name : ''} » ?\nCette action est définitive.`))) return;
   state.habits = state.habits.filter(x => x.id !== id);
   // on nettoie ses pointages
   Object.keys(state.habitDone || {}).forEach(k => { if (k.startsWith(id + '|')) delete state.habitDone[k]; });
@@ -21945,11 +21991,11 @@ function crmBandHtml(tid) {
   return `<div class="crm-band">
     <div class="crm-band-card"><div class="crm-band-t">Anniversaires à venir</div>`
     + (bdays.length ? bdays.map(r => row(r, jours(crmBdayIn(r)))).join('')
-        : `<div class="crm-band-empty">Aucun anniversaire dans les six prochaines semaines. Renseignez le champ Anniversaire d’une fiche pour les voir ici.</div>`)
+        : `<div class="crm-band-empty">Aucun anniversaire dans les six prochaines semaines. Renseigne le champ Anniversaire d’une fiche pour les voir ici.</div>`)
     + `</div>
     <div class="crm-band-card"><div class="crm-band-t">À relancer</div>`
     + (relance.length ? relance.map(r => { const m = relanceMeta(r); return row(r, m.txt, m.urgent); }).join('')
-        : `<div class="crm-band-empty">Personne à relancer. Renseignez « À relancer le » sur une fiche, ou laissez « Dernier contact » alimenter la liste au bout de 90 jours.</div>`)
+        : `<div class="crm-band-empty">Personne à relancer. Renseigne « À relancer le » sur une fiche, ou laisse « Dernier contact » alimenter la liste au bout de 90 jours.</div>`)
     + `</div>
   </div>`;
 }
@@ -22005,7 +22051,7 @@ function renderCrmSpace() {
       <span class="space-title">CRM</span>
       <span class="space-count">${all.length} contact${all.length > 1 ? 's' : ''}</span>
     </div>
-    <div class="space-bar">
+    <div class="space-bar crm-bar">
       <span class="space-add" onclick="createCrmContact()">${ICON_PLUS} Nouveau contact</span>
       <span class="space-sep">·</span>
       ${statutSelect}
@@ -24818,13 +24864,13 @@ function arNew() {
   arOpen(arCreate(year, 'complet').id);
 }
 window.arNew = arNew;
-function arLock(id) {
+async function arLock(id) {
   const r = arById(id); if (!arCanEdit(r)) return;
   const manquants = AR_DOMAINS.filter(d => !arDomEntry(r, d.id).score).length;
   if (manquants > 0) {
-    if (!confirm('Il te reste ' + manquants + ' domaine' + (manquants > 1 ? 's' : '') + ' à noter. Tu peux verrouiller quand même, mais ta roue de la vie sera incomplète. Verrouiller ce bilan incomplet ?')) return;
+    if (!(await askConfirm('Verrouiller ce bilan incomplet ?\nIl te reste ' + manquants + ' domaine' + (manquants > 1 ? 's' : '') + ' à noter. Tu peux verrouiller quand même, mais ta roue de la vie sera incomplète.', 'Verrouiller', false))) return;
   } else {
-    if (!confirm('Verrouiller ton bilan ' + r.year + ' ? Il deviendra non modifiable. Tu pourras toujours en créer une copie pour le retoucher.')) return;
+    if (!(await askConfirm('Verrouiller ton bilan ' + r.year + ' ?\nIl deviendra non modifiable. Tu pourras toujours en créer une copie pour le retoucher.', 'Verrouiller', false))) return;
   }
   r.status = 'locked'; r.locked_at = arNowIso(); r.updated_at = arNowIso(); save();
   arStep = arSteps(r).length - 1; arAnim = true; renderAnnualReview(); arScrollTop();
@@ -24847,7 +24893,7 @@ function arPriorityToObjectives(id) {
     existing.add(t.toLowerCase()); n++;
   });
   save();
-  alert(n ? (n + ' objectif' + (n > 1 ? 's' : '') + ' créé' + (n > 1 ? 's' : '') + ' à partir de tes priorités. Tu les retrouves dans la section Objectifs.') : 'Ces priorités ont déjà un objectif associé.');
+  askInfo(n ? (n + ' objectif' + (n > 1 ? 's' : '') + ' créé' + (n > 1 ? 's' : '') + ' à partir de tes priorités. Tu les retrouves dans la section Objectifs.') : 'Ces priorités ont déjà un objectif associé.');
 }
 window.arPriorityToObjectives = arPriorityToObjectives;
 function arCopy(id) {
@@ -24857,9 +24903,9 @@ function arCopy(id) {
   arArr().push(c); save(); arOpen(c.id);
 }
 window.arCopy = arCopy;
-function arDelete(id) {
+async function arDelete(id) {
   const r = arById(id); if (!r) return;
-  if (!confirm('Supprimer ce bilan ' + r.year + ' ? C\'est définitif.')) return;
+  if (!(await askConfirm('Supprimer ce bilan ' + r.year + ' ?\nCette action est définitive.'))) return;
   const i = arArr().findIndex(x => x.id === id); if (i >= 0) arArr().splice(i, 1); save();
   if (arOpenId === id) arOpenId = null; renderAnnualReview();
 }
@@ -25205,9 +25251,9 @@ function saveObjective() {
   save(); closeModals(); renderObjectivesSpace();
 }
 window.saveObjective = saveObjective;
-function deleteObjective() {
+async function deleteObjective() {
   if (!objEditId) return;
-  if (!confirm('Supprimer cet objectif ? (les projets et habitudes liés ne sont pas supprimés)')) return;
+  if (!(await askConfirm('Supprimer cet objectif ?\nLes projets et habitudes liés ne sont pas supprimés.'))) return;
   state.objectives = objArr().filter(o => o.id !== objEditId);
   save(); closeModals(); renderObjectivesSpace();
 }
@@ -30420,12 +30466,12 @@ function ndbMoveProp(id, key, beforeKey) {
   c.colOrder = merged; save(); ndbRehydrate(id);
 }
 // suppression d'une propriété — UNIQUEMENT sur une base LOCALE, et seulement une propriété personnalisée
-function ndbDeleteLocalProp(id, propId) {
+async function ndbDeleteLocalProp(id, propId) {
   const c = ndbCfg(id); if (!c) return;
   const isLocal = (state.customTables || []).some(t => t.id === c.coll && t.ownerNoteId);
   if (!isLocal) return;
   const prop = schemaOf(c.coll).find(p => p.id === propId); if (!prop) return;
-  if (!confirm(`Supprimer la propriété « ${prop.name} » et toutes ses valeurs ?\nCette action est définitive.`)) return;
+  if (!(await askConfirm(`Supprimer la propriété « ${prop.name} » et toutes ses valeurs ?\nCette action est définitive.`))) return;
   const list = schemaOf(c.coll); const i = list.findIndex(x => x.id === propId); if (i >= 0) list.splice(i, 1);
   collArr(c.coll).forEach(r => { if (r.props) delete r.props[propId]; });   // nettoie les valeurs
   if (c.colOrder) c.colOrder = c.colOrder.filter(k => k !== propId);
@@ -30570,10 +30616,10 @@ window.ndbHideCol = ndbHideCol; window.ndbShowCol = ndbShowCol;
 function ndbAddColumn(id) { const c = ndbCfg(id); if (!c) return; openPropModal(c.coll); ndbColReturn = id; }
 window.ndbAddColumn = ndbAddColumn;
 // renomme une base LOCALE depuis l'entête du bloc
-function ndbRenameLocal(id) {
+async function ndbRenameLocal(id) {
   const c = ndbCfg(id); const t = (state.customTables || []).find(x => x.id === c.coll && x.ownerNoteId);
   if (!t) return;
-  const n = prompt('Nom de la base de données', t.name);
+  const n = await askPrompt('Nom de la base de données', t.name);
   if (n != null) { t.name = n.trim() || t.name; save(); ndbRehydrate(id); }
 }
 window.ndbRenameLocal = ndbRenameLocal;
@@ -30610,12 +30656,12 @@ function noteDbAddRow(id) {
   if (el) hydrateNoteDbBlock(el);
 }
 window.noteDbAddRow = noteDbAddRow;
-function removeNoteDbBlock(id) {
+async function removeNoteDbBlock(id) {
   const cfg = ndbCfg(id);
   // vue LIÉE : on retire juste la fenêtre. Base LOCALE : on avertit, puis on supprime la base + ses données.
   const localT = cfg && (state.customTables || []).find(t => t.id === cfg.coll && t.ownerNoteId);
   if (localT) {
-    if (!confirm(`Supprimer la base de données locale « ${localT.name} » et toutes ses données ?\nCette action est définitive.`)) return;
+    if (!(await askConfirm(`Supprimer la base de données locale « ${localT.name} » et ses données ?\nCette action est définitive.`))) return;
     state.customTables = state.customTables.filter(t => t.id !== localT.id);
     if (state.customRecords) delete state.customRecords[localT.id];
   }
@@ -30710,21 +30756,21 @@ function saveFolder() {
   editingFolder = null;
   render();
 }
-function deleteFolder() {
+async function deleteFolder() {
   if (!editingFolder) return;
   const f = folderById(editingFolder);
   const up = f ? (f.parentId || '') : '';
   const msg = up
     ? `Supprimer le dossier « ${f ? f.name : ''} » ?\nSon contenu (notes et sous-dossiers) remonte dans le dossier parent.`
     : `Supprimer le dossier « ${f ? f.name : ''} » ?\nLes notes qu'il contient ne sont PAS supprimées, elles repassent « sans dossier ».`;
-  if (!confirm(msg)) return;
+  if (!(await askConfirm(msg))) return;
   state.notes.forEach(n => { if (n.folderId === editingFolder) n.folderId = up; });
   state.noteFolders.forEach(x => { if (x.parentId === editingFolder) x.parentId = up; });
   state.noteFolders = state.noteFolders.filter(x => x.id !== editingFolder);
   editingFolder = null;
   save(); $('folderOverlay').classList.remove('show'); render();
 }
-function deleteNote(id, ev) {
+async function deleteNote(id, ev) {
   if (ev) ev.stopPropagation();
   const n = state.notes.find(x => x.id === id);
   // cascade des sous-pages, calculée AVANT le confirm pour prévenir si une base locale part avec
@@ -30734,7 +30780,7 @@ function deleteNote(id, ev) {
   const localTables = (state.customTables || []).filter(t => t.ownerNoteId && drop.has(t.ownerNoteId));
   const warn = localTables.length
     ? `\n\n⚠️ Cette note contient ${localTables.length > 1 ? 'des bases de données locales qui seront supprimées' : 'une base de données locale qui sera supprimée'} avec elle.` : '';
-  if (!confirm(`Supprimer la note « ${n ? (n.title || notePreview(n.body).slice(0, 20)) : ''} » ?\nCette action est définitive.${warn}`)) return;
+  if (!(await askConfirm(`Supprimer la note « ${n ? (n.title || notePreview(n.body).slice(0, 20)) : ''} » ?\nCette action est définitive.${warn}`))) return;
   state.notes = state.notes.filter(x => !drop.has(x.id));
   state.notes.forEach(p => {
     if (p.body && p.body.indexOf('data-page="' + id + '"') !== -1) {
@@ -31231,7 +31277,7 @@ function wireDayDrop() {
    Quand on glisse un événement, on propose de déplacer avec lui les tâches qui
    lui sont liées, en conservant leur écart (jours + heure). On demande à chaque
    fois, et on ne touche jamais aux tâches déplacées seules. */
-function shiftLinkedTasksOnEventMove(ev, oldDate, oldStart) {
+async function shiftLinkedTasksOnEventMove(ev, oldDate, oldStart) {
   if (!ev || !oldDate) return;
   const linked = linksOf('events', ev.id).map(splitRef)
     .filter(r => r[0] === 'tasks')
@@ -31243,7 +31289,7 @@ function shiftLinkedTasksOnEventMove(ev, oldDate, oldStart) {
   const minDelta = bothTimed ? (timeToMin(ev.start) - timeToMin(oldStart)) : 0;
   if (dayDelta === 0 && minDelta === 0) return;
   const n = linked.length;
-  if (!confirm(`Déplacer aussi ${n} tâche${n > 1 ? 's' : ''} liée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'cette session' : 'cet événement'} ?`)) return;
+  if (!(await askConfirm(`Déplacer aussi ${n} tâche${n > 1 ? 's' : ''} liée${n > 1 ? 's' : ''} avec ${isBlockEv(ev) ? 'cette session' : 'cet événement'} ?`, 'Déplacer aussi', false))) return;
   linked.forEach(t => {
     if (t.dueTime) {
       const base = timeToMin(t.dueTime) + minDelta;
@@ -31486,6 +31532,7 @@ function applyTpl(kind, tpl) {
     $('fDueTime').value = d.dueTime || '';
     $('fDueEnd').value = d.dueEnd || '';
   }
+  nvSync();
 }
 function saveTplFromForm(kind) {
   const data = tplDataFromForm(kind);
@@ -31600,10 +31647,10 @@ function renderTplManager() {
     + '<div class="tpl-list">' + cards + newCard + '</div>';
 }
 
-function deleteTpl(tplId, ev) {
+async function deleteTpl(tplId, ev) {
   if (ev) ev.stopPropagation();
   const kind = tplManagerKind;
-  if (!confirm('Supprimer ce modèle ? (Les projets/notes déjà créés à partir de lui ne sont pas touchés.)')) return;
+  if (!(await askConfirm('Supprimer ce modèle ?\nCe qui a déjà été créé à partir de lui ne change pas.'))) return;
   state.templates[kind] = tplsOf(kind).filter(t => t.id !== tplId);
   save();
   renderTplManager();
@@ -31791,12 +31838,87 @@ function btSaveInto(b) {
   btDraft = [];
 }
 
+/* ---------- Messages de l'app (remplacent confirm / prompt / alert du navigateur) ----------
+   Ils ne figent pas la page : toujours `await`, et rien ne doit s'exécuter entre-temps.
+     if (!(await askConfirm('Supprimer « X » ?\nCette action est définitive.'))) return;
+     const nom = await askPrompt('Nom du dossier');   // null si annulé
+   La première ligne du texte fait le titre. La fenêtre du dessous reste ouverte. */
+let askDone = null;
+const ASK_ICO = { danger: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11.5V16"/>', ask: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.500M12 16.500h.01"/>' };
+function askOpen(texte, { oui, danger, saisie, seul }) {
+  if (askDone) askDone(null);
+  const [titre, ...suite] = String(texte).split('\n'), box = $('askBox'), inp = $('askInput'), avant = document.activeElement;
+  box.classList.toggle('danger', !!danger);
+  $('askIco').innerHTML = ftSvg(danger ? ASK_ICO.danger : seul ? ASK_ICO.info : ASK_ICO.ask);
+  $('askTitle').textContent = titre;
+  $('askText').textContent = suite.join('\n').trim();
+  $('askYes').textContent = oui;
+  $('askNo').classList.toggle('hidden', !!seul);
+  inp.classList.toggle('hidden', saisie === undefined);
+  inp.value = saisie || ''; inp.setAttribute('aria-label', titre);
+  box.classList.add('show');
+  // suppression : le curseur attend sur « Annuler », pour qu'un Entrée de trop n'efface rien
+  (saisie !== undefined ? inp : danger ? $('askNo') : $('askYes')).focus();
+  if (saisie) inp.select();
+  return new Promise(res => { askDone = v => { askDone = null; box.classList.remove('show'); if (avant && avant.isConnected) avant.focus({ preventScroll: true }); res(v); }; });
+}
+const askConfirm = (texte, oui = 'Supprimer', danger = true) => askOpen(texte, { oui, danger }).then(v => v === true);
+const askPrompt = (texte, valeur = '', oui = 'Valider') => askOpen(texte, { oui, saisie: valeur }).then(v => v === true ? $('askInput').value : null);
+const askInfo = texte => askOpen(String(texte).replace(/^([^\n]{12,}?[.!?]\)?) +/, '$1\n'), {   // la première phrase fait le titre
+  oui: 'Compris', seul: true });
+$('askYes').onclick = () => askDone && askDone(true);
+$('askNo').onclick = () => askDone && askDone(null);
+$('askBox').addEventListener('mousedown', e => { e.stopPropagation(); if (e.target === $('askBox') && askDone) { e.preventDefault(); askDone(null); } });
+// tant que le message est ouvert, aucun raccourci de l'app ne doit réagir derrière lui
+window.addEventListener('keydown', e => {
+  if (!askDone) return;
+  e.stopPropagation();
+  if (e.key === 'Escape') { e.preventDefault(); askDone(null); }
+  else if (e.key === 'Enter' && e.target === $('askInput')) { e.preventDefault(); askDone(true); }
+  else if (e.key === 'Tab') {   // le focus reste dans le message
+    const f = [$('askInput'), $('askNo'), $('askYes')].filter(x => !x.classList.contains('hidden'));
+    e.preventDefault(); f[(f.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+}, true);
+
 /* 'block' = un événement avec draft.block : le reste du formulaire le traite comme un événement. */
 /* Rappel d'un événement : `e.notify` = minutes avant le début (0 = à l'heure), null/absent = aucun rappel.
    Lu par la fonction serveur (notifications/). Rien n'est envoyé sans choix explicite. */
 const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
 const notifyOptsHtml = v => NOTIFY_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
 function fillNotify(v) { $('fNotify').innerHTML = notifyOptsHtml(v); }
+/* Champs repliés de la fenêtre « Nouveau » : [clé data-nv, bouton, « a une valeur »].
+   Un champ vide et non demandé porte la classe nv-off et laisse place à son bouton « + ».
+   Jamais `.hidden` : cette classe-là dit que le champ ne s'applique pas au type choisi (saveItem s'en sert). */
+const NV_FIELDS = [
+  ['time', 'Heure', () => $('fDueTime').value || $('fDueEnd').value],
+  ['allday', 'Journée entière', () => $('fAllDay').checked],
+  ['end', 'Plusieurs jours', () => $('fEndDate').value > $('fDate').value],
+  ['start', 'Début', () => $('fTaskStart').value],
+  ['recur', 'Répéter', () => $('fRecur').value !== 'none'],
+  ['notify', 'Me prévenir', () => $('fNotify').value !== ''],
+  ['travel', 'Trajet', () => travelDraft.before || travelDraft.after],
+  ['color', 'Couleur', () => false],
+  ['note', 'Note', () => $('fNote').value],
+  ['tags', 'Étiquettes', () => tagHostId === 'fTagsBox' && tagDraft.length],
+];
+const nvShown = new Set();
+const nvRow = key => $('itemOverlay').querySelector(`[data-nv="${key}"]`);
+function nvSync() {
+  $('nvPlus').innerHTML = NV_FIELDS.map(([key, label, filled]) => {
+    const row = nvRow(key), open = nvShown.has(key) || !!filled();
+    row.classList.toggle('nv-off', !open);
+    return open || row.closest('.hidden') ? '' : `<button type="button" onclick="nvAdd('${key}')">${ICON_PLUS} ${label}</button>`;
+  }).join('');
+}
+function nvAdd(key) {
+  nvShown.add(key);
+  if (key === 'allday') { $('fAllDay').checked = true; setType(draft.type); } else nvSync();
+  const c = nvRow(key).querySelector('input,select,textarea,button');
+  nvRow(key).scrollIntoView({ block: 'nearest' });
+  if (c) c.focus();
+}
+window.nvAdd = nvAdd;
 function setType(type) {
   if (type === 'block') { draft.block = true; type = 'event'; }
   else if (type === 'task') draft.block = false;
@@ -31804,23 +31926,24 @@ function setType(type) {
   if (bloc) $('fAllDay').checked = false;   // un bloc a toujours un créneau
   draft.type = type;
   $$('#typeToggle button').forEach(b => b.classList.toggle('active', b.dataset.type === (bloc ? 'block' : type)));
-  $('fTitle').placeholder = bloc ? 'Ex : Travail sur mon application…' : 'Ex : Rendez-vous client…';
+  $('fTitle').placeholder = bloc ? 'Ex : Travail sur mon application…' : type === 'task' ? 'Ex : Appeler le dentiste…' : 'Ex : Rendez-vous client…';
   $('blockTasksField').classList.toggle('hidden', !bloc || !!editing);
   $('evAllDayRow').classList.toggle('hidden', type === 'task' || bloc);
   // un événement « journée entière » n'a pas de créneau : on masque les heures
   $('timeRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
-  // le trajet n'a de sens que pour un événement avec créneau (ni tâche, ni journée entière)
-  $('travelRow').classList.toggle('hidden', type === 'task' || bloc || $('fAllDay').checked);
+  // le trajet n'a de sens qu'avec un créneau : événement ou session (ni tâche, ni journée entière)
+  $('travelRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
   $('notifyRow').classList.toggle('hidden', type === 'task' || bloc || $('fAllDay').checked);   // rappel : événement avec une heure seulement
   $('taskTimeField').classList.toggle('hidden', type === 'event');
   $('prioField').classList.toggle('hidden', type === 'event');
   // le champ Projet vaut aussi pour les événements : un créneau « je bosse sur ce projet »
   $('projField').classList.remove('hidden');
   syncEventColorField();
-  $('dateLabel').textContent = type === 'task' ? 'Échéance (facultatif)' : 'Date';
+  $('dateLabel').textContent = type === 'task' ? 'Échéance (facultative)' : 'Date';
   $('taskStartRow').classList.toggle('hidden', type === 'event');   // début : tâches seulement
   // nouvelle tâche pendant qu'un projet est filtré → on l'y rattache par défaut
   if (type === 'task' && !editing && projectFilter && !$('fProj').value) { $('fProj').value = projectFilter; syncDotSelects(); }
+  nvSync();
 }
 /* La couleur d'un événement n'est modifiable que s'il est libre :
    rattaché à un projet ou à un agenda, il en hérite (c'est ce qui rend la lecture cohérente). */
@@ -31898,7 +32021,7 @@ function syncRecurField() {
   const n = dates.length;
   hint.textContent = n >= MAX_OCCURRENCES
     ? `Trop d'occurrences : seules les ${MAX_OCCURRENCES} premières seront créées. Rapproche la date de fin.`
-    : `${n} occurrence${n > 1 ? 's' : ''} seront créées, de ${fmtDateLong(dates[0])} à ${fmtDateLong(dates[n - 1])}.`;
+    : `${n} occurrence${n > 1 ? 's' : ''} ${n > 1 ? 'seront créées' : 'sera créée'}, du ${fmtDateLong(dates[0])} au ${fmtDateLong(dates[n - 1])}.`;
   // refaire une série la reconstruit entièrement : autant le dire avant, il n'y a pas d'annulation
   if (editing && editing.series) hint.textContent +=
     ' Attention : toute la série est recréée, les occurrences que tu aurais déplacées à la main reprendront leur place.';
@@ -31958,25 +32081,18 @@ function travelFreeChange(leg) {
 window.travelFreeChange = travelFreeChange;
 function onTravelTimeChange() { if (!$('travelRow').classList.contains('hidden')) updateTravelText(); }
 window.onTravelTimeChange = onTravelTimeChange;
-function toggleTravelOpen() {
-  const det = $('travelDetail');
-  det.classList.toggle('hidden');
-  $('travToggle').classList.toggle('on', !det.classList.contains('hidden'));
-}
-window.toggleTravelOpen = toggleTravelOpen;
-/* (ré)initialise le bloc Trajet d'après travelDraft ; ouvre le détail seulement s'il y a déjà un trajet */
+/* (ré)initialise le bloc Trajet d'après travelDraft */
 function syncTravelRow() {
   renderTravelChips('before'); renderTravelChips('after');
   syncTravelFreeInputs('before'); syncTravelFreeInputs('after');
   updateTravelText();
-  const any = (travelDraft.before || 0) || (travelDraft.after || 0);
-  $('travelDetail').classList.toggle('hidden', !any);
-  $('travToggle').classList.toggle('on', !!any);
 }
 
 function openModal(kind, id, opts) {
   const seriesMode = !!(opts && opts.series);
   editing = id ? { kind, id, series: seriesMode } : null;
+  nvShown.clear();
+  $('saveBtn').textContent = id ? 'Enregistrer' : 'Ajouter';
   fillCatSelect();
   fillProjSelect();
   $('deleteBtn').classList.toggle('hidden', !id);
@@ -32046,6 +32162,7 @@ function openModal(kind, id, opts) {
       // on repart du premier jour de la série, pas de l'occurrence cliquée
       const first = seriesMembers(kind === 'event' ? 'events' : 'tasks', rec.seriesId)[0];
       if (first) $('fDate').value = kind === 'event' ? first.date : (first.due || '');
+      if (first && kind === 'event') $('fEndDate').value = first.endDate || first.date;   // sinon la durée partirait du 1er jour jusqu'à l'occurrence cliquée
     }
   }
   syncRecurDaysToDate();
@@ -32053,6 +32170,7 @@ function openModal(kind, id, opts) {
   syncRecurField();
 
   syncDotSelects();
+  nvSync();
   $('itemOverlay').classList.add('show');
   setTimeout(() => $('fTitle').focus(), 50);
 }
@@ -32080,7 +32198,7 @@ function saveItem() {
     data = { title, date: d0, endDate: (d1 < d0 ? d0 : d1), allDay: $('fAllDay').checked,
       start: $('fStart').value, end: $('fEnd').value, color: draft.color, catId,
       projectId: $('fProj').value, note,
-      travelBefore: draft.block ? 0 : (travelDraft.before || 0), travelAfter: draft.block ? 0 : (travelDraft.after || 0),
+      travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0,
       isBlock: !!draft.block,
       notify: draft.block || $('fAllDay').checked || $('fNotify').value === '' ? null : Number($('fNotify').value) };
   } else {
@@ -32095,13 +32213,13 @@ function saveItem() {
        le perdre, on efface les anciennes occurrences, puis on régénère. */
     const cur = collArr(coll).find(x => x.id === editing.id);
     const sid = cur && cur.seriesId;
-    const doneByDate = {};
+    const doneByDate = {}, oldByDate = {};
     if (sid) {
-      seriesMembers(coll, sid).forEach(m => { if (m.done) doneByDate[m.due || m.date] = true; });
+      seriesMembers(coll, sid).forEach(m => { oldByDate[coll === 'events' ? m.date : m.due] = m; if (m.done) doneByDate[m.due || m.date] = true; });
       const arr = collArr(coll);
       for (let i = arr.length - 1; i >= 0; i--) if (arr[i].seriesId === sid) arr.splice(i, 1);
     }
-    createSeries(coll, data, rule, { seriesId: sid || uid(), doneByDate });
+    createSeries(coll, data, rule, { seriesId: sid || uid(), doneByDate, oldByDate });
   } else if (editing) {
     // occurrence isolée : on ne touche ni au seriesId ni à la règle portés par l'enregistrement
     Object.assign(collArr(coll).find(x => x.id === editing.id), data);
@@ -32130,20 +32248,22 @@ function createSeries(coll, data, rule, opts) {
   }
   const sid = (opts && opts.seriesId) || uid();
   const doneByDate = (opts && opts.doneByDate) || {};
+  // série modifiée : l'occurrence d'une date conservée garde son identifiant (tâches et notes liées) et ses champs absents du formulaire
+  const oldByDate = (opts && opts.oldByDate) || {}, base = d => ({ id: uid(), ...oldByDate[d] });
   // un événement peut durer plusieurs jours : on reporte la même durée sur chaque occurrence
   const span = isEvent ? Math.round((parseYmd(data.endDate || data.date) - parseYmd(data.date)) / 86400000) : 0;
 
   recurDates(startYmd, rule).forEach(d => {
     if (isEvent) {
-      arr.push({ ...data, id: uid(), seriesId: sid, recur: rule,
+      arr.push({ ...base(d), ...data, seriesId: sid, recur: rule,
         date: d, endDate: ymd(addDays(parseYmd(d), Math.max(0, span))) });
     } else {
-      arr.push({ ...data, id: uid(), seriesId: sid, recur: rule, due: d, done: !!doneByDate[d] });
+      arr.push({ ...base(d), ...data, seriesId: sid, recur: rule, due: d, done: !!doneByDate[d] });
     }
   });
 }
 
-function deleteItem() {
+async function deleteItem() {
   if (!editing) return;
   const coll = editing.kind === 'event' ? 'events' : 'tasks';
   const id = editing.id;
@@ -32151,7 +32271,7 @@ function deleteItem() {
   // ouverte en mode « toute la série » → le bouton Supprimer efface la série entière
   if (editing.series && isSeries(rec)) {
     const sid = rec.seriesId, n = seriesMembers(coll, sid).length;
-    if (!confirm(`Supprimer la série entière (${n} occurrence${n > 1 ? 's' : ''}) ?\nCette action est définitive.`)) return;
+    if (!(await askConfirm(`Supprimer la série entière (${n} occurrence${n > 1 ? 's' : ''}) ?\nCette action est définitive.`))) return;
     closeModals(); deleteSeries(coll, sid);
     return;
   }
@@ -32356,7 +32476,7 @@ function renderPrioColors() {
 const LOGO_SIZE = 256;
 function loadLogoFile(file) {
   if (!file) return;
-  if (!/^image\//.test(file.type)) { alert('Choisis un fichier image (PNG, JPG…).'); return; }
+  if (!/^image\//.test(file.type)) { askInfo('Choisis un fichier image (PNG, JPG…).'); return; }
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = () => {
@@ -32374,7 +32494,7 @@ function loadLogoFile(file) {
     state.logo = data;
     save(); render();
   };
-  img.onerror = () => { URL.revokeObjectURL(url); alert("Cette image n'a pas pu être lue."); };
+  img.onerror = () => { URL.revokeObjectURL(url); askInfo("Cette image n'a pas pu être lue."); };
   img.src = url;
 }
 function removeLogo() { delete state.logo; save(); render(); openSettings(); }
@@ -32438,7 +32558,7 @@ function renderAccountBox() {
 window.cloudSyncNow = cloudSyncNow; window.cloudOnError = cloudOnError; window.cloudSignOut = cloudSignOut;
 
 function openLogin() {
-  if (!cloudReady()) { alert("La synchronisation n'est pas encore configurée."); return; }
+  if (!cloudReady()) { askInfo("La synchronisation n'est pas encore configurée."); return; }
   $('loginError').textContent = '';
   $('loginEmail').value = (auth && auth.email) || '';
   $('loginPass').value = '';
@@ -32617,7 +32737,7 @@ async function currentPushSub() {
 }
 async function enableNotifs() {
   if (!notifContextOk()) {
-    alert(location.protocol === 'file:'
+    askInfo(location.protocol === 'file:'
       ? "Les notifications ne fonctionnent que sur l'adresse en ligne de l'app, pas en ouvrant directement le fichier."
       : "Les notifications ne sont pas prises en charge par ce navigateur.");
     return;
@@ -32746,7 +32866,7 @@ function importData(file) {
       makeBackup('avant-import');   // filet : on garde l'état courant avant de le remplacer
       state = Object.assign(defaultState(), JSON.parse(reader.result));
       save(); closeModals(); render();
-    } catch (e) { alert('Fichier invalide.'); }
+    } catch (e) { askInfo('Fichier invalide.'); }
   };
   reader.readAsText(file);
 }
@@ -32782,10 +32902,10 @@ function fmtBackupDate(ts) {
 }
 function backupNow() { makeBackup('manuelle'); renderBackupBox(); showToast('Sauvegarde effectuée'); }
 window.backupNow = backupNow;
-function restoreBackup(ts) {
+async function restoreBackup(ts) {
   const b = loadBackups().find(x => x.ts === Number(ts));
   if (!b) return;
-  if (!confirm(`Restaurer la sauvegarde du ${fmtBackupDate(b.ts)} ?\nTes données actuelles seront remplacées (une sauvegarde de sécurité est prise juste avant).`)) return;
+  if (!(await askConfirm(`Restaurer la sauvegarde du ${fmtBackupDate(b.ts)} ?\nTes données actuelles seront remplacées (une sauvegarde de sécurité est prise juste avant).`, 'Restaurer', false))) return;
   makeBackup('avant-restauration');
   state = Object.assign(defaultState(), b.data);
   save(); closeModals(); render();
@@ -32885,15 +33005,6 @@ const PAGE_BUILTINS = {
   health:   [['date','Date','date'],['mood','Humeur','mood'],['sleepHours','Sommeil (h)','num'],['cycle','Règles','check'],['note','Note','longtext']],
 };
 const BUILTIN_ICO = { date:'--:--', time:'--:--', color:'◉', text:'Aa', longtext:'Aa', check:'✓', cat:'◉', proj:'⇄', prio:'◉', task:'⇄', people:'@' };
-// sections des fiches (comme le CRM) : regroupe les champs par thème (les colonnes perso vont dans « Divers »)
-const PAGE_SECTIONS = {
-  projects: [
-    { t: 'Dates', c: '#4a86e8', keys: ['start', 'end'] },
-    { t: 'Classement', c: '#a479e2', keys: ['people'] },
-    { t: 'Contenu', c: '#ffad47', keys: ['color', 'tags'] },
-  ],
-};
-const PAGE_DIVERS = { projects: 'Propriétés du projet' };
 // repli des sections de fiche (mémorisé par collection + titre de section)
 function pageSecFolded(coll, title) { return !!((state.pageSecFold || {})[coll + '|' + title]); }
 function togglePageSec(coll, title) {
@@ -33131,7 +33242,7 @@ function openPage(coll, id) {
   if ($('noteOverlay').classList.contains('show')) { reopenNoteAfterPage = true; $('pageOverlay').classList.add('over-note'); }
   else { reopenNoteAfterPage = false; $('pageOverlay').classList.remove('over-note'); }
   // la fiche rouvre sur « Détails », sauf si on revient sur la même (tâche ajoutée, sous-formulaire refermé…)
-  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = 'd'; ftEdit = false; ftShown.clear(); }
+  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = ftFirst(coll); ftEdit = false; ftShown.clear(); }
   pageCtx = { coll, id };
   renderPage();
   $('pageOverlay').classList.add('show');
@@ -33159,7 +33270,8 @@ window.openPage = openPage;
    • rempli   = affiché ; vide = petit bouton « ＋ » en bas ; masqué = visible seulement dans « Personnaliser ».
    Les projets, contacts et habitudes gardent la fiche d'origine.
    ============================================================ */
-const FT_COLLS = ['events', 'tasks'];
+const FT_COLLS = ['events', 'tasks', 'projects'];
+const ftFirst = coll => coll === 'projects' ? 't' : 'd';   // onglet d'ouverture
 let ftTab = 'd', ftEdit = false, ftKeep = false, ftShown = new Set();   // ftShown : champs vides ouverts à la main
 const ftSvg = p => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const FT_ICO = {
@@ -33172,11 +33284,11 @@ const FT_ICO = {
   img: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-4 4 3 3-2 4 3"/>', check: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.600"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 };
-const FT_KEY_ICO = { date: 'clock', endDate: 'cal', allDay: 'cal', notify: 'bell', isBlock: 'focus', travelBefore: 'car', travelAfter: 'car', catId: 'cal', projectId: 'folder', people: 'users', color: 'palette', note: 'text', tags: 'tag',
+const FT_KEY_ICO = { textColor: 'text', date: 'clock', endDate: 'cal', allDay: 'cal', notify: 'bell', isBlock: 'focus', travelBefore: 'car', travelAfter: 'car', catId: 'cal', projectId: 'folder', people: 'users', color: 'palette', note: 'text', tags: 'tag',
   due: 'cal', dueTime: 'clock', start: 'cal', prio: 'flag', parentId: 'up', cancelled: 'ban' };
 // champs réunis sur une seule ligne : le premier porte la ligne, les autres suivent (masquer / épingler agit sur tout le groupe)
-const FT_GROUP = { events: { date: ['date', 'start', 'end'] }, tasks: { dueTime: ['dueTime', 'dueEnd'] } };
-const FT_LABEL = { events: { date: 'Date et heure', isBlock: 'Session' }, tasks: { dueTime: 'Heure' } };
+const FT_GROUP = { events: { date: ['date', 'start', 'end'] }, tasks: { dueTime: ['dueTime', 'dueEnd'] }, projects: { start: ['start', 'end'] } };
+const FT_LABEL = { events: { date: 'Date et heure', isBlock: 'Session' }, tasks: { dueTime: 'Heure' }, projects: { start: 'Dates' } };
 const ftKeys = (coll, key) => (FT_GROUP[coll] || {})[key] || [key];
 
 function ftFields(coll) {
@@ -33191,15 +33303,20 @@ function ftFilled(coll, rec, f) {
     return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== '' && v !== false;
   }
   const v = rec[f.key];
-  if (f.key === 'date' || f.key === 'prio') return true;
+  if (f.key === 'date' || f.key === 'prio' || coll === 'projects' && (f.key === 'start' || f.key === 'color')) return true;
   if (f.key === 'due') return true;
   if (f.key === 'endDate') return !!v && v !== rec.date;
   if (f.key === 'color') return !rec.catId && !rec.projectId;   // sinon la couleur vient du projet ou de l'agenda
   if (f.key === 'tags') return tagsOf(rec).length > 0;
   return Array.isArray(v) ? v.length > 0 : !!v || v === 0 && f.key === 'notify';
 }
-const ftDay = k => { const d = parseYmd(k); return `${DOW_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''}`; };
+const ftDay = k => { const d = parseYmd(k); return `${DOW_LONG[d.getDay()]} ${d.getDate() === 1 ? '1er' : d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''}`; };
 function ftSummary(coll, rec) {
+  if (coll === 'projects') {
+    if (!projScheduled(rec)) return 'Sans dates';
+    const a = projStart(rec), b = projEnd(rec);
+    return a === b ? cap1(ftDay(a)) : `Du ${ftDay(a).replace(/^\S+ /, '')} au ${ftDay(b).replace(/^\S+ /, '')}`;
+  }
   if (coll === 'tasks') {
     if (rec.cancelled) return 'Ne sera pas fait';
     return (rec.due ? `Pour ${ftDay(rec.due)}${rec.dueTime ? ` à ${rec.dueTime}` : ''}` : 'Sans échéance') + ({ high: ', priorité haute', low: ', priorité basse' }[rec.prio] || '');
@@ -33224,6 +33341,7 @@ function ftControl(coll, rec, f) {
   if (f.key === 'cancelled') return `<input type="checkbox" ${rec.cancelled ? 'checked' : ''} onchange="ficheSetCancel('${rec.id}',this.checked)">`;
   const off = pageHiddenOf(coll), ctl = p => builtinField(coll, rec, p).replace(/^<(input|select)/, `<$1 aria-label="${esc(p.label)}"`);
   if (f.key === 'date') return ctl(parts[0]) + (rec.allDay ? '' : `<span class="ft-hrs">${parts.slice(1).filter(p => ftEdit || !off.includes(p.key)).map(ctl).join('<span>à</span>')}</span>`);
+  if (coll === 'projects' && f.key === 'start') return `<span class="ft-hrs ft-dates">${parts.map(ctl).join('<span>au</span>')}</span>`;
   if (f.key === 'dueTime') return `<span class="ft-hrs">${parts.map(ctl).join('<span>à</span>')}</span>`;
   return ctl(f);
 }
@@ -33255,10 +33373,12 @@ function ftAdd(key) {
   if (c) c.focus();
 }
 function ftMenu(btn) {
-  const { coll, id } = pageCtx, rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
+  const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône'), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] }, { items: [it('del', 'Supprimer…')] }], null, v => {
+  openStyledMenu(btn, [{ items: [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône'), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
+    ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'del') deleteCurrentPage();
+    else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
   });
 }
 // le résumé sous le titre et l'heure de départ suivent la saisie sans redessiner la fiche (le curseur reste en place)
@@ -33268,22 +33388,30 @@ function ftRefreshHead() {
   $('ftSub').textContent = ftSummary(coll, rec);
   ftFields(coll).filter(f => f.kind === 'num').forEach(f => { const c = $('pageProps').querySelector(`[data-k="${f.key}"] .ft-cap`); if (c) c.textContent = ftCaption(rec, f); });
 }
+/* Avancement d'un projet, sous son titre : visible depuis tous les onglets. */
+function ftProgress(p) {
+  const st = projStats(p), s = n => n > 1 ? 's' : '';
+  return `<div class="ft-prog"><div class="proj-bar"><div style="width:${st.pct}%;background:${dotOf(p.color || '#eae8e4')}"></div></div>
+    <p>${st.total ? `${st.done} tâche${s(st.done)} sur ${st.total} terminée${s(st.done)}` : 'Aucune tâche'}${st.late ? `<span class="late">${st.late} en retard</span>` : ''}${st.next ? `<span>prochaine : ${esc(formatDue(st.next.due))}</span>` : ''}</p></div>`;
+}
 function ftRender(coll, rec) {
-  const ev = coll === 'events', id = rec.id, bloc = ev && isBlockEv(rec);
-  $('pageCrumb').innerHTML = ftSvg(FT_ICO[ev ? (bloc ? 'focus' : 'cal') : 'check']) + (ev ? (bloc ? 'Session' : 'Événement') : 'Tâche');
+  const ev = coll === 'events', proj = coll === 'projects', id = rec.id, bloc = ev && isBlockEv(rec);
+  $('pageCrumb').innerHTML = proj ? ftSvg(FT_ICO.folder) + 'Projet' : ftSvg(FT_ICO[ev ? (bloc ? 'focus' : 'cal') : 'check']) + (ev ? (bloc ? 'Session' : 'Événement') : 'Tâche');
   $('pageIcoBtn').classList.toggle('hidden', !rec.icon);
-  $('ftDone').innerHTML = ev ? '' : `<button class="task-check ${rec.done ? 'done' : ''}" onclick="togglePageTask('${id}')" role="checkbox" aria-checked="${!!rec.done}" aria-label="Tâche terminée" title="Cocher / décocher"></button>`;
+  $('ftDone').innerHTML = ev || proj ? '' : `<button class="task-check ${rec.done ? 'done' : ''}" onclick="togglePageTask('${id}')" role="checkbox" aria-checked="${!!rec.done}" aria-label="Tâche terminée" title="Cocher / décocher"></button>`;
   $('ftEditBtn').innerHTML = ftEdit ? ftSvg(FT_ICO.ok) : ftSvg(FT_ICO.sliders);
   $('ftEditBtn').title = ftEdit ? 'Terminer la personnalisation' : 'Personnaliser les champs';
   $('ftEditBtn').setAttribute('aria-label', $('ftEditBtn').title);
   $('ftEditBtn').classList.toggle('on', ftEdit);
 
-  const tks = ev ? evLinkedTasks(rec) : subtasksOf(id), notes = ev ? notesForEvent(id) : notesForTask(id), links = linksOf(coll, id).map(refResolve).filter(Boolean);
+  const tks = proj ? state.tasks.filter(t => t.projectId === id) : ev ? evLinkedTasks(rec) : subtasksOf(id), notes = proj ? notesForProject(id) : ev ? notesForEvent(id) : notesForTask(id), links = linksOf(coll, id).map(refResolve).filter(Boolean);
   const pins = pagePinsOf(coll), off = pageHiddenOf(coll), all = ftFields(coll), noteF = all.find(f => f.key === 'note');
   const noteIn = noteF && !off.includes('note') && !pins.includes('note');   // épinglée, la note passe dans « Détails »
-  const tabs = [['d', 'Détails', ''], ['t', ev ? 'Tâches' : 'Sous-tâches', tks.length ? `${tks.filter(t => t.done).length}/${tks.length}` : ''],
+  const nT = tks.length ? `${tks.filter(t => t.done).length}/${tks.length}` : '';
+  const tabs = proj ? [['t', 'Tâches', nT], ['a', 'Agenda', state.events.filter(e => e.projectId === id).length || ''], ['n', 'Notes', notes.length || ''], ['d', 'Détails', links.length || '']]
+    : [['d', 'Détails', ''], ['t', ev ? 'Tâches' : 'Sous-tâches', nT],
     ['n', 'Notes', notes.length + (noteIn && rec.note ? 1 : 0) || ''], ['l', 'Liens', links.length || '']];
-  $('pageTop').innerHTML = `<p class="ft-sub" id="ftSub">${esc(ftSummary(coll, rec))}</p>` + (ftEdit
+  $('pageTop').innerHTML = `<p class="ft-sub" id="ftSub">${esc(ftSummary(coll, rec))}</p>` + (proj ? ftProgress(rec) : '') + (ftEdit
     ? `<div class="ft-tip">Épingle un champ pour le garder en haut. Masque ceux qui ne te servent pas : rien n'est effacé.<button class="btn-primary" onclick="ftToggleEdit()">Terminé</button></div>`
     : `<div class="ft-tabs" role="group" aria-label="Parties de la fiche">${tabs.map(([k, l, n]) => `<button class="${ftTab === k ? 'on' : ''}" aria-pressed="${ftTab === k}" onclick="ftSetTab('${k}')">${l}${n ? `<span>${n}</span>` : ''}</button>`).join('')}</div>`);
 
@@ -33298,15 +33426,16 @@ function ftRender(coll, rec) {
   } else if (ftTab === 'n' && noteIn) rows = [noteF];
   $('pageRecur').classList.toggle('hidden', !det);
   $('pageProps').innerHTML = rows.map(f => ftRow(coll, rec, f)).join('')
-    + (det && !ftEdit && (plus.length || ev) ? `<div class="ft-plus">${plus.map(f => `<button onclick="ftAdd('${f.key}')">${ICON_PLUS} ${esc(f.label)}</button>`).join('')}${ev && !(rec.images || []).length ? `<button onclick="ftAdd('__img')">${ICON_PLUS} Image</button>` : ''}</div>` : '');
+    + (det && !ftEdit && (plus.length || ev || proj) ? `<div class="ft-plus">${plus.map(f => `<button onclick="ftAdd('${f.key}')">${ICON_PLUS} ${esc(f.label)}</button>`).join('')}${(ev || proj) && !(rec.images || []).length ? `<button onclick="ftAdd('__img')">${ICON_PLUS} Image</button>` : ''}</div>` : '');
   $('pageProps').querySelectorAll('.ft-row').forEach(r => r.querySelectorAll('input:not([aria-label]),select:not([aria-label]),textarea').forEach(c => c.setAttribute('aria-label', all.find(f => f.key === r.dataset.k).label)));
   $$('#pageProps .prop-textarea').forEach(autoGrow);
   if ($('pgTagsBox')) tagFieldOpen('pgTagsBox', tagsOf(rec), { coll, id });
   $('pageHiddenRow').innerHTML = '';
   $('pageExtra').dataset.ft = ftEdit ? 'e' : ftTab;
-  $('pageExtra').innerHTML = ftEdit ? '' : det ? (ev && (rec.images || []).length ? imagesSectionHtml(coll, rec) : '')
-    : ftTab === 't' ? (ev ? eventChecklistSectionHtml(rec) : subtasksSectionHtml(rec))
-    : ftTab === 'n' ? notesSectionHtml(ev ? 'e' : 't', id) : linksSectionHtml(coll, id);
+  $('pageExtra').innerHTML = ftEdit ? '' : det ? ((ev || proj) && (rec.images || []).length ? imagesSectionHtml(coll, rec) : '') + (proj ? linksSectionHtml(coll, id) : '')
+    : ftTab === 'a' ? projectEventsHtml(rec)
+    : ftTab === 't' ? (proj ? projectTasksHtml(rec) : ev ? eventChecklistSectionHtml(rec) : subtasksSectionHtml(rec))
+    : ftTab === 'n' ? notesSectionHtml(proj ? 'p' : ev ? 'e' : 't', id) : linksSectionHtml(coll, id);
 }
 Object.assign(window, { ftHide, ftSetTab, ftToggleEdit, ftAdd, ftMenu });
 
@@ -33319,6 +33448,8 @@ function renderPage() {
   applyPageMode();
   $('pageCrumb').textContent = tableLabel(coll);
   $('pageTitle').textContent = rec[tf] || '';
+  // le titre d'un projet prend sa couleur, assombrie (ou éclaircie en mode sombre) pour rester lisible
+  $('pageTitle').style.color = coll === 'projects' && rec.color ? `color-mix(in oklab, ${dotOf(rec.color)} 60%, var(--text))` : '';
   // bouton d'icône devant le titre (tâches et projets seulement)
   const ico = $('pageIcoBtn');
   if (ico) {
@@ -33351,7 +33482,7 @@ function renderPage() {
     tplBtn.onclick = () => openTplMenuProjDetail(tplBtn, id);
   }
 
-  // événements, sessions et tâches : fiche à onglets
+  // événements, sessions, tâches et projets : fiche à onglets
   const ft = FT_COLLS.includes(coll);
   $('pageOverlay').classList.toggle('ft', ft);
   if (ft) { $('ftMoreBtn').innerHTML = ftSvg(FT_ICO.dots); ftRender(coll, rec); return; }
@@ -33407,17 +33538,6 @@ function renderPage() {
     out += secBlock('var(--border-strong)', 'Divers', groups[99]);
     return out;
   };
-  // sections des fiches tâches / événements / projets (champs standards rangés par thème, colonnes perso en « Divers »)
-  const pageSectionsHtml = (fields) => {
-    const defs = PAGE_SECTIONS[coll] || [];
-    const idx = {}; defs.forEach((s, i) => s.keys.forEach(k => idx[k] = i));
-    const groups = {}; fields.forEach(f => { const s = (idx[f.key] != null) ? idx[f.key] : 99; (groups[s] = groups[s] || []).push(f); });
-    let out = '';
-    defs.forEach((s, i) => { out += secBlock(s.c, s.t, groups[i]); });
-    out += secBlock('var(--border-strong)', PAGE_DIVERS[coll] || 'Autres', groups[99]);
-    return out;
-  };
-
   // carte horizontale d'une propriété épinglée (façon Notion)
   const carte = f => {
     const ctrl = f.prop ? customField(coll, rec, f.prop) : builtinField(coll, rec, f);
@@ -33441,10 +33561,6 @@ function renderPage() {
     // fiche contact : épinglés en haut, puis champs regroupés en sections (Coordonnées / Pro / Perso / Suivi)
     $('pageProps').innerHTML = (pinsHtml + crmSectionsHtml(autres))
       || `<div class="hint-txt">Aucune propriété affichée. Réaffiche-en une ci-dessous.</div>`;
-  } else if (PAGE_SECTIONS[coll]) {
-    // fiches tâche / événement / projet : épinglés en haut, puis champs regroupés en sections
-    $('pageProps').innerHTML = (pinsHtml + pageSectionsHtml(autres))
-      || `<div class="hint-txt">Aucune propriété affichée. Réaffiche-en une ci-dessous.</div>`;
   } else {
     $('pageProps').innerHTML = (epinglees.length
       ? pinsHtml
@@ -33464,9 +33580,7 @@ function renderPage() {
 
   // carte d'identité du contact tout en haut de la fiche (le reste va dans pageExtra)
   if ($('pageTop')) $('pageTop').innerHTML = isPeopleColl(coll) ? contactCardHtml(coll, rec) : '';
-  // extra : projet → avancement + tâches
-  $('pageExtra').innerHTML = (coll === 'projects') ? projectPageExtra(rec)
-                           : isPeopleColl(coll)    ? contactPageExtra(coll, rec) : '';
+  $('pageExtra').innerHTML = isPeopleColl(coll) ? contactPageExtra(coll, rec) : '';
   wirePageExtraFolding(coll);
 }
 /* Rend repliables les sections de la 2e partie de la fiche (Images, Tâches, Note, Lié à…).
@@ -33495,8 +33609,7 @@ function wirePageExtraFolding(coll) {
     });
   });
 }
-function projectPageExtra(p) {
-  const st = projStats(p);
+function projectTasksHtml(p) {
   const today = ymd(new Date());
   const all = state.tasks.filter(t => t.projectId === p.id);
   const byDue = (a, b) => (a.due || '9999').localeCompare(b.due || '9999');
@@ -33527,44 +33640,31 @@ function projectPageExtra(p) {
     </div>` + enfants.map(x => tache(x, true)).join('');
   };
 
-  // ligne de repères : période, retard, prochaine échéance
-  const reperes = [
-    projScheduled(p) ? projDatesText(p) : 'sans dates',
-    st.late ? `<span style="color:#b4544f">${st.late} en retard</span>` : null,
-    st.next ? `prochaine échéance : ${esc(formatDue(st.next.due))}` : null,
-  ].filter(Boolean).join(' · ');
-
-  return `<div class="page-section-title">Avancement</div>
-    <div class="pd-progress-line"><span>${st.done} tâche${st.done!==1?'s':''} sur ${st.total} terminée${st.done!==1?'s':''}</span><span>${st.pct}%</span></div>
-    <div class="proj-bar" style="margin-top:6px"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>
-    <div class="hint-txt" style="margin-top:8px">${reperes}</div>
-    <div class="page-section-title">Tâches</div>
+  return `
     ${blocs.length ? blocs.map(b => {
         // les tâches terminées sont repliables (flèche) : visibles mais rangeables
         const head = b.done
           ? `<div class="grp-head done-head" style="margin:14px 0 2px" onclick="togglePageDone('${p.id}')" title="${doneCollapsed ? 'Afficher' : 'Replier'} les tâches terminées">
               <span class="sub-chev ${doneCollapsed ? '' : 'open'}">${ICON_CHEV}</span>${b.label} <span class="grp-n">· ${b.items.length}</span></div>`
           : `<div class="grp-head ${b.late ? 'late' : ''}" style="margin:14px 0 2px">${b.label} <span class="grp-n">· ${b.items.length}</span></div>`;
-        const corps = (b.done && doneCollapsed) ? '' : b.items.map(tache).join('');
+        const corps = (b.done && doneCollapsed) ? '' : b.items.map(t => tache(t)).join('');   // pas .map(tache) : le n° de ligne passerait pour « sous-tâche »
         return head + corps;
       }).join('')
       : `<div class="hint-txt">Aucune tâche dans ce projet pour l'instant.</div>`}
-    <button class="btn-ghost" style="margin-top:14px" onclick="addTaskToProject('${p.id}')">${ICON_PLUS} Ajouter une tâche</button>
-    <div class="page-section-title">Événements</div>
-    ${(() => {
+    <button class="btn-ghost" style="margin-top:14px" onclick="addTaskToProject('${p.id}')">${ICON_PLUS} Ajouter une tâche</button>`;
+}
+function projectEventsHtml(p) {
+  return `${(() => {
       const evs = state.events.filter(e => e.projectId === p.id).slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
       return evs.length ? evs.map(e => `<div class="pd-note" onclick="openPageFrom('events','${e.id}')">
-        <span class="pd-note-ico"><span class="pill-dot" style="background:${dotOf(catColor(e.catId) || e.color || '#eae8e4')}"></span></span>
+        <span class="pd-note-ico"><span class="pill-dot" style="background:${dotOf(etqEvent(e).color)}"></span></span>
         <div class="pd-note-body">
           <div class="pd-note-title">${esc(e.title || 'Sans titre')}</div>
           <div class="pd-note-preview">${e.date ? esc(fmtDateLong(e.date)) : 'Sans date'}${e.start ? ' · ' + esc(e.start) : ''}</div>
         </div>
       </div>`).join('') : `<div class="hint-txt">Aucun événement rattaché à ce projet.</div>`;
     })()}
-    <button class="btn-ghost" style="margin-top:14px" onclick="addEventToProject('${p.id}',event)">${ICON_PLUS} Ajouter un événement</button>
-    ${imagesSectionHtml('projects', p)}
-    ${notesSectionHtml('p', p.id)}
-    ${linksSectionHtml('projects', p.id)}`;
+    <button class="btn-ghost" style="margin-top:14px" onclick="addEventToProject('${p.id}',event)">${ICON_PLUS} Ajouter un événement</button>`;
 }
 function eventChecklistSectionHtml(e) {
   const tks = evLinkedTasks(e);
@@ -33721,7 +33821,7 @@ function contactCardHtml(coll, rec) {
       ${sous ? `<div class="ct-sub">${esc(sous)}</div>` : ''}
       ${coord.length ? `<div class="ct-sub">${coord.map(esc).join(' · ')}</div>` : ''}
       ${bdayTxt ? `<div class="ct-bday">${esc(bdayTxt)}</div>` : ''}
-      ${!sous && !coord.length && !bdayTxt ? `<div class="ct-sub">Renseignez le téléphone, l'email ou la société juste au-dessus pour les voir apparaître ici.</div>` : ''}
+      ${!sous && !coord.length && !bdayTxt ? `<div class="ct-sub">Renseigne le téléphone, l'email ou la société juste au-dessus pour les voir apparaître ici.</div>` : ''}
     </div>
     ${acts ? `<div class="ct-acts">${acts}</div>` : ''}
   </div>`;
@@ -34093,8 +34193,8 @@ function pickFile(cb) {
     if (!f) return;
     try { cb(await fileToStored(f)); }
     catch (e) {
-      if (e && e.message === 'trop-gros') alert('Ce fichier est trop lourd pour être gardé en local (plus de 1,3 Mo).\n\nConnecte-toi à la synchro (le petit nuage en haut) pour pouvoir le joindre : il sera alors stocké en ligne.');
-      else alert('Ce fichier n’a pas pu être ajouté.');
+      if (e && e.message === 'trop-gros') askInfo('Ce fichier est trop lourd pour être gardé en local (plus de 1,3 Mo).\n\nConnecte-toi à la synchro (le petit nuage en haut) pour pouvoir le joindre : il sera alors stocké en ligne.');
+      else askInfo('Ce fichier n’a pas pu être ajouté.');
     }
   };
   inp.click();
@@ -34144,8 +34244,8 @@ function nbOpenFile(nf) {
 
 // migration : envoie toutes les images base64 existantes vers Supabase, remplace par des URLs
 async function migrateImagesToStorage() {
-  if (!auth || !auth.user_id) { alert('Connecte-toi d’abord (synchro) pour envoyer tes images en ligne.'); return; }
-  if (!confirm('Envoyer toutes tes images existantes (couvertures de notes/dossiers, images des fiches, images collées dans les notes) vers Supabase, et ne garder que des liens ?\n\nÇa peut prendre un moment selon le nombre d’images. Tu peux continuer à utiliser l’app ensuite.')) return;
+  if (!auth || !auth.user_id) { askInfo('Connecte-toi d’abord (synchro) pour envoyer tes images en ligne.'); return; }
+  if (!(await askConfirm('Envoyer toutes tes images existantes en ligne ?\n\nÇa peut prendre un moment selon le nombre d’images. Tu peux continuer à utiliser l’app ensuite.', 'Envoyer', false))) return;
   let done = 0, failed = 0;
   const up = async d => { try { const u = await uploadDataUrl(d); done++; return u; } catch (e) { failed++; return null; } };
   for (const n of (state.notes || [])) {
@@ -34166,7 +34266,7 @@ async function migrateImagesToStorage() {
     }
   }
   save(); render();
-  alert(`Migration terminée : ${done} image(s) envoyée(s) en ligne${failed ? ` — ${failed} n’ont pas pu l’être (gardées en local).` : '.'}`);
+  askInfo(`Migration terminée : ${done} image(s) envoyée(s) en ligne${failed ? ` — ${failed} n’ont pas pu l’être (gardées en local).` : '.'}`);
 }
 window.migrateImagesToStorage = migrateImagesToStorage;
 
@@ -34208,11 +34308,11 @@ async function createShare(kind, srcId) {
   const content = kind === 'note' ? shareNoteContent(srcId) : shareProjectContent(srcId);
   if (!content) return null;
   const token = auth && await ensureToken();
-  if (!token || !auth || !auth.user_id) { alert('Connecte-toi (synchro) pour créer un lien de partage.'); return null; }
+  if (!token || !auth || !auth.user_id) { askInfo('Connecte-toi (synchro) pour créer un lien de partage.'); return null; }
   const slug = newSlug();
   try {
     await sharesFetch('POST', { headers: { Prefer: 'return=minimal' }, body: { id: slug, owner: auth.user_id, kind, title: content.title, html: content.html, src_id: srcId } });
-  } catch (e) { alert('Le lien n’a pas pu être créé. Vérifie que la table « shares » est bien configurée dans Supabase (voir les étapes que je t’ai données).'); return null; }
+  } catch (e) { askInfo('Le lien n’a pas pu être créé. Vérifie que la table « shares » est bien configurée dans Supabase (voir les étapes que je t’ai données).'); return null; }
   return slug;
 }
 async function updateShare(kind, srcId, slug) {
@@ -34320,11 +34420,11 @@ function addImageTo(coll, id) {
     rec.images = (rec.images || []).concat(srcs);
     try {
       save();
-      if (JSON.stringify(state).length > 4500000) alert("Attention : le stockage local approche de sa limite (environ 5 Mo). Pense à retirer d'anciennes images.");
+      if (JSON.stringify(state).length > 4500000) askInfo("Attention : le stockage local approche de sa limite (environ 5 Mo). Pense à retirer d'anciennes images.");
     } catch (err) {
       rec.images.splice(rec.images.length - srcs.length, srcs.length);
       save();
-      alert("Stockage local plein : impossible d'ajouter ces images. Retire quelques images pour libérer de la place.");
+      askInfo("Stockage local plein : impossible d'ajouter ces images. Retire quelques images pour libérer de la place.");
     }
     renderPage();
   });
@@ -34781,7 +34881,6 @@ let tagSpaceSel = null;
 function openTagsSpace() {
   closeDrawer();
   state.view = 'tags';
-  tabbarPage = tabbarPageOf('tags');
   save(); render();
 }
 window.openTagsSpace = openTagsSpace;
@@ -34852,13 +34951,13 @@ function tagOpenRec(coll, id) {
   else openPage(coll, id);
 }
 window.tagOpenRec = tagOpenRec;
-function tagRename(id) {
+async function tagRename(id) {
   const t = tagById(id); if (!t) return;
-  const v = prompt("Nouveau nom de l'étiquette", t.name);
+  const v = await askPrompt("Nouveau nom de l'étiquette", t.name);
   if (v === null) return;
   const clean = v.trim(); if (!clean) return;
   const other = tagByName(clean);
-  if (other && other.id !== id) { alert("Une étiquette « " + other.name + " » existe déjà. Utilise plutôt la fusion."); return; }
+  if (other && other.id !== id) { askInfo("Une étiquette « " + other.name + " » existe déjà. Utilise plutôt la fusion."); return; }
   t.name = clean; save(); renderTagsOverlay(); render();
 }
 function tagRecolor(id, anchor) {
@@ -34869,7 +34968,7 @@ function tagRecolor(id, anchor) {
 function tagMerge(id, anchor) {
   const t = tagById(id); if (!t) return;
   const others = tagAll().filter(x => x.id !== id);
-  if (!others.length) { alert("Il faut au moins deux étiquettes pour en fusionner."); return; }
+  if (!others.length) { askInfo("Il faut au moins deux étiquettes pour en fusionner."); return; }
   const groups = [{ label: 'Fusionner « ' + t.name + ' » dans…', items: others.map(x => ({ value: x.id, label: x.name, dot: x.color })) }];
   openStyledMenu(anchor, groups, '', target => {
     if (!target) return;
@@ -34882,10 +34981,10 @@ function tagMerge(id, anchor) {
     save(); tagView = null; renderTagsOverlay(); render();
   });
 }
-function tagDelete(id) {
+async function tagDelete(id) {
   const t = tagById(id); if (!t) return;
   const n = tagCount(id);
-  if (!confirm("Supprimer l'étiquette « " + t.name + " » ? Elle sera retirée de " + n + " élément" + (n > 1 ? 's' : '') + '.')) return;
+  if (!(await askConfirm("Supprimer l'étiquette « " + t.name + " » ?\nElle sera retirée de " + n + " élément" + (n > 1 ? 's' : '') + '.'))) return;
   tagColls().forEach(([c]) => collArr(c).forEach(r => { if (Array.isArray(r.tags)) r.tags = r.tags.filter(x => x !== id); }));
   state.tags = tagAll().filter(x => x.id !== id);
   save(); tagView = null; renderTagsOverlay(); render();
@@ -35048,7 +35147,7 @@ function recTitle(c, id) {
 }
 /* ---- Choix de la portée quand l'élément fait partie d'une série ----
    Affiche la fenêtre à trois boutons et rappelle `cb('one')` ou `cb('all')`.
-   Si l'élément n'est pas récurrent, on retombe sur le confirm() habituel. */
+   Si l'élément n'est pas récurrent, on retombe sur la confirmation habituelle. */
 /* Fenêtre générique à trois issues (choix A / choix B / annuler) — un confirm()
    natif n'offrant que deux boutons. Sert aux séries et aux tâches à sous-tâches. */
 function askChoice(titre, texte, labelA, labelB, cb) {
@@ -35065,7 +35164,7 @@ function askSeriesScope(coll, id, verbe, cb) {
   const rec = collArr(coll).find(x => x.id === id);
   const name = recTitle(coll, id);
   if (!isSeries(rec)) {
-    if (confirm(`${verbe} « ${name} » ?\nCette action est définitive.`)) cb('one');
+    askConfirm(`${verbe} « ${name} » ?\nCette action est définitive.`, verbe).then(ok => { if (ok) cb('one'); });
     return;
   }
   const n = seriesMembers(coll, rec.seriesId).length;
@@ -35082,7 +35181,7 @@ function deleteSeries(coll, sid) {
   save(); render(); renderDataPanel();
 }
 
-function deleteRecord(c, id, opts) {
+async function deleteRecord(c, id, opts) {
   const name = recTitle(c, id);
   const rec = collArr(c).find(x => x.id === id);
   const closeIfOpen = () => { if (pageCtx && pageCtx.coll === c && pageCtx.id === id) { pageCtx = null; closeModals(); } };
@@ -35112,7 +35211,7 @@ function deleteRecord(c, id, opts) {
     });
     return true;   // la suppression se fera après le choix
   }
-  if (!(opts && opts.skipConfirm) && !confirm(`Supprimer « ${name} » ?\nCette action est définitive.`)) return false;
+  if (!(opts && opts.skipConfirm) && !(await askConfirm(`Supprimer « ${name} » ?\nCette action est définitive.`))) return false;
   delData(c, id);                    // gère aussi le nettoyage des références (agenda / projet)
   closeIfOpen();
   return true;
@@ -36319,9 +36418,9 @@ function dpSecProps(c, view) {
 }
 function dpToggleCol(key) { const h = colHiddenOf(dataTab); h.includes(key) ? showCol(dataTab, key) : hideCol(dataTab, key); }
 window.dpToggleCol = dpToggleCol;
-function dpDeleteProp(propId) {
+async function dpDeleteProp(propId) {
   const c = dataTab; const prop = schemaOf(c).find(p => p.id === propId); if (!prop) return;
-  if (!confirm(`Supprimer la propriété « ${prop.name} » et toutes ses valeurs ?\nCette action est définitive.`)) return;
+  if (!(await askConfirm(`Supprimer la propriété « ${prop.name} » et toutes ses valeurs ?\nCette action est définitive.`))) return;
   const list = schemaOf(c); const i = list.findIndex(x => x.id === propId); if (i >= 0) list.splice(i, 1);
   collArr(c).forEach(r => { if (r.props) delete r.props[propId]; });
   save(); renderDataPanel();
@@ -36951,10 +37050,10 @@ function saveTable() {
   }
   save(); closeModals(); renderDataPanel();
 }
-function deleteTable(id) {
+async function deleteTable(id) {
   const t = (state.customTables || []).find(x => x.id === id);
   if (!t) return;
-  if (!confirm(`Supprimer la table « ${t.name} » et tout son contenu ?`)) return;
+  if (!(await askConfirm(`Supprimer la table « ${t.name} » ?\nTout son contenu sera effacé, définitivement.`))) return;
   state.customTables = state.customTables.filter(x => x.id !== id);
   if (state.customRecords) delete state.customRecords[id];
   if (state.schemas) delete state.schemas[id];
@@ -38025,7 +38124,7 @@ $('prioColorReset').onclick = () => { state.prioColors = { ...PRIO_COLOR }; save
 $('exportBtn').onclick = exportData;
 $('importBtn').onclick = () => $('importFile').click();
 $('importFile').onchange = e => { if (e.target.files[0]) importData(e.target.files[0]); };
-$('resetBtn').onclick = () => { if (confirm('Effacer toutes les données et repartir de zéro ?')) { state = defaultState(); save(); closeModals(); render(); } };
+$('resetBtn').onclick = async () => { if (await askConfirm('Effacer toutes les données et repartir de zéro ?\nTâches, événements, projets, notes : tout sera effacé, définitivement.', 'Tout effacer')) { state = defaultState(); save(); closeModals(); render(); } };
 
 // titre éditable
 $('appTitle').addEventListener('blur', () => { state.title = $('appTitle').textContent.trim() || 'Mon Agenda'; save(); render(); });
@@ -38058,7 +38157,11 @@ $('fAllDay').onchange = () => setType(draft.type);   // masque/affiche les heure
 // récurrence : la fréquence pilote les sous-champs, la date de départ pilote les jours cochés
 $('fRecur').onchange = () => { $('fRecurUntil').value = ''; syncRecurDaysToDate(); syncRecurField(); };
 $('fRecurUntil').onchange = syncRecurField;
-$('fDate').addEventListener('change', () => { syncRecurDaysToDate(); syncRecurField(); });
+$('fDate').addEventListener('change', () => {
+  // le dernier jour replié suit la date ; sinon avancer la date fabriquerait un événement sur plusieurs jours
+  if (nvRow('end').classList.contains('nv-off')) $('fEndDate').value = $('fDate').value;
+  syncRecurDaysToDate(); syncRecurField();
+});
 
 // fermeture des modales
 $$('[data-close]').forEach(b => b.onclick = closeModals);
@@ -38407,7 +38510,7 @@ function gmailToggleBulkMenu(ev) { if (ev) ev.stopPropagation(); gmailBulkMenuOp
 async function gmailBulkTrash() {
   const ids = Array.from(gmailSelected);
   if (!ids.length) return;
-  if (!confirm('Mettre ' + ids.length + ' mail' + (ids.length > 1 ? 's' : '') + ' à la corbeille ? Récupérable 30 jours dans Gmail.')) return;
+  if (!(await askConfirm('Mettre ' + ids.length + ' mail' + (ids.length > 1 ? 's' : '') + ' à la corbeille ?\nRécupérable 30 jours dans Gmail.', 'Mettre à la corbeille'))) return;
   try {
     // batchModify : un seul appel pour tout le lot ; ajouter TRASH = mise à la corbeille (récupérable)
     await gmailApi('/messages/batchModify', {
@@ -38449,7 +38552,7 @@ async function gmailBulkMove(labelId, ev) {
 
 async function gmailBulkCreateFolderAndMove(ev) {
   if (ev) ev.stopPropagation();
-  const nom = prompt('Nom du nouveau dossier :');
+  const nom = await askPrompt('Nom du nouveau dossier', '', 'Créer');
   if (!nom || !nom.trim()) return;
   try {
     const created = await gmailApi('/labels', {
@@ -38567,7 +38670,7 @@ async function gmailOpenMessage(id) {
 }
 
 async function gmailTrashMessage(id) {
-  if (!confirm('Mettre ce mail à la corbeille ? Il restera récupérable pendant 30 jours dans Gmail.')) return;
+  if (!(await askConfirm('Mettre ce mail à la corbeille ?\nIl restera récupérable pendant 30 jours dans Gmail.', 'Mettre à la corbeille'))) return;
   try {
     await gmailApi('/messages/' + id + '/trash', { method: 'POST' });
     gmailList = gmailList.filter(x => x.id !== id);
@@ -38595,7 +38698,7 @@ async function gmailBlockSender(email, msgId, ev) {
   if (ev) ev.stopPropagation();
   email = gmailNormEmail(email);
   if (!email) { showToast('Expéditeur introuvable'); return; }
-  if (!confirm('Marquer « ' + email + ' » comme indésirable ?\n\nCe message part dans le dossier Spam de Gmail, et les mails de cet expéditeur seront masqués de ta boîte de réception dans l\'app.')) return;
+  if (!(await askConfirm('Marquer « ' + email + ' » comme indésirable ?\n\nCe message part dans le dossier Spam de Gmail, et les mails de cet expéditeur seront masqués de ta boîte de réception dans l\'app.', 'Indésirable'))) return;
   if (!state.mailBlocked) state.mailBlocked = [];
   if (state.mailBlocked.indexOf(email) < 0) state.mailBlocked.push(email);
   save();
@@ -38685,7 +38788,6 @@ window.renderMailTopBadge = renderMailTopBadge;
 function openMailFromTop() {
   closeDrawer();
   state.view = 'mail';
-  tabbarPage = tabbarPageOf('mail');
   save(); render();
 }
 window.openMailFromTop = openMailFromTop;
@@ -38770,7 +38872,15 @@ function gmailWireCompose() {
     e.preventDefault();
     $('composeBody').focus();
     const cmd = b.dataset.cmd;
-    if (cmd === 'createLink') { const url = prompt('Adresse du lien (https://…) :'); if (url) document.execCommand('createLink', false, url); }
+    if (cmd === 'createLink') {
+      const sel = getSelection(), zone = sel.rangeCount && sel.getRangeAt(0).cloneRange();   // la question prend le curseur : on remet la sélection après
+      askPrompt('Adresse du lien\nElle commence par https://', '', 'Ajouter').then(url => {
+        if (!url) return;
+        $('composeBody').focus();
+        if (zone) { sel.removeAllRanges(); sel.addRange(zone); }
+        document.execCommand('createLink', false, url);
+      });
+    }
     else document.execCommand(cmd, false, null);
   });
 }
@@ -38910,7 +39020,7 @@ async function gmailMoveTo(msgId, labelId, ev) {
 // Crée un nouveau libellé puis y range le mail
 async function gmailCreateFolderAndMove(msgId, ev) {
   if (ev) ev.stopPropagation();
-  const nom = prompt('Nom du nouveau dossier :');
+  const nom = await askPrompt('Nom du nouveau dossier', '', 'Créer');
   if (!nom || !nom.trim()) return;
   try {
     const created = await gmailApi('/labels', {
@@ -39841,7 +39951,6 @@ if (_partageSlug) {
   // rafraîchit l'affichage toutes les 5 min (sauf si une fenêtre, p.ex. la connexion, est ouverte)
   setInterval(() => { if (!document.querySelector('.overlay.show')) render(); }, 5 * 60000);
 } else {
-  tabbarPage = tabbarPageOf(state.view);   // afficher d'emblée la page contenant la vue courante
   render();
   initCloud();            // synchro : reprend la session, va chercher les changements de l'autre appareil
   registerServiceWorker(); // app installable + fonctionnement hors ligne
