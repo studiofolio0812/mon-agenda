@@ -2442,6 +2442,7 @@
   .hm-day.today .d { font-weight: 600; }
   .hm-h { font-weight: 600; }
   .hm-tag { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #fbe7c2; color: #7a5b12; }
+  .hm-tag.abs { background: #dfe8f3; color: #2f4d70; }
   .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; background: #57805f; font-family: inherit; }
   .hm-punch.out { background: #b0504a; }
   .hm-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
@@ -25251,13 +25252,12 @@ let tcWeekCursor = null;  // une date de la semaine affichée
 
 function tcPunch() { const k = ymd(new Date()); const p = tcPunches(k).slice(); p.push(tcNowHHMM()); tcSetPunches(k, p); if (tcDraft && tcDraft.k === k) tcDraft = null; tcWeekCursor = new Date(); renderTimeclockSpace(); }
 function tcWeekShift(d) { tcDraft = null; tcWeekCursor = addDays(tcWeekCursor || new Date(), d * 7); renderTimeclockSpace(); }
-function tcSetTarget(v) { const n = Number(v); if (!Number.isNaN(n) && n >= 0 && n <= 168) { tcData().weekTargetH = n; save(); renderTimeclockSpace(); } }
-window.tcPunch = tcPunch; window.tcWeekShift = tcWeekShift; window.tcSetTarget = tcSetTarget;
+window.tcPunch = tcPunch; window.tcWeekShift = tcWeekShift;
 
 /* ---- Section travail : nom choisi par l'utilisatrice, onglets « Pointages » et « Ordo » ----
    ⚠ Le code de l'app est PUBLIC : ni nom d'employeur, ni modèles, ni heures en dur ici.
    Tout vit dans les données :
-     state.timeclock.name  = nom de la section ; .tab = 'punch' | 'ordo'
+     state.timeclock.name  = nom de la section ; .tab = 'punch' | 'ordo' | 'count'
      state.timeclock.off   = [{ id, date, label, min }]            heures hors production
      state.ordo = { models: [{ id, name, h }],
                     months: { 'AAAA-MM': { lines: [{ id, modelId, name, h, qty, carried }], carry, carriedTo } },
@@ -25447,6 +25447,168 @@ Object.assign(window, { hmTab, hmMonthNav, hmRename, hmRenameEnd, tcOpenDay, tcD
 const hmMonthHead = () => `<div class="hm-r" style="margin-bottom:10px"><button class="tc-nav" onclick="hmMonthNav(-1)" aria-label="Mois précédent">‹</button><span class="hm-t">${cap1(monthName(hmMonth))}</span><button class="tc-nav" onclick="hmMonthNav(1)" aria-label="Mois suivant">›</button>${hmMonth !== curMonth() ? '<button class="hm-link hm-s" onclick="hmMonthNav(0)">Revenir à ce mois-ci</button>' : ''}</div>`;
 const tcDayName = k => { const d = parseYmd(k); return `${DOW_LONG[d.getDay()]} ${d.getDate()}`; };
 
+/* ---- Congés, récup et compteurs (préfixe ct) ----
+   Données : state.timeclock.rhythms = [{ id, from, label, days: [min dim…sam], rc }]   horaires prévus, valables à partir de `from` ; rc = min gagnées par semaine
+             state.timeclock.abs     = [{ id, date, type: cp|rc|dc|ferie|autre, dur: 'day'|'half'|minutes }]
+             state.timeclock.start   = { dc|rc|cp: { date, v } }   solde réel au soir de `date` (minutes, ou jours pour cp) : on repart de là
+   Débit/crédit d'un jour = pointé + congés/RC − prévu. Une absence « dc » n'est PAS ajoutée : le jour plus court vide déjà le compteur. */
+const CT_TYPES = { cp: 'Congé payé', rc: 'RC', dc: 'Débit/crédit', ferie: 'Jour férié', autre: 'Autre absence' };
+const CT_NAMES = { dc: 'Débit/crédit', rc: 'RC', cp: 'Congés payés' };
+const ctArr = key => { const t = tcData(); if (!Array.isArray(t[key])) t[key] = []; return t[key]; };
+const ctStart = () => { const t = tcData(); if (!t.start || typeof t.start !== 'object') t.start = {}; return t.start; };
+const ctRhythms = () => ctArr('rhythms').slice().sort((a, b) => a.from < b.from ? -1 : 1);
+function ctRhythmAt(k) {
+  const r = ctRhythms().filter(x => x.from <= k).pop();
+  if (r) return r;
+  const m = Math.round(tcData().weekTargetH * 12);   // avant le premier horaire saisi : objectif hebdo réparti du lundi au vendredi
+  return { days: [0, m, m, m, m, m, 0], rc: 0 };
+}
+const ctSum = r => r.days.reduce((s, m) => s + m, 0);
+const ctExp = k => ctRhythmAt(k).days[parseYmd(k).getDay()] || 0;
+const ctAbs = k => ctArr('abs').filter(a => a.date === k);
+const ctAbsMin = a => a.dur === 'day' ? ctExp(a.date) : a.dur === 'half' ? Math.round(ctExp(a.date) / 2) : Number(a.dur) || 0;
+const ctCovered = k => Math.min(ctExp(k), ctAbs(k).filter(a => a.type !== 'dc').reduce((s, a) => s + ctAbsMin(a), 0));   // congés, RC, fériés
+const ctTarget = k => ctExp(k) - ctCovered(k);                                                                       // ce qu'il reste à travailler
+// jour passé sans pointage ni absence qui l'explique : on le signale, et on ne le compte pas comme du « moins »
+const ctToFill = k => k < ymd(new Date()) && ctExp(k) > 0 && !tcPunches(k).length && ctAbs(k).reduce((s, a) => s + ctAbsMin(a), 0) < ctExp(k);
+const ctAbsLabel = a => `${CT_TYPES[a.type] || 'Absence'}${a.dur === 'day' ? '' : a.dur === 'half' ? ' (½ j)' : ' ' + tcFmtHM(a.dur)}`;
+const ctDays = a => a.dur === 'half' ? 0.5 : 1;
+const ctHM = m => (m < 0 ? '−' : '') + tcFmtHM(Math.abs(m));
+const ctFmt = (c, v) => c === 'cp' ? `${String(Math.round(v * 100) / 100).replace('.', ',').replace('-', '−')} j` : (c === 'dc' && v > 0 ? '+' : '') + ctHM(Math.round(v));
+const ctShort = k => { const d = parseYmd(k); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+/* Solde d'un compteur : { now, planned } ; null tant qu'aucun solde de départ n'est saisi. */
+function ctBalance(c) {
+  const st = ctStart()[c], today = ymd(new Date()); if (!st) return null;
+  const abs = ctArr('abs').filter(a => a.type === c && a.date > st.date);
+  const cost = a => c === 'cp' ? ctDays(a) : ctAbsMin(a);
+  let now = Number(st.v) || 0;
+  if (c === 'dc') {
+    for (let d = addDays(parseYmd(st.date), 1); ymd(d) < today; d = addDays(d, 1)) {
+      const k = ymd(d); if (!tcMissing(k) && !ctToFill(k)) now += tcDayMin(k) - ctTarget(k);
+    }
+  } else now -= abs.filter(a => a.date <= today).reduce((s, a) => s + cost(a), 0);
+  if (c === 'rc') {   // gagné en fin de semaine, en proportion du temps prévu réellement travaillé
+    let won = 0;
+    for (let w = startOfWeek(addDays(parseYmd(st.date), 1)); ymd(addDays(w, 6)) < today; w = addDays(w, 7)) for (let i = 0; i < 7; i++) {
+      const k = ymd(addDays(w, i)), r = ctRhythmAt(k), sum = ctSum(r);
+      if (sum && r.rc && !ctToFill(k)) won += r.rc * ctTarget(k) / sum;
+    }
+    now += Math.round(won);
+  }
+  return { now, planned: abs.filter(a => c === 'dc' ? a.date >= today : a.date > today).reduce((s, a) => s + cost(a), 0) };
+}
+/* Durée saisie librement : « 3h20 », « -1:15 », « 3,5 » (heures) → minutes ; null si illisible. */
+function ctParse(v) {
+  const s = String(v).trim().replace(/−/g, '-').replace(/\s/g, '').toLowerCase();
+  let m = s.match(/^([+-]?)(\d{1,4})[h:](\d{1,2})?$/);
+  if (m) return Number(m[3] || 0) > 59 ? null : (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+  m = s.match(/^([+-]?)(\d{1,3})(?:min|mn|m)$/); if (m) return (m[1] === '-' ? -1 : 1) * Number(m[2]);
+  return /^[+-]?\d{1,4}([.,]\d+)?$/.test(s) ? Math.round(Number(s.replace(',', '.')) * 60) : null;
+}
+/* Temps prévu d'un mois, congés et récup retirés. */
+function ctMonth(mk) {
+  let exp = 0, out = 0;
+  for (let d = parseYmd(mk + '-01'); monthKey(d) === mk; d = addDays(d, 1)) {
+    const k = ymd(d), e = ctExp(k); exp += e; out += Math.min(e, ctAbs(k).reduce((s, a) => s + ctAbsMin(a), 0));
+  }
+  return { exp, out, left: exp - out };
+}
+
+let ctEdit = null;      // compteur dont on corrige le solde
+let ctForm = null;      // horaires en cours de saisie { from, label, days, rc }
+let ctDate = '';        // jour préparé depuis la semaine
+const ctErrs = {};
+const ctFail = (id, m) => { ctErrs[id] = m; const e = $(id); if (e) e.textContent = m; };
+const ctErrBox = id => `<div class="hm-err" id="${id}" aria-live="polite">${esc(ctErrs[id] || '')}</div>`;
+function ctUndoable(msg, fn) {
+  const pick = () => JSON.stringify([ctArr('abs'), ctArr('rhythms'), ctStart()]), before = pick();
+  Object.keys(ctErrs).forEach(k => delete ctErrs[k]);
+  fn(); save(); renderTimeclockSpace();
+  showToast(msg, () => { const t = tcData(); [t.abs, t.rhythms, t.start] = JSON.parse(before); save(); if (state.view === 'timeclock') renderTimeclockSpace(); });
+}
+function ctOpen(k) { ctDate = k || ''; tcDraft = null; hmTab('count'); canvas.scrollTop = 0; }
+function ctStartEdit(c) { ctEdit = ctEdit === c ? null : c; delete ctErrs.ctStartErr; renderTimeclockSpace(); if (ctEdit) $('ctVal').focus(); }
+function ctStartSave(c) {
+  const raw = $('ctVal').value, date = $('ctValDate').value, n = Number(raw.trim().replace(',', '.').replace('−', '-'));
+  const v = c === 'cp' ? (raw.trim() && Number.isFinite(n) ? n : null) : ctParse(raw);
+  if (v === null) return ctFail('ctStartErr', c === 'cp' ? 'Indique un nombre de jours, par exemple 12,5.' : 'Indique une durée, par exemple 3h20 ou -1h15.');
+  if (!date || date > ymd(new Date())) return ctFail('ctStartErr', "Choisis une date passée ou aujourd'hui.");
+  ctEdit = null; ctUndoable('Solde enregistré', () => { ctStart()[c] = { date, v }; });
+}
+function ctAbsAdd() {
+  const type = $('ctType').value, from = $('ctFrom').value, to = $('ctTo').value || from, durV = $('ctDur').value, dur = durV === 'day' || durV === 'half' ? durV : Number(durV);
+  const fail = m => ctFail('ctAbsErr', m);
+  if (!from) return fail('Choisis un jour.');
+  if (to < from) return fail('La date de fin est avant le début.');
+  if (to > ymd(addDays(parseYmd(from), 370))) return fail('Choisis une période de moins d\'un an.');
+  if (type === 'cp' && typeof dur === 'number') return fail('Un congé payé se pose en journée ou en demi-journée.');
+  const one = to === from, add = [];
+  for (let d = parseYmd(from); ymd(d) <= to; d = addDays(d, 1)) {
+    const k = ymd(d), e = ctExp(k), a = { id: uid(), date: k, type, dur }, used = ctAbs(k).reduce((s, x) => s + ctAbsMin(x), 0);
+    if (!e && !(one && type === 'cp')) { if (one) return fail("Aucune heure n'est prévue ce jour-là dans tes horaires."); continue; }
+    if ((e && used + ctAbsMin(a) > e + 1) || ctAbs(k).some(x => x.dur === 'day')) { if (one) return fail(used ? 'Ce jour a déjà une absence qui le remplit.' : `C'est plus que les ${tcFmtHM(e)} prévues ce jour-là.`); continue; }
+    add.push(a);
+  }
+  if (!add.length) return fail('Aucun jour à poser sur cette période.');
+  if (add.length > 1) { const grp = uid(); add.forEach(a => { a.grp = grp; }); }   // période : une seule ligne dans la liste
+  ctDate = ''; ctUndoable(add.length > 1 ? `${add.length} jours posés` : 'Absence posée', () => ctArr('abs').push(...add));
+}
+function ctAbsDel(id) { ctUndoable('Absence supprimée', () => { tcData().abs = ctArr('abs').filter(a => a.id !== id && a.grp !== id); }); }
+function ctFormOpen(id) {
+  const cur = id ? ctArr('rhythms').find(r => r.id === id) : ctRhythmAt(ymd(new Date()));
+  ctForm = { from: id ? cur.from : ymd(startOfWeek(new Date())), label: id ? cur.label || '' : '', days: cur.days.slice(), rc: cur.rc || 0, id: id || '' };
+  delete ctErrs.ctRhErr; renderTimeclockSpace(); $('ctRhLabel').focus();
+}
+function ctFormClose() { ctForm = null; renderTimeclockSpace(); }
+function ctFormDay(i, v) { const m = v.trim() ? ctParse(v) : 0; ctForm.days[i] = m === null || m < 0 || m > 1440 ? NaN : m; $('ctRhSum').textContent = ctForm.days.some(Number.isNaN) ? '—' : tcFmtHM(ctSum(ctForm)); ctFail('ctRhErr', ''); }
+function ctFormSave() {
+  const f = ctForm, rc = Number(f.rc);
+  if (!f.from) return ctFail('ctRhErr', 'Indique la date de début.');
+  if (f.days.some(Number.isNaN)) return ctFail('ctRhErr', 'Écris chaque durée comme 6h18, ou laisse vide si tu ne travailles pas.');
+  if (!ctSum(f)) return ctFail('ctRhErr', 'Indique au moins un jour travaillé.');
+  if (!(rc >= 0 && rc <= 600)) return ctFail('ctRhErr', 'Indique les minutes de RC gagnées par semaine.');
+  ctForm = null;
+  ctUndoable('Horaires enregistrés', () => { tcData().rhythms = ctArr('rhythms').filter(r => r.id !== f.id && r.from !== f.from).concat({ id: f.id || uid(), from: f.from, label: f.label.trim().slice(0, 30), days: f.days, rc: Math.round(rc) }); });
+}
+function ctRhythmDel(id) { ctForm = null; ctUndoable('Horaires supprimés', () => { tcData().rhythms = ctArr('rhythms').filter(r => r.id !== id); }); }
+Object.assign(window, { ctOpen, ctStartEdit, ctStartSave, ctAbsAdd, ctAbsDel, ctFormOpen, ctFormClose, ctFormDay, ctFormSave, ctRhythmDel });
+
+function hmCountHtml() {
+  const today = ymd(new Date()), yest = ymd(addDays(new Date(), -1)), st = ctStart();
+  const counters = ['dc', 'rc', 'cp'].map(c => {
+    const b = ctBalance(c);
+    const edit = ctEdit === c ? `<div class="hm-ed" style="margin-top:10px"><div class="hm-r"><label class="hm-s">Solde réel <input class="hm-in" id="ctVal" style="width:90px" placeholder="${c === 'cp' ? '12,5' : '3h20'}" aria-describedby="ctStartErr" oninput="ctFail('ctStartErr','')"></label><label class="hm-s">au soir du <input class="hm-in" type="date" id="ctValDate" value="${yest}" max="${today}" aria-describedby="ctStartErr"></label><button class="hm-btn pri" onclick="ctStartSave('${c}')">Enregistrer</button></div>${ctErrBox('ctStartErr')}</div>` : '';
+    return `<div class="hm-li"><div class="hm-r"><div class="hm-g">${CT_NAMES[c]}<div class="hm-s">${b ? (b.planned ? `${ctFmt(c, b.planned).replace('+', '')} déjà posé${c === 'cp' ? 's' : ''}, il restera ${ctFmt(c, b.now - b.planned)}` : `Calculé depuis le ${ctShort(st[c].date)}`) : 'Indique ton solde actuel pour démarrer'}</div></div><span class="hm-big" style="font-size:22px">${b ? ctFmt(c, b.now) : '—'}</span><button class="hm-btn" onclick="ctStartEdit('${c}')" aria-expanded="${ctEdit === c}">${b ? 'Corriger' : 'Démarrer'}</button></div>${edit}</div>`;
+  }).join('');
+  const fill = []; if (st.dc) for (let d = addDays(parseYmd(st.dc.date), 1); ymd(d) < today; d = addDays(d, 1)) if (ctToFill(ymd(d)) || tcMissing(ymd(d))) fill.push(ymd(d));
+  const warn = fill.length ? `<div class="hm-s" style="margin-top:12px"><span class="hm-tag">À compléter</span> ${fill.slice(-5).map(k => `<button class="hm-link" onclick="tcDraft=null;hmTab('punch');tcOpenDay('${k}')">${tcDayName(k)} ${MONTHS[parseYmd(k).getMonth()]}</button>`).join(', ')}${fill.length > 5 ? ` et ${fill.length - 5} autres` : ''}. Ces jours ne sont pas encore comptés.</div>` : '';
+  const c1 = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Mes compteurs</div>${counters}${warn}</div>`;
+
+  const form = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Poser un congé ou une récup</div><div class="hm-r">
+      <select class="hm-in hm-g" id="ctType" aria-label="Type" style="min-width:130px">${Object.entries(CT_TYPES).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
+      <select class="hm-in" id="ctDur" aria-label="Durée" aria-describedby="ctAbsErr" onchange="ctFail('ctAbsErr','')"><option value="day">Journée</option><option value="half">Demi-journée</option>${Array.from({ length: 32 }, (_, i) => (i + 1) * 15).map(x => `<option value="${x}">${x < 60 ? x + ' min' : tcFmtHM(x)}</option>`).join('')}</select></div>
+      <div class="hm-r" style="margin-top:10px"><label class="hm-s">Le <input class="hm-in" type="date" id="ctFrom" value="${esc(ctDate || today)}" aria-describedby="ctAbsErr" onchange="ctFail('ctAbsErr','')"></label><label class="hm-s">jusqu'au (facultatif) <input class="hm-in" type="date" id="ctTo" aria-describedby="ctAbsErr" onchange="ctFail('ctAbsErr','')"></label><button class="hm-btn pri" onclick="ctAbsAdd()">Poser</button></div>${ctErrBox('ctAbsErr')}</div>`;
+  const all = ctArr('abs').slice().sort((a, b) => a.date < b.date ? -1 : 1), groups = [];
+  all.forEach(a => { const g = a.grp && groups.find(x => x.id === a.grp); if (g) { g.to = a.date; g.n++; } else groups.push({ id: a.grp || a.id, a, from: a.date, to: a.date, n: 1 }); });
+  const next = groups.filter(g => g.to >= today), past = groups.filter(g => g.to < today).reverse();
+  const row = g => {
+    const when = g.n > 1 ? `du ${ctShort(g.from)} au ${ctShort(g.to)}, ${g.n} jours` : `${tcDayName(g.from)} ${MONTHS[parseYmd(g.from).getMonth()]}`;
+    return `<div class="hm-li hm-r"><span class="hm-g">${esc(ctAbsLabel(g.a))} <span class="hm-s">${when}</span></span><button class="hm-x" onclick="ctAbsDel('${g.id}')" aria-label="Supprimer ${esc(ctAbsLabel(g.a))}, ${when}">✕</button></div>`;
+  };
+  const list = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Mes absences</div>${next.map(row).join('') || '<div class="hm-s">Rien de posé à venir.</div>'}${past.length ? `<details style="margin-top:10px"><summary class="hm-s" style="cursor:pointer">Absences passées (${past.length})</summary>${past.slice(0, 60).map(row).join('')}</details>` : ''}</div>`;
+
+  const cur = ctRhythmAt(today), ord = [1, 2, 3, 4, 5, 6, 0], short = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], rs = ctRhythms();
+  const desc = r => ord.filter(i => r.days[i]).map(i => `${short[i]} ${tcFmtHM(r.days[i])}`).join(', ');
+  const f = ctForm;
+  const rh = `<div class="tc-card"><div class="hm-r" style="margin-bottom:10px"><span class="hm-t hm-g">Mes horaires prévus</span>${f ? '' : '<button class="hm-btn" onclick="ctFormOpen()">Nouveaux horaires</button>'}</div>
+    ${rs.length ? rs.slice().reverse().map(r => `<div class="hm-li hm-r"><div class="hm-g">${esc(r.label || 'Horaires')} : ${tcFmtHM(ctSum(r))} par semaine ${r === cur ? '<span class="hm-tag">En cours</span>' : ''}<div class="hm-s">À partir du ${ctShort(r.from)} ${r.from.slice(0, 4)} · ${desc(r)}${r.rc ? ` · RC ${r.rc} min` : ''}</div></div><button class="hm-btn" onclick="ctFormOpen('${r.id}')">Modifier</button><button class="hm-x" onclick="ctRhythmDel('${r.id}')" aria-label="Supprimer ces horaires">✕</button></div>`).join('') : `<div class="hm-s">Pour l'instant : ${tcFmtHM(ctSum(cur))} par semaine, réparties du lundi au vendredi. Ajoute tes vrais horaires pour des compteurs justes.</div>`}
+    ${f ? `<div class="hm-ed" style="margin-top:10px"><div class="hm-r"><label class="hm-s">Nom <input class="hm-in" id="ctRhLabel" style="width:120px" maxlength="30" placeholder="Temps plein" value="${esc(f.label)}" oninput="ctForm.label=this.value"></label><label class="hm-s">à partir du <input class="hm-in" type="date" value="${esc(f.from)}" aria-describedby="ctRhErr" onchange="ctForm.from=this.value"></label></div>
+      <div class="hm-slots" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(78px,1fr))">${ord.map(i => `<label>${cap1(DOW_LONG[i])}<input class="hm-in" placeholder="—" value="${f.days[i] ? tcFmtHM(f.days[i]) : ''}" aria-describedby="ctRhErr" oninput="ctFormDay(${i},this.value)"></label>`).join('')}</div>
+      <div class="hm-r"><span class="hm-g">Total : <b id="ctRhSum">${tcFmtHM(ctSum(f))}</b></span><label class="hm-s">RC gagné <input class="hm-in" type="number" min="0" max="600" step="1" style="width:70px" value="${f.rc}" aria-describedby="ctRhErr" oninput="ctForm.rc=this.value"> min par semaine</label></div>
+      <div class="hm-r" style="margin-top:12px"><button class="hm-btn pri" onclick="ctFormSave()">Enregistrer</button><button class="hm-btn" onclick="ctFormClose()">Annuler</button></div>${ctErrBox('ctRhErr')}</div>` : ''}</div>`;
+  return `<div class="hm-cols"><div class="hm-col">${c1}${form}</div><div class="hm-col">${list}${rh}</div></div>`;
+}
+
 function hmPunchHtml() {
   const t = tcData(), today = new Date(), todayK = ymd(today), pT = tcPunches(todayK), on = pT.length % 2 === 1, min = tcDayMin(todayK);
   const missing = Object.keys(t.days).filter(k => tcMissing(k) && k >= ymd(addDays(today, -31))).sort();
@@ -25454,15 +25616,16 @@ function hmPunchHtml() {
       <div class="hm-g"><div class="hm-s">${on ? `En poste depuis ${esc(pT[pT.length - 1])}` : pT.length ? `Hors poste depuis ${esc(pT[pT.length - 1])}` : "Pas encore pointé aujourd'hui"}</div>
         <div class="hm-big">${tcFmtHM(min)} <small>aujourd'hui (${tcFmtCent(min)})</small></div></div>
       <button class="hm-punch ${on ? 'out' : ''}" onclick="tcPunch()">${on ? 'Pointer la sortie' : pT.length ? 'Pointer la reprise' : "Pointer l'arrivée"}</button>
-    </div>${missing.length ? `<div class="hm-s" style="margin-top:12px"><span class="hm-tag">Sortie oubliée</span> ${missing.slice(-3).map(k => `<button class="hm-link" onclick="tcDraft=null;tcOpenDay('${k}')">${tcDayName(k)} ${MONTHS[parseYmd(k).getMonth()]}</button>`).join(', ')}</div>` : ''}</div>`;
+    </div>${missing.length ? `<div class="hm-s" style="margin-top:12px"><span class="hm-tag">Sortie oubliée</span> ${missing.slice(-3).map(k => `<button class="hm-link" onclick="tcDraft=null;tcOpenDay('${k}')">${tcDayName(k)} ${MONTHS[parseYmd(k).getMonth()]}</button>`).join(', ')}</div>` : ''}${['dc', 'rc', 'cp'].some(c => ctStart()[c]) ? `<button class="hm-link hm-s" style="margin-top:12px;text-align:left" onclick="hmTab('count')">${['dc', 'rc', 'cp'].filter(c => ctStart()[c]).map(c => `${CT_NAMES[c]} ${ctFmt(c, ctBalance(c).now)}`).join(' · ')}</button>` : ''}</div>`;
 
   if (!tcWeekCursor) tcWeekCursor = today;
   const ws = startOfWeek(tcWeekCursor), we = addDays(ws, 6), keys = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(ws, i)));
   let wMin = 0;
   const rows = keys.map(k => {
-    const m = tcDayMin(k), wk = parseYmd(k).getDay(), offs = tcOff().filter(o => o.date === k), open = tcDraft && tcDraft.k === k;
+    const m = tcDayMin(k), offs = tcOff().filter(o => o.date === k), open = tcDraft && tcDraft.k === k;
     wMin += m;
-    if ((wk === 0 || wk === 6) && !tcPunches(k).length && !offs.length && !open && k !== todayK)
+    const abs = ctAbs(k), exp = ctExp(k);
+    if (!exp && !abs.length && !tcPunches(k).length && !offs.length && !open && k !== todayK)
       return `<button class="hm-li hm-r hm-day" onclick="tcOpenDay('${k}')" aria-expanded="false"><span class="hm-g d hm-s">${tcDayName(k)}</span><span class="hm-s">—</span></button>`;
     let ed = '';
     if (open) {
@@ -25474,27 +25637,28 @@ function hmPunchHtml() {
           <datalist id="tcOffList">${[...new Set(['Réunion', 'Infirmerie (SST)', 'Formation', ...tcOff().map(o => o.label)])].map(l => `<option value="${esc(l)}">`).join('')}</datalist>
           <select class="hm-in" id="tcOffMin" aria-label="Durée">${Array.from({ length: 32 }, (_, i) => (i + 1) * 15).map(x => `<option value="${x}" ${x === 60 ? 'selected' : ''}>${x < 60 ? x + ' min' : tcFmtHM(x)}</option>`).join('')}</select>
           <button class="hm-btn" onclick="tcOffAdd('${k}')">Ajouter</button></div>
+        <button class="hm-link hm-s" style="margin-top:12px" onclick="ctOpen('${k}')">Poser un congé ou une récup ce jour-là</button>
         <div class="hm-err" id="tcErr" aria-live="polite">${esc(tcErr)}</div></div>`;
     }
-    return `<button class="hm-li hm-r hm-day ${k === todayK ? 'today' : ''}" onclick="tcOpenDay('${k}')" aria-expanded="${!!open}"><span class="hm-g d">${tcDayName(k)}${k === todayK ? ", aujourd'hui" : ''}</span>${tcMissing(k) ? '<span class="hm-tag">Sortie oubliée</span>' : ''}${offs.length ? `<span class="hm-s">dont ${tcFmtHM(offs.reduce((s, o) => s + o.min, 0))} hors prod.</span>` : ''}<span class="hm-h">${m ? tcFmtHM(m) : '—'}</span></button>${ed}`;
+    return `<button class="hm-li hm-r hm-day ${k === todayK ? 'today' : ''}" onclick="tcOpenDay('${k}')" aria-expanded="${!!open}"><span class="hm-g d">${tcDayName(k)}${k === todayK ? ", aujourd'hui" : ''}</span>${tcMissing(k) ? '<span class="hm-tag">Sortie oubliée</span>' : ''}${abs.map(a => `<span class="hm-tag abs">${esc(ctAbsLabel(a))}</span>`).join('')}${exp && !abs.some(a => a.dur === 'day') ? `<span class="hm-s">prévu ${tcFmtHM(ctTarget(k))}</span>` : ''}${offs.length ? `<span class="hm-s">dont ${tcFmtHM(offs.reduce((s, o) => s + o.min, 0))} hors prod.</span>` : ''}<span class="hm-h">${m ? tcFmtHM(m) : '—'}</span></button>${ed}`;
   }).join('');
-  const diff = wMin - t.weekTargetH * 60;
+  const wTarget = keys.reduce((a, k) => a + ctTarget(k), 0), diff = wMin - wTarget;
   const week = `<div class="tc-card"><div class="hm-r" style="margin-bottom:10px"><button class="tc-nav" onclick="tcWeekShift(-1)" aria-label="Semaine précédente">‹</button><span class="hm-t hm-g">Du ${ws.getDate()}${ws.getMonth() !== we.getMonth() ? ' ' + MONTHS[ws.getMonth()] : ''} au ${we.getDate()} ${MONTHS[we.getMonth()]}</span><button class="tc-nav" onclick="tcWeekShift(1)" aria-label="Semaine suivante">›</button></div>
     ${rows}
     <div class="hm-li hm-r"><span class="hm-g hm-t">Total</span><span><b>${tcFmtHM(wMin)}</b> <span class="hm-s">(${tcFmtCent(wMin)})</span></span></div>
-    <div class="hm-r hm-s"><label class="hm-g">Objectif <input class="hm-in" style="width:70px" type="number" min="0" max="168" step="0.5" value="${t.weekTargetH}" onchange="tcSetTarget(this.value)"> h par semaine</label><span>${diff >= 0 ? '+' + tcFmtHM(diff) : tcFmtHM(-diff) + ' restantes'}</span></div></div>`;
+    <div class="hm-r hm-s"><span class="hm-g">Prévu : ${tcFmtHM(wTarget)}${keys.some(k => ctCovered(k)) ? ', congés et récup déduits' : ''} · <button class="hm-link" onclick="hmTab('count')">mes horaires</button></span><span>${diff >= 0 ? '+' + tcFmtHM(diff) : tcFmtHM(-diff) + ' restantes'}</span></div></div>`;
 
-  // --- mois, découpé en semaines ; l'objectif d'une semaine à cheval est compté au prorata des jours ouvrés du mois ---
+  // --- mois, découpé en semaines ; comparé au temps prévu de chaque jour (horaires − congés) ---
   const last = monthLast(hmMonth); let mRows = '', mDiff = 0, hasDiff = false;
   for (let s = startOfWeek(parseYmd(hmMonth + '-01')); ymd(s) <= last; s = addDays(s, 7)) {
     const ks = [0, 1, 2, 3, 4, 5, 6].map(i => ymd(addDays(s, i))).filter(k => k.slice(0, 7) === hmMonth);
-    const m = ks.reduce((a, k) => a + tcDayMin(k), 0), wd = ks.filter(k => { const g = parseYmd(k).getDay(); return g > 0 && g < 6; }).length;
+    const m = ks.reduce((a, k) => a + tcDayMin(k), 0), target = ks.reduce((a, k) => a + ctTarget(k), 0);
     let d = '';
-    if (m && ymd(addDays(s, 6)) < todayK) { const x = Math.round(m - t.weekTargetH * 60 * wd / 5); mDiff += x; hasDiff = true; d = (x < 0 ? '−' : '+') + tcFmtHM(Math.abs(x)); }
+    if (m && ymd(addDays(s, 6)) < todayK) { const x = m - target; mDiff += x; hasDiff = true; d = (x < 0 ? '−' : '+') + tcFmtHM(Math.abs(x)); }
     else if (ks.includes(todayK)) d = 'en cours';
     mRows += `<button class="hm-li hm-r hm-day" onclick="tcShowWeek('${ks[0]}')"><span class="hm-g">${ks.length > 1 ? `Du ${Number(ks[0].slice(8))} au ${Number(ks[ks.length - 1].slice(8))}` : `Le ${Number(ks[0].slice(8))}`}</span><span class="hm-s">${d}</span><span class="hm-h">${m ? tcFmtHM(m) : '—'}</span></button>`;
   }
-  const month = `<div class="tc-card">${hmMonthHead()}${mRows}<div class="hm-li hm-r"><span class="hm-g hm-t">Total pointé</span><b>${tcFmtHM(tcMonthMin(hmMonth))}</b></div>${hasDiff ? `<div class="hm-s">${mDiff < 0 ? '−' : '+'}${tcFmtHM(Math.abs(mDiff))} par rapport à l'objectif, sur les semaines terminées</div>` : ''}</div>`;
+  const month = `<div class="tc-card">${hmMonthHead()}${mRows}<div class="hm-li hm-r"><span class="hm-g hm-t">Total pointé</span><b>${tcFmtHM(tcMonthMin(hmMonth))}</b></div>${hasDiff ? `<div class="hm-s">${mDiff < 0 ? '−' : '+'}${tcFmtHM(Math.abs(mDiff))} par rapport au temps prévu, sur les semaines terminées</div>` : ''}</div>`;
   const offs = tcOff().filter(o => (o.date || '').slice(0, 7) === hmMonth).sort((a, b) => a.date < b.date ? 1 : -1);
   const off = `<div class="tc-card"><div class="hm-r" style="margin-bottom:10px"><span class="hm-t hm-g">Hors production en ${MONTHS[Number(hmMonth.slice(5)) - 1]}</span><b>${tcFmtHM(tcMonthOff(hmMonth))}</b></div>
     ${offs.map(o => `<div class="hm-li hm-r"><span class="hm-g">${esc(o.label)} <span class="hm-s">${tcDayName(o.date)}</span></span><span>${tcFmtHM(o.min)}</span><button class="hm-x" onclick="tcOffDel('${o.id}')" aria-label="Supprimer ${esc(o.label)}">✕</button></div>`).join('') || '<div class="hm-s">Rien pour ce mois. Touche un jour de la semaine pour en ajouter.</div>'}</div>`;
@@ -25562,6 +25726,7 @@ window.addEventListener('resize', () => { if (state.view === 'timeclock') drawOr
 
 function hmOrdoHtml() {
   const o = ordoData(), st = ordoStats(hmMonth), { lines, P, off, prod, need, done } = st, eff = st.eff === null ? '—' : st.eff + ' %';
+  const cm = ctMonth(hmMonth), cap = Math.max(0, cm.left - off);
   const r = hmMonth === curMonth() ? ordoLeft() : null;
   const carry = r ? `<div class="tc-card hm-carry hm-r"><span class="hm-g">Non livré en ${monthName(r.prev)} : ${r.left.map(x => `${x.n} × ${esc(x.l.name)}`).join(', ')}</span><button class="hm-btn pri" onclick="ordoCarry(true)">Reporter en ${MONTHS[new Date().getMonth()]}</button><button class="hm-btn" onclick="ordoCarry(false)">Ne pas reporter</button></div>` : '';
   const sum = `<div class="tc-card">${hmMonthHead()}<div class="hm-kpis">
@@ -25569,7 +25734,8 @@ function hmOrdoHtml() {
       <div><div class="hm-s">Livrées</div><div class="hm-big">${tcFmtHM(done)}</div></div>
       <div><div class="hm-s">Efficience${hmMonth === curMonth() ? ' provisoire' : ''}</div><div class="hm-big">${eff}</div></div></div>
     <div class="hm-bar"><div style="width:${need ? Math.min(100, done / need * 100) : 0}%"></div></div>
-    <div class="hm-s" style="margin-top:10px">${prod > 0 ? `${tcFmtHM(done)} livrées ÷ (${tcFmtHM(P)} pointées − ${tcFmtHM(off)} hors production)` : "L'efficience s'affiche dès que tu as des heures pointées ce mois-ci."}</div></div>`;
+    <div class="hm-s" style="margin-top:10px">${prod > 0 ? `${tcFmtHM(done)} livrées ÷ (${tcFmtHM(P)} pointées − ${tcFmtHM(off)} hors production)` : "L'efficience s'affiche dès que tu as des heures pointées ce mois-ci."}</div>
+    <div class="hm-s" style="margin-top:8px">Temps prévu pour produire : <b style="color:var(--text)">${tcFmtHM(cap)}</b>${cm.out ? ` (${tcFmtHM(cm.out)} de congés et récup retirées)` : ''}${lines.length ? (need > cap ? `, soit ${tcFmtHM(need - cap)} de moins que ta commande` : `, soit ${tcFmtHM(cap - need)} de plus que ta commande`) : ''}</div></div>`;
   const rows = lines.map(l => {
     const n = ordoDone(l.id), nm = esc(l.name);
     return `<div class="hm-li"><div class="hm-r"><div class="hm-g">${nm}<div class="hm-s">${tcFmtHM(l.h * 60)} par produit · ${tcFmtHM(l.h * l.qty * 60)} à livrer</div></div>
@@ -25593,14 +25759,14 @@ function hmOrdoHtml() {
 
 function renderTimeclockSpace() {
   if (!hmMonth) hmMonth = curMonth();
-  const tab = tcData().tab === 'ordo' ? 'ordo' : 'punch';
+  const tab = ['ordo', 'count'].includes(tcData().tab) ? tcData().tab : 'punch';
   const title = hmRenaming
     ? `<input id="hmName" class="hm-name" value="${esc(tcName())}" maxlength="30" aria-label="Nom de la section" onblur="hmRenameEnd(this.value,true)" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){event.stopPropagation();hmRenameEnd('',false)}">`
     : `${esc(tcName())}<button class="hm-ren" onclick="hmRename()">Renommer</button>`;
   const y = canvas.scrollTop;
   canvas.innerHTML = `<div class="space wide"><div class="space-head"><span class="space-title">${title}</span><span style="flex:1"></span></div>
-    <div class="ko-tabs"><button class="ko-tab ${tab === 'punch' ? 'on' : ''}" aria-pressed="${tab === 'punch'}" onclick="hmTab('punch')">Pointages</button><button class="ko-tab ${tab === 'ordo' ? 'on' : ''}" aria-pressed="${tab === 'ordo'}" onclick="hmTab('ordo')">Ordo</button></div>
-    ${tab === 'ordo' ? hmOrdoHtml() : hmPunchHtml()}</div>`;
+    <div class="ko-tabs"><button class="ko-tab ${tab === 'punch' ? 'on' : ''}" aria-pressed="${tab === 'punch'}" onclick="hmTab('punch')">Pointages</button><button class="ko-tab ${tab === 'ordo' ? 'on' : ''}" aria-pressed="${tab === 'ordo'}" onclick="hmTab('ordo')">Ordo</button><button class="ko-tab ${tab === 'count' ? 'on' : ''}" aria-pressed="${tab === 'count'}" onclick="hmTab('count')">Congés et récup</button></div>
+    ${tab === 'ordo' ? hmOrdoHtml() : tab === 'count' ? hmCountHtml() : hmPunchHtml()}</div>`;
   if (tab === 'ordo') drawOrdoChart();
   canvas.scrollTop = y;
 }
@@ -39368,7 +39534,7 @@ if (_partageSlug) {
   setInterval(() => {
     if (state.view !== 'timeclock') return;
     if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.space input, .space select')) return;
-    if (tcDraft || hmRenaming || tcData().tab === 'ordo') return;
+    if (tcDraft || hmRenaming || ['ordo', 'count'].includes(tcData().tab)) return;
     if (tcPunches(ymd(new Date())).length % 2 === 1) renderTimeclockSpace();
   }, 60000);
 }
