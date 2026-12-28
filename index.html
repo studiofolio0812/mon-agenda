@@ -5083,6 +5083,18 @@
   .ico-st.on { border-color: var(--accent); background: var(--accent-soft, var(--bg-soft)); font-weight: 600; }
 
   .icon-pick-pop { width: min(340px, calc(100vw - 16px)); max-height: min(520px, calc(100vh - 24px)); }
+
+  /* Mails : colonnes réglables à la souris */
+  .mail-layout.trois .mail-rail { flex: 0 0 var(--mail-rail, 200px); min-width: 0; padding-right: 4px; }
+  .mail-layout.trois .mail-main { flex: 0 0 var(--mail-liste, 350px); padding-right: 4px; }
+  .mail-grip { flex: 0 0 24px; position: relative; cursor: col-resize; touch-action: none; user-select: none; outline: none; }
+  .mail-grip::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .mail-grip::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 36px; margin: -18px 0 0 -1.500px; border-radius: 3px; background: var(--border-strong); }
+  .mail-grip:hover::before, .mail-grip.drag::before, .mail-grip:focus-visible::before { width: 2px; background: var(--accent); }
+  .mail-grip:hover::after, .mail-grip.drag::after, .mail-grip:focus-visible::after { background: var(--accent); }
+
+  /* le bouton de couleur d'un dossier ne prend sa place qu'au survol : le nom s'affiche en entier */
+  .trois .mail-rail-item:not(:hover) .mail-rail-color:not(:focus-visible) { width: 0; padding: 0; margin-left: -8px; overflow: hidden; opacity: 0; }
 </style>
 </head>
 <body>
@@ -39990,6 +40002,49 @@ async function gmailKanbanDrop(colKey, ev) {
 window.gmailKanbanDrop = gmailKanbanDrop;
 window.gmailFetchKanban = gmailFetchKanban;
 
+/* Largeur des colonnes (dossiers, liste, lecture) : les deux séparations se glissent.
+   Mémorisé par appareil (localStorage, hors synchro) : chaque écran a sa largeur. */
+const MAIL_COLS_KEY = 'mon-agenda-mailcols', MAIL_COLS_DEF = { rail: 200, liste: 350 };
+let mailCols = (() => { try { return { ...MAIL_COLS_DEF, ...JSON.parse(localStorage.getItem(MAIL_COLS_KEY) || '{}') }; } catch (e) { return { ...MAIL_COLS_DEF }; } })();
+const mailGripHtml = (col, nom) => '<div class="mail-grip" data-col="' + col + '" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largeur ' + nom + '" title="Glisser pour ajuster, double-clic pour revenir à la largeur d\'origine"></div>';
+// largeurs réellement possibles : le volet de lecture garde toujours au moins 360 px
+function mailColsFit(c) {
+  const box = $('mailLayout'), place = (box ? box.clientWidth : 1200) - 48 - 360;
+  const rail = Math.round(Math.max(130, Math.min(c.rail, 420, place - 240)));
+  return { rail, liste: Math.round(Math.max(240, Math.min(c.liste, place - rail))) };
+}
+function mailColsApply() {
+  const box = $('mailLayout'); if (!box || !box.classList.contains('trois')) return;
+  const f = mailColsFit(mailCols);
+  box.style.setProperty('--mail-rail', f.rail + 'px'); box.style.setProperty('--mail-liste', f.liste + 'px');
+  box.querySelectorAll('.mail-grip').forEach(g => g.setAttribute('aria-valuenow', f[g.dataset.col]));
+}
+function mailColsSet(col, px, garder) {
+  mailCols = mailColsFit({ ...mailColsFit(mailCols), [col]: px }); mailColsApply();
+  if (garder) try { localStorage.setItem(MAIL_COLS_KEY, JSON.stringify(mailCols)); } catch (e) {}
+}
+canvas.addEventListener('pointerdown', e => {
+  const g = e.target.closest && e.target.closest('.mail-grip'); if (!g || e.button) return;
+  e.preventDefault();
+  const col = g.dataset.col, x0 = e.clientX, w0 = mailColsFit(mailCols)[col];
+  // la capture garde le glissement même quand la souris passe au-dessus du mail (iframe)
+  try { g.setPointerCapture(e.pointerId); } catch (err) {}
+  g.classList.add('drag');
+  const bouge = ev => mailColsSet(col, w0 + ev.clientX - x0);
+  const fin = () => {
+    g.removeEventListener('pointermove', bouge); g.removeEventListener('pointerup', fin); g.removeEventListener('pointercancel', fin);
+    g.classList.remove('drag'); mailColsSet(col, mailCols[col], true);
+  };
+  g.addEventListener('pointermove', bouge); g.addEventListener('pointerup', fin); g.addEventListener('pointercancel', fin);
+});
+canvas.addEventListener('dblclick', e => { const g = e.target.closest && e.target.closest('.mail-grip'); if (g) mailColsSet(g.dataset.col, MAIL_COLS_DEF[g.dataset.col], true); });
+canvas.addEventListener('keydown', e => {
+  const g = e.target.closest && e.target.closest('.mail-grip'); if (!g || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); e.stopPropagation();
+  mailColsSet(g.dataset.col, mailColsFit(mailCols)[g.dataset.col] + (e.key === 'ArrowRight' ? 16 : -16), true);
+});
+window.addEventListener('resize', mailColsApply);
+
 function renderMailSpace() {
   const connectee = !!gmailAccessToken || readStoredGmailToken();
   const rechercheActive = !!(gmailSearchQuery && gmailSearchQuery.trim());
@@ -40121,10 +40176,10 @@ function renderMailSpace() {
     } else {
       html = '<div class="space wide" onclick="if(gmailMoveMenuFor||gmailBulkMenuOpen||gmailColorMenuFor){gmailMoveMenuFor=null;gmailBulkMenuOpen=false;gmailColorMenuFor=null;renderMailSpace()}">'
         + '<div id="mailHead">' + head + '</div>'
-        + '<div class="mail-layout' + (mailPaneFits() ? ' trois' : '') + '">'
-        + '<div class="mail-rail" id="mailRail">' + railHtml + '</div>'
+        + '<div class="mail-layout' + (mailPaneFits() ? ' trois' : '') + '" id="mailLayout">'
+        + '<div class="mail-rail" id="mailRail">' + railHtml + '</div>' + (mailPaneFits() ? mailGripHtml('rail', 'des dossiers') : '')
         + '<div class="mail-main' + (gmailIsCompact() ? ' mail-compact' : '') + '" id="mailMain">' + mainHtml + '</div>'
-        + (mailPaneFits() ? '<div class="mail-pane" id="mailPane"></div>' : '')
+        + (mailPaneFits() ? mailGripHtml('liste', 'de la liste') + '<div class="mail-pane" id="mailPane"></div>' : '')
         + '</div>'
         + '</div>';
       // déjà affiché : on ne remplace que la liste, pour garder le mail ouvert et la position de lecture
@@ -40138,7 +40193,7 @@ function renderMailSpace() {
     }
   }
   canvas.innerHTML = html;
-  if (mailPane()) renderMailOverlay();
+  if (mailPane()) { mailColsApply(); renderMailOverlay(); }
 }
 window.renderMailSpace = renderMailSpace;
 window.gmailAutoLoad = gmailAutoLoad;
