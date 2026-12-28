@@ -3448,64 +3448,14 @@
   .page-section-title.foldable:hover { background: var(--surface-2); }
   .page-section-title.foldable .sec-chev { color: var(--text-faint); }
   /* fiche contact */
-  .ct-card { display: flex; align-items: flex-start; gap: 14px; padding: 14px; margin: 20px 0 2px;
-    border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
-  .ct-av-lg { width: 46px; height: 46px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center; font-size: 16px; font-weight: 600; flex: none; }
-  .ct-id { flex: 1 1 auto; min-width: 0; }
-  .ct-name { font-size: 16px; font-weight: 600; }
-  .ct-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; word-break: break-word; }
-  .ct-bday { font-size: 12.5px; color: var(--accent); margin-top: 4px; }
-  .ct-acts { display: flex; gap: 6px; flex: none; flex-wrap: wrap; }
-  .ct-act { padding: 5px 11px; border-radius: 20px; border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--text-soft); font-size: 12px; text-decoration: none; }
-  .ct-act:hover { border-color: var(--accent); color: var(--accent); }
-  button.ct-act { cursor: pointer; font-family: var(--font-sans); line-height: 1.2; }
-  /* sections de champs sur une fiche contact */
-  .crm-sec-head { display: flex; align-items: center; gap: 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--text-soft); margin: 16px 0 4px; }
-  .crm-sec-head:first-child { margin-top: 4px; }
-  .crm-sec-head.foldable { cursor: pointer; user-select: none; border-radius: var(--radius-sm); padding: 3px 4px; margin-left: -4px; }
-  .crm-sec-head.foldable:hover { background: var(--surface-2); }
-  /* bandeau coloré de section (remplace le petit point) : encadré clair teinté + bord coloré */
-  .crm-sec-head.band { padding: 6px 10px; margin: 18px 0 6px; border-radius: var(--radius-sm); color: var(--text); text-transform: none; letter-spacing: 0; font-size: 12.5px; }
-  .crm-sec-head.band:first-child { margin-top: 6px; }
-  .crm-sec-head.band:hover { filter: brightness(0.98); background: inherit; }
-  .crm-sec-head.band .sec-count { margin-left: auto; background: rgba(0,0,0,.06); border-radius: 999px; padding: 1px 8px; color: var(--text-soft); }
   .sec-chev { font-size: 10px; color: var(--text-faint); width: 10px; flex: 0 0 auto; }
   .sec-count { margin-left: auto; font-weight: 400; color: var(--text-faint); text-transform: none; letter-spacing: 0; font-size: 11px; }
-  .crm-sec-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
-  .prop-row.no-grip { padding-left: 4px; }
-  /* journal d'échanges CRM */
-  .crm-log-add { margin: 2px 0 10px; }
-  /* bascule « sortir des relances » sur la fiche contact */
-  .crm-rel-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; font-size: 13px; color: var(--text-soft); }
-  .crm-rel-state { display: inline-flex; align-items: center; gap: 5px; }
-  .crm-rel-ctl.off .crm-rel-state { color: var(--text); font-weight: 500; }
-  .crm-rel-btn { margin-left: auto; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
-  .crm-rel-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
-  .crm-rel-ctl.off .crm-rel-btn { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-  .crm-rel-note { margin: -4px 0 12px; }
-  .crm-log-form { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin: 4px 0 12px; display: flex; flex-direction: column; gap: 8px; }
-  .crm-log-form-row { display: flex; gap: 8px; }
-  .crm-log-select, .crm-log-date { padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-size: 13px; font-family: var(--font-sans); }
-  .crm-log-text { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-size: 13px; font-family: var(--font-sans); }
-  .crm-log-text:focus, .crm-log-select:focus, .crm-log-date:focus { outline: none; border-color: var(--accent); }
-  .crm-log-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
-  .crm-log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-  .crm-log-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; background: var(--surface); }
-  .crm-log-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
-  .crm-log-type { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft, var(--bg-soft)); color: var(--text); }
-  .crm-log-when { font-size: 11.5px; color: var(--text-faint); flex: 0 0 auto; }
-  .crm-log-del { margin-left: auto; background: transparent; border: none; color: var(--text-faint); cursor: pointer; font-size: 13px; padding: 2px 4px; }
-  .crm-log-del:hover { color: #d0574f; }
-  .crm-log-txt { font-size: 13px; line-height: 1.45; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
   .crm-band-meta.urgent { color: #d0574f; font-weight: 600; }
   .ct-row { display: flex; align-items: center; gap: 9px; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
   .ct-row:hover { background: var(--surface-2); }
   .ct-row + .ct-row { border-top: 1px solid var(--border); }
   .ct-row-name { flex: 1 1 auto; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ct-row-meta { font-size: 12px; color: var(--text-faint); flex: none; }
-  @media (max-width: 720px) { .ct-card { flex-wrap: wrap; } .ct-acts { width: 100%; } }
   /* bouton « ouvrir en page » sur les lignes de la base de données */
   .row-open { color: var(--text-faint); padding: 4px 6px; border-radius: 6px; display: inline-grid; place-items: center; }
   .row-open:hover { color: var(--accent); background: var(--accent-soft); }
@@ -5110,6 +5060,85 @@
   .nuan-pip { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
   .nuan-pip:hover { background: var(--surface-2); }
   .nuan-ok { height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; cursor: pointer; }
+  /* ---------- Fiche contact : identité à gauche, onglets à droite ---------- */
+  #fcSide { display: none; }
+  #pageOverlay.fc:not(.side) .page-panel { max-width: 780px; background: linear-gradient(to right, var(--surface-2) 250px, var(--surface) 250px); }
+  .fc .page-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; }
+  #pageOverlay.fc:not(.side) .page-body { padding: 0; }
+  .fc .page-body > * { grid-column: 2; min-width: 0; margin-left: 24px; margin-right: 26px; }
+  .fc #pageExtra { padding-bottom: 28px; }
+  .fc #fcSide { display: block; grid-column: 1; grid-row: 1 / span 5; align-self: start; position: sticky; top: 0; max-height: 100%; overflow-y: auto; margin: 0; padding: 6px 20px 24px; text-align: center; }
+  #fcAv { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 10px; border-radius: 50%; font-size: 20px; font-weight: 600; }
+  .fc #fcSide .page-title { margin: 0; padding: 2px 4px; font-size: 19px; text-align: center; }
+  .fc .page-title:focus { background: var(--surface); }
+  .fc .page-title:empty::before { content: 'Nom du contact'; }
+  .fc-job { margin: 2px 0 0; font-size: 13px; color: var(--text-soft); overflow-wrap: anywhere; }
+  .fc-etq { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .fc-gos { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 16px 0 12px; }
+  .fc-job:empty, .fc-etq:empty, .fc-gos:empty, .fc-cos:empty { display: none; }
+  .fc-go { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); }
+  .fc-go:hover { border-color: var(--text-soft); }
+  .fc-co { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 7px 6px; border-radius: 8px; font-size: 13px; line-height: 1.4; text-align: left; color: var(--text); }
+  .fc-co:hover { background: var(--surface); }
+  .fc-co svg { flex: none; color: var(--text-soft); }
+  .fc-co span { min-width: 0; overflow-wrap: anywhere; }
+  .fc-co small { display: block; font-size: 12px; color: var(--text-soft); }
+  #fcSide .ft-plus { padding: 10px 6px 0; gap: 6px; }
+  #fcSide .ft-plus button { padding: 5px 9px; font-size: 12px; }
+  .fc-sec { display: flex; align-items: center; gap: 8px; width: 100%; padding: 16px 0 5px; font-size: 13px; font-weight: 600; color: var(--text-soft); text-align: left; }
+  .fc-sec:first-child { padding-top: 4px; }
+  .fc-sec i { width: 8px; height: 8px; border-radius: 3px; }
+  .fc-sec::after { content: ''; width: 6px; height: 6px; margin: -3px 4px 0 auto; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
+  .fc-sec[aria-expanded="false"]::after { transform: rotate(-45deg); }
+  .fc-sec span { font-weight: 400; }
+  .fc-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 11px; padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: var(--surface-2); }
+  .fc-rel > svg { flex: none; color: var(--text-soft); }
+  .fc-rel > div:not(.fc-rel-set) { flex: 1; min-width: 150px; }
+  .fc-rel b { display: block; font-size: 13.5px; font-weight: 500; }
+  .fc-rel small { font-size: 12px; color: var(--text-soft); }
+  .fc-rel.urgent b, .fc-rel.urgent > svg { color: #b4544f; }
+  .fc-rel-set { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; padding-top: 4px; }
+  .fc-rel-set input, .fc-note-foot input { width: auto; padding: 6px 9px; font-size: 13px; }
+  .fc-btn { padding: 6px 11px; font-size: 12.5px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); }
+  .fc-btn:hover { border-color: var(--text-soft); }
+  .fc-note { padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--border-strong); border-radius: 10px; }
+  .fc-note:focus-within { border-color: var(--accent); }
+  .fc-note textarea { display: block; width: 100%; padding: 2px 0 8px; font-size: 14px; line-height: 1.45; border: none; background: none; box-shadow: none; outline: none; resize: none; }
+  .fc-types { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fc-types button { padding: 5px 10px; font-size: 12.5px; color: var(--text-soft); border: 1px solid var(--border); border-radius: 6px; }
+  .fc-types button.on { color: var(--text); font-weight: 500; background: var(--surface-2); border-color: var(--border-strong); }
+  .fc-note-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+  .fc-note-foot .btn-primary { flex: none; width: auto; margin: 0; padding: 8px 16px; font-size: 13px; }
+  .fc-ech { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-left: 5px; padding: 6px 0 12px 17px; border-left: 1.5px solid var(--border); }
+  .fc-ech::before { content: ''; position: absolute; left: -5px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: #9079c2; }
+  .fc-ech b { font-size: 13.5px; font-weight: 500; }
+  .fc-ech time { font-size: 12.5px; color: var(--text-soft); }
+  .fc-ech .icon-btn { width: 28px; height: 28px; margin-left: auto; padding: 0; font-size: 12px; color: var(--text-soft); }
+  .fc-ech p { width: 100%; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fc-h { margin: 16px 0 2px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
+  .fc-h:first-child { margin-top: 4px; }
+  button.ct-row { width: 100%; text-align: left; }
+  .fc-plus summary { padding: 9px 8px; font-size: 13px; color: var(--text-soft); cursor: pointer; }
+  .fc-vide { margin: 14px 0; font-size: 13.5px; line-height: 1.5; color: var(--text-soft); }
+  /* panneau latéral : l'identité passe en haut */
+  #pageOverlay.side.fc .page-body { display: block; padding: 0; }
+  .side.fc #fcSide { position: static; max-height: none; background: var(--surface-2); margin-bottom: 14px; }
+  @media (max-width: 640px) {
+    #pageOverlay.fc:not(.side) .page-panel { background: linear-gradient(to bottom, var(--surface-2) 60px, var(--surface) 60px); }
+    #pageOverlay.fc .page-body { display: block; }
+    .fc .page-body > * { margin-left: 18px; margin-right: 18px; }
+    .fc #fcSide { position: static; max-height: none; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 13px; align-items: center; margin-bottom: 14px; padding: 4px 18px 16px; text-align: left; background: var(--surface-2); }
+    #fcAv { width: 52px; height: 52px; margin: 0; font-size: 17px; }
+    .fc #fcSide .page-title { margin-left: -4px; text-align: left; }
+    #fcId { grid-column: 1 / -1; }
+    .fc-job { margin-top: 8px; }
+    .fc-etq { justify-content: flex-start; }
+    .fc-gos { margin: 14px 0 0; }
+    .fc-go { flex: 1; width: auto; height: 42px; }
+    #fcSide .fc-cos { display: none; }     /* les coordonnées sont dans l'onglet Infos, ouvert en premier */
+    .fc-btn, .fc-types button { padding: 8px 12px; }
+    .fc-ech .icon-btn { width: 36px; height: 36px; }
+  }
 </style>
 </head>
 <body>
@@ -5812,6 +5841,7 @@
       </div>
     </div>
     <div class="page-body">
+      <aside id="fcSide"><span id="fcAv" aria-hidden="true"></span><div id="fcId"></div></aside>
       <div class="page-title-row">
         <span class="ft-only" id="ftDone"></span>
         <button class="page-ico-btn hidden" id="pageIcoBtn" title="Ajouter une icône"></button>
@@ -16455,7 +16485,8 @@ const MONTHS_SHORT = ['janv','févr','mars','avr','mai','juin','juil','août','s
 const DOW_LONG = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const DOW_SHORT = ['dim','lun','mar','mer','jeu','ven','sam'];
 
-const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// function (et non const) : le calcul du « Dernier contact » s'en sert dès le chargement, plus haut dans le fichier
+function ymd(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 const parseYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
@@ -22054,17 +22085,23 @@ function crmSyncAllEvents() {
   if (!prop || !tid) return false;
   const recs = (state.customRecords && state.customRecords[tid]) || [];
   if (!recs.length) return false;
-  // date d'événement la plus récente pour chaque contact mentionné
+  // date d'événement la plus récente pour chaque contact mentionné ; un rendez-vous à venir n'est pas encore un contact
+  const today = ymd(new Date());
   const maxByPerson = {};
   (state.events || []).forEach(e => {
-    if (!e || !e.date || !Array.isArray(e.people) || !e.people.length) return;
+    if (!e || !e.date || e.date > today || !Array.isArray(e.people) || !e.people.length) return;
     e.people.forEach(pid => { if (!maxByPerson[pid] || e.date > maxByPerson[pid]) maxByPerson[pid] = e.date; });
   });
   let changed = false;
   recs.forEach(rec => {
+    let cur = String((rec.props || {})[prop] || '');
+    // date future laissée par l'ancienne version : on repart du dernier échange noté ou du dernier rendez-vous passé
+    if (cur > today) {
+      cur = (Array.isArray(rec.crmLog) ? rec.crmLog : []).reduce((m, l) => l && l.date && l.date <= today && l.date > m ? l.date : m, '');
+      rec.props[prop] = cur; changed = true;
+    }
     const d = maxByPerson[rec.id]; if (!d) return;
     if (!rec.props) rec.props = {};
-    const cur = String(rec.props[prop] || '');
     if (!cur || d > cur) { rec.props[prop] = d; changed = true; }
   });
   return changed;
@@ -33525,7 +33562,7 @@ function openPage(coll, id) {
   if ($('noteOverlay').classList.contains('show')) { reopenNoteAfterPage = true; $('pageOverlay').classList.add('over-note'); }
   else { reopenNoteAfterPage = false; $('pageOverlay').classList.remove('over-note'); }
   // la fiche rouvre sur « Détails », sauf si on revient sur la même (tâche ajoutée, sous-formulaire refermé…)
-  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = ftFirst(coll); ftEdit = false; ftShown.clear(); }
+  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = ftFirst(coll); ftEdit = false; ftShown.clear(); fcRelOpen = null; }
   pageCtx = { coll, id };
   renderPage();
   $('pageOverlay').classList.add('show');
@@ -33551,10 +33588,10 @@ window.openPage = openPage;
    Mêmes données et mêmes réglages que l'ancienne fiche (pagePins, pageHidden, pageOrder) :
    • épinglé  = toujours affiché, en haut, même vide ;
    • rempli   = affiché ; vide = petit bouton « ＋ » en bas ; masqué = visible seulement dans « Personnaliser ».
-   Les projets, contacts et habitudes gardent la fiche d'origine.
+   Les contacts ont leur propre disposition (préfixe fc, plus bas) ; agendas, habitudes et autres tables gardent la fiche d'origine.
    ============================================================ */
 const FT_COLLS = ['events', 'tasks', 'projects'];
-const ftFirst = coll => coll === 'projects' ? 't' : 'd';   // onglet d'ouverture
+const ftFirst = coll => coll === 'projects' ? 't' : isPeopleColl(coll) ? (isMobile() ? 'i' : 's') : 'd';   // onglet d'ouverture
 let ftTab = 'd', ftEdit = false, ftKeep = false, ftShown = new Set();   // ftShown : champs vides ouverts à la main
 const ftSvg = p => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const FT_ICO = {
@@ -33620,6 +33657,7 @@ function ftControl(coll, rec, f) {
     return etqButton(o && etqOpt(o), f.label, `etqPropPick(event,'${coll}','${rec.id}','${f.key}')`);
   }
   if (f.prop) return customField(coll, rec, f.prop);
+  if (!PAGE_BUILTINS[coll]) return builtinField(coll, rec, f);
   const parts = ftKeys(coll, f.key).map(k => PAGE_BUILTINS[coll].find(b => b[0] === k)).map(([key, label, kind]) => ({ key, label, kind }));
   if (f.key === 'cancelled') return `<input type="checkbox" ${rec.cancelled ? 'checked' : ''} onchange="ficheSetCancel('${rec.id}',this.checked)">`;
   const off = pageHiddenOf(coll), ctl = p => builtinField(coll, rec, p).replace(/^<(input|select)/, `<$1 aria-label="${esc(p.label)}"`);
@@ -33632,8 +33670,8 @@ function ftRow(coll, rec, f) {
   const pinOn = pagePinsOf(coll).includes(f.key), off = pageHiddenOf(coll).includes(f.key), check = f.kind === 'check' || f.kind === 'cancelcheck' || f.kind === 'checkbox';
   return `<div class="prop-row ft-row ${off ? 'off' : ''} ${check ? 'chk' : ''}" data-k="${esc(f.key)}" ${ftEdit ? `ondragover="propRowOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="propRowDrop(event,'${coll}','${f.key}',this)"` : ''}>
     ${ftEdit ? `<span class="prop-grip" draggable="true" ondragstart="propDragStart(event,'${f.key}',this)" ondragend="propDragEnd(this)" title="Glisser pour réordonner">⋮⋮</span>` : ''}
-    <span class="ft-ico">${ftSvg(FT_ICO[FT_KEY_ICO[f.key]] || FT_ICO[f.kind === 'date' ? 'cal' : check ? 'check' : f.kind === 'relation' ? 'folder' : 'text'])}</span>
-    <div class="ft-main"><div class="prop-val">${ftControl(coll, rec, f)}</div><div class="ft-cap">${esc(ftCaption(rec, f))}</div></div>
+    <span class="ft-ico">${ftSvg(f.ico || FT_ICO[FT_KEY_ICO[f.key]] || FT_ICO[f.kind === 'date' ? 'cal' : check ? 'check' : f.kind === 'relation' ? 'folder' : 'text'])}</span>
+    <div class="ft-main"><div class="prop-val">${ftControl(coll, rec, f)}</div><div class="ft-cap">${esc(f.cap || ftCaption(rec, f))}</div></div>
     ${ftEdit ? `<button class="icon-btn ft-b ${pinOn ? 'on' : ''}" onclick="togglePagePin('${coll}','${f.key}')" aria-pressed="${pinOn}" title="${pinOn ? 'Désépingler' : 'Épingler en haut'}" aria-label="${pinOn ? 'Désépingler' : 'Épingler'} ${esc(f.label)}">${ICON_PIN}</button>
     <button class="icon-btn ft-b" onclick="ftHide('${coll}','${f.key}')" aria-pressed="${off}" title="${off ? 'Afficher' : 'Masquer'}" aria-label="${off ? 'Afficher' : 'Masquer'} ${esc(f.label)}">${off ? ICON_EYE_OFF : ICON_EYE}</button>` : ''}
   </div>`;
@@ -33644,7 +33682,7 @@ function ftHide(coll, key) {
   save(); renderPage();
 }
 function ftSetTab(t) { ftTab = t; renderPage(); $('pageOverlay').querySelector('.page-body').scrollTop = 0; }
-function ftToggleEdit() { ftEdit = !ftEdit; ftTab = 'd'; ftShown.clear(); renderPage(); }
+function ftToggleEdit() { ftEdit = !ftEdit; ftTab = pageCtx && isPeopleColl(pageCtx.coll) ? 'i' : 'd'; ftShown.clear(); renderPage(); }
 /* Bouton « ＋ champ » : ouvre le champ et y place le curseur. Une case à cocher sans risque se coche directement. */
 function ftAdd(key) {
   const { coll, id } = pageCtx;
@@ -33658,7 +33696,7 @@ function ftAdd(key) {
 function ftMenu(btn) {
   const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône'), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
+  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'del') deleteCurrentPage();
     else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
@@ -33666,6 +33704,7 @@ function ftMenu(btn) {
 }
 // le résumé sous le titre et l'heure de départ suivent la saisie sans redessiner la fiche (le curseur reste en place)
 function ftRefreshHead() {
+  if (pageCtx && isPeopleColl(pageCtx.coll)) { fcSide(pageCtx.coll, crmRecFrom(pageCtx.coll, pageCtx.id)); return; }
   if (!pageCtx || !FT_COLLS.includes(pageCtx.coll) || !$('ftSub')) return;
   const { coll, id } = pageCtx, rec = collArr(coll).find(x => x.id === id); if (!rec) return;
   $('ftSub').textContent = ftSummary(coll, rec);
@@ -33766,9 +33805,13 @@ function renderPage() {
   }
 
   // événements, sessions, tâches et projets : fiche à onglets
-  const ft = FT_COLLS.includes(coll);
+  const people = isPeopleColl(coll), ft = people || FT_COLLS.includes(coll);
   $('pageOverlay').classList.toggle('ft', ft);
-  if (ft) { $('ftMoreBtn').innerHTML = ftSvg(FT_ICO.dots); ftRender(coll, rec); return; }
+  $('pageOverlay').classList.toggle('fc', people);
+  // contact : le nom (modifiable) se range dans la colonne d'identité ; ailleurs il reprend sa place
+  const titre = $('pageTitle').parentElement, dedans = titre.parentElement.id === 'fcSide';
+  if (people && !dedans) $('fcAv').after(titre); else if (!people && dedans) $('pageTop').before(titre);
+  if (ft) { $('ftMoreBtn').innerHTML = ftSvg(FT_ICO.dots); (people ? fcRender : ftRender)(coll, rec); return; }
   $('pageRecur').classList.remove('hidden'); delete $('pageExtra').dataset.ft;
 
   const hidden = pageHiddenOf(coll);
@@ -33777,49 +33820,17 @@ function renderPage() {
   const masked = fields.filter(f => hidden.includes(f.key));
   const pins = pagePinsOf(coll);
 
-  const ligne = (f, hideGrip) => {
+  const ligne = f => {
     const ctrl = f.prop ? customField(coll, rec, f.prop) : builtinField(coll, rec, f);
     const pinOn = pins.includes(f.key);
     // pas de petit sigle devant le nom : plus sobre (choix de Clémence)
-    // hideGrip : sur les fiches contact, l'ordre vient des sections, pas du glisser-réordonner
-    return `<div class="prop-row ${f.kind === 'longtext' ? 'tall' : ''} ${hideGrip ? 'no-grip' : ''}"${hideGrip ? '' : ` ondragover="propRowOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="propRowDrop(event,'${coll}','${f.key}',this)"`}>
-      ${hideGrip ? '' : `<span class="prop-grip" draggable="true" ondragstart="propDragStart(event,'${f.key}',this)" ondragend="propDragEnd(this)" title="Glisser pour réordonner">⋮⋮</span>`}
+    return `<div class="prop-row ${f.kind === 'longtext' ? 'tall' : ''}" ondragover="propRowOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="propRowDrop(event,'${coll}','${f.key}',this)">
+      <span class="prop-grip" draggable="true" ondragstart="propDragStart(event,'${f.key}',this)" ondragend="propDragEnd(this)" title="Glisser pour réordonner">⋮⋮</span>
       <div class="prop-key">${esc(f.label)}</div>
       <div class="prop-val">${ctrl}</div>
       <button class="prop-pin ${pinOn ? 'on' : ''}" onclick="togglePagePin('${coll}','${f.key}')" title="${pinOn ? 'Désépingler' : 'Épingler en haut de la fiche'}">${ICON_PIN}</button>
       <button class="prop-eye" onclick="togglePageProp('${coll}','${f.key}')" title="Masquer cette propriété">${ICON_EYE}</button>
     </div>`;
-  };
-  // regroupement en sections des champs d'une fiche CONTACT (Coordonnées / Pro / Perso / Suivi)
-  // un bloc de section repliable : en-tête (chevron + pastille + titre) + ses lignes (masquées si replié)
-  const secBlock = (color, title, arr) => {
-    if (!arr || !arr.length) return '';
-    const folded = pageSecFolded(coll, title);
-    const t = String(title).replace(/'/g, "\\'");
-    return `<div class="crm-sec-head band foldable ${folded ? 'folded' : ''}" style="border-left:3px solid ${color};background:${tblTint(color, .12)}" onclick="togglePageSec('${coll}','${t}')">`
-      + `<span class="sec-chev">${folded ? '▸' : '▾'}</span>${esc(title)}`
-      + `<span class="sec-count">${arr.length}</span></div>`
-      + (folded ? '' : arr.map(f => ligne(f, true)).join(''));
-  };
-  const crmSectionsHtml = (fields) => {
-    const P = state.crmProps || {};
-    const SEC = [
-      { t: 'Coordonnées', c: '#4a86e8', keys: ['phone', 'email', 'address', 'instagram', 'website'] },
-      { t: 'Professionnel', c: '#16a766', keys: ['company', 'role'] },
-      { t: 'Personnel', c: '#a479e2', keys: ['birthday', 'source'] },
-      { t: 'Suivi & relation', c: '#ffad47', keys: ['__statut', '__relation', '__date', 'followup'] },
-    ];
-    const idToSec = {};
-    SEC.forEach((s, i) => s.keys.forEach(k => {
-      const id = k === '__statut' ? state.crmStatutProp : k === '__relation' ? state.crmRelationProp : k === '__date' ? state.crmDateProp : P[k];
-      if (id) idToSec[id] = i;
-    }));
-    const secOf = f => { const id = f.prop ? f.prop.id : null; return (id != null && idToSec[id] != null) ? idToSec[id] : 99; };
-    const groups = {}; fields.forEach(f => { const s = secOf(f); (groups[s] = groups[s] || []).push(f); });
-    let out = '';
-    SEC.forEach((s, i) => { out += secBlock(s.c, s.t, groups[i]); });
-    out += secBlock('var(--border-strong)', 'Divers', groups[99]);
-    return out;
   };
   // carte horizontale d'une propriété épinglée (façon Notion)
   const carte = f => {
@@ -33840,17 +33851,11 @@ function renderPage() {
   const autres = visible.filter(f => !pins.includes(f.key));
   const deplie = !!(state.pageMore || {})[coll];
   const pinsHtml = epinglees.length ? '<div class="pins-row">' + epinglees.map(carte).join('') + '</div>' : '';
-  if (isPeopleColl(coll)) {
-    // fiche contact : épinglés en haut, puis champs regroupés en sections (Coordonnées / Pro / Perso / Suivi)
-    $('pageProps').innerHTML = (pinsHtml + crmSectionsHtml(autres))
-      || `<div class="hint-txt">Aucune propriété affichée. Réaffiche-en une ci-dessous.</div>`;
-  } else {
-    $('pageProps').innerHTML = (epinglees.length
-      ? pinsHtml
-        + (autres.length ? `<button class="page-more-btn" onclick="togglePageMore('${coll}')">${deplie ? '▴ Réduire' : `▾ Afficher ${autres.length} propriété${autres.length > 1 ? 's' : ''} de plus`}</button>${deplie ? autres.map(ligne).join('') : ''}` : '')
-      : visible.map(ligne).join(''))
-      || `<div class="hint-txt">Aucune propriété affichée. Réaffiche-en une ci-dessous.</div>`;
-  }
+  $('pageProps').innerHTML = (epinglees.length
+    ? pinsHtml
+      + (autres.length ? `<button class="page-more-btn" onclick="togglePageMore('${coll}')">${deplie ? '▴ Réduire' : `▾ Afficher ${autres.length} propriété${autres.length > 1 ? 's' : ''} de plus`}</button>${deplie ? autres.map(ligne).join('') : ''}` : '')
+    : visible.map(ligne).join(''))
+    || `<div class="hint-txt">Aucune propriété affichée. Réaffiche-en une ci-dessous.</div>`;
   // on ajuste la hauteur des zones de texte au contenu déjà saisi
   $$('#pageProps .prop-textarea').forEach(autoGrow);
   // champ Étiquettes : monté en mode direct, chaque ajout ou retrait est enregistré aussitôt
@@ -33861,9 +33866,7 @@ function renderPage() {
         `<button class="page-hidden-chip" onclick="togglePageProp('${coll}','${f.key}')" title="Afficher cette propriété">${ICON_EYE_OFF} ${esc(f.label)}</button>`).join('')
     : '';
 
-  // carte d'identité du contact tout en haut de la fiche (le reste va dans pageExtra)
-  if ($('pageTop')) $('pageTop').innerHTML = isPeopleColl(coll) ? contactCardHtml(coll, rec) : '';
-  $('pageExtra').innerHTML = isPeopleColl(coll) ? contactPageExtra(coll, rec) : '';
+  $('pageTop').innerHTML = ''; $('pageExtra').innerHTML = '';
   wirePageExtraFolding(coll);
 }
 /* Rend repliables les sections de la 2e partie de la fiche (Images, Tâches, Note, Lié à…).
@@ -33964,30 +33967,23 @@ function eventChecklistSectionHtml(e) {
        <button class="btn-ghost" onclick="evChecklistAddFromInput('${e.id}')">${ICON_PLUS} Ajouter</button>${projBtn}${agBtn}</div>`;
 }
 
-/* Fiche contact : une carte d'identité en tête (coordonnées cliquables) puis tout ce qui
-   relie ce contact au reste de l'application. Les liens ne sont pas de nouvelles données :
+/* Fiche contact (préfixe fc) : l'identité à gauche, toujours visible, et trois onglets à droite
+   (Suivi, Liens, Infos ; sur téléphone Infos, Suivi, Liens). Les liens ne sont pas de nouvelles données :
    ils se lisent dans le champ « Personnes » des événements et des projets, déjà existant. */
 /* ---------- CRM : journal d'échanges + action « écrire un email » dans l'app ---------- */
 const CRM_LOG_TYPES = [['note', 'Note'], ['call', 'Appel'], ['mail', 'Email'], ['sms', 'SMS'], ['whatsapp', 'WhatsApp'], ['meeting', 'Rendez-vous']];
 const crmLogTypeLabel = t => (CRM_LOG_TYPES.find(x => x[0] === t) || [, 'Note'])[1];
-let crmLogFormFor = null;   // id du contact dont le formulaire « noter un échange » est ouvert
+let fcDraft = {};          // échange en cours de saisie : { id, type, date, text }, gardé si on change d'onglet
+let fcRelOpen = null;      // id du contact dont le réglage de relance est déplié
 
 function crmRecFrom(coll, id) { return (collArr(coll) || []).find(r => r.id === id) || null; }
-
-function crmToggleLogForm(coll, id, ev) {
-  if (ev) ev.stopPropagation();
-  crmLogFormFor = (crmLogFormFor === id) ? null : id;
-  openPage(coll, id);
-  if (crmLogFormFor === id) setTimeout(() => { const i = $('crmLogText'); if (i) i.focus(); }, 40);
-}
-window.crmToggleLogForm = crmToggleLogForm;
 
 // sortir un contact du système de relance (ou l'y remettre) : il n'apparaîtra plus
 // dans le widget « Relances du jour » ni dans le bandeau « À relancer » du CRM.
 function crmToggleRelance(coll, id, ev) {
   if (ev) ev.stopPropagation();
   const rec = crmRecFrom(coll, id); if (!rec) return;
-  rec.crmNoRelance = !rec.crmNoRelance;
+  rec.crmNoRelance = !rec.crmNoRelance; fcRelOpen = null;
   save();
   openPage(coll, id);
   showToast(rec.crmNoRelance ? 'Contact retiré des relances' : 'Contact remis dans les relances');
@@ -34003,13 +33999,12 @@ function crmSaveInteraction(coll, id) {
   if (!Array.isArray(rec.crmLog)) rec.crmLog = [];
   rec.crmLog.push({ id: uid(), date, type, text });
   // « Dernier contact » suit automatiquement (jamais en arrière)
-  const P = state.crmProps || {};
   if (state.crmDateProp) {
     if (!rec.props) rec.props = {};
     const cur = String(rec.props[state.crmDateProp] || '');
     if (!cur || date > cur) rec.props[state.crmDateProp] = date;
   }
-  crmLogFormFor = null;
+  fcDraft = {};
   save();
   openPage(coll, id);
   showToast('Échange noté');
@@ -34025,121 +34020,155 @@ function crmDeleteInteraction(coll, id, logId, ev) {
 }
 window.crmDeleteInteraction = crmDeleteInteraction;
 
-function crmLogSectionHtml(coll, rec) {
-  const log = Array.isArray(rec.crmLog) ? rec.crmLog.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-  const form = crmLogFormFor === rec.id ? `<div class="crm-log-form" onclick="event.stopPropagation()">
-      <div class="crm-log-form-row">
-        <select id="crmLogType" class="crm-log-select">${CRM_LOG_TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
-        <input type="date" id="crmLogDate" class="crm-log-date" value="${ymd(new Date())}" max="${ymd(new Date())}">
-      </div>
-      <input type="text" id="crmLogText" class="crm-log-text" placeholder="Ce qui s'est dit, à retenir, prochaine étape…" onkeydown="if(event.key==='Enter'){event.preventDefault();crmSaveInteraction('${coll}','${rec.id}')}">
-      <div class="crm-log-form-actions">
-        <button class="btn-ghost" onclick="crmToggleLogForm('${coll}','${rec.id}',event)">Annuler</button>
-        <button class="btn-primary" onclick="crmSaveInteraction('${coll}','${rec.id}')">Enregistrer</button>
-      </div>
-    </div>` : `<button class="btn-ghost crm-log-add" onclick="crmToggleLogForm('${coll}','${rec.id}',event)">${ICON_PLUS} Noter un échange</button>`;
-  const list = log.length ? `<div class="crm-log-list">${log.map(l => `<div class="crm-log-item">
-      <div class="crm-log-head"><span class="crm-log-type">${esc(crmLogTypeLabel(l.type))}</span><span class="crm-log-when">${esc(fmtDateShort(l.date))}</span>
-        <button class="crm-log-del" title="Supprimer cet échange" onclick="crmDeleteInteraction('${coll}','${rec.id}','${l.id}',event)">✕</button></div>
-      <div class="crm-log-txt">${esc(l.text)}</div>
-    </div>`).join('')}</div>`
-    : `<div class="hint-txt">Aucun échange noté pour l'instant. Note un appel, un mail ou un rendez-vous — « Dernier contact » se mettra à jour tout seul.</div>`;
-  const exclu = !!rec.crmNoRelance;
-  const relCtl = `<div class="crm-rel-ctl ${exclu ? 'off' : ''}">
-      <span class="crm-rel-state">${exclu ? kico('cloche', 14) + ' Hors des relances' : 'Suivi des relances actif'}</span>
-      <button class="crm-rel-btn" onclick="crmToggleRelance('${coll}','${rec.id}',event)">${exclu ? 'Remettre dans les relances' : 'Ne plus relancer ce contact'}</button>
+/* ---- Fiche contact : identité à gauche, onglets à droite ---- */
+const FC_ICO = {
+  phone: '<path d="M6 3.5h2.6a1 1 0 0 1 1 .8l.7 3.2a1 1 0 0 1-.3 1L8.3 10.2a13 13 0 0 0 5.5 5.5l1.7-1.7a1 1 0 0 1 1-.3l3.2.7a1 1 0 0 1 .8 1V18a2.500 2.500 0 0 1-2.500 2.500A14.500 14.500 0 0 1 3.500 6 2.500 2.500 0 0 1 6 3.500z"/>',
+  email: '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7.500 8 5.500 8-5.500"/>',
+  address: '<path d="M12 21c4-5 7-7.600 7-11a7 7 0 1 0-14 0c0 3.400 3 6 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.500"/><path d="M16.500 7.500h.01"/>',
+  website: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.500 3.500 5.500 3.500 8.500s-1 6-3.500 8.500c-2.500-2.500-3.500-5.500-3.500-8.500s1-6 3.500-8.500z"/>',
+  birthday: '<path d="M4 20.500v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7z"/><path d="M12 11.500V8M4 16h16"/>',
+  company: '<path d="M5 20.500v-15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M15 10h3a1 1 0 0 1 1 1v9.500M3 20.500h18M8.500 8.500h3M8.500 12h3M8.500 15.500h3"/>',
+  role: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 13h16"/>',
+  source: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.500-5 6-5s6 2 6 5M18 8v6M15 11h6"/>',
+};
+const FC_SECS = [
+  { t: 'Coordonnées', c: '#4a86e8', keys: ['phone', 'email', 'address', 'instagram', 'website'] },
+  { t: 'Professionnel', c: '#16a766', keys: ['company', 'role'] },
+  { t: 'Personnel', c: '#a479e2', keys: ['birthday', 'source'] },
+  { t: 'Suivi et relation', c: '#ffad47', keys: ['__statut', '__relation', '__date', 'followup'] },
+  { t: 'Autres', c: 'var(--border-strong)', keys: [] },
+];
+const fcProp = k => k === '__statut' ? state.crmStatutProp : k === '__relation' ? state.crmRelationProp : k === '__date' ? state.crmDateProp : (state.crmProps || {})[k];
+const fcVal = (rec, k) => String((rec.props || {})[fcProp(k)] || '').trim();
+const fcDate = s => fmtDateShort(s) + (String(s).slice(0, 4) !== String(new Date().getFullYear()) ? ' ' + String(s).slice(0, 4) : '');
+const fcUrl = (v, base) => /^https?:\/\//i.test(v) ? v : base + v.replace(/^@/, '');
+const fcJours = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : `dans ${n} jours`;
+// anniversaire : on annonce la PROCHAINE occurrence, avec l'âge quand l'année est connue
+function fcBday(rec) {
+  const n = crmBdayIn(rec); if (n === 999) return null;
+  const b = crmBday(rec), next = new Date(); next.setDate(next.getDate() + n);
+  const age = Number(b.slice(0, 4)) > 1900 ? next.getFullYear() - Number(b.slice(0, 4)) : 0;
+  return { jour: `${Number(b.slice(8, 10))} ${MONTHS[Number(b.slice(5, 7)) - 1]}`, quand: fcJours(n) + (age > 0 ? ` (${age} ans)` : '') };
+}
+function fcSide(coll, rec) {
+  if (!rec) return;
+  const off = pageHiddenOf(coll), v = k => off.includes(fcProp(k)) ? '' : fcVal(rec, k), id = rec.id;
+  const opt = (pid, info) => { const o = pid && (rec.props || {})[pid] && !off.includes(pid) ? info((rec.props || {})[pid]) : null; return o ? etqButton(etqOpt(o), (schemaOf(coll).find(p => p.id === pid) || {}).name || '', `etqPropPick(event,'${coll}','${id}','${pid}')`) : ''; };
+  const rel = opt(state.crmRelationProp, crmRelationInfo), st = opt(state.crmStatutProp, crmStatutInfo);
+  const c = ((crmRelationOf(rec) && crmRelationInfo(crmRelationOf(rec))) || (crmStatutOf(rec) && crmStatutInfo(crmStatutOf(rec))) || {}).color || '#eae8e4';
+  $('fcAv').textContent = initials(rec.title); $('fcAv').style.cssText = `background:${c};color:${inkOn(c)}`;
+  const tel = v('phone'), mail = v('email'), adr = v('address'), ig = v('instagram'), web = v('website'), bd = v('birthday') && fcBday(rec);
+  const lien = (href, k, titre, ext) => `<a class="fc-go" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''} title="${titre}" aria-label="${titre}">${ftSvg(FC_ICO[k])}</a>`;
+  const go = (tel ? lien('tel:' + tel.replace(/[^\d+]/g, ''), 'phone', 'Appeler') : '')
+    + (mail ? `<button class="fc-go" onclick="crmMail('${id}',event)" title="Écrire un mail" aria-label="Écrire un mail">${ftSvg(FC_ICO.email)}</button>` : '')
+    + (adr ? lien('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adr), 'address', 'Itinéraire', true) : '')
+    + (ig ? lien(fcUrl(ig, 'https://instagram.com/'), 'instagram', 'Instagram', true) : '')
+    + (web ? lien(fcUrl(web, 'https://'), 'website', 'Site web', true) : '');
+  const ligne = (k, txt, sous) => `<button class="fc-co" onclick="fcField('${fcProp(k)}')" title="Modifier">${ftSvg(FC_ICO[k])}<span>${esc(txt)}${sous ? `<small>${esc(sous)}</small>` : ''}</span></button>`;
+  const vides = ['phone', 'email', 'address', 'instagram', 'website', 'birthday'].filter(k => fcProp(k) && !off.includes(fcProp(k)) && !fcVal(rec, k));
+  const nom = k => (schemaOf(coll).find(p => p.id === fcProp(k)) || {}).name || '';
+  $('fcId').innerHTML = `<p class="fc-job">${esc([v('role'), v('company')].filter(Boolean).join(', '))}</p>`
+    + `<div class="fc-etq">${st}${rel}</div>`
+    + `<div class="fc-gos">${go}</div>`
+    + `<div class="fc-cos">${tel ? ligne('phone', tel) : ''}${mail ? ligne('email', mail) : ''}${adr ? ligne('address', adr) : ''}${ig ? ligne('instagram', ig.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '')) : ''}${web ? ligne('website', web.replace(/^https?:\/\//i, '').replace(/\/$/, '')) : ''}${bd ? ligne('birthday', bd.jour, bd.quand) : ''}</div>`
+    + `<div class="ft-plus fc-cos">${vides.map(k => `<button onclick="fcField('${fcProp(k)}')">${ICON_PLUS} ${esc(nom(k))}</button>`).join('')}</div>`;
+}
+// aller modifier un champ depuis la colonne d'identité : onglet Infos, curseur dedans
+function fcField(key) {
+  if (ftEdit) return;
+  ftTab = 'i';
+  const s = FC_SECS.find(x => x.keys.some(k => fcProp(k) === key)), k = pageCtx.coll + '|fc ' + (s || {}).t;
+  if ((state.pageSecFold || {})[k]) { delete state.pageSecFold[k]; save(); }
+  ftAdd(key);
+}
+function fcFields(coll, rec) {
+  const ico = {}; Object.keys(FC_ICO).forEach(k => { if (fcProp(k)) ico[fcProp(k)] = FC_ICO[k]; });
+  if (fcProp('followup')) ico[fcProp('followup')] = FT_ICO.bell;
+  const b = fcBday(rec);
+  return ftFields(coll).map(f => ({ ...f, ico: ico[f.key], cap: b && f.key === fcProp('birthday') ? `${f.label}, ${b.quand}` : '' }));
+}
+function fcInfos(coll, rec, all) {
+  const pins = pagePinsOf(coll), off = pageHiddenOf(coll), vis = all.filter(f => !off.includes(f.key));
+  // téléphone et email restent ouverts même vides : ce sont les premiers champs qu'on remplit
+  const base = [fcProp('phone'), fcProp('email')], show = f => pins.includes(f.key) || base.includes(f.key) || ftShown.has(f.key) || ftFilled(coll, rec, f);
+  const secDe = f => FC_SECS.find(s => s.keys.some(k => fcProp(k) === f.key)) || FC_SECS[FC_SECS.length - 1];
+  const rows = l => l.map(f => ftRow(coll, rec, f)).join(''), plus = vis.filter(f => !show(f));
+  return rows(vis.filter(f => pins.includes(f.key))) + FC_SECS.map(s => {
+    const l = vis.filter(f => !pins.includes(f.key) && show(f) && secDe(f) === s); if (!l.length) return '';
+    const plie = pageSecFolded(coll, 'fc ' + s.t);
+    return `<button class="fc-sec" aria-expanded="${!plie}" onclick="togglePageSec('${coll}','fc ${s.t}')"><i style="background:${s.c}"></i>${s.t}${plie ? `<span>${l.length}</span>` : ''}</button>` + (plie ? '' : rows(l));
+  }).join('') + `<div class="ft-plus">${plus.map(f => `<button onclick="fcField('${f.key}')">${ICON_PLUS} ${esc(f.label)}</button>`).join('')}<button onclick="fcNewField()">${ICON_PLUS} Autre champ…</button></div>`;
+}
+// nouveau champ pour tous les contacts : même fenêtre que les colonnes, on revient ensuite sur la fiche
+function fcNewField() {
+  const { coll, id } = pageCtx, table = $('dataOverlay').classList.contains('show');
+  openPropModal(coll); reopenData = table; reopenPage = { coll, id };
+}
+function fcRelance(coll, rec) {
+  const n = crmFollowUpIn(rec), d = fcVal(rec, 'followup'), last = fcVal(rec, '__date'), s = crmSinceLast(rec), ex = !!rec.crmNoRelance, a = `'${coll}','${rec.id}'`;
+  const txt = ex ? 'Hors des relances' : n === null ? 'Aucune relance prévue' : n < 0 ? `À relancer, en retard de ${-n} jour${n < -1 ? 's' : ''}` : n === 0 ? "À relancer aujourd'hui" : `À relancer le ${fcDate(d)}`;
+  const il = s === 9999 ? '' : s === 0 ? "aujourd'hui" : s === 1 ? 'hier' : s < 0 ? '' : `il y a ${s} jours`;
+  const ouvert = fcRelOpen === rec.id && !ex;
+  return `<div class="fc-rel ${!ex && n !== null && n <= 0 ? 'urgent' : ''}">${ftSvg(FT_ICO[ex ? 'ban' : 'bell'])}
+      <div><b>${txt}</b><small>${ex ? "Ce contact n'apparaît plus dans les relances" : last ? `Dernier contact ${s === 0 || s === 1 ? il : `le ${fcDate(last)}${il ? `, ${il}` : ''}`}` : 'Aucun contact noté'}</small></div>
+      <button class="fc-btn" ${ex ? `onclick="crmToggleRelance(${a},event)"` : `aria-expanded="${ouvert}" onclick="fcRelToggle('${rec.id}')"`}>${ex ? 'Remettre' : ouvert ? 'Fermer' : d ? 'Modifier' : 'Programmer'}</button>
+      ${ouvert ? `<div class="fc-rel-set"><input type="date" aria-label="Date de relance" value="${esc(d)}" onchange="fcRelSet(${a},this.value)">${d ? `<button class="fc-btn" onclick="fcRelSet(${a},'')">Enlever la date</button>` : ''}<button class="fc-btn" onclick="crmToggleRelance(${a},event)">Ne plus relancer ce contact</button></div>` : ''}
+    </div>`;
+}
+function fcRelToggle(id) { fcRelOpen = fcRelOpen === id ? null : id; renderPage(); }
+function fcRelSet(coll, id, d) { updProp(coll, id, fcProp('followup'), d); if (!d) fcRelOpen = null; renderPage(); }
+function fcLogType(btn, t) { fcDraft.type = $('crmLogType').value = t; btn.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn); }); }
+function fcSuivi(coll, rec) {
+  if (fcDraft.id !== rec.id) fcDraft = { id: rec.id };
+  const a = `'${coll}','${rec.id}'`, today = ymd(new Date()), type = fcDraft.type || 'call', prenom = (rec.title || '').trim().split(/\s+/)[0];
+  const log = (Array.isArray(rec.crmLog) ? rec.crmLog : []).slice().sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  return fcRelance(coll, rec) + `<div class="fc-note">
+      <textarea id="crmLogText" rows="1" placeholder="Noter un échange${prenom ? ' avec ' + esc(prenom) : ''}" aria-label="Noter un échange" oninput="fcDraft.text=this.value;autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();crmSaveInteraction(${a})}">${esc(fcDraft.text || '')}</textarea>
+      <input type="hidden" id="crmLogType" value="${type}">
+      <div class="fc-types" role="group" aria-label="Type d'échange">${CRM_LOG_TYPES.map(([v, l]) => `<button class="${v === type ? 'on' : ''}" aria-pressed="${v === type}" onclick="fcLogType(this,'${v}')">${l}</button>`).join('')}</div>
+      <div class="fc-note-foot"><input type="date" id="crmLogDate" aria-label="Date de l'échange" value="${fcDraft.date || today}" max="${today}" onchange="fcDraft.date=this.value"><button class="btn-primary" onclick="crmSaveInteraction(${a})">Enregistrer</button></div>
     </div>`
-    + (exclu ? `<div class="hint-txt crm-rel-note">Ce contact n'apparaît plus dans « Relances du jour » ni dans le bandeau « À relancer ». Son « Dernier contact » continue d'être noté si tu as un échange ou un événement avec lui.</div>` : '');
-  return `<div class="page-section-title">Échanges${log.length ? ` <span class="grp-n">· ${log.length}</span>` : ''}</div>${relCtl}${form}${list}`;
+    + (log.length ? `<div class="fc-log">${log.map(l => `<div class="fc-ech"><b>${esc(crmLogTypeLabel(l.type))}</b><time>${esc(fcDate(l.date))}</time><button class="icon-btn" onclick="crmDeleteInteraction(${a},'${l.id}',event)" title="Supprimer cet échange" aria-label="Supprimer cet échange">✕</button><p>${esc(l.text)}</p></div>`).join('')}</div>`
+      : `<p class="fc-vide">Aucun échange noté pour l'instant.</p>`);
 }
-
-// « Écrire un email » depuis une fiche : ouvre la composition dans l'app si Gmail est connecté, sinon le mail externe
-function gmailComposeToContact(email, ev) {
-  if (ev) ev.stopPropagation();
-  if (!email) return;
-  const connecte = (typeof gmailAccessToken !== 'undefined' && gmailAccessToken) || (typeof readStoredGmailToken === 'function' && readStoredGmailToken());
-  if (connecte && typeof gmailOpenCompose === 'function') gmailOpenCompose({ to: email });
-  else window.location.href = 'mailto:' + email;
+/* Liens : lus dans le champ « Personnes » des événements et des projets, rien n'est recopié. */
+function fcLinked(rec) {
+  return { evs: (state.events || []).filter(e => (e.people || []).includes(rec.id)), projs: (state.projects || []).filter(p => (p.people || []).includes(rec.id)) };
 }
-window.gmailComposeToContact = gmailComposeToContact;
-
-// carte d'identité du contact — affichée EN HAUT de la fiche (dans #pageTop)
-function contactCardHtml(coll, rec) {
-  const P = state.crmProps || {};
-  const val = k => String((rec.props || {})[P[k]] || '').trim();
-  const tel = val('phone'), mail = val('email'), adr = val('address');
-  const insta = val('instagram'), site = val('website');
-  const sous = [val('company'), val('role')].filter(Boolean).join(' · ');
-  const coord = [tel, mail, adr].filter(Boolean);
-  const igUrl = insta ? (/^https?:\/\//.test(insta) ? insta : 'https://instagram.com/' + insta.replace(/^@/, '')) : '';
-  const siteUrl = site ? (/^https?:\/\//.test(site) ? site : 'https://' + site) : '';
-
-  const acts = [
-    tel ? `<a class="ct-act" href="tel:${esc(tel)}" onclick="event.stopPropagation()">Appeler</a>` : '',
-    mail ? `<button class="ct-act" onclick="gmailComposeToContact('${esc(mail).replace(/'/g, "\\'")}',event)">Écrire un email</button>` : '',
-    `<button class="ct-act" onclick="crmToggleLogForm('${coll}','${rec.id}',event)">Noter un échange</button>`,
-    adr ? `<a class="ct-act" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Itinéraire</a>` : '',
-    igUrl ? `<a class="ct-act" href="${esc(igUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Instagram</a>` : '',
-    siteUrl ? `<a class="ct-act" href="${esc(siteUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Site web</a>` : '',
-  ].filter(Boolean).join('');
-
-  // anniversaire : on annonce la PROCHAINE occurrence, pas l'année de naissance
-  let bdayTxt = '';
-  const bd = val('birthday') ? new Date(val('birthday')) : null;
-  if (bd && !isNaN(bd)) {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    let next = new Date(today.getFullYear(), bd.getMonth(), bd.getDate());
-    if (next < today) next = new Date(today.getFullYear() + 1, bd.getMonth(), bd.getDate());
-    const jours = Math.round((next - today) / 86400000);
-    const age = next.getFullYear() - bd.getFullYear();
-    bdayTxt = `Anniversaire le ${fmtDateLong(ymd(next))}`
-      + (jours === 0 ? " · c'est aujourd'hui" : ` · dans ${jours} jour${jours > 1 ? 's' : ''}`)
-      + (bd.getFullYear() > 1900 ? ` · ${age} ans` : '');
-  }
-
-  const carte = `<div class="ct-card">
-    <span class="ct-av-lg">${esc(initials(rec.title))}</span>
-    <div class="ct-id">
-      <div class="ct-name">${esc(rec.title || 'Sans nom')}</div>
-      ${sous ? `<div class="ct-sub">${esc(sous)}</div>` : ''}
-      ${coord.length ? `<div class="ct-sub">${coord.map(esc).join(' · ')}</div>` : ''}
-      ${bdayTxt ? `<div class="ct-bday">${esc(bdayTxt)}</div>` : ''}
-      ${!sous && !coord.length && !bdayTxt ? `<div class="ct-sub">Renseigne le téléphone, l'email ou la société juste au-dessus pour les voir apparaître ici.</div>` : ''}
-    </div>
-    ${acts ? `<div class="ct-acts">${acts}</div>` : ''}
-  </div>`;
-  return carte;
+function fcLiens(rec) {
+  const { evs, projs } = fcLinked(rec), today = ymd(new Date()), asc = (a, b) => (a.date || '').localeCompare(b.date || '');
+  const row = (coll, id, color, nom, meta) => `<button class="ct-row" onclick="openPageFrom('${coll}','${id}')"><span class="pill-dot" style="background:${dotOf(color)}"></span><span class="ct-row-name">${esc(nom)}</span><span class="ct-row-meta">${esc(meta)}</span></button>`;
+  const ev = e => row('events', e.id, etqEvent(e).color, e.title || 'Sans titre', fcDate(e.date) + (e.start && !e.allDay ? ', ' + e.start : ''));
+  const bloc = (t, l, max) => l.length ? `<h3 class="fc-h">${t}</h3>` + l.slice(0, max).join('') + (l.length > max ? `<details class="fc-plus"><summary>Voir les ${l.length - max} autres</summary>${l.slice(max).join('')}</details>` : '') : '';
+  return bloc('À venir', evs.filter(e => (e.date || '') >= today).sort(asc).map(ev), 12)
+    + bloc('Passés', evs.filter(e => (e.date || '') < today).sort((a, b) => asc(b, a)).map(ev), 8)
+    + bloc('Projets', projs.map(p => { const st = projStats(p); return row('projects', p.id, p.color || '#eae8e4', p.name || 'Sans nom', st.total ? `${st.done} sur ${st.total} tâches` : 'aucune tâche'); }), 20)
+    || `<p class="fc-vide">Rien de relié pour l'instant. Ajoute ce contact dans le champ Personnes d'un événement ou d'un projet, il apparaîtra ici.</p>`;
 }
-function contactPageExtra(coll, rec) {
-  const today = ymd(new Date());
-  const evs = (state.events || []).filter(e => (e.people || []).includes(rec.id));
-  const aVenir = evs.filter(e => (e.date || '') >= today).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  const passes = evs.filter(e => (e.date || '') < today).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const ligneEv = e => `<div class="ct-row" onclick="openPageFrom('events','${e.id}')">
-    <span class="pill-dot" style="background:${dotOf(catColor(e.catId) || e.color || '#eae8e4')}"></span>
-    <span class="ct-row-name">${esc(e.title || 'Sans titre')}</span>
-    <span class="ct-row-meta">${esc(fmtDateShort(e.date))}${e.start ? ' · ' + esc(e.start) : ''}</span></div>`;
-
-  const projs = (state.projects || []).filter(p => (p.people || []).includes(rec.id));
-  const ligneProj = p => {
-    const st = projStats(p);
-    return `<div class="ct-row" onclick="openPageFrom('projects','${p.id}')">
-      <span class="pill-dot" style="background:${dotOf(p.color)}"></span>
-      <span class="ct-row-name">${esc(p.name || 'Sans nom')}</span>
-      <span class="ct-row-meta">${st.total ? `${st.done}/${st.total} tâches` : 'aucune tâche'}</span></div>`;
-  };
-
-  return crmLogSectionHtml(coll, rec)
-    + `<div class="page-section-title">Événements liés${evs.length ? ` <span class="grp-n">· ${evs.length}</span>` : ''}</div>`
-    + (evs.length
-        ? (aVenir.length ? `<div class="hint-txt">À venir</div>` + aVenir.slice(0, 12).map(ligneEv).join('') : '')
-          + (passes.length ? `<div class="hint-txt" style="margin-top:12px">Passés</div>` + passes.slice(0, 8).map(ligneEv).join('') : '')
-        : `<div class="hint-txt">Aucun événement pour ce contact. Ajoutez-le dans le champ Personnes d'un événement pour le voir ici.</div>`)
-    + `<div class="page-section-title">Projets liés${projs.length ? ` <span class="grp-n">· ${projs.length}</span>` : ''}</div>`
-    + (projs.length ? projs.map(ligneProj).join('')
-        : `<div class="hint-txt">Aucun projet pour ce contact. Ajoutez-le dans le champ Personnes d'un projet.</div>`);
+function fcRender(coll, rec) {
+  $('pageCrumb').innerHTML = ftSvg(FT_ICO.users) + 'Contact';
+  $('pageIcoBtn').classList.add('hidden'); $('ftDone').innerHTML = '';
+  $('ftEditBtn').innerHTML = ftSvg(ftEdit ? FT_ICO.ok : FT_ICO.sliders);
+  $('ftEditBtn').title = ftEdit ? 'Terminer la personnalisation' : 'Personnaliser les champs';
+  $('ftEditBtn').setAttribute('aria-label', $('ftEditBtn').title);
+  $('ftEditBtn').classList.toggle('on', ftEdit);
+  fcSide(coll, rec);
+  const { evs, projs } = fcLinked(rec), T = { s: ['Suivi', (rec.crmLog || []).length], l: ['Liens', evs.length + projs.length], i: ['Infos', 0] };
+  $('pageTop').innerHTML = ftEdit
+    ? `<div class="ft-tip">Épingle un champ pour le garder en haut. Masque ceux qui ne te servent pas : rien n'est effacé.<button class="btn-primary" onclick="ftToggleEdit()">Terminé</button></div>`
+    : `<div class="ft-tabs" role="group" aria-label="Parties de la fiche">${(isMobile() ? ['i', 's', 'l'] : ['s', 'l', 'i']).map(k => `<button class="${ftTab === k ? 'on' : ''}" aria-pressed="${ftTab === k}" onclick="ftSetTab('${k}')">${T[k][0]}${T[k][1] ? `<span>${T[k][1]}</span>` : ''}</button>`).join('')}</div>`;
+  const all = fcFields(coll, rec), pins = pagePinsOf(coll), inf = ftTab === 'i';
+  $('pageProps').innerHTML = ftEdit ? all.filter(f => pins.includes(f.key)).concat(all.filter(f => !pins.includes(f.key))).map(f => ftRow(coll, rec, f)).join('') : inf ? fcInfos(coll, rec, all) : '';
+  $('pageProps').querySelectorAll('.ft-row').forEach(r => r.querySelectorAll('input:not([aria-label]),select:not([aria-label]),textarea').forEach(c => c.setAttribute('aria-label', all.find(f => f.key === r.dataset.k).label)));
+  $$('#pageProps .prop-textarea').forEach(autoGrow);
+  $('pageProps').querySelectorAll('input[type="text"],input[type="tel"],input[type="email"],input[type="url"]').forEach(i => { if (!i.placeholder) i.placeholder = 'À remplir'; });
+  if ($('pgTagsBox')) tagFieldOpen('pgTagsBox', tagsOf(rec), { coll, id: rec.id });
+  $('pageHiddenRow').innerHTML = '';
+  $('pageExtra').dataset.ft = 'c';
+  $('pageExtra').innerHTML = ftEdit || inf ? '' : ftTab === 'l' ? fcLiens(rec) : fcSuivi(coll, rec);
 }
-window.contactPageExtra = contactPageExtra;
+Object.assign(window, { fcField, fcNewField, fcRelToggle, fcRelSet, fcLogType });
 
 /* Notes en rapport avec un projet : soit rattachées directement (note→projet),
    soit rangées dans un dossier lui-même lié à ce projet. */
@@ -35620,7 +35649,7 @@ function updProp(c, id, pid, value) {
   if (!rec.props) rec.props = {};
   rec.props[pid] = value;
   if (c === 'tasks' || c === 'projects') applyAutomations(c, rec);
-  save(); render();
+  save(); render(); ftRefreshHead();
 }
 window.updProp = updProp;
 function updPropR(c, id, pid, value) { updProp(c, id, pid, value); renderDataPanel(); } // + rafraîchit (pastilles)
