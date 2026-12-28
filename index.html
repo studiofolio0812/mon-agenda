@@ -4893,6 +4893,181 @@
   .ko-pro-reco { display: block; margin-top: 14px; font-size: 12px; color: var(--pro-soft); line-height: 1.5; }
   .ko-pro-reco input { vertical-align: middle; margin-right: 4px; }
   @media (max-width: 640px) { .ko-pro-line-k { flex-basis: 92px; } }
+
+  /* ==== Sections réaménagées (2026-12-28) : en-tête d'une ligne, onglets, étiquettes rectangulaires ==== */
+  .space-sum { flex: 1; min-width: 0; font-size: 13.5px; color: var(--text-soft); }
+  .space-sum .late { color: #b4544f; font-weight: 500; }
+  .sec-head { align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+  .sec-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; white-space: nowrap; }
+  .sec-btn:hover, .sec-btn.on { background: var(--surface-2); }
+  .sec-btn.ico { width: 34px; padding: 0; color: var(--text-soft); }
+  .sec-btn.fort { background: var(--accent-soft); border-color: transparent; }
+  .sec-btn.fort:hover { filter: brightness(.97); }
+  .sec-btn .ndb-badge { margin: 0; }
+  .sec-btn svg { flex: none; }
+  .sec-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 14px; }
+  .sec-tab { padding: 6px 12px; border: 0; border-radius: 8px; background: none; font: 400 13.5px var(--font-sans); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
+  .sec-tab:hover { background: var(--surface-2); }
+  .sec-tab.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .sec-tab i { font-style: normal; font-weight: 400; color: var(--text-faint); margin-left: 3px; }
+  .sec-btn:focus-visible, .sec-tab:focus-visible, .qa-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sec-search { display: flex; align-items: center; gap: 9px; margin: 0; flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-faint); }
+  .sec-search:focus-within { border-color: var(--accent); }
+  .sec-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; padding: 0; font: 14px var(--font-sans); color: var(--text); }
+  .sec-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .sec-sub { margin: 20px 0 6px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
+  .qa-more { flex: none; border: 0; background: none; padding: 4px 6px; border-radius: 6px; font: 500 12.5px var(--font-sans); color: var(--text-soft); cursor: pointer; }
+  .qa-more:hover { background: var(--surface-2); color: var(--text); }
+  .space .grp-pill, .space .proj-pill, .space .cat-pill, .space .prio-pill, .space .tbl-cell-inner { border-radius: 6px; }
+  .space .tbl-cell-inner { padding: 3px 9px; font-weight: 500; }
+  .tbl-table.epure > thead { display: none; }
+  .tbl-table.epure .grp-band:not([style]):not(.late) { background: none; padding-left: 8px; }
+  .tbl-table.epure .grp-band .grp-head-label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+  .pj-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; margin-top: 6px; }
+  .pj-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; min-width: 0; }
+  .pj-card:hover { border-color: var(--border-strong); }
+  .pj-card.fini { opacity: .65; }
+  .pj-card.fini:hover { opacity: 1; }
+  .pj-nom { align-self: flex-start; font-size: 14.5px; }
+  .pj-bar { height: 6px; border-radius: 3px; background: var(--surface-2); margin: 14px 0 8px; overflow: hidden; }
+  .pj-bar div { height: 100%; border-radius: 3px; }
+  .pj-info { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
+  .pj-nom + .pj-info { margin-top: 12px; }
+  .pj-info.late, .pj-next .late { color: #b4544f; }
+  .pj-next { display: flex; align-items: center; gap: 10px; padding-top: 12px; font-size: 13.5px; }
+  .pj-next-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pj-next-d { flex: none; font-size: 12.5px; color: var(--text-soft); }
+  .pj-sep { flex: 1; min-height: 12px; border-bottom: 1px solid var(--border); }
+  .epure .tbl-row.sub .tbl-title { padding-left: 40px; }
+  .grp-band .overdue-btn { margin-left: auto; font-weight: 500; }
+  .bl-nav .bl-nav-lbl { text-transform: none; }
+
+  .ht { display: grid; grid-template-columns: minmax(0, 1fr) repeat(7, 38px) 92px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 16px; }
+  .ht-r { display: contents; }
+  .ht-j { text-align: center; font-size: 12px; color: var(--text-faint); padding: 8px 0; }
+  .ht-j.on { color: var(--text); font-weight: 700; }
+  .ht-j.fin { text-align: right; }
+  .ht-n, .ht-c, .ht-s { border-top: 1px solid var(--border); min-height: 56px; display: flex; align-items: center; }
+  .ht-n { gap: 12px; cursor: pointer; min-width: 0; padding-right: 8px; }
+  .ht-n:hover .hs-name { color: var(--accent); }
+  .ht-n .hs-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ht-c { justify-content: center; }
+  .ht-c.ok { cursor: pointer; }
+  .ht-c .hs-cell { width: 26px; height: 26px; border-radius: 7px; }
+  .ht-c .hs-cell.today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+  .ht-s { justify-content: flex-end; font-size: 13px; color: var(--text-soft); white-space: nowrap; }
+  .ht-s b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .ht-sm { display: none; }
+
+  .bl-phrase { margin: 14px 0 4px; font-size: 18px; line-height: 1.5; max-width: 60ch; }
+  .bl-phrase b { font-weight: 600; }
+  .bl-moy { margin: 0 0 18px; font-size: 13.5px; color: var(--text-soft); }
+  .bl-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; margin: 6px 0 26px; align-items: start; }
+  .bl-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
+  .bl-h .bl-sub-toggle { font-weight: 400; }
+  .bl-l { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 5px 8px; align-items: center; padding: 7px 0; font-size: 14px; }
+  .bl-l.sous { padding: 4px 0; font-size: 13px; color: var(--text-soft); }
+  .bl-l-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bl-l-v { font-size: 13px; color: var(--text-soft); white-space: nowrap; }
+  .bl-l-b { grid-column: 2 / -1; height: 10px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .bl-l.sous .bl-l-b { height: 5px; }
+  .bl-l-b div { height: 100%; border-radius: 4px; min-width: 3px; }
+  .bl-j { display: flex; align-items: flex-end; gap: 6px; height: 216px; }
+  .bl-j.mois { gap: 2px; }
+  .bl-jc { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .bl-jt { font-size: 11.5px; color: var(--text-soft); margin-bottom: 4px; white-space: nowrap; }
+  .bl-jb { width: 100%; max-width: 34px; display: flex; flex-direction: column-reverse; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden; }
+  .bl-jb i { display: block; width: 100%; flex: 1 1 0; min-height: 0; }
+  .bl-jl { width: 100%; height: 24px; padding-top: 6px; border-top: 1px solid var(--border-strong); text-align: center; font-size: 12px; color: var(--text-faint); white-space: nowrap; }
+  .bl-jl.on { color: var(--text); font-weight: 700; }
+  @media (max-width: 640px) {
+    .ht { grid-template-columns: minmax(0, 1fr) repeat(7, 29px); padding: 4px 10px; }
+    .ht-s, .ht-j.fin { display: none; }
+    .ht-sm { display: block; }
+    .ht-n { gap: 8px; }
+    .ht-n .hs-ico { width: 26px; height: 26px; border-radius: 8px; }
+    .ht-n .hs-name { font-size: 14px; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+    .ht-c .hs-cell { width: 23px; height: 23px; font-size: 12px; }
+    .bl-phrase { font-size: 16.5px; }
+  }
+
+  .crm-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+  .crm-filtres .pill-select { width: auto; flex: 0 1 auto; min-width: 0; }
+  .crm-l { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-top: 1px solid var(--border); cursor: pointer; }
+  .crm-l:hover { background: var(--surface-2); }
+  .crm-l-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .crm-l-m { flex: 1; min-width: 0; }
+  .crm-l-n { font-size: 14.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crm-l-s { font-size: 12.5px; color: var(--text-soft); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crm-l-s.urgent { color: #b4544f; font-weight: 500; }
+  .crm-l-e { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; }
+  .crm-l-e .etq { padding: 2px 9px; font-size: 12px; }
+  .crm-l-a { display: flex; flex: none; width: 72px; justify-content: flex-end; }
+  .crm-l-a a, .crm-l-a button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--text-soft); cursor: pointer; }
+  .crm-l-a a:hover, .crm-l-a button:hover { background: var(--surface); color: var(--accent); }
+  @media (max-width: 640px) {
+    .crm-l { flex-wrap: wrap; gap: 4px 10px; padding: 11px 2px; }
+    .crm-l-m { flex: 1 1 0; }
+    .crm-l-e { order: 5; flex: 1 0 100%; justify-content: flex-start; padding-left: 46px; }
+    .crm-l-e:empty { display: none; }
+    .crm-l-a { width: auto; }
+    .crm-filtres .pill-select { flex: 1 1 40%; }
+  }
+
+  .mail-head2 .space-sum { display: flex; align-items: center; gap: 8px; }
+  .mail-head2 .mail-account { margin: 0; }
+  .mail-tools { display: flex; gap: 8px; align-items: center; padding: 0 0 10px; }
+  .mail-main .mail-filterbar { padding: 0 0 10px; }
+  .mail-main .mail-search-banner { border-radius: 8px; border: 0; margin-bottom: 8px; }
+  .mail-rail { padding: 0 10px 0 0; border-right: 0; flex-basis: 178px; }
+  .mail-lire-act { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .mail-lire-act .mail-move-menu { right: auto; left: 0; }
+  .mail-layout.trois { height: calc(100vh - 205px); height: calc(100dvh - 205px); min-height: 420px; }
+  .mail-layout.trois .mail-main { flex: 0 0 340px; overflow-y: auto; padding-right: 10px; }
+  .mail-layout.trois .mail-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .mail-pane-vide { margin: auto; padding: 24px; text-align: center; font-size: 13.5px; color: var(--text-faint); }
+  .trois .mail-row { position: relative; grid-template-columns: 26px 24px minmax(0, 1fr) auto; grid-template-areas: "av from from date" "star subj subj subj"; gap: 1px 8px; padding: 10px; border-bottom: 1px solid var(--border); align-items: start; }
+  .trois .mail-compact .mail-row { padding: 6px 10px; }
+  .trois .mail-row.open { background: var(--accent-soft); border-radius: 8px; border-bottom-color: transparent; }
+  .trois .mail-row .mail-from { grid-area: 1 / 1 / 2 / 4; }
+  .trois .mail-row .mail-date { grid-area: date; padding-top: 3px; }
+  .trois .mail-row .mail-star { grid-area: star; }
+  .trois .mail-row .mail-subj { grid-area: subj; }
+  .trois .mail-subj b, .trois .mail-subj i { display: block; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
+  .trois .mail-compact .mail-subj i { display: none; }
+  .trois .mail-row .mail-check { position: absolute; left: 11px; top: 10px; z-index: 1; background: var(--bg); }
+  .trois .mail-row .mail-move-wrap { position: absolute; right: 34px; bottom: 6px; }
+  .trois .mail-row .mail-trash { position: absolute; right: 6px; bottom: 6px; }
+  .trois .mail-row .mail-move, .trois .mail-row .mail-trash { background: var(--bg-soft); border-radius: 6px; }
+
+  .n3-search { padding: 12px 12px 0; }
+  .n3-search .sec-search, .nmob-q .sec-search { min-height: 36px; }
+  .nmob-q { margin: 0 0 14px; }
+  .n3-list-head { top: 0; }
+  .n3-row-snip { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+  .n3-row-date { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .n3-row-date .etq { padding: 1px 8px; font-size: 11.5px; gap: 5px; max-width: 150px; }
+  .n3-rec { margin: auto; width: min(520px, 100%); padding: 24px; }
+  .n3-rec-t { font-size: 13px; font-weight: 600; color: var(--text-soft); margin-bottom: 10px; }
+  .n3-rec button { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; font: inherit; color: var(--text); cursor: pointer; }
+  .n3-rec button:hover { border-color: var(--border-strong); }
+  .n3-rec button b { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; }
+  .n3-rec button span.s { display: block; font-size: 12.5px; color: var(--text-soft); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .sec-head .space-title { flex: 1; }
+    .sec-head .space-sum { order: 9; flex: 1 0 100%; }
+    .sec-head .space-sum:empty { display: none; }
+    .sec-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 12px; padding: 0 12px; scrollbar-width: none; }
+    .sec-tabs::-webkit-scrollbar { display: none; }
+    .sec-tab { flex: none; }
+    .ht-rec, .tbl-row .sub-chev-gap { display: none; }
+  }
+
+  html[data-theme="dark"] .grp-band.late { background: color-mix(in srgb, #c0564f 22%, transparent); color: #eda59f; }
+  html[data-theme="dark"] .grp-band .overdue-btn { background: transparent; color: #eda59f; }
+  html[data-theme="dark"] .space-sum .late, html[data-theme="dark"] .pj-info.late, html[data-theme="dark"] .pj-next .late, html[data-theme="dark"] .crm-l-s.urgent { color: #e58f88; }
 </style>
 </head>
 <body>
@@ -17350,31 +17525,26 @@ function renderHabitsSpace() {
     }
   });
   const wkPct = wkDue ? Math.round(wkDone / wkDue * 100) : 0;
-  const meilleure = habits.reduce((m, h) => Math.max(m, habitIsWeekly(h) ? habitWeekStreak(h) : habitStreak(h)), 0);
 
+  const pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+  const meilleureTxt = habits.filter(h => !habitIsWeekly(h)).reduce((m, h) => Math.max(m, habitStreak(h)), 0);
+  const resume = !habits.length ? '' : [dueToday ? `${doneToday} sur ${dueToday} aujourd'hui` : "rien de prévu aujourd'hui", wkDue ? `${wkPct} % cette semaine` : '', meilleureTxt > 1 ? `meilleure série ${meilleureTxt} jours` : ''].filter(Boolean).join(' · ');
   let html = `<div class="space">
-    <div class="space-head">
+    <div class="space-head sec-head">
       <span class="space-title">Habitudes</span>
-      <span class="space-count">${dueToday ? `${doneToday}/${dueToday} aujourd'hui` : "rien de prévu aujourd'hui"}</span>
+      <span class="space-sum">${resume}</span>
+      <button class="sec-btn fort" onclick="openHabitModal()">${ICON_PLUS} Ajouter</button>
     </div>`;
 
   if (!habits.length) {
-    html += `<div class="space-empty" style="padding:40px 20px">Aucune habitude pour l'instant.<br>Clique sur « ＋ Ajouter » pour un rappel récurrent (sport, médicament, lecture…).</div>
-      <div style="margin-top:16px"><span class="space-add" onclick="openHabitModal()">${ICON_PLUS} Ajouter une habitude</span></div></div>`;
+    html += `<div class="space-empty" style="padding:40px 20px">Aucune habitude pour l'instant.<br>Clique sur « Ajouter » pour un rappel récurrent (sport, médicament, lecture…).</div></div>`;
     canvas.innerHTML = html;
     return;
   }
 
-  html += `<div class="kpis">
-      <div class="kpi"><div class="kpi-val">${habits.length}</div><div class="kpi-lbl">habitude${habits.length > 1 ? 's' : ''}</div></div>
-      <div class="kpi"><div class="kpi-val">${doneToday}/${dueToday}</div><div class="kpi-lbl">faites aujourd'hui</div></div>
-      <div class="kpi"><div class="kpi-val">${wkPct} %</div><div class="kpi-lbl">cette semaine</div></div>
-      <div class="kpi"><div class="kpi-val">${meilleure} 🔥</div><div class="kpi-lbl">plus longue série en cours</div></div>
-    </div>
-    <div class="space-bar"><span class="space-add" onclick="openHabitModal()">${ICON_PLUS} Ajouter une habitude</span></div>`;
-
   const dowLetters = weekDays.map(d => DOW_SHORT[d.getDay()].charAt(0).toUpperCase());
-  html += '<div class="hs-list">';
+  // un seul tableau : les jours en tête, une ligne par habitude
+  html += '<div class="ht"><div class="ht-r"><span></span>' + weekDays.map((d, i) => `<span class="ht-j ${ymd(d) === ymd(today) ? 'on' : ''}">${dowLetters[i]}</span>`).join('') + '<span class="ht-j fin">Série</span></div>';
   habits.forEach(h => {
     const col = h.color || '#eae8e4';
     const weekly = habitIsWeekly(h);
@@ -17390,36 +17560,28 @@ function renderHabitsSpace() {
       const partial = !weekly && prevu && habitDayPartial(h, d);
       const cls = ['hs-cell', !prevu ? 'off' : '', done ? 'done' : '', partial ? 'partial' : '',
         futur ? 'future' : '', ymd(d) === ymd(today) ? 'today' : ''].filter(Boolean).join(' ');
-      const style = done ? `background:${dotOf(col)};border-color:${dotOf(col)}`
+      const style = done ? `background:${dotOf(col)};border-color:${dotOf(col)};color:${inkOn(dotOf(col))}`
         : (prevu ? `border-color:${dotOf(col)}` : '');
-      const onclick = (prevu && !futur) ? ` onclick="toggleHabitDay('${h.id}','${k}',event)"` : '';
-      return `<div class="hs-day">
-        <span class="hs-dow">${dowLetters[i]}</span>
-        <span class="${cls}" style="${style}"${onclick}>${done ? '✓' : ''}</span>
-      </div>`;
+      const ok = prevu && !futur;
+      return `<div class="ht-c ${ok ? 'ok' : ''}"${ok ? ` onclick="toggleHabitDay('${h.id}','${k}',event)" title="${esc(h.name)}, ${fmtDateShort(k)}"` : ''}><span class="${cls}" style="${style}">${done ? '✓' : ''}</span></div>`;
     }).join('');
-    let sub, streak, streakTitle;
+    let sub, streak, unite;
     if (weekly) {
       const target = habitWeekTargetN(h), wd = habitWeekDone(h, weekStart);
       streak = habitWeekStreak(h);
-      streakTitle = `${streak} semaine${streak > 1 ? 's' : ''} d'affilée`;
+      unite = 'semaine';
       sub = `${target}× / semaine · <b class="hs-goal ${wd >= target ? 'ok' : ''}">${wd}/${target}</b> cette semaine`;
     } else {
       const best = habitBestStreak(h);
       streak = habitStreak(h);
-      streakTitle = 'Série en cours';
-      sub = `${habitTimes(h).join(' · ')}${best ? ` · record ${best} j` : ''}`;
+      unite = 'jour';
+      sub = `${habitTimes(h).join(' · ')}${best ? `<span class="ht-rec"> · record ${best} j</span>` : ''}`;
     }
-    html += `<div class="hs-card">
-      <div class="hs-top" onclick="openHabitDetail('${h.id}')" title="Voir le détail">
-        ${marque}
-        <div class="hs-name-wrap">
-          <div class="hs-name">${esc(h.name)}</div>
-          <div class="hs-sub">${sub}</div>
-        </div>
-        <div class="hs-streak" title="${streakTitle}">${streak}<span class="hs-fire">🔥</span></div>
-      </div>
-      <div class="hs-week">${cells}</div>
+    const serie = `<b>${streak}</b>${unite}${streak > 1 ? 's' : ''}`;
+    html += `<div class="ht-r">
+      <div class="ht-n" onclick="openHabitDetail('${h.id}')" title="Voir le détail">${marque}
+        <div class="hs-name-wrap"><div class="hs-name">${esc(h.name)}</div><div class="hs-sub">${sub}</div><div class="hs-sub ht-sm">${streak ? `série : ${pl(streak, unite)}` : ''}</div></div>
+      </div>${cells}<div class="ht-s" title="Série en cours">${serie}</div>
     </div>`;
   });
   html += '</div></div>';
@@ -18222,21 +18384,31 @@ function tblSetDue(id, ev) {
 }
 window.tblOpenProj = tblOpenProj; window.tblOpenCat = tblOpenCat; window.tblOpenPrio = tblOpenPrio; window.tblSetDue = tblSetDue;
 
-function taskKpisHtml() {
+/* Onglets de « Mes tâches » : un onglet = une valeur de cfg.filter ('active' et 'all' = « Toutes ») */
+function tsInTab(t, f) {
   const today = ymd(new Date());
-  const weekStart = ymd(startOfWeek(new Date()));
-  const all = state.tasks;
-  const aFaire = all.filter(t => !t.done).length;
-  const enRetard = all.filter(t => !t.done && t.due && t.due < today).length;
-  const completeeSemaine = all.filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) >= weekStart).length;
-  const sansDate = all.filter(t => !t.done && !t.due).length;
-  const kpi = (val, label, cls = '') => `<div class="kpi ${cls}"><div class="kpi-val">${val}</div><div class="kpi-lbl">${label}</div></div>`;
-  return `<div class="kpis">
-    ${kpi(aFaire, 'tâche' + (aFaire > 1 ? 's' : '') + ' à faire')}
-    ${kpi(enRetard, 'en retard', enRetard ? 'warn' : '')}
-    ${kpi(completeeSemaine, 'complétée' + (completeeSemaine > 1 ? 's' : '') + ' cette semaine')}
-    ${kpi(sansDate, 'sans date')}
-  </div>`;
+  if (f === 'done') return t.done;
+  if (f === 'all') return true;
+  if (t.done) return false;
+  const ok = x => f === 'today' ? !!x.due && x.due <= today : f === 'upcoming' ? x.due > today : f === 'nodate' ? !x.due : true;
+  // une sous-tâche vit sous son parent : le parent suit dans l'onglet où elle tombe
+  return ok(t) || (f !== 'nodate' && subtasksOf(t.id).some(x => !x.done && ok(x)));
+}
+function setTasksTab(k) {
+  const cfg = tasksSpaceCfg();
+  if (cfg.filter === 'active' || cfg.filter === 'all') cfg.toutes = cfg.filter;   // « Toutes » garde le réglage avec ou sans les terminées
+  setTasksSpace('filter:' + (k === 'toutes' ? cfg.toutes || 'active' : k));
+}
+window.setTasksTab = setTasksTab;
+function tasksTabsHtml(cfg) {
+  const tops = topLevelTasks(state.tasks).filter(t => fltMatch('tasks', t)), n = f => tops.filter(t => tsInTab(t, f)).length;
+  return secTabsHtml([['today', "Aujourd'hui", n('today')], ['upcoming', 'À venir', n('upcoming')], ['nodate', 'Sans date', n('nodate')], ['toutes', 'Toutes', n('active')], ['done', 'Faites', 0]],
+    ['active', 'all'].includes(cfg.filter) ? 'toutes' : cfg.filter, 'setTasksTab');
+}
+function tasksSummary() {
+  const n = topLevelTasks(state.tasks).filter(t => !t.done).length, late = overdueTasks().length, ws = ymd(startOfWeek(new Date()));
+  const faites = state.tasks.filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) >= ws).length;
+  return `${n} à faire${late ? `, <span class="late">${late} en retard</span>` : ''}${faites ? ` · ${faites} faite${faites > 1 ? 's' : ''} cette semaine` : ''}`;
 }
 /* ============================================================
    SAISIE RAPIDE (langage naturel) + BOÎTE DE RÉCEPTION
@@ -18308,12 +18480,18 @@ function friendlyDate(ymdStr) {
 }
 
 // barre de saisie rapide (id unique par emplacement : 'qaTasks', 'qaHome'…)
-function quickAddHtml(id) {
+/* Onglets d'une section : [[clé, libellé, nombre]] ; fn = nom de la fonction appelée avec la clé */
+function secTabsHtml(tabs, cur, fn) {
+  return `<div class="sec-tabs">${tabs.map(([k, l, n]) => `<button type="button" class="sec-tab ${k === cur ? 'on' : ''}" aria-pressed="${k === cur}" onclick="${fn}('${k}')">${esc(l)}${n ? `<i>${n}</i>` : ''}</button>`).join('')}</div>`;
+}
+function qaDetails(id) { const v = $(id).value; openModal('task'); $('fTitle').value = v; }
+window.qaDetails = qaDetails;
+function quickAddHtml(id, details) {
   return `<div class="quick-add">
     <div class="qa-row"><span class="qa-ico">${ICON_PLUS}</span>
       <input id="${id}" class="qa-input" type="text" autocomplete="off" spellcheck="false"
         placeholder="Ajouter vite : « Appeler Léa demain 15h !haute »"
-        oninput="quickPreview('${id}')" onkeydown="quickAddKey(event,'${id}')"></div>
+        oninput="quickPreview('${id}')" onkeydown="quickAddKey(event,'${id}')">${details ? `<button type="button" class="qa-more" onclick="qaDetails('${id}')" title="Ouvrir la fenêtre complète">Détails</button>` : ''}</div>
     <div class="qa-preview" id="${id}-pv"></div>
   </div>`;
 }
@@ -19619,37 +19797,26 @@ function renderTasksSpace() {
   const cfg = tasksSpaceCfg();
   const today = ymd(new Date());
   let list = state.tasks.slice();
-  if (cfg.filter === 'active') list = list.filter(t => !t.done);
-  else if (cfg.filter === 'done') list = list.filter(t => t.done);
+  list = list.filter(t => tsInTab(t, cfg.filter));
   // filtres par propriété (ET entre propriétés, OU entre valeurs d'une même propriété)
   list = list.filter(t => fltMatch('tasks', t));
   // tri de base : par échéance, les sans-date à la fin
   list.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.title || '').localeCompare(b.title || '', undefined, {sensitivity:'base'}));
 
   const groups = groupTasks(list, cfg.groupBy);
-  const nTodo = state.tasks.filter(t => !t.done).length;
-
-  const tab = (key, label, active) =>
-    `<span class="space-tab ${active ? 'on' : ''}" onclick="setTasksSpace('${key}')">${label}</span>`;
-
-  const nFilters = fltCount(fltEnsureTree(cfg)) + (cfg.filter !== 'active' ? 1 : 0);
-
+  const nFilters = fltCount(fltEnsureTree(cfg));
   let html = `<div class="space wide">
-    <div class="space-head">
+    <div class="space-head sec-head">
       <span class="space-title">Mes tâches</span>
-      <span class="space-count">${nTodo} à faire</span>
+      <span class="space-sum">${tasksSummary()}</span>
+      <button class="ndb-set ${tsSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, groupe, vues" aria-label="Réglages de l'affichage" onclick="tsToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
     </div>
-    ${taskKpisHtml()}
-    ${quickAddHtml('qaTasks')}
-    ${overdueBarHtml()}
-    ${inboxBlockHtml()}
-    <div class="space-bar">
-      <span class="space-add" onclick="openModal('task')">${ICON_PLUS} Ajouter une tâche</span>
-      <span style="flex:1"></span>
-      <button class="ndb-set ${tsSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, groupe, vues" onclick="tsToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
-    </div>
-    ${fltQuickChipsHtml('tasks')}
-    ${renderTsSettings()}`;
+    ${renderTsSettings()}
+    ${quickAddHtml('qaTasks', true)}
+    ${tasksTabsHtml(cfg)}
+    ${['done', 'nodate', 'upcoming'].includes(cfg.filter) || (cfg.layout !== 'kanban' && cfg.layout !== 'matrix' && cfg.groupBy === 'due') ? '' : overdueBarHtml()}
+    ${['done', 'today', 'upcoming'].includes(cfg.filter) ? '' : inboxBlockHtml()}
+    ${nFilters ? fltQuickChipsHtml('tasks') : ''}`;
 
   // ---- disposition « Matrice » (Eisenhower) : 4 cadrans par priorité, glisser change la priorité ----
   if (cfg.layout === 'matrix') {
@@ -19658,7 +19825,7 @@ function renderTasksSpace() {
   }
 
   if (!groups.length) {
-    html += `<div class="space-empty">Rien ici pour l'instant.<br>Clique sur « Ajouter une tâche » pour commencer.</div></div>`;
+    html += `<div class="space-empty">${({ today: "Rien à faire aujourd'hui.", upcoming: 'Rien de prévu pour la suite.', nodate: 'Toutes tes tâches ont une date.', done: 'Aucune tâche terminée pour le moment.' })[cfg.filter] || "Rien ici pour l'instant.<br>Écris ta première tâche dans la barre ci-dessus."}</div></div>`;
     canvas.innerHTML = html;
     return;
   }
@@ -19728,14 +19895,14 @@ function renderTasksSpace() {
   const projCell = t => {
     const p = t.projectId ? projById(t.projectId) : null;
     const inner = p
-      ? `<span class="tbl-cell-inner" style="background:${tblTint(p.color, .16)};color:${dotOf(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>`
+      ? `<span class="tbl-cell-inner" style="${etqStyle(etqProj(p))}">${esc(p.name)}</span>`
       : `<span class="tbl-empty">+ Projet</span>`;
     return `<td class="tbl-cell" onclick="tblOpenProj('${t.id}',event)">${inner}</td>`;
   };
   const catCell = t => {
     const c = catById(t.catId);
     const inner = c
-      ? `<span class="tbl-cell-inner" style="background:${tblTint(catColor(c), .16)};color:${dotOf(catColor(c))}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>`
+      ? `<span class="tbl-cell-inner" style="${etqStyle(etqCat(c))}" title="${esc(catPath(c))}">${esc(c.name)}</span>`
       : `<span class="tbl-empty">+ Agenda</span>`;
     return `<td class="tbl-cell" onclick="tblOpenCat('${t.id}',event)">${inner}</td>`;
   };
@@ -19784,7 +19951,7 @@ function renderTasksSpace() {
       /* couleur de bande dérivée de g.pill (couleurs de statut personnalisables) : teinte
          claire en fond, version soutenue pour le texte. « En retard » garde sa teinte rouge. */
       const tinted = g.pill ? `style="background:${tblTint(g.pill, .16)};color:${dotOf(g.pill)}"` : '';
-      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span></div></td></tr>`;
+      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
     }
 
     g.items.forEach(t => {
@@ -19792,14 +19959,14 @@ function renderTasksSpace() {
       if (showSub && !subCollapsed(t.id)) {
         // les sous-tâches suivent leur parent, filtrées comme le reste de la vue
         let enf = subtasksOf(t.id);
-        if (cfg.filter === 'active') enf = enf.filter(x => !x.done);
-        else if (cfg.filter === 'done') enf = enf.filter(x => x.done);
+        if (cfg.filter === 'done') enf = enf.filter(x => x.done);
+        else if (cfg.filter !== 'all') enf = enf.filter(x => !x.done);
         rows += enf.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(x => ligne(x, true, g.key)).join('');
       }
     });
   });
 
-  html += `<table class="tbl-table">${theadHtml}<tbody>${rows}</tbody></table>`;
+  html += `<table class="tbl-table ${fullCols ? '' : 'epure'}">${theadHtml}<tbody>${rows}</tbody></table>`;
   canvas.innerHTML = html + '</div>';
 }
 
@@ -20555,23 +20722,13 @@ function projDatesText(p) {
 }
 
 /* Bandeau d'indicateurs de l'espace Projets : l'essentiel en un coup d'œil. */
-function projKpisHtml(list) {
-  const stats = list.map(projStats);
-  const actifs = list.filter(p => projStatut(p) !== 'fini').length;
-  const total = stats.reduce((n, s) => n + s.total, 0);
-  const done = stats.reduce((n, s) => n + s.done, 0);
-  const pct = total ? Math.round(done / total * 100) : 0;
-  const late = stats.reduce((n, s) => n + s.late, 0);
-  const aujourdhui = ymd(new Date());
-  const dans7j = ymd(new Date(Date.now() + 7 * 86400000));
-  const semaine = state.tasks.filter(t => !t.done && t.projectId && t.due && t.due >= aujourdhui && t.due <= dans7j).length;
-  const kpi = (val, label, cls = '') => `<div class="kpi ${cls}"><div class="kpi-val">${val}</div><div class="kpi-lbl">${label}</div></div>`;
-  return `<div class="kpis">
-    ${kpi(actifs, 'projet' + (actifs > 1 ? 's' : '') + ' actif' + (actifs > 1 ? 's' : ''))}
-    ${kpi(pct + ' %', 'avancement global')}
-    ${kpi(late, 'tâche' + (late > 1 ? 's' : '') + ' en retard', late ? 'warn' : '')}
-    ${kpi(semaine, 'échéance' + (semaine > 1 ? 's' : '') + ' sous 7 jours')}
-  </div>`;
+/* Onglets de la section Projets (cartes et tableau ; la frise montre toujours tout) */
+const PROJ_TABS = { encours: ['encours', 'retard'], avenir: ['avenir'], sansdate: ['sansdate'], fini: ['fini'] };
+function setProjTab(k) { projSpaceCfg().tab = k; save(); render(); }
+window.setProjTab = setProjTab;
+function projSummary(all) {
+  const n = all.filter(p => PROJ_TABS.encours.includes(projStatut(p))).length, late = all.reduce((s, p) => s + projStats(p).late, 0);
+  return `${n} en cours${late ? `, <span class="late">${late} tâche${late > 1 ? 's' : ''} en retard</span>` : ''}`;
 }
 
 /* Vue « Tableau » : une ligne par projet, en-têtes cliquables pour trier.
@@ -20641,38 +20798,44 @@ function renderProjectsSpace() {
   const cfg = projSpaceCfg();
   const all = state.projects.slice();
   const filtered = all.filter(p => fltMatch('projects', p));
-  const tab = (m, label) => `<span class="space-tab ${cfg.mode === m ? 'on' : ''}" onclick="setProjSpace('${m}')">${label}</span>`;
   const nFilters = fltCount(fltEnsureTree(cfg));
+  const parOnglet = k => k === 'tous' ? filtered : filtered.filter(p => PROJ_TABS[k].includes(projStatut(p)));
+  // un onglet vide ne doit pas laisser croire que les projets ont disparu
+  let onglet = cfg.tab === 'tous' || PROJ_TABS[cfg.tab] ? cfg.tab : 'encours';
+  if (!cfg.tab && !parOnglet(onglet).length) onglet = 'tous';
+  const lbl = k => projStatutMeta(k).label;
 
   let html = `<div class="space wide">
-    <div class="space-head">
+    <div class="space-head sec-head">
       <span class="space-title">Projets</span>
-      <span class="space-count">${filtered.length} projet${filtered.length > 1 ? 's' : ''}</span>
-      <span style="flex:1"></span>
-      <button class="space-head-btn" onclick="openTplManager('project')" title="Modèles de projet">${ICON_TPL} Modèles</button>
+      <span class="space-sum">${projSummary(all)}</span>
+      <button class="sec-btn" onclick="openTplManager('project')" title="Modèles de projet">${ICON_TPL} Modèles</button>
+      <button class="sec-btn fort" onclick="openProjModal()">${ICON_PLUS} Nouveau projet</button>
+      <button class="ndb-set ${prSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, tri, vues" aria-label="Réglages de l'affichage" onclick="prToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
     </div>
+    ${renderPrSettings()}
     ${radarBandHtml()}
-    ${filtered.length ? projKpisHtml(filtered) : ''}
-    <div class="space-bar">
-      <span class="space-add" onclick="openProjModal()">${ICON_PLUS} Ajouter un projet</span>
-      <span style="flex:1"></span>
-      ${cfg.mode === 'timeline' ? `<span class="space-sort-lbl">Maj + molette</span>${Math.abs(tlPan) > 0.5 ? `<span class="space-tab on" onclick="resetTlPan()">Recentrer</span>` : ''}<span class="space-sep">·</span>` : ''}
-      <button class="ndb-set ${prSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, tri, vues" onclick="prToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
-    </div>
-    ${fltQuickChipsHtml('projects')}
-    ${renderPrSettings()}`;
+    ${cfg.mode === 'timeline'
+      ? `<div class="space-bar"><span class="space-sort-lbl">Maj + molette</span>${Math.abs(tlPan) > 0.5 ? `<span class="space-tab on" onclick="resetTlPan()">Recentrer</span>` : ''}</div>`
+      : all.length ? secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') : ''}
+    ${nFilters ? fltQuickChipsHtml('projects') : ''}`;
 
   if (!all.length) {
-    canvas.innerHTML = html + `<div class="space-empty">Aucun projet pour l'instant.<br>Clique sur « Ajouter un projet » pour en créer un.</div></div>`;
+    canvas.innerHTML = html + `<div class="space-empty">Aucun projet pour l'instant.<br>Clique sur « Nouveau projet » pour en créer un.</div></div>`;
     return;
   }
   if (!filtered.length) {
     canvas.innerHTML = html + `<div class="space-empty">Aucun projet ne correspond à ce filtre.</div></div>`;
     return;
   }
-  let tries = sortProjects(filtered, cfg.sort);
+  const montres = cfg.mode === 'timeline' ? filtered : parOnglet(onglet);
+  if (!montres.length) {
+    canvas.innerHTML = html + `<div class="space-empty">Aucun projet dans cet onglet.</div></div>`;
+    return;
+  }
+  let tries = sortProjects(montres, cfg.sort);
   if (cfg.sortDir === 'desc') tries = tries.reverse();
-  html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut')
+  html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
         : cfg.mode === 'table' ? projTableHtml(tries)
         : projTimelineHtml(tries);
   canvas.innerHTML = html + '</div>';
@@ -20706,23 +20869,26 @@ const enteteStatut = g => g.label
   ? `<div class="grp-head"><span class="grp-pill" style="background:${g.couleur};color:${inkOn(g.couleur)}"><span class="pill-dot" style="background:${dotOf(g.couleur)}"></span>${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span></div>`
   : '';
 
+// ce qu'il reste à faire en premier dans un projet : retard, puis échéance la plus proche, puis sans date
+function projNextTask(p) {
+  return state.tasks.filter(t => t.projectId === p.id && !t.done && !t.cancelled)
+    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'))[0];
+}
 function projCardsHtml(list, grouper) {
-  const cp = projSpaceCfg().properties;
-  return parStatut(list, grouper).map(g => enteteStatut(g) + '<div class="pcards">' + g.items.map(p => {
-    const st = projStats(p);
-    const fini = st.total > 0 && st.done === st.total;
-    const phase = cp.phase ? projPhase(p) : null;
-    const custom = projCustomCellsHtml(p);
-    return `<div class="pcard${fini ? ' pcard-done' : ''}" style="border-left-color:${dotOf(p.color)}" onclick="openPage('projects','${p.id}')">
-      <div class="pcard-name">${iconOf(p, 'projects')} ${esc(p.name)}</div>
-      ${cp.dates ? `<div class="pcard-dates">${esc(projDatesText(p))}</div>` : ''}
-      ${cp.progress ? `<div class="pbar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>
-      <div class="pcard-foot"><span>${st.done} / ${st.total} tâche${st.total > 1 ? 's' : ''}</span><span>${st.pct} %</span></div>` : ''}
-      ${phase ? `<div class="pcard-phase" title="Phase en cours">${esc(phase.title)} · ${subProgress(phase.id).done}/${subProgress(phase.id).total}</div>` : ''}
-      ${cp.late && st.late ? `<div class="pcard-warn">${st.late} en retard</div>`
-        : cp.next && st.next ? `<div class="pcard-foot" style="margin-top:5px"><span>prochaine : ${esc(formatDue(st.next.due))}</span></div>`
-        : cp.next && st.total && st.done === st.total ? `<div class="pcard-foot" style="margin-top:5px"><span>terminé</span></div>` : ''}
-      ${custom ? `<div class="pcard-foot" style="margin-top:5px;flex-wrap:wrap;gap:4px">${custom}</div>` : ''}
+  const cp = projSpaceCfg().properties, today = ymd(new Date());
+  return parStatut(list, grouper).map(g => enteteStatut(g) + '<div class="pj-cards">' + g.items.map(p => {
+    const st = projStats(p), fini = st.total > 0 && st.done === st.total;
+    const phase = cp.phase ? projPhase(p) : null, custom = projCustomCellsHtml(p), next = cp.next ? projNextTask(p) : null;
+    const infos = [cp.progress ? (st.total ? `${st.done} tâche${st.done > 1 ? 's' : ''} sur ${st.total}` : 'aucune tâche') : '', cp.dates ? projDatesText(p) : ''].filter(Boolean).join(' · ');
+    const ink = p.textColor || inkOn(p.color || '#eae8e4');
+    return `<div class="pj-card${fini ? ' fini' : ''}" onclick="openPage('projects','${p.id}')">
+      <span class="etq pj-nom" style="${etqStyle(etqProj(p))}">${p.icon && ICON_LIB[p.icon] ? iconSvg(p.icon, 16, ink) : ''}<span class="etq-t">${esc(p.name)}</span></span>
+      ${cp.progress ? `<div class="pj-bar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>` : ''}
+      ${infos ? `<div class="pj-info">${esc(infos)}</div>` : ''}
+      ${phase ? `<div class="pj-info" title="Phase en cours">${esc(phase.title)} · ${subProgress(phase.id).done}/${subProgress(phase.id).total}</div>` : ''}
+      ${cp.late && st.late ? `<div class="pj-info late">${st.late} tâche${st.late > 1 ? 's' : ''} en retard</div>` : ''}
+      ${custom ? `<div class="pcard-foot" style="flex-wrap:wrap;gap:4px;justify-content:flex-start">${custom}</div>` : ''}
+      ${next ? `<div class="pj-sep"></div><div class="pj-next"><span class="task-check" style="border-color:${prioCol(next.prio || 'med')}" onclick="toggleTask('${next.id}',event)" title="Cocher"></span><span class="pj-next-t">${esc(next.title)}</span>${next.due ? `<span class="pj-next-d ${next.due < today ? 'late' : ''}">${esc(taskDueText(next))}</span>` : ''}</div>` : ''}
     </div>`;
   }).join('') + '</div>').join('');
 }
@@ -21965,7 +22131,39 @@ function crmGroupList(list, mode, relProp) {
   return out;
 }
 /* Bandeau du haut : ce qui demande une action aujourd'hui, plutôt qu'un simple répertoire. */
-function crmBandHtml(tid) {
+let crmQuery = '', crmFiltersOpen = false, crmRelToutes = false;   // le temps de la session
+function toggleCrmFilters() { crmFiltersOpen = !crmFiltersOpen; renderCrmSpace(); }
+function crmSearch(v) { crmQuery = v; $('crmRows').innerHTML = crmListHtml(); }   // la case de recherche n'est jamais reconstruite : elle garde le curseur
+// écrire à un contact : dans l'app si Gmail est connecté, sinon avec la messagerie de l'appareil
+function crmMail(id, ev) {
+  ev.stopPropagation();
+  const r = crmRecords().find(x => x.id === id), to = r && String((r.props || {})[(state.crmProps || {}).email] || '').trim();
+  if (!to) return;
+  if (gmailAccessToken || readStoredGmailToken()) gmailOpenCompose({ to }); else location.href = 'mailto:' + encodeURIComponent(to);
+}
+window.toggleCrmFilters = toggleCrmFilters; window.crmSearch = crmSearch; window.crmMail = crmMail;
+const CRM_ICO = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO_MAIL = CRM_ICO('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/>');
+const ICO_TEL = CRM_ICO('<path d="M6 3.5h2.6a1 1 0 0 1 1 .8l.7 3.2a1 1 0 0 1-.3 1L8.300 10.200a13 13 0 0 0 5.500 5.500l1.700-1.700a1 1 0 0 1 1-.3l3.200.7a1 1 0 0 1 .8 1V18a2.500 2.500 0 0 1-2.500 2.500A14.500 14.500 0 0 1 3.500 6 2.500 2.500 0 0 1 6 3.500z"/>');
+const ICO_LOUPE = CRM_ICO('<circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/>');
+const ICO_FILTRE = CRM_ICO('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');
+// une ligne de contact ; meta = texte de relance ou d'anniversaire, à la place des infos habituelles
+function crmLineHtml(r, meta, urgent) {
+  const tid = state.crmTableId, pr = k => String((r.props || {})[(state.crmProps || {})[k]] || '').trim();
+  const relProp = crmRelationProp(), st = crmStatutOf(r) ? crmStatutInfo(crmStatutOf(r)) : null, rel = relProp && crmRelationOf(r) ? crmRelationInfo(crmRelationOf(r)) : null;
+  const c = (rel || st || {}).color || '#eae8e4', last = (r.props || {})[state.crmDateProp], b = crmBdayIn(r);
+  const sub = meta || [pr('company') || personSub(tid, r), last ? 'dernier contact : ' + fmtDateShort(last) : '', b <= 45 ? 'anniversaire ' + (b === 0 ? "aujourd'hui" : b === 1 ? 'demain' : 'dans ' + b + ' jours') : ''].filter(Boolean).join(' · ');
+  const etq = o => o ? `<span class="etq" style="${etqStyle(o)}"><span class="etq-t">${esc(o.label)}</span></span>` : '';
+  const tel = pr('phone').replace(/[^\d+]/g, '');
+  return `<div class="crm-l" onclick="openPage('${tid}','${r.id}')">
+    <span class="crm-l-av" style="background:${c};color:${inkOn(c)}">${esc(initials(r.title))}</span>
+    <div class="crm-l-m"><div class="crm-l-n">${esc(r.title || 'Sans nom')}</div>${sub ? `<div class="crm-l-s ${urgent ? 'urgent' : ''}">${esc(sub)}</div>` : ''}</div>
+    <div class="crm-l-e">${meta ? '' : tagsOf(r).map(id => tagChipHtml(id)).join('')}${etq(rel)}${etq(st)}</div>
+    <div class="crm-l-a">${pr('email') ? `<button type="button" onclick="crmMail('${r.id}',event)" title="Écrire un mail" aria-label="Écrire à ${esc(r.title || '')}">${ICO_MAIL}</button>` : ''}${tel ? `<a href="tel:${tel}" onclick="event.stopPropagation()" title="Appeler ${esc(pr('phone'))}" aria-label="Appeler ${esc(r.title || '')}">${ICO_TEL}</a>` : ''}</div>
+  </div>`;
+}
+/* Qui relancer et quels anniversaires arrivent (sert au résumé et aux deux premières rubriques) */
+function crmActu() {
   const all = crmRecords();
   const bdays = all.filter(r => crmBdayIn(r) <= 45).sort((a, b) => crmBdayIn(a) - crmBdayIn(b)).slice(0, 6);
   // relances PROGRAMMÉES (date « À relancer le » due sous 14 jours ou en retard), prioritaires
@@ -21976,28 +22174,20 @@ function crmBandHtml(tid) {
   // puis relances PASSIVES (pas de contact depuis 90 j), en excluant celles déjà programmées
   const relancePassive = all.filter(r => !r.crmNoRelance && !dejaLa.has(r.id) && crmSinceLast(r) >= 90)
     .sort((a, b) => crmSinceLast(b) - crmSinceLast(a));
-  const relance = programmees.concat(relancePassive).slice(0, 6);
-  const row = (r, meta, urgent) => `<div class="crm-band-row" onclick="openPage('${tid}','${r.id}')">`
-    + `<span class="person-av">${esc(initials(r.title))}</span>${esc(r.title || 'Sans nom')}`
-    + `<span class="crm-band-meta${urgent ? ' urgent' : ''}">${esc(meta)}</span></div>`;
+  return { bdays, relance: programmees.concat(relancePassive) };
+}
+function crmBandHtml() {
+  const { bdays, relance } = crmActu();
   const jours = n => n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : 'dans ' + n + ' jours';
-  const depuis = n => n >= 9999 ? 'jamais contacté' : n >= 365 ? 'il y a plus d’un an' : 'il y a ' + n + ' jours';
+  const depuis = n => n >= 9999 ? 'jamais contacté' : 'dernier contact il y a ' + (n >= 365 ? 'plus d’un an' : n + ' jours');
   // libellé d'une ligne de relance : la date programmée prime sur le « depuis dernier contact »
   const relanceMeta = r => {
     const n = crmFollowUpIn(r);
     if (n !== null && n <= 14) return { txt: n < 0 ? 'à relancer, en retard de ' + (-n) + ' j' : n === 0 ? 'à relancer aujourd’hui' : 'à relancer ' + jours(n), urgent: n <= 0 };
     return { txt: depuis(crmSinceLast(r)), urgent: false };
   };
-  return `<div class="crm-band">
-    <div class="crm-band-card"><div class="crm-band-t">Anniversaires à venir</div>`
-    + (bdays.length ? bdays.map(r => row(r, jours(crmBdayIn(r)))).join('')
-        : `<div class="crm-band-empty">Aucun anniversaire dans les six prochaines semaines. Renseigne le champ Anniversaire d’une fiche pour les voir ici.</div>`)
-    + `</div>
-    <div class="crm-band-card"><div class="crm-band-t">À relancer</div>`
-    + (relance.length ? relance.map(r => { const m = relanceMeta(r); return row(r, m.txt, m.urgent); }).join('')
-        : `<div class="crm-band-empty">Personne à relancer. Renseigne « À relancer le » sur une fiche, ou laisse « Dernier contact » alimenter la liste au bout de 90 jours.</div>`)
-    + `</div>
-  </div>`;
+  return (relance.length ? `<div class="sec-sub">À relancer <span class="grp-n">· ${relance.length}</span></div>` + relance.slice(0, crmRelToutes ? undefined : 6).map(r => { const m = relanceMeta(r); return crmLineHtml(r, m.txt, m.urgent); }).join('') + (relance.length > 6 ? `<button class="qa-more" onclick="crmRelToutes=!crmRelToutes;renderCrmSpace()">${crmRelToutes ? 'En voir moins' : 'Voir les ' + (relance.length - 6) + ' autres'}</button>` : '') : '')
+    + (bdays.length ? '<div class="sec-sub">Anniversaires</div>' + bdays.map(r => crmLineHtml(r, jours(crmBdayIn(r)))).join('') : '');
 }
 function setCrmFilter(f) { crmSpaceCfg().filter = f; save(); renderCrmSpace(); }
 window.setCrmFilter = setCrmFilter;
@@ -22021,23 +22211,24 @@ function renderCrmSidebar() {
   }).join('');
 }
 
-function renderCrmSpace() {
-  const tid = ensureCrmSchema();
-  const cfg = crmSpaceCfg();
-  const all = crmRecords();
-  const dateProp = state.crmDateProp;
-  const relProp = crmRelationProp();
-  const tab = (v, label) => `<span class="space-tab ${cfg.filter === v ? 'on' : ''}" onclick="setCrmFilter('${v}')">${label}</span>`;
-  const relTab = (v, label) => `<span class="space-tab ${cfg.rel === v ? 'on' : ''}" onclick="setCrmRel('${v}')">${label}</span>`;
-
-  let list = all;
+function crmListHtml() {
+  const cfg = crmSpaceCfg(), relProp = crmRelationProp(), q = tagNorm(crmQuery.trim());
+  let list = crmRecords();
+  if (!list.length) return '<div class="space-empty">Aucun contact pour l\'instant.<br>Clique sur « Nouveau contact » pour commencer.</div>';
   if (cfg.filter !== 'tous') list = list.filter(r => crmStatutOf(r) === state.crmStatutOpts[cfg.filter]);
   if (relProp && cfg.rel !== 'tous') list = list.filter(r => crmRelationOf(r) === cfg.rel);
-
-  // vues Pro/Perso : une par valeur de SA propriété « type de relation », plutôt que d'en deviner le sens
-  const relTabsHtml = relProp
-    ? `<span class="space-tabs">${relTab('tous', 'Tout')}${(relProp.options || []).map(o => relTab(o.id, o.label)).join('')}</span>`
-    : '';
+  if (q) list = list.filter(r => tagNorm([r.title, ...['company', 'email', 'phone', 'role'].map(k => (r.props || {})[(state.crmProps || {})[k]]), ...tagsOf(r).map(id => (tagById(id) || {}).name)].filter(Boolean).join(' ')).includes(q));
+  const vide = '<div class="space-empty">Aucun contact ne correspond.</div>';
+  const filtree = q || cfg.filter !== 'tous' || (relProp && cfg.rel !== 'tous');
+  const groupes = crmGroupList(crmSortList(list, cfg.sort), cfg.groupBy, relProp);
+  return (q ? '' : crmBandHtml()) + (list.length
+    ? groupes.map(g => `<div class="sec-sub">${g.label ? esc(g.label) : filtree ? 'Résultats' : 'Tous les contacts'} <span class="grp-n">· ${g.rows.length}</span></div>` + g.rows.map(r => crmLineHtml(r)).join('')).join('')
+    : vide);
+}
+function renderCrmSpace() {
+  ensureCrmSchema();
+  const cfg = crmSpaceCfg(), all = crmRecords(), relProp = crmRelationProp();
+  const nRel = crmActu().relance.length;
 
   const statutSelect = `<select class="pill-select" title="Filtrer par statut" onchange="setCrmFilter(this.value)">`
     + [['tous', 'Tous les statuts'], ['prospect', 'Prospects'], ['actif', 'Clients actifs'], ['inactif', 'Inactifs']]
@@ -22046,43 +22237,22 @@ function renderCrmSpace() {
     + `<option value="tous" ${cfg.rel === 'tous' ? 'selected' : ''}>Toutes relations</option>`
     + (relProp.options || []).map(o => `<option value="${o.id}" ${cfg.rel === o.id ? 'selected' : ''}>${esc(o.label)}</option>`).join('') + `</select>` : '';
 
-  let html = `<div class="space wide">
-    <div class="space-head">
+  const nF = (cfg.filter !== 'tous') + (relProp && cfg.rel !== 'tous' ? 1 : 0);
+  canvas.innerHTML = `<div class="space wide">
+    <div class="space-head sec-head">
       <span class="space-title">CRM</span>
-      <span class="space-count">${all.length} contact${all.length > 1 ? 's' : ''}</span>
+      <span class="space-sum">${all.length} contact${all.length > 1 ? 's' : ''}${nRel ? `, ${nRel} à relancer` : ''}</span>
+      <button class="sec-btn fort" onclick="createCrmContact()">${ICON_PLUS} Nouveau contact</button>
     </div>
-    <div class="space-bar crm-bar">
-      <span class="space-add" onclick="createCrmContact()">${ICON_PLUS} Nouveau contact</span>
-      <span class="space-sep">·</span>
-      ${statutSelect}
-      ${relSelect}
+    <div class="sec-row">
+      <label class="sec-search">${ICO_LOUPE}<input id="crmQ" type="search" placeholder="Rechercher un contact" aria-label="Rechercher un contact" value="${esc(crmQuery)}" oninput="crmSearch(this.value)" autocomplete="off"></label>
+      <button class="sec-btn ${crmFiltersOpen ? 'on' : ''}" aria-expanded="${crmFiltersOpen}" onclick="toggleCrmFilters()">${ICO_FILTRE} Filtres${nF ? ` <span class="ndb-badge">${nF}</span>` : ''}</button>
+    </div>
+    ${crmFiltersOpen ? `<div class="crm-filtres">${statutSelect}${relSelect}
       <select class="pill-select" title="Trier" onchange="setCrmSort(this.value)">${crmSortOpts(cfg.sort)}</select>
-      <select class="pill-select" title="Grouper" onchange="setCrmGroup(this.value)">${crmGroupOpts(cfg.groupBy)}</select>
-    </div>
-    ${crmBandHtml(tid)}`;
-
-  if (!list.length) {
-    canvas.innerHTML = html + `<div class="space-empty">Aucun contact ne correspond à ces filtres pour l'instant.</div></div>`;
-    return;
-  }
-
-  const crmCard = r => {
-    const st = crmStatutInfo(crmStatutOf(r));
-    const rel = relProp ? crmRelationInfo(crmRelationOf(r)) : null;
-    const last = (r.props || {})[dateProp];
-    const sub = personSub(tid, r);
-    const bord = rel && rel.color ? rel.color : st.color;
-    return `<div class="pcard crm-card" style="border-left-color:${dotOf(bord)}" onclick="openPage('${tid}','${r.id}')">
-      <div class="pcard-name"><span class="person-av">${esc(initials(r.title))}</span>${esc(r.title || 'Sans nom')}</div>
-      ${sub ? `<div class="pcard-dates">${esc(sub)}</div>` : ''}
-      <div class="pcard-foot">${rel ? `<span class="grp-pill" style="background:${rel.color};color:${inkOn(rel.color)}">${esc(rel.label)}</span>` : ''}<span class="grp-pill" style="background:${st.color};color:${inkOn(st.color)}">${esc(st.label)}</span>${last ? `<span>dernier contact : ${esc(fmtDateShort(last))}</span>` : ''}</div>
-      ${tagsOf(r).length ? `<div class="pcard-phase">${tagsOf(r).map(id => tagChipHtml(id)).join('')}</div>` : ''}
-    </div>`;
-  };
-  html += crmGroupList(crmSortList(list, cfg.sort), cfg.groupBy, relProp).map(g =>
-      (g.label ? `<div class="crm-grp-head">${esc(g.label)} <span class="tg-count">${g.rows.length}</span></div>` : '')
-      + `<div class="pcards">` + g.rows.map(crmCard).join('') + `</div>`).join('') + '</div>';
-  canvas.innerHTML = html;
+      <select class="pill-select" title="Grouper" onchange="setCrmGroup(this.value)">${crmGroupOpts(cfg.groupBy)}</select></div>` : ''}
+    <div id="crmRows">${crmListHtml()}</div>
+  </div>`;
 }
 
 /* ============================================================
@@ -23950,8 +24120,14 @@ function notesCloseDocked() { noteFlush(); notesSel = null; undockNote(); if (st
 window.notesCloseDocked = notesCloseDocked;
 
 function notesTop() { return (state.notes || []).filter(n => !n.parentId); }
+let notesQuery = '';   // recherche en cours (toutes les notes, quel que soit le dossier choisi)
+function notesSearch(v) { notesQuery = v; if (isMobile()) nmobSearchSync(); else renderNotesList(); }
+window.notesSearch = notesSearch;
+const notesSearchHtml = () => `<label class="sec-search">${ICO_LOUPE}<input id="n3Q" type="search" placeholder="Rechercher une note" aria-label="Rechercher une note" value="${esc(notesQuery)}" oninput="notesSearch(this.value)" autocomplete="off"></label>`;
 function notesFilteredList() {
   const tops = notesTop(), vis = n => !n.hidden;
+  const q = tagNorm(notesQuery);
+  if (q) return (state.notes || []).filter(n => vis(n) && tagNorm(n.title + ' ' + notePreview(n.body) + ' ' + tagsOf(n).map(id => (tagById(id) || {}).name || '').join(' ')).includes(q)).sort((a, b) => (b.updated || 0) - (a.updated || 0));
   let list;
   if (notesFilter === '__fav__') list = tops.filter(n => n.fav && vis(n));
   else if (notesFilter === '__recent__') list = tops.filter(vis).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 40);
@@ -23974,7 +24150,7 @@ function notesFilteredList() {
 // réordonnancement manuel : déposer la note glissée avant/après une autre, propre à la vue courante
 function notesReorder(targetId, before) {
   const dragId = dragNoteId;
-  if (!dragId || dragId === targetId || notesFilter === '__recent__') return;
+  if (!dragId || dragId === targetId || notesFilter === '__recent__' || notesQuery.trim()) return;
   const ids = notesFilteredList().map(n => n.id).filter(id => id !== dragId);
   let ti = ids.indexOf(targetId); if (ti < 0) return;
   ids.splice(before ? ti : ti + 1, 0, dragId);
@@ -24038,7 +24214,8 @@ function renderNotesSide() {
 function n3RowHtml(n) {
   const sel = (editingNote && n.id === editingNote) ? ' sel' : '';
   const col = dotOf(n.color || '#eae8e4');
-  const snip = esc(notePreview(n.body).slice(0, 80));
+  const snip = esc(notePreview(n.body).slice(0, 140));
+  const f = n.folderId && n.folderId !== notesFilter ? folderById(n.folderId) : null, fc = f && (f.color || '#eae8e4');
   const thumb = n.cover ? `<div class="n3-thumb"><img src="${n.cover}" alt="" loading="lazy"></div>` : '';
   const ico = (n.icon && ICON_LIB[n.icon]) ? iconSvg(n.icon, 15, col) : `<span class="n3-dot" style="background:${col}"></span>`;
   return `<div class="n3-row${sel}" data-id="${n.id}" draggable="true" ondragstart="noteDragStart(event,'${n.id}',this)" ondragend="noteDragEnd(this)" ondragover="noteRowDragOver(event,this)" ondragleave="this.classList.remove('drop-before','drop-after')" ondrop="noteRowDrop(event,this)" onclick="notesPick('${n.id}')">
@@ -24047,29 +24224,47 @@ function n3RowHtml(n) {
       <div class="n3-row-main">
         <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${esc(n.title || 'Sans titre')}</span></div>
         <div class="n3-row-snip">${snip || '<span class="n3-empty">Note vide</span>'}</div>
-        <div class="n3-row-date">${esc(noteDateLabel(n))}</div>
+        <div class="n3-row-date">${f ? `<span class="etq" style="background:${fc};color:${inkOn(fc)}">${f.icon && ICON_LIB[f.icon] ? iconSvg(f.icon, 12, inkOn(fc)) : ''}<span class="etq-t">${esc(f.name || 'Dossier')}</span></span>` : ''}${esc(noteDateLabel(n))}</div>
       </div>
     </div>`;
 }
 function renderNotesList() {
   const box = document.getElementById('n3List'); if (!box) return;
   const list = notesFilteredList();
-  box.innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span><button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Nouvelle note</button></div>
+  // la recherche n'est construite qu'une fois : elle garde le curseur pendant la frappe
+  if (!document.getElementById('n3Body')) box.innerHTML = `<div class="n3-search">${notesSearchHtml()}</div><div id="n3Body"></div>`;
+  document.getElementById('n3Body').innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${notesQuery.trim() ? 'Résultats' : esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span><button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Nouvelle note</button></div>
     <div class="n3-rows">${list.length ? list.map(n3RowHtml).join('') : '<div class="n3-rows-empty">Aucune note ici.</div>'}</div>`;
 }
 function notesPick(id) { if (isNoteDocked()) noteFlush(); openNote(id); }
 function notesNewNote() { const preset = (notesFilter && notesFilter.slice(0, 2) !== '__') ? notesFilter : ''; if (isNoteDocked()) noteFlush(); openNote(null, preset); }
-function notesFilterSet(v) { notesFilter = v; renderNotesSide(); renderNotesList(); }
+function notesFilterSet(v) { notesFilter = v; notesQuery = ''; const q = document.getElementById('n3Q'); if (q) q.value = ''; renderNotesSide(); renderNotesList(); }
 function notesToggleFolder(id) { if (!state.noteNavOpen) state.noteNavOpen = {}; state.noteNavOpen[id] = !state.noteNavOpen[id]; save(); renderNotesSide(); }
 window.notesPick = notesPick; window.notesNewNote = notesNewNote; window.notesFilterSet = notesFilterSet; window.notesToggleFolder = notesToggleFolder;
 
 // aiguillage : 3 volets sur grand écran, cascade sur téléphone
+// volet de droite sans note ouverte : les dernières notes, pour reprendre où on en était
+function notesRecentHtml() {
+  const rec = notesTop().filter(n => !n.hidden).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 4);
+  if (!rec.length) return '<div class="n3-editor-empty">Aucune note pour le moment. Crée la première avec « Nouvelle note ».</div>';
+  return `<div class="n3-rec"><div class="n3-rec-t">Reprendre une note récente</div>${rec.map(n => {
+    const col = dotOf(n.color || '#eae8e4');
+    return `<button type="button" onclick="notesPick('${n.id}')"><b>${n.icon && ICON_LIB[n.icon] ? iconSvg(n.icon, 15, col) : `<span class="n3-dot" style="background:${col}"></span>`}${esc(n.title || 'Sans titre')}</b><span class="s">${esc(notePreview(n.body).slice(0, 110) || 'Note vide')}</span></button>`;
+  }).join('')}</div>`;
+}
+// téléphone : pendant une recherche, les résultats remplacent les dossiers
+function nmobSearchSync() {
+  const home = document.getElementById('nmobHome'), res = document.getElementById('nmobRes'); if (!home || !res) return;
+  const q = notesQuery.trim(), list = q ? notesFilteredList() : [];
+  home.hidden = !!q;
+  res.innerHTML = q ? (list.length ? `<div class="n3-rows nmob-rows">${list.map(n3RowHtml).join('')}</div>` : '<div class="space-empty">Aucune note ne correspond.</div>') : '';
+}
 function renderNotesSpace() {
   if (isMobile()) return renderNotesSpaceMobile();
   canvas.innerHTML = `<div class="notes3">
       <aside class="n3-side" id="n3Side"></aside>
       <div class="n3-list" id="n3List"></div>
-      <div class="n3-editor" id="n3Editor">${notesSel !== null ? '' : '<div class="n3-editor-empty">Choisis une note dans la liste, ou crée-en une nouvelle.</div>'}</div>
+      <div class="n3-editor" id="n3Editor">${notesSel !== null ? '' : notesRecentHtml()}</div>
     </div>`;
   renderNotesSide();
   renderNotesList();
@@ -24086,6 +24281,7 @@ function renderNotesSpaceMobile() {
 
   // --- à l'intérieur d'une vue rapide ou d'un dossier ---
   if (notesOpenFolder) {
+    notesQuery = '';
     const key = notesOpenFolder;
     const isSmart = !!NOTES_SMART_LABELS[key];
     const f = isSmart ? null : folderById(key);
@@ -24148,12 +24344,14 @@ function renderNotesSpaceMobile() {
   // pastilles de vues rapides : Toutes, Favoris, Récentes, Sans dossier, (Masquées si besoin)
   const pills = [['__all__', 'Toutes'], ['__fav__', 'Favoris'], ['__recent__', 'Récentes'], ['__nofolder__', 'Sans dossier']];
   if (counts['__hidden__']) pills.push(['__hidden__', 'Masquées']);
-  html += `<div class="nmob-smart">${pills.map(([k, label]) =>
+  html += `<div class="nmob-q">${notesSearchHtml()}</div><div id="nmobRes"></div><div id="nmobHome"><div class="nmob-smart">${pills.map(([k, label]) =>
     `<button class="nmob-pill" onclick="openNotesFolder('${k}')">${label}${counts[k] !== undefined && counts[k] !== '' ? `<span class="nmob-pill-n">${counts[k]}</span>` : ''}</button>`).join('')}</div>`;
 
   if (topFolders.length) html += `<div class="grp-head">Dossiers</div><div class="nmob-frows">${topFolders.map(nmobFolderRowHtml).join('')}</div>`;
 
-  canvas.innerHTML = html + '</div>';
+  notesFilter = '__all__';
+  canvas.innerHTML = html + '</div></div>';
+  nmobSearchSync();
 }
 
 /* ============================================================
@@ -24190,10 +24388,10 @@ function bilanDays() {
 function bilanPeriodLabel() {
   const days = bilanDays();
   if (bilanMode === 'month') return `${MONTHS[bilanCursor.getMonth()]} ${bilanCursor.getFullYear()}`;
-  const s = parseYmd(days[0]), e = parseYmd(days[days.length - 1]);
+  const s = parseYmd(days[0]), e = parseYmd(days[days.length - 1]), MONTHS_ = MONTHS.map(m => m.toLowerCase());
   return s.getMonth() === e.getMonth()
-    ? `${s.getDate()} – ${e.getDate()} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`
-    : `${s.getDate()} ${MONTHS[s.getMonth()]} – ${e.getDate()} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
+    ? `${s.getDate()} – ${e.getDate()} ${MONTHS_[e.getMonth()]} ${e.getFullYear()}`
+    : `${s.getDate()} ${MONTHS_[s.getMonth()]} – ${e.getDate()} ${MONTHS_[e.getMonth()]} ${e.getFullYear()}`;
 }
 
 // durée en minutes d'un événement chronométré (ignore les créneaux sans heure ou incohérents)
@@ -24273,8 +24471,7 @@ function bilanToggleExpand(key, ev) {
 }
 window.bilanToggleExpand = bilanToggleExpand;
 // totaux (par groupe, et par groupe+jour) sur la période affichée
-function bilanData() {
-  const days = bilanDays();
+function bilanData(days = bilanDays()) {
   const groups = new Map();
   days.forEach(k => {
     timedEventsOn(parseYmd(k)).forEach(e => {
@@ -24290,7 +24487,7 @@ function bilanData() {
       const tr = evTravel(e);
       const tmins = tr ? (tr.before + tr.after) : 0;
       if (tmins) {
-        if (!groups.has('__travel__')) groups.set('__travel__', { key: '__travel__', label: 'Trajets', color: '#cfcac2', total: 0, perDay: {} });
+        if (!groups.has('__travel__')) groups.set('__travel__', { key: '__travel__', label: 'Trajets', color: '#a8a39a', total: 0, perDay: {} });
         const trow = groups.get('__travel__');
         trow.total += tmins;
         trow.perDay[k] = (trow.perDay[k] || 0) + tmins;
@@ -24320,64 +24517,34 @@ function bilanPrioData(days) {
 }
 // graphique en barres empilées : une barre par jour, un segment coloré par groupe (agenda/projet)
 function bilanBarChartHtml(days, groups) {
-  const n = days.length;
-  const W = Math.max(620, n * 40), H = 200, x0 = 34, x1 = W - 10, top = 16, base = 156;
-  const step = (x1 - x0) / n;
-  const barW = Math.min(30, step * 0.62);
+  const week = bilanMode === 'week', today = ymd(new Date());
   const dayTotal = k => groups.reduce((s, g) => s + (g.perDay[k] || 0), 0);
-  const maxMin = Math.max(60, ...days.map(dayTotal));
-
-  let bars = '';
-  days.forEach((k, i) => {
-    const x = x0 + i * step + (step - barW) / 2;
-    let y = base;
-    groups.forEach(g => {
-      const m = g.perDay[k] || 0;
-      if (!m) return;
-      const h = (base - top) * (m / maxMin);
-      y -= h;
-      bars += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="2" fill="${dotOf(g.color)}"><title>${esc(fmtDateShort(k))} · ${esc(g.label)} · ${fmtMinutes(m)}</title></rect>`;
-    });
-  });
-
-  let grid = '';
-  for (let i = 0; i <= 4; i++) {
-    const m = maxMin * i / 4, y = top + (base - top) * (1 - i / 4);
-    grid += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="bl-grid"/><text x="${x0 - 6}" y="${y + 3}" class="bl-axis" text-anchor="end">${fmtMinutes(m, true)}</text>`;
-  }
-
-  const everyLbl = Math.max(1, Math.ceil(n / (bilanMode === 'week' ? 7 : 10)));
-  const labels = days.map((k, i) => {
-    if (i % everyLbl !== 0 && i !== n - 1) return '';
-    const d = parseYmd(k), x = x0 + i * step + step / 2;
-    const txt = bilanMode === 'week' ? DOW_SHORT[d.getDay()] : String(d.getDate());
-    return `<text x="${x}" y="${base + 16}" class="bl-axis" text-anchor="middle">${txt}</text>`;
-  }).join('');
-
-  const hover = days.map((k, i) => {
-    const tot = dayTotal(k);
-    if (!tot) return '';
-    const x = x0 + i * step;
-    const parts = groups.filter(g => g.perDay[k]).map(g => `${g.label} : ${fmtMinutes(g.perDay[k])}`);
-    const tip = `${fmtDateShort(k)} — ${fmtMinutes(tot)}\n${parts.join('\n')}`;
-    return `<rect x="${x}" y="${top}" width="${step}" height="${base - top}" fill="transparent"><title>${esc(tip)}</title></rect>`;
-  }).join('');
-
-  return `<svg viewBox="0 0 ${W} ${H}" class="bl-bars" preserveAspectRatio="none">${grid}${bars}${hover}${labels}</svg>`;
+  const max = Math.max(60, ...days.map(dayTotal));
+  return `<div class="bl-j ${week ? '' : 'mois'}">${days.map((k, i) => {
+    const tot = dayTotal(k), d = parseYmd(k), n = d.getDate();
+    const parts = groups.filter(g => g.perDay[k]);
+    const tip = tot ? `${fmtDateShort(k)} : ${fmtMinutes(tot)}\n${parts.map(g => `${g.label} : ${fmtMinutes(g.perDay[k])}`).join('\n')}` : `${fmtDateShort(k)} : rien de chronométré`;
+    const lbl = week ? DOW_SHORT[d.getDay()] : (n === 1 || n % 5 === 0) ? n : '';
+    return `<div class="bl-jc" title="${esc(tip)}">${week && tot ? `<span class="bl-jt">${fmtMinutes(tot, true)}</span>` : ''}<div class="bl-jb" style="height:${Math.round(tot / max * 164)}px">${parts.map(g => `<i style="flex-grow:${g.perDay[k]};background:${dotOf(g.color)}"></i>`).join('')}</div><span class="bl-jl ${k === today ? 'on' : ''}">${lbl}</span></div>`;
+  }).join('')}</div>`;
 }
 
 // donut : répartition totale par groupe sur la période
-function bilanDonutHtml(groups, totalMin) {
-  const cx = 60, cy = 60, R = 46, C = 2 * Math.PI * R;
-  if (!totalMin) return `<svg viewBox="0 0 120 120" class="bl-donut"><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--border)" stroke-width="16"/></svg>`;
-  let offset = 0;
-  const segs = groups.map(g => {
-    const len = (g.total / totalMin) * C;
-    const seg = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${dotOf(g.color)}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(g.label)} · ${fmtMinutes(g.total)}</title></circle>`;
-    offset += len;
-    return seg;
-  }).join('');
-  return `<svg viewBox="0 0 120 120" class="bl-donut">${segs}<text x="60" y="56" text-anchor="middle" class="bl-donut-total">${fmtMinutes(totalMin, true)}</text><text x="60" y="72" text-anchor="middle" class="bl-donut-sub">au total</text></svg>`;
+/* Période d'avant (semaine ou mois), pour la comparaison dans la phrase du haut */
+function bilanPrevDays() {
+  const garde = bilanCursor;
+  bilanCursor = bilanMode === 'week' ? addDays(garde, -7) : new Date(garde.getFullYear(), garde.getMonth() - 1, 1);
+  const d = bilanDays(); bilanCursor = garde;
+  return d;
+}
+function bilanPhraseHtml(days, groups, total) {
+  if (!total) return '';
+  const week = bilanMode === 'week', courant = days.includes(ymd(new Date()));
+  const top = groups.find(g => g.key !== 'none' && g.key !== '__travel__');
+  const avant = bilanData(bilanPrevDays()).groups.reduce((s, g) => s + g.total, 0), diff = total - avant;
+  const ref = week ? "la semaine d'avant" : "le mois d'avant";
+  const comp = !avant ? '' : Math.abs(diff) < 15 ? ` C'est autant que ${ref}.` : ` C'est ${fmtMinutes(Math.abs(diff))} de ${diff > 0 ? 'plus' : 'moins'} que ${ref}.`;
+  return `<p class="bl-phrase"><b>${fmtMinutes(total)}</b> ${week ? (courant ? 'cette semaine' : 'cette semaine-là') : (courant ? 'ce mois-ci' : 'ce mois-là')}${top ? `, dont ${fmtMinutes(top.total)} pour <b>${esc(top.label)}</b>` : ''}.${comp}</p>`;
 }
 
 /* ============================================================
@@ -24632,68 +24799,42 @@ function renderBilanSpace() {
   const joursActifs = days.filter(k => groups.some(g => g.perDay[k])).length;
   const moy = joursActifs ? totalMin / joursActifs : 0;
 
-  // le donut ne montre plus que la répartition par agenda (l'onglet Priorité a été retiré)
-  const donutGroups = groups;
-  const donutTotal = donutGroups.reduce((s, g) => s + g.total, 0);
+  const maxG = groups.length ? groups[0].total : 1;
+  const barre = (color, v, m) => `<div class="bl-l-b"><div style="width:${v / m * 100}%;background:${dotOf(color)}"></div></div>`;
   // quand on détaille déjà par sous-agenda, le dépliage de la légende n'a plus de sens
   const allowExpand = !state.bilanBySub;
 
-  const legend = donutGroups.length ? donutGroups.map(g => {
+  const legend = groups.map(g => {
     const topId = allowExpand && g.key.startsWith('c:') ? g.key.slice(2) : null;
     const peutDeplier = topId && hasSubCats(topId);
     const deplie = peutDeplier && bilanExpanded.has(g.key);
     const toggle = peutDeplier
       ? `<span class="bl-toggle ${deplie ? 'open' : ''}" onclick="bilanToggleExpand('${g.key}',event)" title="${deplie ? 'Voir le total de l’agenda' : 'Voir la répartition par liste'}">${ICON_CHEV}</span>`
-      : '<span class="bl-toggle-gap"></span>';
-    const sousLignes = deplie ? bilanSubBreakdown(days, topId).map(s => `<div class="bl-legend-row bl-legend-sub">
-        <span class="bl-toggle-gap"></span>
-        <span class="bl-legend-dot" style="background:${dotOf(s.color)}"></span>
-        <span class="bl-legend-name" title="${esc(s.label)}">${esc(s.label)}</span>
-        <span class="bl-legend-val">${fmtMinutes(s.total)} · ${Math.round((s.total / g.total) * 100)}%</span>
-      </div>`).join('') : '';
-    return `<div class="bl-legend-row">
-      ${toggle}
-      <span class="bl-legend-dot" style="background:${dotOf(g.color)}"></span>
-      <span class="bl-legend-name" title="${esc(g.label)}">${esc(g.label)}</span>
-      <span class="bl-legend-val">${fmtMinutes(g.total)} · ${Math.round((g.total / donutTotal) * 100)}%</span>
-    </div>${sousLignes}`;
-  }).join('') : `<div class="proj-empty">Aucun créneau chronométré sur cette période. Ajoute une heure de début et de fin à tes événements pour les voir ici.</div>`;
+      : `<span class="bl-legend-dot" style="background:${dotOf(g.color)}"></span>`;
+    const ligne = (cls, tete, x) => `<div class="bl-l ${cls}">${tete}<span class="bl-l-n" title="${esc(x.label)}">${esc(x.label)}</span><span class="bl-l-v">${fmtMinutes(x.total)} · ${Math.round(x.total / totalMin * 100)} %</span>${barre(x.color, x.total, maxG)}</div>`;
+    return ligne('', toggle, g) + (deplie ? bilanSubBreakdown(days, topId).map(s => ligne('sous', '<span></span>', s)).join('') : '');
+  }).join('');
 
   const html = `<div class="space wide">
-    <div class="space-head">
-      <span class="space-title">Bilan</span>
-      <span class="space-tabs">${['week', 'month', 'year'].map(m => `<span class="space-tab ${bilanMode === m ? 'on' : ''}" onclick="setBilanMode('${m}')">${({week:'Semaine',month:'Mois',year:'Année'})[m]}</span>`).join('')}</span>
-    </div>
+    <div class="space-head sec-head"><span class="space-title">Bilan</span></div>
+    ${secTabsHtml([['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année']], bilanMode, 'setBilanMode')}
 
     <div class="bl-nav">
       <span class="mini-arrow" onclick="bilanShift(-1)" title="Période précédente">‹</span>
       <span class="bl-nav-lbl">${esc(bilanPeriodLabel())}</span>
       <span class="mini-arrow" onclick="bilanShift(1)" title="Période suivante">›</span>
-      <span class="space-tab" onclick="bilanGoToday()">Revenir à ${bilanMode === 'week' ? 'cette semaine' : 'ce mois'}</span>
+      ${days.includes(ymd(new Date())) ? '' : `<span class="space-tab" onclick="bilanGoToday()">Revenir à ${bilanMode === 'week' ? 'cette semaine' : 'ce mois'}</span>`}
     </div>
+
+    ${totalMin ? `${bilanPhraseHtml(days, groups, totalMin)}
+    <p class="bl-moy">En moyenne ${fmtMinutes(moy)} par jour actif.</p>
+    <div class="bl-cols">
+      <div><div class="bl-h"><span>Par ${state.bilanBySub ? 'libellé' : 'agenda et projet'}</span>
+        <label class="bl-sub-toggle" title="Afficher chaque libellé avec sa propre couleur"><input type="checkbox" ${state.bilanBySub ? 'checked' : ''} onchange="toggleBilanBySub()"> Détailler les libellés</label></div>${legend}</div>
+      <div><div class="bl-h"><span>Par jour</span></div>${bilanBarChartHtml(days, groups)}</div>
+    </div>` : '<div class="space-empty">Aucun créneau chronométré sur cette période. Ajoute une heure de début et de fin à tes événements pour les voir ici.</div>'}
 
     ${reviewPanelHtml()}
-
-    <div class="bl-kpis">
-      <div class="bl-kpi"><div class="bl-kpi-val">${fmtMinutes(totalMin, true)}</div><div class="bl-kpi-lbl">au total</div></div>
-      <div class="bl-kpi"><div class="bl-kpi-val">${fmtMinutes(moy, true)}</div><div class="bl-kpi-lbl">par jour actif</div></div>
-      <div class="bl-kpi"><div class="bl-kpi-val">${groups[0] ? esc(groups[0].label) : '—'}</div><div class="bl-kpi-lbl">le plus chargé${groups[0] ? ' · ' + fmtMinutes(groups[0].total, true) : ''}</div></div>
-    </div>
-
-    <div class="bl-wrap">
-      <div class="bl-chart-box">
-        <div class="space-sort-lbl">Répartition par jour</div>
-        ${bilanBarChartHtml(days, groups)}
-      </div>
-      <div class="bl-donut-box">
-        <div class="bl-donut-head">
-          <span class="space-sort-lbl">Répartition par ${state.bilanBySub ? 'libellé' : 'agenda'}</span>
-          <label class="bl-sub-toggle" title="Afficher chaque libellé avec sa propre couleur"><input type="checkbox" ${state.bilanBySub ? 'checked' : ''} onchange="toggleBilanBySub()"> Détailler les libellés</label>
-        </div>
-        ${bilanDonutHtml(donutGroups, donutTotal)}
-        <div class="bl-legend">${legend}</div>
-      </div>
-    </div>
   </div>`;
   canvas.innerHTML = html;
 }
@@ -25124,7 +25265,7 @@ function arRenderStep(r, step) {
 function arHeadHtml() {
   return `<div class="space-head">
     <span class="space-title">Bilan</span>
-    <span class="space-tabs">${['week', 'month', 'year'].map(m => `<span class="space-tab ${bilanMode === m ? 'on' : ''}" onclick="setBilanMode('${m}')">${({ week: 'Semaine', month: 'Mois', year: 'Année' })[m]}</span>`).join('')}</span>
+    ${secTabsHtml([['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année']], bilanMode, 'setBilanMode')}
   </div>`;
 }
 function arListHtml() {
@@ -38644,13 +38785,53 @@ async function gmailFetchList() {
   gmailLoading = false; renderMailSpace();
 }
 
+/* Lecture : à droite de la liste quand il y a la place (#mailPane), sinon dans la fenêtre #mailOverlay */
+const mailPane = () => state.view === 'mail' ? document.getElementById('mailPane') : null;
+function mailPaneFits() { return !isMobile() && ['list', 'date', 'sender'].includes(gmailViewMode()) && canvas.clientWidth >= 900; }
+function mailMarkOpen() { document.querySelectorAll('.trois .mail-row').forEach(r => r.classList.toggle('open', r.dataset.mid === gmailOpenedId)); }
+function gmailToTask() {
+  const b = gmailOpenedBody; if (!b) return;
+  const lien = b.threadId ? 'https://mail.google.com/mail/u/0/#all/' + b.threadId : '';
+  if (!mailPane()) { $('mailOverlay').classList.remove('show'); gmailOpenedId = null; gmailOpenedBody = null; }
+  openModal('task');
+  $('fTitle').value = b.subject || 'Répondre à ' + gmailCleanFrom(b.from);
+  $('fNote').value = 'Mail de ' + gmailCleanFrom(b.from) + ', ' + gmailFmtDate(b.date) + (lien ? '\n' + lien : '');
+  nvSync();
+}
+// menu « Ranger » du mail ouvert : ajouté sans redessiner, pour ne pas recharger le mail
+function gmailReadMove(btn, ev) {
+  ev.stopPropagation();
+  const w = btn.parentNode, m = w.querySelector('.mail-move-menu');
+  if (m) { m.remove(); return; }
+  w.insertAdjacentHTML('beforeend', gmailMoveMenuHtml(gmailOpenedId));
+  setTimeout(() => document.addEventListener('click', () => { const x = w.querySelector('.mail-move-menu'); if (x) x.remove(); }, { once: true }));
+}
+function mailViewMenu(btn, ev) {
+  ev.stopPropagation();
+  const v = gmailViewMode();
+  const items = [['list', 'Liste'], ['date', 'Par date'], ['sender', 'Par expéditeur'], ['tri', 'Tri'], ['kanban', 'Kanban']].map(([value, label]) => ({ value, label }));
+  openStyledMenu(btn, [{ label: 'Affichage', items }], v, x => gmailSetView(x));
+}
+function mailMoreMenu(btn, ev) {
+  ev.stopPropagation();
+  const v = gmailViewMode(), items = [];
+  if (v !== 'tri' && v !== 'kanban') items.push({ value: 'dense', label: gmailIsCompact() ? 'Lignes normales' : 'Lignes plus serrées' });
+  items.push({ value: 'bloq', label: 'Expéditeurs indésirables' }, { value: 'out', label: 'Déconnecter Gmail' });
+  openStyledMenu(btn, [{ items }], '', x => x === 'dense' ? gmailToggleCompact() : x === 'bloq' ? gmailOpenBlockManager() : gmailDisconnect());
+}
+let mailFiltersOpen = false;
+function toggleMailFilters(ev) { ev.stopPropagation(); mailFiltersOpen = !mailFiltersOpen; renderMailSpace(); }
+window.gmailToTask = gmailToTask; window.gmailReadMove = gmailReadMove; window.mailViewMenu = mailViewMenu; window.mailMoreMenu = mailMoreMenu; window.toggleMailFilters = toggleMailFilters;
+
 async function gmailOpenMessage(id) {
   gmailOpenedId = id; gmailOpenedBody = null;
   const ov = document.getElementById('mailOverlay');
-  if (ov) ov.classList.add('show');
+  if (ov && !mailPane()) ov.classList.add('show');
+  mailMarkOpen();
   renderMailOverlay(); // état « chargement »
   try {
     const m = await gmailApi('/messages/' + id + '?format=full');
+    if (gmailOpenedId !== id) return;   // un autre mail a été ouvert entre-temps
     const b = gmailExtractBody(m.payload);
     gmailOpenedBody = { html: b.html, text: b.text, from: gmailHeader(m, 'From'), subject: gmailHeader(m, 'Subject'), date: gmailHeader(m, 'Date'),
       threadId: m.threadId || '', messageId: gmailHeader(m, 'Message-ID') || gmailHeader(m, 'Message-Id') || '', references: gmailHeader(m, 'References') || '' };
@@ -38912,7 +39093,7 @@ function gmailReplyOpen() {
   const reply = { threadId: b.threadId || '', inReplyTo: b.messageId || '', references: (b.references ? b.references + ' ' : '') + (b.messageId || '') };
   // fermer la lecture, ouvrir la composition
   const ov = document.getElementById('mailOverlay'); if (ov) ov.classList.remove('show');
-  gmailOpenedId = null; gmailOpenedBody = null;
+  if (!mailPane()) { gmailOpenedId = null; gmailOpenedBody = null; }
   gmailOpenCompose({ title: 'Répondre', to, subject: subj, body: quoted, reply });
 }
 window.gmailReplyOpen = gmailReplyOpen;
@@ -39114,21 +39295,25 @@ function gmailMoveMenuHtml(msgId) {
 }
 
 // Contenu de la fenêtre contextuelle de lecture d'un mail
+function mailCloseReading() {
+  if (!mailPane()) return closeModals();
+  gmailOpenedId = null; gmailOpenedBody = null; mailMarkOpen(); renderMailOverlay();
+}
 function renderMailOverlay() {
-  const box = document.getElementById('mailPanelContent');
+  const pane = mailPane(), box = pane || document.getElementById('mailPanelContent');
   if (!box) return;
-  if (!gmailOpenedId) { box.innerHTML = ''; return; }
+  box.dataset.mid = gmailOpenedId || '';
+  if (!gmailOpenedId) { box.innerHTML = pane ? '<div class="mail-pane-vide">Choisis un mail dans la liste pour le lire ici.</div>' : ''; return; }
   if (!gmailOpenedBody) {
     box.innerHTML = '<div class="mail-panel-head"><span class="mail-panel-title">Chargement du mail…</span><button class="mail-panel-close" data-close title="Fermer">✕</button></div>';
     // recable le bouton de fermeture ajouté dynamiquement
-    box.querySelector('[data-close]').onclick = closeModals;
+    box.querySelector('[data-close]').onclick = mailCloseReading;
     return;
   }
   const b = gmailOpenedBody;
   const bodyHtml = b.html
     ? '<iframe class="mail-iframe" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="' + esc(gmailSanitizeMailHtml(b.html)) + '"></iframe>'
     : '<div class="mail-plain">' + esc(b.text || '(mail vide)').replace(/\n/g, '<br>') + '</div>';
-  const menu = gmailMoveMenuFor === gmailOpenedId ? gmailMoveMenuHtml(gmailOpenedId) : '';
   const icoFolder = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
   const icoTrash = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/><path d="M10 11v6M14 11v6"/></svg>';
   const icoReply = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v1"/></svg>';
@@ -39137,11 +39322,14 @@ function renderMailOverlay() {
   const nom = gmailCleanFrom(b.from);
   box.innerHTML = '<div class="mail-panel-head">'
     + '<span class="mail-panel-title" title="' + esc(b.subject || '') + '">' + esc(b.subject || '(sans objet)') + '</span>'
-    + '<button class="mail-icon-btn" onclick="gmailReplyOpen()" title="Répondre">' + icoReply + '</button>'
-    + '<span class="mail-move-wrap"><button class="mail-icon-btn" onclick="gmailToggleMoveMenu(\'' + gmailOpenedId + '\',event)" title="Ranger dans un dossier">' + icoFolder + '</button>' + menu + '</span>'
     + '<button class="mail-icon-btn danger" onclick="gmailBlockSender(\'' + esc(email).replace(/'/g, "\\'") + '\',\'' + gmailOpenedId + '\',event)" title="Marquer cet expéditeur comme indésirable">' + icoBlock + '</button>'
     + '<button class="mail-icon-btn danger" onclick="gmailTrashMessage(\'' + gmailOpenedId + '\')" title="Mettre à la corbeille">' + icoTrash + '</button>'
     + '<button class="mail-panel-close" data-close title="Fermer">✕</button>'
+    + '</div>'
+    + '<div class="mail-lire-act">'
+    + '<button class="sec-btn fort" onclick="gmailReplyOpen()">' + icoReply + ' Répondre</button>'
+    + '<button class="sec-btn" onclick="gmailToTask()">' + ICON_PLUS + ' En faire une tâche</button>'
+    + '<span class="mail-move-wrap"><button class="sec-btn" onclick="gmailReadMove(this,event)">' + icoFolder + ' Ranger</button></span>'
     + '</div>'
     + '<div class="mail-panel-body">'
     + '<div class="mail-read-head">'
@@ -39153,7 +39341,7 @@ function renderMailOverlay() {
     + '</div>'
     + '<div class="mail-read-body">' + bodyHtml + '</div>'
     + '</div>';
-  box.querySelector('[data-close]').onclick = closeModals;
+  box.querySelector('[data-close]').onclick = mailCloseReading;
 }
 window.renderMailOverlay = renderMailOverlay;
 
@@ -39169,7 +39357,7 @@ window.gmailToggleCompact = gmailToggleCompact;
 function gmailRowHtml(m) {
   const menu = gmailMoveMenuFor === m.id ? gmailMoveMenuHtml(m.id) : '';
   const checked = gmailSelected.has(m.id);
-  return '<div class="mail-row' + (m.unread ? ' unread' : '') + (checked ? ' selected' : '') + '" onclick="gmailOpenMessage(\'' + m.id + '\')">'
+  return '<div class="mail-row' + (m.unread ? ' unread' : '') + (checked ? ' selected' : '') + (gmailOpenedId === m.id ? ' open' : '') + '" data-mid="' + m.id + '" onclick="gmailOpenMessage(\'' + m.id + '\')">'
     + '<span class="mail-check' + (checked ? ' on' : '') + '" onclick="gmailToggleSelect(\'' + m.id + '\',event)" title="Sélectionner">' + (checked ? '✓' : '') + '</span>'
     + '<span class="mail-star' + (m.starred ? ' on' : '') + '" onclick="gmailToggleStar(\'' + m.id + '\',event)" title="' + (m.starred ? 'Retirer l\'étoile' : 'Ajouter une étoile') + '">' + (m.starred ? '★' : '☆') + '</span>'
     + '<span class="mail-from" title="' + esc(m.from) + '">' + gmailAvatar(m.from, { sm: true, pick: true }) + '<span class="mail-from-nm">' + esc(gmailCleanFrom(m.from)) + '</span></span>'
@@ -39720,7 +39908,7 @@ function renderMailSpace() {
   let html;
   if (!connectee) {
     html = '<div class="space wide">'
-      + '<div class="space-head"><span class="space-title">Mail</span></div>'
+      + '<div class="space-head"><span class="space-title">Mails</span></div>'
       + '<div class="mail-connect">'
       + '<div class="mail-connect-t">Connecte ta boîte Gmail</div>'
       + '<div class="mail-connect-p">Google va te demander une seule fois l\'autorisation pour laisser Mon Agenda lire, ranger et envoyer des mails depuis ta boîte. Aucun mot de passe n\'est stocké — juste un jeton qui expire régulièrement.</div>'
@@ -39729,7 +39917,7 @@ function renderMailSpace() {
   } else {
     // Colonne latérale du Mail : Boîte de réception, Étoilés, puis les dossiers (couleur locale)
     const railBuiltin = [
-      { key: 'inbox', label: 'Boîte de réception', ico: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l2 8v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4z"/></svg>' },
+      { key: 'inbox', label: 'Réception', ico: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l2 8v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4z"/></svg>' },
       { key: 'starred', label: 'Étoilés', ico: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6L12 17l-5.4 2.6 1-6L3.3 9.4l6-.9z"/></svg>' }
     ].map(t => {
       const c = gmailCountFor(t.key);
@@ -39769,20 +39957,19 @@ function renderMailSpace() {
                    : view === 'sender' ? gmailSenderGroupsHtml()
                    : (gmailList.map(gmailRowHtml).join('') || '<div class="mail-empty">Aucun mail à afficher.</div>');
 
-    const searchBar = '<div class="mail-searchbar">'
-      + '<input type="search" class="mail-search" placeholder="Rechercher (nom, mot, from:…, subject:…)" value="' + esc(gmailSearchQuery) + '" '
+    const mf = state.mailFilters || {}, nMf = GMAIL_FILTERS.filter(([k]) => mf[k]).length;
+    const searchBar = '<div class="mail-tools"><label class="sec-search">' + ICO_LOUPE
+      + '<input type="search" placeholder="Rechercher un mail" title="Un nom, un mot, ou from:… et subject:…" aria-label="Rechercher un mail" value="' + esc(gmailSearchQuery) + '" '
       + 'onkeydown="if(event.key===\'Enter\'){event.preventDefault();gmailSetSearch(this.value)}else if(event.key===\'Escape\'){this.value=\'\';gmailClearSearch()}" '
       + 'onblur="if(this.value.trim()!==\'' + esc(gmailSearchQuery).replace(/'/g, "\\'") + '\')gmailSetSearch(this.value)" />'
-      + (rechercheActive ? '<button class="mail-search-clear" onclick="gmailClearSearch()" title="Effacer la recherche">✕</button>' : '')
-      + '</div>';
+      + '</label><button class="sec-btn ico' + (mailFiltersOpen || nMf ? ' on' : '') + '" onclick="toggleMailFilters(event)" title="Filtres" aria-label="Filtres">' + ICO_FILTRE + '</button></div>';
 
     const bandeauRecherche = rechercheActive
       ? '<div class="mail-search-banner">Résultats pour « ' + esc(gmailSearchQuery) + ' » <span class="mail-search-clear-link" onclick="gmailClearSearch()">Revenir aux dossiers</span></div>'
       : '';
 
     // rangée de filtres (non lus / pièce jointe / favoris / récents), cumulables
-    const mf = state.mailFilters || {};
-    const filterBar = '<div class="mail-filterbar">'
+    const filterBar = !mailFiltersOpen && !nMf ? '' : '<div class="mail-filterbar">'
       + GMAIL_FILTERS.map(([k, l]) =>
           '<button class="mail-filter-chip' + (mf[k] ? ' on' : '') + '" onclick="gmailToggleFilter(\'' + k + '\')">' + esc(l) + '</button>'
         ).join('')
@@ -39802,8 +39989,7 @@ function renderMailSpace() {
       + '</div>' : '';
 
     // sélecteur de vue + densité
-    const seg = [['tri', 'Tri'], ['list', 'Liste'], ['kanban', 'Kanban'], ['date', 'Par date'], ['sender', 'Par expéditeur']]
-      .map(([v, l]) => '<button class="mvseg' + (view === v ? ' on' : '') + '" onclick="gmailSetView(\'' + v + '\')">' + l + '</button>').join('');
+    const viewNom = ({ tri: 'Tri', kanban: 'Kanban', date: 'Par date', sender: 'Par expéditeur' })[view] || 'Liste';
     let kanCtrls = '';
     if (view === 'kanban') {
       const layout = (state.mailKanLayout || 'stack');
@@ -39820,25 +40006,21 @@ function renderMailSpace() {
           + '<button class="mvseg' + (stackStyle === 'cards' ? ' on' : '') + '" onclick="gmailSetStackStyle(\'cards\')" title="Mails en cartes">Cartes</button>'
           + '</div>';
       }
-      kanCtrls += '<button class="btn ghost" onclick="gmailFetchKanban()" title="Actualiser le tableau">↻ Actualiser</button>';
     }
-    const viewBar = '<div class="mail-viewbar">'
-      + '<div class="mail-viewseg">' + seg + '</div>'
-      + '<span style="flex:1"></span>'
-      + (view === 'kanban' ? kanCtrls
-        : view === 'tri' ? '<button class="btn ghost" onclick="gmailFetchKanban()" title="Actualiser">↻ Actualiser</button>'
-        : '<button class="btn ghost' + (gmailIsCompact() ? ' on' : '') + '" onclick="gmailToggleCompact()" title="Affichage plus dense">Compact</button>')
+    const viewBar = kanCtrls ? '<div class="mail-viewbar">' + kanCtrls + '</div>' : '';
+    const nonLus = gmailCounts['INBOX_UNREAD'];
+    const maj = view === 'tri' || view === 'kanban' ? 'gmailFetchKanban()' : 'gmailFetchList()';
+    const head = '<div class="space-head sec-head mail-head2">'
+      + '<span class="space-title">Mails</span>'
+      + '<span class="space-sum">' + (nonLus ? nonLus + ' non lu' + (nonLus > 1 ? 's' : '') : '')
+      + (gmailProfileEmail ? '<span class="mail-account" title="Compte connecté">' + esc(gmailProfileEmail) + '</span>' : '') + '</span>'
+      + '<button class="sec-btn" onclick="mailViewMenu(this,event)" title="Changer l\'affichage" aria-haspopup="listbox">' + viewNom + ' <span class="etq-c"></span></button>'
+      + '<button class="sec-btn ico" onclick="' + maj + '" title="Actualiser" aria-label="Actualiser">' + CRM_ICO('<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300"/><path d="M19.500 4v4h-4"/>') + '</button>'
+      + '<button class="sec-btn ico" onclick="mailMoreMenu(this,event)" title="Plus d\'options" aria-label="Plus d\'options">' + CRM_ICO('<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/>') + '</button>'
+      + '<button class="sec-btn fort" onclick="gmailNewMail()">' + CRM_ICO('<path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/><path d="m14.500 6.500 3 3"/>') + ' Écrire</button>'
       + '</div>';
 
-    const head = '<div class="space-head">'
-      + '<span class="space-title">Mail</span>'
-      + (gmailProfileEmail ? '<span class="mail-account" title="Compte connecté">' + esc(gmailProfileEmail) + '</span>' : '')
-      + '<span style="flex:1"></span>'
-      + '<button class="btn primary" onclick="gmailNewMail()" title="Écrire un nouveau mail">✎ Nouveau</button>'
-      + '<button class="btn ghost" onclick="gmailFetchList()" title="Actualiser">↻ Actualiser</button>'
-      + '<button class="btn ghost" onclick="gmailDisconnect()" title="Déconnecter Gmail">Déconnecter</button>'
-      + '</div>';
-
+    const mainHtml = searchBar + filterBar + bandeauRecherche + bulkBar + (gmailLoading ? '<div class="mail-loading">Chargement…</div>' : listBody);
     if (isMobile() && view !== 'kanban') {
       // Mobile : liste épurée façon Gmail (avatars + aperçu 2 lignes, tiroir de dossiers, bouton flottant)
       html = renderMailMobileHtml();
@@ -39850,21 +40032,25 @@ function renderMailSpace() {
         + head + viewBar + gmailKanbanViewHtml() + '</div>';
     } else {
       html = '<div class="space wide" onclick="if(gmailMoveMenuFor||gmailBulkMenuOpen||gmailColorMenuFor){gmailMoveMenuFor=null;gmailBulkMenuOpen=false;gmailColorMenuFor=null;renderMailSpace()}">'
-        + head + viewBar
-        + '<div class="mail-layout">'
-        + '<div class="mail-rail">' + railHtml + '</div>'
-        + '<div class="mail-main' + (gmailIsCompact() ? ' mail-compact' : '') + '">'
-        + searchBar
-        + filterBar
-        + bandeauRecherche
-        + bulkBar
-        + (gmailLoading ? '<div class="mail-loading">Chargement…</div>' : listBody)
-        + '</div>'
+        + '<div id="mailHead">' + head + '</div>'
+        + '<div class="mail-layout' + (mailPaneFits() ? ' trois' : '') + '">'
+        + '<div class="mail-rail" id="mailRail">' + railHtml + '</div>'
+        + '<div class="mail-main' + (gmailIsCompact() ? ' mail-compact' : '') + '" id="mailMain">' + mainHtml + '</div>'
+        + (mailPaneFits() ? '<div class="mail-pane" id="mailPane"></div>' : '')
         + '</div>'
         + '</div>';
+      // déjà affiché : on ne remplace que la liste, pour garder le mail ouvert et la position de lecture
+      const pane = document.getElementById('mailPane');
+      if (pane && mailPaneFits()) {
+        $('mailHead').innerHTML = head; $('mailRail').innerHTML = railHtml;
+        $('mailMain').className = 'mail-main' + (gmailIsCompact() ? ' mail-compact' : ''); $('mailMain').innerHTML = mainHtml;
+        if (pane.dataset.mid !== (gmailOpenedId || '')) renderMailOverlay();
+        return;
+      }
     }
   }
   canvas.innerHTML = html;
+  if (mailPane()) renderMailOverlay();
 }
 window.renderMailSpace = renderMailSpace;
 window.gmailAutoLoad = gmailAutoLoad;
