@@ -1624,6 +1624,36 @@
   .ev-resize.bottom::after { bottom: 2px; }
   .now-line { position: absolute; left: 0; right: 0; height: 2px; background: oklch(58% 0.17 27); z-index: 4; }
   .now-line::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: oklch(58% 0.17 27); }
+  /* bande de trajet derrière un événement (grille horaire) : aller (avant) / retour (après) */
+  .ev-travel {
+    position: absolute; left: 4px; right: 4px; z-index: 1; pointer-events: none;
+    border-radius: var(--radius-sm); overflow: hidden; color: var(--text-soft);
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 10px; line-height: 1; white-space: nowrap;
+  }
+  .ev-travel .trav-ico { flex: none; opacity: .85; }
+  /* pendant un glisser / redimensionnement dans la grille, on masque les bandes (elles se recalent au relâcher) */
+  .time-grid:has(.dragging) .ev-travel { display: none; }
+
+  /* ---- Bloc « Trajet » du formulaire d'événement ---- */
+  .trav-row { margin-top: 10px; }
+  .trav-toggle { font-size: 13px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+  .trav-toggle:hover { color: var(--accent); }
+  .trav-toggle.on .trav-plus { transform: rotate(45deg); }
+  .trav-plus { display: inline-block; transition: transform .15s; font-size: 15px; line-height: 1; }
+  .trav-detail { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+  .trav-leg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .trav-leg-head label { margin: 0; text-transform: none; font-size: 12.5px; }
+  .trav-dep { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+  .trav-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .trav-quick button { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+  .trav-quick button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .trav-free { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); }
+  .trav-free input { width: 52px; flex: none; text-align: center; }
+  /* mention « Départ HH:MM » sous un événement dans les listes (agenda, accueil) */
+  .ag-travel { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-soft); margin: 1px 0 3px; padding-left: 2px; }
+  .ag-travel .ag-time { flex: none; }
+  .ag-travel .trav-ico { flex: none; opacity: .8; }
 
   /* ---------- Modal ---------- */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
@@ -4890,8 +4920,23 @@
           <input type="date" id="fEndDate">
         </div>
         <div class="row-2" id="timeRow">
-          <div><label>Début</label><input type="time" id="fStart" value="09:00"></div>
-          <div><label>Fin</label><input type="time" id="fEnd" value="10:00"></div>
+          <div><label>Début</label><input type="time" id="fStart" value="09:00" oninput="onTravelTimeChange()"></div>
+          <div><label>Fin</label><input type="time" id="fEnd" value="10:00" oninput="onTravelTimeChange()"></div>
+        </div>
+        <div id="travelRow" class="trav-row hidden">
+          <button type="button" class="trav-toggle" id="travToggle" onclick="toggleTravelOpen()"><span class="trav-plus">＋</span> Trajet</button>
+          <div id="travelDetail" class="trav-detail hidden">
+            <div class="trav-leg">
+              <div class="trav-leg-head"><label>Trajet aller</label><span class="trav-dep" id="travDepTxt"></span></div>
+              <div class="trav-quick" id="travBeforeChips"></div>
+              <div class="trav-free"><input type="number" min="0" max="23" id="travBeforeH" placeholder="0" oninput="travelFreeChange('before')"><span>h</span><input type="number" min="0" max="59" id="travBeforeM" placeholder="0" oninput="travelFreeChange('before')"><span>min</span></div>
+            </div>
+            <div class="trav-leg">
+              <div class="trav-leg-head"><label>Trajet retour</label><span class="trav-dep" id="travRetTxt"></span></div>
+              <div class="trav-quick" id="travAfterChips"></div>
+              <div class="trav-free"><input type="number" min="0" max="23" id="travAfterH" placeholder="0" oninput="travelFreeChange('after')"><span>h</span><input type="number" min="0" max="59" id="travAfterM" placeholder="0" oninput="travelFreeChange('after')"><span>min</span></div>
+            </div>
+          </div>
         </div>
         <div id="taskTimeField" class="hidden">
           <div class="row-2">
@@ -16057,6 +16102,10 @@ const isSeries = rec => !!(rec && rec.seriesId);
 // « répétitif » = fait partie d'une série OU porte une règle de récurrence (work/food/transport…).
 // Sert à masquer ces événements dans la nouvelle grille mensuelle mobile (gain de place).
 const isRecurringEv = e => isSeries(e) || !!(e && e.recur && e.recur.freq);
+// Exception : les événements à récurrence ANNUELLE (anniversaires, dates annuelles) restent
+// affichés dans la grille Mois mobile — ils sont rares et importants, contrairement aux
+// récurrences fréquentes (jour/semaine/mois) qu'on masque pour gagner de la place.
+const isYearlyEv = e => !!(e && e.recur && e.recur.freq === 'year');
 
 /* ---------- Références DOM ---------- */
 const $ = id => document.getElementById(id);
@@ -16214,6 +16263,27 @@ const catVisible = catId => {
 const evStart = e => e.date;
 const evEnd = e => e.endDate || e.date;
 const isAllDayEv = e => !!e.allDay || evEnd(e) > evStart(e);
+/* Temps de trajet facultatif d'un événement : minutes AVANT (aller) et APRÈS (retour).
+   Une seule fonction de calcul, utilisée par toutes les vues. Renvoie null s'il n'y a pas
+   de trajet, ou si l'événement est en journée entière / sur plusieurs jours (valeur gardée,
+   mais pas affichée). depMin/retMin peuvent sortir de [0,1440] (trajet qui franchit minuit). */
+function evTravel(e) {
+  if (!e || isAllDayEv(e) || !e.start) return null;
+  const before = Math.max(0, Math.round(e.travelBefore || 0));
+  const after  = Math.max(0, Math.round(e.travelAfter  || 0));
+  if (!before && !after) return null;
+  const startMin = timeToMin(e.start);
+  const endMin   = e.end ? timeToMin(e.end) : startMin;
+  const depMin = startMin - before;
+  const retMin = endMin + after;
+  return {
+    before, after, startMin, endMin, depMin, retMin,
+    depStr: fmtMin(((depMin % 1440) + 1440) % 1440),
+    retStr: fmtMin(retMin % 1440),
+    depPrevDay: depMin < 0, retNextDay: retMin >= 1440,
+  };
+}
+const TRAIN_ICO = '<svg class="trav-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="2"/><path d="M5 11h14"/><path d="M8.5 19 6 22M15.5 19 18 22"/></svg>';
 // vue mois : tout ce qui touche ce jour (y compris le milieu d'un événement multi-jours)
 function eventsOn(d) {
   const k = ymd(d);
@@ -16519,9 +16589,12 @@ function dayEntries(d, styled, opts) {
       ? `<span class="ag-chip" style="${look.style}">${inner}</span>`
       : `<span class="ag-dot" style="background:${look.dot}"></span>${inner}`;
     evLinkedTasks(e).forEach(t => evTaskIds.add(t.id));
+    const tr = timed ? evTravel(e) : null;
+    const depHtml = (tr && tr.before)
+      ? `<div class="ag-travel"><span class="ag-time"></span>${TRAIN_ICO}<span>Départ ${tr.depStr}${tr.depPrevDay ? ' (la veille)' : ''}</span></div>` : '';
     entrees.push({ t: timed ? e.start : '', html:
       `<div class="ag-item" onclick="openEdit('event','${e.id}',event)"><span class="ag-time">${timed ? e.start : 'journée'}</span>${body}</div>`
-      + eventChecklistBlockHtml(e) });
+      + depHtml + eventChecklistBlockHtml(e) });
   });
   // tâches du jour (hors celles déjà affichées sous leur événement)
   tasksOn(d).forEach(t => {
@@ -16673,7 +16746,7 @@ function mmHabitDots(d, k) {
 // pastilles d'un SEUL jour (les événements de plusieurs jours deviennent des barres, voir mmWeekHtml) :
 // événements d'un seul jour, non répétitifs ; les récurrents (work/food/transport) restent masqués.
 function mmDayChips(d, k) {
-  const evs = state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isRecurringEv(e))
+  const evs = state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && (!isRecurringEv(e) || isYearlyEv(e)))
     .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   if (!evs.length) return '';
   const MAX = 3;
@@ -17401,6 +17474,21 @@ function renderTimeGrid(nDays) {
   days.forEach(d => {
     body += `<div class="tg-day-col" data-date="${ymd(d)}" style="position:relative;">`;
     for (let h = 0; h < 24; h++) body += `<div class="tg-cell" data-hour="${h}"></div>`;
+    // bandes de trajet : posées AVANT les blocs → rendues derrière (non cliquables, pointer-events:none)
+    timedEventsOn(d).forEach(e => {
+      const tr = evTravel(e); if (!tr) return;
+      const look = eventLook(e);
+      // bande = couleur de l'événement très éclaircie (se fond dans le thème clair comme sombre)
+      const tint = `color-mix(in oklab, ${look.dot} 24%, var(--bg))`;
+      const band = (startMin, mins) => {
+        const a = Math.max(0, startMin), b = Math.min(1440, startMin + mins);   // coupe à minuit
+        if (b <= a) return '';
+        const lbl = (b - a) >= 20 ? `${TRAIN_ICO}<span>${fmtMinutes(mins, true)}</span>` : '';
+        return `<div class="ev-travel" style="top:${a*48/60}px;height:${(b-a)*48/60}px;background:${tint}">${lbl}</div>`;
+      };
+      if (tr.before) body += band(tr.depMin, tr.before);
+      if (tr.after)  body += band(tr.endMin, tr.after);
+    });
     // événements positionnés (uniquement ceux qui ont un créneau ; les autres vont dans le bandeau)
     const evTaskIds = new Set();   // tâches montrées DANS le bloc événement → pas de doublon à côté
     timedEventsOn(d).forEach(e => {
@@ -23871,12 +23959,22 @@ function bilanData() {
   days.forEach(k => {
     timedEventsOn(parseYmd(k)).forEach(e => {
       const mins = evMinutes(e);
-      if (!mins) return;
-      const g = bilanGroupOf(e);
-      if (!groups.has(g.key)) groups.set(g.key, { key: g.key, label: g.label, color: g.color, total: 0, perDay: {} });
-      const row = groups.get(g.key);
-      row.total += mins;
-      row.perDay[k] = (row.perDay[k] || 0) + mins;
+      if (mins) {
+        const g = bilanGroupOf(e);
+        if (!groups.has(g.key)) groups.set(g.key, { key: g.key, label: g.label, color: g.color, total: 0, perDay: {} });
+        const row = groups.get(g.key);
+        row.total += mins;
+        row.perDay[k] = (row.perDay[k] || 0) + mins;
+      }
+      // temps de trajet : un seul groupe neutre « Trajets » (pas dans la priorité ni le détail par libellé)
+      const tr = evTravel(e);
+      const tmins = tr ? (tr.before + tr.after) : 0;
+      if (tmins) {
+        if (!groups.has('__travel__')) groups.set('__travel__', { key: '__travel__', label: 'Trajets', color: '#cfcac2', total: 0, perDay: {} });
+        const trow = groups.get('__travel__');
+        trow.total += tmins;
+        trow.perDay[k] = (trow.perDay[k] || 0) + tmins;
+      }
     });
   });
   return { days, groups: [...groups.values()].sort((a, b) => b.total - a.total) };
@@ -30636,6 +30734,7 @@ function tplDataFromForm(kind) {
     start: $('fStart').value, end: $('fEnd').value,
     catId: $('fCat').value, projectId: $('fProj').value,
     note: $('fNote').value.trim(), color: draft.color,
+    travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0,
   };
   return {   // tâche
     title: $('fTitle').value.trim(), prio: draft.prio,
@@ -30672,6 +30771,9 @@ function applyTpl(kind, tpl) {
     $('fAllDay').checked = !!d.allDay;
     $('fStart').value = d.start || '09:00';
     $('fEnd').value = d.end || '10:00';
+    travelDraft = { before: d.travelBefore || 0, after: d.travelAfter || 0 };
+    setType('event');   // réapplique la visibilité (ligne horaire + trajet) après le changement de journée entière
+    syncTravelRow();
     if (d.color) { draft.color = d.color; renderColorPicker(); }
     syncEventColorField();
   } else {
@@ -30946,6 +31048,8 @@ function setType(type) {
   $('evAllDayRow').classList.toggle('hidden', type === 'task');
   // un événement « journée entière » n'a pas de créneau : on masque les heures
   $('timeRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
+  // le trajet n'a de sens que pour un événement avec créneau (ni tâche, ni journée entière)
+  $('travelRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
   $('taskTimeField').classList.toggle('hidden', type === 'event');
   $('prioField').classList.toggle('hidden', type === 'event');
   // le champ Projet vaut aussi pour les événements : un créneau « je bosse sur ce projet »
@@ -31055,6 +31159,59 @@ function setPrio(p) {
   });
 }
 
+/* ---- Temps de trajet : état + logique du formulaire d'événement ---- */
+let travelDraft = { before: 0, after: 0 };
+const TRAV_QUICK = [[0, 'Aucun'], [15, '15 min'], [30, '30 min'], [60, '1 h']];
+function renderTravelChips(leg) {
+  const box = $(leg === 'before' ? 'travBeforeChips' : 'travAfterChips');
+  if (!box) return;
+  const cur = travelDraft[leg] || 0;
+  box.innerHTML = TRAV_QUICK.map(([v, l]) =>
+    `<button type="button" class="${cur === v ? 'on' : ''}" onclick="setTravelLeg('${leg}',${v})">${l}</button>`).join('');
+}
+function syncTravelFreeInputs(leg) {
+  const m = travelDraft[leg] || 0;
+  $(leg === 'before' ? 'travBeforeH' : 'travAfterH').value = m ? (Math.floor(m / 60) || '') : '';
+  $(leg === 'before' ? 'travBeforeM' : 'travAfterM').value = m ? (m % 60 || '') : '';
+}
+function updateTravelText() {
+  const s = timeToMin($('fStart').value || '0:0');
+  const end = timeToMin($('fEnd').value || $('fStart').value || '0:0');
+  const b = travelDraft.before || 0, a = travelDraft.after || 0;
+  const dep = $('travDepTxt'), ret = $('travRetTxt');
+  if (dep) dep.textContent = b ? ('Départ à ' + fmtMin(((s - b) % 1440 + 1440) % 1440) + ((s - b) < 0 ? ' (la veille)' : '')) : '';
+  if (ret) ret.textContent = a ? ('Retour à ' + fmtMin((end + a) % 1440) + ((end + a) >= 1440 ? ' (le lendemain)' : '')) : '';
+}
+function setTravelLeg(leg, min) {
+  travelDraft[leg] = Math.max(0, min | 0);
+  renderTravelChips(leg); syncTravelFreeInputs(leg); updateTravelText();
+}
+window.setTravelLeg = setTravelLeg;
+function travelFreeChange(leg) {
+  const h = Math.max(0, parseInt($(leg === 'before' ? 'travBeforeH' : 'travAfterH').value, 10) || 0);
+  const m = Math.max(0, parseInt($(leg === 'before' ? 'travBeforeM' : 'travAfterM').value, 10) || 0);
+  travelDraft[leg] = h * 60 + m;
+  renderTravelChips(leg); updateTravelText();
+}
+window.travelFreeChange = travelFreeChange;
+function onTravelTimeChange() { if (!$('travelRow').classList.contains('hidden')) updateTravelText(); }
+window.onTravelTimeChange = onTravelTimeChange;
+function toggleTravelOpen() {
+  const det = $('travelDetail');
+  det.classList.toggle('hidden');
+  $('travToggle').classList.toggle('on', !det.classList.contains('hidden'));
+}
+window.toggleTravelOpen = toggleTravelOpen;
+/* (ré)initialise le bloc Trajet d'après travelDraft ; ouvre le détail seulement s'il y a déjà un trajet */
+function syncTravelRow() {
+  renderTravelChips('before'); renderTravelChips('after');
+  syncTravelFreeInputs('before'); syncTravelFreeInputs('after');
+  updateTravelText();
+  const any = (travelDraft.before || 0) || (travelDraft.after || 0);
+  $('travelDetail').classList.toggle('hidden', !any);
+  $('travToggle').classList.toggle('on', !!any);
+}
+
 function openModal(kind, id, opts) {
   const seriesMode = !!(opts && opts.series);
   editing = id ? { kind, id, series: seriesMode } : null;
@@ -31079,6 +31236,7 @@ function openModal(kind, id, opts) {
     $('fTitle').value = e.title; $('fDate').value = e.date;
     $('fEndDate').value = e.endDate || e.date;
     $('fStart').value = e.start || '09:00'; $('fEnd').value = e.end || '10:00';
+    travelDraft = { before: e.travelBefore || 0, after: e.travelAfter || 0 };
     $('fCat').value = e.catId || ''; $('fProj').value = e.projectId || ''; $('fNote').value = e.note || '';
   } else if (id && kind === 'task') {
     const t = state.tasks.find(x => x.id === id);
@@ -31087,6 +31245,7 @@ function openModal(kind, id, opts) {
     $('fTitle').value = t.title; $('fDate').value = t.due || '';
     $('fTaskStart').value = t.start || '';
     $('fDueTime').value = t.dueTime || ''; $('fDueEnd').value = t.dueEnd || '';
+    travelDraft = { before: 0, after: 0 };
     $('fCat').value = t.catId || ''; $('fProj').value = t.projectId || ''; $('fNote').value = t.note || '';
   } else {
     // nouveau
@@ -31099,6 +31258,7 @@ function openModal(kind, id, opts) {
     $('fDate').value = ymd((state.view === 'home' || (state.view === 'month' && !isMobile())) ? new Date() : cursor);
     $('fEndDate').value = $('fDate').value;
     $('fStart').value = '09:00'; $('fEnd').value = '10:00';
+    travelDraft = { before: 0, after: 0 };
     $('fTaskStart').value = '';
     $('fDueTime').value = ''; $('fDueEnd').value = '';
     $('fCat').value = ''; $('fNote').value = '';
@@ -31108,6 +31268,7 @@ function openModal(kind, id, opts) {
   tagFieldOpen('fTagsBox', tagsOf(id ? collArr(kind === 'event' ? 'events' : 'tasks').find(x => x.id === id) : null));
   renderColorPicker();
   syncEventColorField();   // après chargement de l'agenda / du projet
+  syncTravelRow();         // bloc Trajet : chips + aperçu « Départ à … », ouvert si l'événement a un trajet
 
   /* Récurrence : en mode série on recharge la règle existante ; sinon on repart à zéro.
      Dans les deux cas les jours cochés se calent d'abord sur la date de départ. */
@@ -31154,7 +31315,8 @@ function saveItem() {
     const d1 = $('fEndDate').value || d0;
     data = { title, date: d0, endDate: (d1 < d0 ? d0 : d1), allDay: $('fAllDay').checked,
       start: $('fStart').value, end: $('fEnd').value, color: draft.color, catId,
-      projectId: $('fProj').value, note };
+      projectId: $('fProj').value, note,
+      travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0 };
   } else {
     data = { title, due: $('fDate').value || '', start: $('fTaskStart').value || '', dueTime: $('fDueTime').value || '',
       dueEnd: $('fDueEnd').value || '', prio: draft.prio, catId, projectId: $('fProj').value, note };
@@ -31925,7 +32087,7 @@ const titleFieldOf = c => TITLE_FIELD[c] || 'title';
 
 // propriétés intégrées affichées dans la page (hors titre)
 const PAGE_BUILTINS = {
-  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
+  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   projects: [['start','Début','date'],['end','Fin','date'],['people','Personnes','people'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor'],['tags','Étiquettes','tags']],
   cats:     [['parentId','Rangé dans','catparent'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor']],
@@ -31942,7 +32104,7 @@ const PAGE_SECTIONS = {
     { t: 'Contenu', c: '#ffad47', keys: ['note', 'tags'] },
   ],
   events: [
-    { t: 'Dates & horaires', c: '#4a86e8', keys: ['date', 'endDate', 'allDay', 'start', 'end'] },
+    { t: 'Dates & horaires', c: '#4a86e8', keys: ['date', 'endDate', 'allDay', 'start', 'end', 'travelBefore', 'travelAfter'] },
     { t: 'Classement', c: '#a479e2', keys: ['catId', 'projectId', 'people'] },
     { t: 'Contenu', c: '#ffad47', keys: ['color', 'note', 'tags'] },
   ],
