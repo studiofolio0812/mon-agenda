@@ -4891,6 +4891,37 @@
   .sec-search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; padding: 0; font: 14px var(--font-sans); color: var(--text); }
   .sec-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
   .sec-sub { margin: 20px 0 6px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
+  .toast.has-undo { width: max-content; max-width: min(calc(100vw - 32px), 460px); box-sizing: border-box; }
+  /* Tâches > Préparer ma semaine (préfixe pw) */
+  .pw-nav { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+  .pw-nav .sec-btn.ico:disabled { opacity: .35; cursor: default; }
+  .pw { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .pw-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .pw-z { box-sizing: border-box; min-height: 140px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .pw-z.today { border-color: var(--accent); }
+  .pw-z.past { background: none; border-style: dashed; min-height: 0; }
+  .pw-z.over { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .pw-tray { background: var(--surface-2); border-color: transparent; max-height: 70vh; overflow-y: auto; }
+  .pw-h { font-size: 13.5px; font-weight: 600; }
+  .pw-h::first-letter { text-transform: uppercase; }
+  .pw-s { font-size: 12px; color: var(--text-soft); margin-top: 1px; }
+  .pw-s.late { color: #c2453d; }
+  .pw-t { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 6px 9px; border: 0; border-radius: 6px; font: 500 12.5px/1.35 var(--font-sans); text-align: left; overflow-wrap: anywhere; cursor: grab; }
+  .pw-t small { display: block; font-size: 12px; font-weight: 400; }
+  .pw-t.sel, .pw-t:focus-visible, .pw-j button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .pw-act { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .pw-act button, .pw-put { padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: 500 12px var(--font-sans); cursor: pointer; }
+  .pw-put { width: 100%; margin-top: 8px; }
+  .pw-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .pw-row .pw-t, .pw-dl .pw-t { width: auto; max-width: 100%; margin-top: 0; font-size: 13.5px; cursor: pointer; }
+  .pw-j { display: flex; justify-content: space-between; gap: 4px; margin-top: 8px; max-width: 380px; }
+  .pw-j button { flex: 0 0 auto; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); font: 600 14px var(--font-sans); cursor: pointer; }
+  .pw-j button.on { background: var(--text); color: var(--bg); border-color: transparent; }
+  .pw-j button:disabled { opacity: .3; cursor: default; }
+  .pw-dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .pw-dl > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pw-dl .pw-j { width: 100%; margin-top: 2px; }
+  .pw-dl .pw-j button { flex: 1 1 0; width: auto; min-width: 0; height: 40px; border-radius: 8px; font-size: 13px; }
   .qa-more { flex: none; border: 0; background: none; padding: 4px 6px; border-radius: 6px; font: 500 12.5px var(--font-sans); color: var(--text-soft); cursor: pointer; }
   .qa-more:hover { background: var(--surface-2); color: var(--text); }
   .space .grp-pill, .space .proj-pill, .space .cat-pill, .space .prio-pill, .space .tbl-cell-inner { border-radius: 6px; }
@@ -18524,9 +18555,101 @@ function setTasksTab(k) {
 window.setTasksTab = setTasksTab;
 function tasksTabsHtml(cfg) {
   const tops = topLevelTasks(state.tasks).filter(t => fltMatch('tasks', t)), n = f => tops.filter(t => tsInTab(t, f)).length;
-  return secTabsHtml([['today', "Aujourd'hui", n('today')], ['upcoming', 'À venir', n('upcoming')], ['nodate', 'Sans date', n('nodate')], ['toutes', 'Toutes', n('active')], ['done', 'Faites', 0]],
+  return secTabsHtml([['today', "Aujourd'hui", n('today')], ['upcoming', 'À venir', n('upcoming')], ['semaine', 'Préparer ma semaine', 0], ['nodate', 'Sans date', n('nodate')], ['toutes', 'Toutes', n('active')], ['done', 'Faites', 0]],
     ['active', 'all'].includes(cfg.filter) ? 'toutes' : cfg.filter, 'setTasksTab');
 }
+/* ---- Préparer ma semaine (onglet de « Mes tâches », préfixe pw) ----
+   « À ranger » = tâches en retard + tâches sans date. Ordinateur : encarts par jour (glisser, ou cliquer puis
+   « Mettre ici »). Téléphone : sept boutons de jour par tâche. Les jours passés ne reçoivent rien. */
+let pwOff = null, pwSel = null, pwDrag = null, pwTout = false;
+function pwDays() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const ws = startOfWeek(today);
+  // fin de semaine (2 jours restants ou moins) : on propose directement la suivante
+  if (pwOff === null) pwOff = Math.round((addDays(ws, 7) - today) / 86400000) <= 2 ? 1 : 0;
+  return [...Array(7)].map((_, i) => addDays(ws, pwOff * 7 + i));
+}
+const pwOk = t => !t.done && !t.cancelled && catVisible(t.catId) && fltMatch('tasks', t);
+function pwTray() {
+  const tk = ymd(new Date()), rang = { high: 0, med: 1, low: 2, none: 3 };
+  const late = state.tasks.filter(t => pwOk(t) && t.due && t.due < tk).sort((a, b) => a.due.localeCompare(b.due));
+  const sans = topLevelTasks(state.tasks).filter(t => pwOk(t) && !t.due).sort((a, b) => (rang[a.prio || 'med'] - rang[b.prio || 'med']) || (a.title || '').localeCompare(b.title || '', 'fr', { sensitivity: 'base', numeric: true }));
+  return late.concat(sans);
+}
+const pwJour = d => DOW_LONG[d.getDay()] + ' ' + d.getDate();
+function pwDayInfo(d) {
+  const evs = eventsOn(d), s = evs.filter(isBlockEv).length, n = evs.length - s;
+  const txt = [n ? n + ' événement' + (n > 1 ? 's' : '') : '', s ? s + ' session' + (s > 1 ? 's' : '') : ''].filter(Boolean).join(', ') || 'Libre';
+  return `<div class="pw-s" title="${esc(evs.map(e => (e.start && !e.allDay ? e.start + ' ' : '') + (e.title || 'Sans titre')).join('\n'))}">${txt}</div>`;
+}
+function pwTaskHtml(t, tray, glisse) {
+  const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null;
+  const d = t.due ? parseYmd(t.due) : null;
+  const sub = [tray ? (d ? `En retard, ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}` : 'Sans date') : (t.dueTime || ''), par ? 'dans ' + (par.title || 'Sans titre') : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="pw-t ${pwSel === t.id ? 'sel' : ''}" aria-pressed="${pwSel === t.id}" style="${etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t))}" ${glisse ? `draggable="true" ondragstart="pwDragStart(event,'${t.id}')" ondragend="pwDragEnd()"` : ''} onclick="pwPick('${t.id}')">${esc(t.title || 'Sans titre')}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+}
+function pwActHtml(t) {
+  return `<div class="pw-act"><button type="button" onclick="openPage('tasks','${t.id}')">Ouvrir</button>${t.due ? `<button type="button" onclick="pwPut('${t.id}','')">Enlever la date</button>` : ''}</div>`;
+}
+function pwBtnsHtml(t, days) {
+  const tk = ymd(new Date());
+  return `<div class="pw-j">${days.map(d => { const k = ymd(d); return `<button type="button" class="${t.due === k ? 'on' : ''}" ${k < tk ? 'disabled' : ''} aria-label="${esc((t.title || 'Sans titre') + ', ' + pwJour(d))}" onclick="pwPut('${t.id}','${k}')">${DOW_LONG[d.getDay()][0].toUpperCase()}</button>`; }).join('')}</div>`;
+}
+function pwHtml() {
+  const days = pwDays(), tk = ymd(new Date()), tray = pwTray(), mob = isMobile(), a = days[0], b = days[6];
+  const sel = pwSel && state.tasks.find(t => t.id === pwSel && !t.done); if (!sel) pwSel = null;
+  const onDay = k => state.tasks.filter(t => pwOk(t) && t.due === k && k >= tk).sort((x, y) => (x.dueTime || '99').localeCompare(y.dueTime || '99'));
+  const fl = (n, l, off) => `<button type="button" class="sec-btn ico" aria-label="${l}" title="${l}" ${off ? 'disabled' : ''} onclick="pwWeek(${n})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}"/></svg></button>`;
+  const nav = `<div class="pw-nav">${fl(-1, 'Semaine précédente', pwOff <= 0)}${fl(1, 'Semaine suivante')}<span>${pwOff === 0 ? 'Cette semaine' : pwOff === 1 ? 'Semaine prochaine' : 'Semaine'} · ${a.getDate()}${a.getMonth() !== b.getMonth() ? ' ' + MONTHS_SHORT[a.getMonth()] : ''} au ${b.getDate()} ${MONTHS_SHORT[b.getMonth()]}</span></div>`;
+  const titre = tray.length ? `À ranger (${tray.length})` : 'Tout est rangé';
+  if (mob) {
+    const vus = pwTout ? tray : tray.slice(0, 15);
+    return nav + `<div class="pw-h">${titre}</div>`
+      + vus.map(t => `<div class="pw-row">${pwTaskHtml(t, true)}${pwBtnsHtml(t, days)}${pwSel === t.id ? pwActHtml(t) : ''}</div>`).join('')
+      + (vus.length < tray.length ? `<button type="button" class="pw-put" onclick="pwVoirTout()">Voir les ${tray.length - vus.length} autres</button>` : '')
+      + `<div class="sec-sub">Ma semaine</div>`
+      + days.filter(d => ymd(d) >= tk).map(d => `<div class="pw-dl"><div><div class="pw-h">${pwJour(d)}</div>${pwDayInfo(d)}</div><div>${onDay(ymd(d)).map(t => pwTaskHtml(t, false) + (pwSel === t.id ? pwBtnsHtml(t, days) + pwActHtml(t) : '')).join('')}</div></div>`).join('');
+  }
+  const zone = (k, cls, tete, l, isTray) => {
+    const past = !isTray && k < tk, ici = sel && !past && (isTray ? sel.due && !tray.includes(sel) : sel.due !== k);
+    return `<div class="pw-z ${cls}" ${past ? '' : `ondragover="pwOver(event,this)" ondragleave="pwLeave(event,this)" ondrop="pwDrop(event,'${k}')"`}>${tete}${ici ? `<button type="button" class="pw-put" onclick="pwPut('${sel.id}','${k}')">${isTray ? 'Enlever la date' : 'Mettre ici'}</button>` : ''}${l.map(t => pwTaskHtml(t, isTray, true) + (pwSel === t.id ? pwActHtml(t) : '')).join('')}</div>`;
+  };
+  return nav + `<div class="pw">${zone('', 'pw-tray', `<div class="pw-h">${titre}</div><div class="pw-s">En retard et sans date</div>`, tray, true)}<div class="pw-days">${days.map(d => { const k = ymd(d); return zone(k, k < tk ? 'past' : k === tk ? 'today' : '', `<div class="pw-h">${pwJour(d)}</div>${k < tk ? '<div class="pw-s">Passé</div>' : pwDayInfo(d)}`, onDay(k), false); }).join('')}</div></div>`;
+}
+// redessine sans perdre la position dans la colonne « À ranger »
+function pwDraw() { const y = (document.querySelector('.pw-tray') || {}).scrollTop || 0; renderTasksSpace(); const el = document.querySelector('.pw-tray'); if (el) el.scrollTop = y; }
+function pwPick(id) { pwSel = pwSel === id ? null : id; pwDraw(); }
+function pwWeek(n) { pwOff = Math.max(0, pwOff + n); pwDraw(); }
+function pwVoirTout() { pwTout = true; pwDraw(); }
+function pwPut(id, k) {
+  const t = state.tasks.find(x => x.id === id); if (!t || (t.due || '') === k) return;
+  const cles = ['due', 'dueTime', 'dueEnd', 'start', 'inbox'], avant = cles.map(c => t[c]);
+  // une tâche qui dure plusieurs jours garde sa durée ; un début seul ne peut pas tomber après l'échéance
+  if (k && t.start) {
+    if (t.due) t.start = ymd(addDays(parseYmd(t.start), Math.round((parseYmd(k) - parseYmd(t.due)) / 86400000)));
+    else if (t.start > k) t.start = k;
+  }
+  t.due = k;
+  if (k) delete t.inbox; else { t.dueTime = ''; t.dueEnd = ''; }
+  pwSel = null; save(); pwDraw();
+  showToast(k ? `« ${t.title || 'Sans titre'} » : ${pwJour(parseYmd(k))}` : `« ${t.title || 'Sans titre'} » : sans date`, () => {
+    const u = state.tasks.find(x => x.id === id); if (!u) return;
+    cles.forEach((c, i) => { if (avant[i] === undefined) delete u[c]; else u[c] = avant[i]; });
+    save(); render();
+  });
+}
+function pwDragStart(e, id) { pwDrag = id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', id); }
+function pwDragEnd() { pwDrag = null; document.querySelectorAll('.pw-z.over').forEach(x => x.classList.remove('over')); }
+function pwOver(e, el) { if (!pwDrag) return; e.preventDefault(); el.classList.add('over'); }
+function pwLeave(e, el) { if (!el.contains(e.relatedTarget)) el.classList.remove('over'); }
+function pwDrop(e, k) {
+  if (!pwDrag) return; e.preventDefault();
+  const id = pwDrag, t = state.tasks.find(x => x.id === id); pwDragEnd();
+  // lâcher une tâche en retard dans sa propre colonne ne doit pas effacer sa date
+  if (t && (k || t.due >= ymd(new Date()))) pwPut(id, k);
+}
+Object.assign(window, { pwPick, pwWeek, pwVoirTout, pwPut, pwDragStart, pwDragEnd, pwOver, pwLeave, pwDrop });
+
 function tasksSummary() {
   const n = topLevelTasks(state.tasks).filter(t => !t.done).length, late = overdueTasks().length, ws = ymd(startOfWeek(new Date()));
   const faites = state.tasks.filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) >= ws).length;
@@ -19937,9 +20060,15 @@ function renderTasksSpace() {
     ${renderTsSettings()}
     ${quickAddHtml('qaTasks', true)}
     ${tasksTabsHtml(cfg)}
-    ${['done', 'nodate', 'upcoming'].includes(cfg.filter) || (cfg.layout !== 'kanban' && cfg.layout !== 'matrix' && cfg.groupBy === 'due') ? '' : overdueBarHtml()}
-    ${['done', 'today', 'upcoming'].includes(cfg.filter) ? '' : inboxBlockHtml()}
+    ${['done', 'nodate', 'upcoming', 'semaine'].includes(cfg.filter) || (cfg.layout !== 'kanban' && cfg.layout !== 'matrix' && cfg.groupBy === 'due') ? '' : overdueBarHtml()}
+    ${['done', 'today', 'upcoming', 'semaine'].includes(cfg.filter) ? '' : inboxBlockHtml()}
     ${nFilters ? fltQuickChipsHtml('tasks') : ''}`;
+
+  if (cfg.filter === 'semaine') {
+    canvas.innerHTML = html + pwHtml() + '</div>';
+    const on = canvas.querySelector('.sec-tab.on'); if (on && isMobile()) on.parentElement.scrollLeft = on.offsetLeft - 12;
+    return;
+  }
 
   // ---- disposition « Matrice » (Eisenhower) : 4 cadrans par priorité, glisser change la priorité ----
   if (cfg.layout === 'matrix') {
