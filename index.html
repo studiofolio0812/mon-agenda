@@ -4062,6 +4062,11 @@
     .ho-list .ag-chip.task-lite, .mm-day .ag-chip.task-lite { padding: 8px 10px; }
     .ho-list .ag-title, .mm-day .ag-title { white-space: normal; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* tâches d'une session : barre alignée sur le bord gauche du bloc (retrait = padding de .ag-item), titres sur 2 lignes */
+    .ho-list .ev-checklist, .mm-day .ev-checklist { margin-left: 8px; }
+    .ho-list .evc-item, .mm-day .evc-item { align-items: flex-start; }
+    .ho-list .evc-txt, .mm-day .evc-txt { white-space: normal; line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
     /* --- Mail mobile épuré (façon Gmail) — tâche C, 2026-12-27 --- */
     .mail-mob { padding: 0; }
