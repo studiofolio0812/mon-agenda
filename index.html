@@ -150,6 +150,7 @@
     font-size: 13.5px; font-weight: 500; color: var(--text); text-align: left;
     transition: background var(--dur) var(--ease);
   }
+  .nav-group { padding: 14px 10px 4px; font-size: 11.5px; font-weight: 500; color: var(--text-soft); }
   .nav-item:hover { background: var(--surface); }
   .nav-item.open { background: var(--surface); }
   /* section actuellement affichée : fond accent pâle, pour la distinguer du simple survol (où je suis vs où je vais cliquer) */
@@ -165,6 +166,7 @@
   .nav-item .nav-label { cursor: pointer; border-radius: 5px; padding: 2px 4px; margin: -2px -4px; }
   .nav-item .nav-label:hover { background: var(--accent-soft); color: var(--accent); }
   .nav-item.space-on .nav-label { color: var(--accent); font-weight: 500; }
+  .nav-item.space-on .nav-ico { color: var(--accent); }
   /* contenu replié / déplié */
   .nav-panel { display: none; padding: 4px 2px 10px; }
   .nav-panel.open { display: block; }
@@ -1691,6 +1693,9 @@
   .trav-quick button { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
   .trav-quick button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
   .trav-free { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); }
+  .trav-warn { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; }
+  .trav-warn label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+  .trav-warn select { flex: 1 1 190px; width: auto; min-width: 0; }
   .trav-free input { width: 52px; flex: none; text-align: center; }
   /* mention « Départ HH:MM » sous un événement dans les listes (agenda, accueil) */
   .ag-travel { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-soft); margin: 1px 0 3px; padding-left: 2px; }
@@ -2270,14 +2275,21 @@
   .hday-tools { display: flex; align-items: center; gap: 12px; margin: 8px 0 2px; }
   .hsec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 16px; margin-top: 14px; }
   .hsec-head { display: flex; align-items: center; gap: 9px; }
-  .hsec-num { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
   .hsec-title { font-size: 15px; font-weight: 700; color: var(--text); }
-  .hsec-hint { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin: 7px 0 0 31px; }
-  .hsec-body { margin: 10px 0 0 31px; }
+  .hsec-hint { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin: 7px 0 0; }
+  .hsec-body { margin: 10px 0 0; }
+  .hfold { padding: 0; }
+  .hfold-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 16px; text-align: left; border-radius: inherit; }
+  .hfold-head .hsec-title { flex: none; }
+  .hfold-sum { flex: 1; min-width: 0; text-align: right; font-size: 12.5px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hfold-head svg { flex: none; color: var(--text-soft); transform: rotate(90deg); transition: transform var(--dur) var(--ease); }
+  .hfold.shut .hfold-head svg { transform: none; }
+  .hfold .hsec-hint { margin: 0 16px; }
+  .hfold .hsec-body { margin: 0; padding: 10px 16px 16px; }
   .hsec-empty { font-size: 12.5px; color: var(--text-faint); line-height: 1.5; }
   .hmed-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hnight-fields { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .hnight-fields label { font-size: 12.5px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 7px; }
+  .hnight-fields label { margin: 0; white-space: nowrap; font-size: 12.5px; color: var(--text-soft); display: inline-flex; align-items: center; gap: 7px; }
   .hnight-fields input[type="time"] { padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 13px; }
   .hnight-dur { margin-top: 12px; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text); }
   .hnight-dur.muted { font-weight: 400; color: var(--text-soft); }
@@ -2295,7 +2307,7 @@
   .hsig-fam-up .hsig-fam-head { color: #a9712a; } .hsig-fam-down .hsig-fam-head { color: #4a5b86; }
   .hsig-fam-count { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.08); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
   .hsig-fam-list { display: flex; flex-direction: column; gap: 2px; }
-  .hsig-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.35; cursor: pointer; padding: 3px 4px; border-radius: 6px; }
+  .hsig-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.35; cursor: pointer; margin: 0; padding: 6px 4px; border-radius: 6px; }
   .hsig-opt:hover { background: rgba(0,0,0,.04); }
   .hsig-opt input[type="checkbox"] { width: 15px; height: 15px; margin-top: 2px; flex: 0 0 auto; }
   .hsig-opt.on { font-weight: 600; }
@@ -3289,6 +3301,13 @@
   .rep-badge button.danger { color: #c0564f; }
 
   .settings-grid label { margin-top: 16px; }
+  /* Réglages : quatre onglets, toujours sur une seule ligne */
+  #settingsOverlay { align-items: flex-start; }   /* le haut ne bouge pas quand on change d'onglet */
+  #settingsOverlay .modal { max-width: 520px; margin-top: 4vh; max-height: 86vh; }
+  .set-tabs { position: sticky; top: 0; z-index: 2; margin-bottom: 4px; }
+  .set-tabs i { font-style: normal; }
+  .set-pane { display: none; min-height: 340px; }
+  .set-pane.on { display: block; }
   .settings-mobile-only { display: none; }   /* agendas + base de données : téléphone seulement */
   .hint-inline { font-weight: 400; font-size: 11.5px; color: var(--text-faint); text-transform: none; letter-spacing: 0; }
   .settings-cats { display: flex; flex-direction: column; gap: 1px; }
@@ -3795,6 +3814,7 @@
     .sidebar, .drawer-backdrop { display: none !important; }
     #sidebarToggle { display: none; }          /* remplacé par le logo → Réglages */
     .tb-logo { display: grid; }
+    .set-tabs i { display: none; }   /* « Compte » tout court : les quatre onglets tiennent sur la ligne */
     .settings-mobile-only { display: block; }  /* agendas + base de données dans les Réglages */
 
     /* --- barre d'outils sur deux lignes --- */
@@ -5181,8 +5201,10 @@
         <span class="nav-label">Accueil</span>
       </button>
 
+      <div class="nav-group">Au quotidien</div>
       <!-- Mes tâches -->
       <button class="nav-item" data-section="tasks">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l2 2 3.5-3.5"/><path d="M4 17.5l2 2 3.5-3.5"/><path d="M13 7h7M13 18h7"/></svg>
         <span class="nav-label">Mes tâches</span>
         <span class="nav-count" id="tasksCount"></span>
         <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -5197,28 +5219,6 @@
         <div class="side-filter-bar" id="taskSideBar"></div>
         <div id="projBanner"></div>
         <div id="taskList"></div>
-      </div>
-
-      <!-- Projets -->
-      <button class="nav-item" data-section="projects">
-        <span class="nav-label">Projets</span>
-        <span class="nav-add" id="addProjBtn" title="Ajouter un projet" role="button">＋</span>
-        <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-      <div class="nav-panel" data-panel="projects">
-        <div class="side-filter-bar" id="projSideBar"></div>
-        <div id="projList"></div>
-      </div>
-
-      <!-- Agendas -->
-      <button class="nav-item" data-section="cats">
-        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <span class="nav-label">Agendas</span>
-        <span class="nav-add" id="addCatBtn" title="Ajouter un agenda" role="button">＋</span>
-        <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-      <div class="nav-panel" data-panel="cats">
-        <div id="catList"></div>
       </div>
 
       <!-- Habitudes -->
@@ -5243,6 +5243,43 @@
         <div id="noteList"></div>
       </div>
 
+      <!-- Agendas -->
+      <button class="nav-item" data-section="cats">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span class="nav-label">Agendas</span>
+        <span class="nav-add" id="addCatBtn" title="Ajouter un agenda" role="button">＋</span>
+        <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="nav-panel" data-panel="cats">
+        <div id="catList"></div>
+      </div>
+
+      <!-- Mail -->
+      <button class="nav-item" data-section="mail">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="nav-label">Mail</span>
+      </button>
+
+      <div class="nav-group">Mes projets</div>
+      <!-- Projets -->
+      <button class="nav-item" data-section="projects">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="nav-label">Projets</span>
+        <span class="nav-add" id="addProjBtn" title="Ajouter un projet" role="button">＋</span>
+        <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="nav-panel" data-panel="projects">
+        <div class="side-filter-bar" id="projSideBar"></div>
+        <div id="projList"></div>
+      </div>
+
+      <!-- Objectifs -->
+      <button class="nav-item" data-section="objectives">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
+        <span class="nav-label">Objectifs</span>
+        <span class="nav-add" id="addObjectiveBtn" title="Nouvel objectif" role="button">＋</span>
+      </button>
+
       <!-- CRM -->
       <button class="nav-item" data-section="crm">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="1.8"/><path d="M5.5 16c0-1.7 1.3-2.6 3-2.6s3 .9 3 2.6"/><path d="M14 9.5h4M14 13h4"/></svg>
@@ -5254,6 +5291,13 @@
         <div id="crmList"></div>
       </div>
 
+      <div class="nav-group">Mon suivi</div>
+      <!-- Heures de travail (pointeuse) -->
+      <button class="nav-item" data-section="timeclock">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="nav-label" id="navTimeclock">Heures de travail</span>
+      </button>
+
       <!-- Suivi santé -->
       <button class="nav-item" data-section="health">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h2l1.5-4 3 8 1.5-4H17"/></svg>
@@ -5264,35 +5308,16 @@
         <div id="healthPreview"></div>
       </div>
 
-      <!-- Bilan -->
-      <button class="nav-item" data-section="bilan">
-        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-6"/></svg>
-        <span class="nav-label">Bilan</span>
-      </button>
-
-      <!-- Objectifs -->
-      <button class="nav-item" data-section="objectives">
-        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
-        <span class="nav-label">Objectifs</span>
-        <span class="nav-add" id="addObjectiveBtn" title="Nouvel objectif" role="button">＋</span>
-      </button>
-
-      <!-- Heures de travail (pointeuse) -->
-      <button class="nav-item" data-section="timeclock">
-        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span class="nav-label" id="navTimeclock">Heures de travail</span>
-      </button>
-
       <!-- Langues -->
       <button class="nav-item" data-section="korean">
         <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 3v-3H4z"/><path d="M8 10h8M8 12.5h5"/></svg>
         <span class="nav-label">Langues</span>
       </button>
 
-      <!-- Mail -->
-      <button class="nav-item" data-section="mail">
-        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <span class="nav-label">Mail</span>
+      <!-- Bilan -->
+      <button class="nav-item" data-section="bilan">
+        <svg class="nav-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-6"/></svg>
+        <span class="nav-label">Bilan</span>
       </button>
     </nav>
   </aside>
@@ -5420,6 +5445,7 @@
               <div class="trav-leg-head"><label>Trajet aller</label><span class="trav-dep" id="travDepTxt"></span></div>
               <div class="trav-quick" id="travBeforeChips"></div>
               <div class="trav-free"><input type="number" min="0" max="23" id="travBeforeH" placeholder="0" oninput="travelFreeChange('before')"><span>h</span><input type="number" min="0" max="59" id="travBeforeM" placeholder="0" oninput="travelFreeChange('before')"><span>min</span></div>
+              <div class="trav-warn hidden" id="travNotifyRow"><label for="fTravelNotify">Me prévenir du départ</label><select id="fTravelNotify" onchange="travelDraft.notify = this.value === '' ? null : Number(this.value)"></select></div>
             </div>
             <div class="trav-leg">
               <div class="trav-leg-head"><label>Trajet retour</label><span class="trav-dep" id="travRetTxt"></span></div>
@@ -6120,9 +6146,16 @@
 
 <!-- ============ MODAL: SETTINGS ============ -->
 <div class="overlay" id="settingsOverlay">
-  <div class="modal" style="max-width:380px;">
+  <div class="modal">
     <div class="modal-head"><h2>Réglages</h2><button class="icon-btn" data-close>✕</button></div>
     <div class="modal-body settings-grid">
+      <div class="ft-tabs set-tabs" id="setTabs" role="tablist">
+        <button type="button" role="tab" data-set="look">Apparence</button>
+        <button type="button" role="tab" data-set="cal">Agenda</button>
+        <button type="button" role="tab" data-set="notif">Notifications</button>
+        <button type="button" role="tab" data-set="data">Compte<i> et données</i></button>
+      </div>
+      <div class="set-pane" data-pane="look">
       <label>Thème</label>
       <div class="theme-toggle-row" id="themeToggle">
         <button data-theme="light"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Clair</button>
@@ -6138,6 +6171,8 @@
         <button class="btn-ghost btn-danger hidden" id="logoClearBtn" style="flex:1;" onclick="removeLogo()">Retirer</button>
       </div>
       <p class="hint-txt" style="margin-top:6px">L'image est réduite à 256 px, elle ne pèsera que quelques Ko. Elle sert aussi d'icône d'onglet.</p>
+      </div>
+      <div class="set-pane" data-pane="cal">
       <label>Début de semaine</label>
       <select id="weekStart">
         <option value="1">Lundi</option>
@@ -6152,21 +6187,25 @@
         <label style="margin-top:20px;">Mes agendas <span class="hint-inline">afficher / masquer sur le calendrier</span></label>
         <div id="settingsCatList" class="settings-cats"></div>
         <button class="btn-ghost" id="settingsAddCat" style="width:100%; margin-top:8px;">＋ Ajouter un agenda</button>
-
-        <label style="margin-top:20px;">Base de données</label>
-        <button class="btn-ghost" id="settingsDataBtn" style="width:100%;">Ouvrir la base de données</button>
       </div>
-
+      </div>
+      <div class="set-pane" data-pane="notif">
+      <label style="margin-top:20px;">Notifications</label>
+      <div id="notifBox"></div>
+      <div id="notifChoiceBox"></div>
+      <div id="morningBox"></div>
+      </div>
+      <div class="set-pane" data-pane="data">
       <label style="margin-top:20px;">Compte & synchronisation</label>
       <div id="accountBox"></div>
 
       <label style="margin-top:20px;">Application</label>
       <div id="installBox"></div>
 
-      <label style="margin-top:20px;">Notifications</label>
-      <div id="notifBox"></div>
-      <div id="notifChoiceBox"></div>
-      <div id="morningBox"></div>
+      <div class="settings-mobile-only">
+        <label style="margin-top:20px;">Base de données</label>
+        <button class="btn-ghost" id="settingsDataBtn" style="width:100%;">Ouvrir la base de données</button>
+      </div>
 
       <label style="margin-top:20px;">Données</label>
       <div id="storageBox" style="margin:4px 0 10px;"></div>
@@ -6179,7 +6218,8 @@
       <label style="margin-top:20px;">Sauvegardes automatiques</label>
       <div id="backupBox"></div>
 
-      <button class="btn-ghost btn-danger" id="resetBtn" style="width:100%; margin-top:16px;">Tout réinitialiser</button>
+      <button class="btn-ghost btn-danger" id="resetBtn" style="width:100%; margin-top:28px;">Tout réinitialiser</button>
+      </div>
     </div>
     <div class="modal-foot"><button class="btn-primary" data-close>Fermer</button></div>
   </div>
@@ -19040,8 +19080,9 @@ function hwCrm() {
   // relances PROGRAMMÉES dues ou proches (≤ 7 j), prioritaires
   const prog = all.filter(r => { const n = crmFollowUpIn(r); return n !== null && n <= 7; }).sort((a, b) => crmFollowUpIn(a) - crmFollowUpIn(b));
   const dejaLa = new Set(prog.map(r => r.id));
-  // puis relances PASSIVES : plus de 90 j sans contact
-  const passive = all.filter(r => !dejaLa.has(r.id) && crmSinceLast(r) >= 90).sort((a, b) => crmSinceLast(b) - crmSinceLast(a));
+  // puis relances PASSIVES : plus de 90 j sans contact et aucun rendez-vous à venir
+  const rdv = crmNextRdv();
+  const passive = all.filter(r => !dejaLa.has(r.id) && !rdv[r.id] && crmSinceLast(r) >= 90).sort((a, b) => crmSinceLast(b) - crmSinceLast(a));
   const list = prog.concat(passive).slice(0, 6);
   if (!list.length) return `<div class="hw-crm-none">Personne à relancer aujourd'hui 🎉<br><span>Renseigne « À relancer le » sur une fiche, ou laisse « Dernier contact » alimenter la liste au bout de 90 jours.</span></div>`;
   const jours = n => n <= 0 ? "aujourd'hui" : n === 1 ? 'demain' : 'dans ' + n + ' j';
@@ -22175,6 +22216,16 @@ function crmSinceLast(rec) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   return Math.round((today - new Date(d + 'T00:00:00')) / 86400000);
 }
+/* Date du prochain rendez-vous à venir par contact : { id: 'AAAA-MM-JJ' }. Ces contacts ne sont pas relancés
+   automatiquement ; une date « À relancer le » posée à la main reste prioritaire. */
+function crmNextRdv() {
+  const today = ymd(new Date()), next = {};
+  (state.events || []).forEach(e => {
+    if (!e || !e.date || (e.endDate || e.date) < today || !Array.isArray(e.people)) return;
+    e.people.forEach(id => { if (!next[id] || e.date < next[id]) next[id] = e.date; });
+  });
+  return next;
+}
 /* Jours avant la relance programmée (négatif = en retard), null si aucune date « À relancer le ». */
 function crmFollowUpIn(rec) {
   const pid = (state.crmProps || {}).followup;
@@ -22259,8 +22310,9 @@ function crmActu() {
   const programmees = all.filter(r => !r.crmNoRelance && (() => { const n = crmFollowUpIn(r); return n !== null && n <= 14; })())
     .sort((a, b) => crmFollowUpIn(a) - crmFollowUpIn(b));
   const dejaLa = new Set(programmees.map(r => r.id));
-  // puis relances PASSIVES (pas de contact depuis 90 j), en excluant celles déjà programmées
-  const relancePassive = all.filter(r => !r.crmNoRelance && !dejaLa.has(r.id) && crmSinceLast(r) >= 90)
+  // puis relances PASSIVES (pas de contact depuis 90 j), en excluant celles déjà programmées et les contacts qui ont un rendez-vous à venir
+  const rdv = crmNextRdv();
+  const relancePassive = all.filter(r => !r.crmNoRelance && !dejaLa.has(r.id) && !rdv[r.id] && crmSinceLast(r) >= 90)
     .sort((a, b) => crmSinceLast(b) - crmSinceLast(a));
   return { bdays, relance: programmees.concat(relancePassive) };
 }
@@ -22550,6 +22602,12 @@ window.healthToggleContext = healthToggleContext;
 function healthSetRdvFlag(v) { healthUpsert(healthEditDate, { flagRdv: !!v }); }
 window.healthSetRdvFlag = healthSetRdvFlag;
 
+/* Sections repliables du jour. Ouvertes par défaut : signaux et contexte, dont la liste complète sert d'aide-mémoire.
+   Le choix ouvert / replié est retenu. */
+const HEALTH_FOLD = { nuit: true, sig: false, ctx: false, note: true };
+const healthFolded = k => { const f = state.healthFold || {}; return k in f ? !!f[k] : HEALTH_FOLD[k]; };
+function healthToggleFold(k) { state.healthFold = { ...(state.healthFold || {}), [k]: !healthFolded(k) }; save(); renderHealthSpace(); }
+window.healthToggleFold = healthToggleFold;
 function setHealthExpress(v) { state.healthExpress = !!v; save(); renderHealthSpace(); }
 window.setHealthExpress = setHealthExpress;
 
@@ -23682,8 +23740,17 @@ function renderHealthSpace() {
   const cycleBits = [];
   if (cn) { if (cn.dayOfCycle >= 1) cycleBits.push('J' + cn.dayOfCycle + ' du cycle'); cycleBits.push(cn.onPeriod ? 'règles en cours' : ('règles prévues le ' + fmtDateShort(cn.nextDate))); }
 
-  const hsec = (num, title, hint, body) => `<section class="hsec">
-      <div class="hsec-head"><span class="hsec-num">${num}</span><span class="hsec-title">${esc(title)}</span></div>
+  // section repliable : le titre porte un résumé, la liste complète est dessous
+  const hfold = (key, title, sum, hint, body) => {
+    const shut = healthFolded(key);
+    return `<section class="hsec hfold${shut ? ' shut' : ''}">
+      <button type="button" class="hfold-head" aria-expanded="${!shut}" onclick="healthToggleFold('${key}')"><span class="hsec-title">${esc(title)}</span><span class="hfold-sum">${esc(sum)}</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      ${shut ? '' : `${hint ? `<div class="hsec-hint">${esc(hint)}</div>` : ''}<div class="hsec-body">${body}</div>`}
+    </section>`;
+  };
+  const hsec = (title, hint, body) => `<section class="hsec">
+      <div class="hsec-head"><span class="hsec-title">${esc(title)}</span></div>
       ${hint ? `<div class="hsec-hint">${esc(hint)}</div>` : ''}
       <div class="hsec-body">${body}</div>
     </section>`;
@@ -23708,7 +23775,7 @@ function renderHealthSpace() {
   const trtBody = medOccs.length
     ? `<div class="hmed-list">${medOccs.map(occ => habitChip(occ, healthEditDate)).join('')}</div>`
     : `<div class="hsec-empty">Aucune prise suivie ici. Dans une habitude, coche « Suivre aussi dans le Suivi santé ».</div>`;
-  const secTrt = hsec(1, 'Traitement', 'Un tap par prise. Les oublis alimentent l’onglet Tendances.', trtBody);
+  const secTrt = hsec('Traitement', 'Un tap par prise. Les oublis alimentent l’onglet Tendances.', trtBody);
 
   const nightLine = night != null
     ? `<div class="hnight-dur">${fmtHoursHm(night)} de nuit${normalSleep != null ? ` · <span class="hnight-cmp">${esc(healthSleepCompare(night, normalSleep))}</span>` : ''}</div>`
@@ -23716,11 +23783,10 @@ function renderHealthSpace() {
   const nuitBody = `<div class="hnight-fields">
       <label>Couchée à <input type="time" value="${log.bedTime || ''}" onchange="setHealthBedTime(this.value)"></label>
       <label>Levée à <input type="time" value="${log.wakeTime || ''}" onchange="setHealthWakeTime(this.value)"></label>
-      <label class="health-check"><input type="checkbox" ${log.cycle ? 'checked' : ''} onchange="setHealthCycle(this.checked)"> Règles ce jour</label>
     </div>${nightLine}`;
-  const secNuit = hsec(2, 'Ma nuit', 'La durée se calcule toute seule, et elle est comparée à ta normale, pas à 8 h.', nuitBody);
+  const secNuit = hfold('nuit', 'Ma nuit', night != null ? fmtHoursHm(night) : 'à noter', 'La durée se calcule toute seule, et elle est comparée à ta normale, pas à 8 h.', nuitBody);
 
-  const secRess = hsec(3, 'Ressenti', '', humRow + eneRow + quadLine);
+  const secRess = hsec('Ressenti', '', humRow + eneRow + reglesCheck + quadLine);
 
   const famHtml = (famKey, title, items) => {
       const n = items.filter(s => signals.indexOf(s.k) >= 0).length;
@@ -23731,20 +23797,20 @@ function renderHealthSpace() {
     };
   const mixedNote = (fam.up > 0 && fam.down > 0) ? `<div class="hsig-mixed">Les deux familles sont cochées aujourd’hui : journée « mixte ».</div>` : '';
   const sigBody = `<div class="hsig-fams">${famHtml('up', 'ACTIVATION', actItems)}${famHtml('down', 'RALENTISSEMENT', ralItems)}</div>${mixedNote}`;
-  const secSig = hsec(4, 'Signaux du jour', 'Un simple relevé, pas un diagnostic. Si les deux familles montent ensemble, l’app le signale (journée « mixte »).', sigBody);
+  const secSig = hfold('sig', 'Signaux du jour', signals.length ? signals.length + ' coché' + (signals.length > 1 ? 's' : '') : 'aucun coché', 'Un simple relevé, pas un diagnostic. Si les deux familles montent ensemble, l’app le signale (journée « mixte »).', sigBody);
 
   const ctxBody = `<div class="hctx-wrap">${CONTEXT_TAGS.map(t => `<button type="button" class="hctx ${ctx.indexOf(t.k) >= 0 ? 'on' : ''}" onclick="healthToggleContext('${t.k}')"><span class="hctx-emo">${t.emoji}</span>${esc(t.label)}</button>`).join('')}</div>`;
-  const secCtx = hsec(5, 'Contexte', 'Ce qui s’est passé. C’est ce qui permet aux tendances d’expliquer quelque chose.', ctxBody);
+  const secCtx = hfold('ctx', 'Contexte', ctx.length ? CONTEXT_TAGS.filter(t => ctx.includes(t.k)).map(t => t.label).join(', ') : 'rien de coché', 'Ce qui s’est passé. C’est ce qui permet aux tendances d’expliquer quelque chose.', ctxBody);
 
   const noteBody = `<input type="text" class="hrepere" value="${esc(log.event || '')}" onchange="healthSetEvent(this.value)" placeholder="Repère du jour : événement, changement de traitement, voyage…">
     <textarea class="health-note" placeholder="Facultatif. Ce que tu veux garder de cette journée…" onchange="setHealthNote(this.value)">${esc(log.note || '')}</textarea>
     <label class="health-check hrdv"><input type="checkbox" ${log.flagRdv ? 'checked' : ''} onchange="healthSetRdvFlag(this.checked)"> À évoquer au prochain rendez-vous</label>`;
-  const secNote = hsec(6, 'Une ligne sur ta journée', '', noteBody);
+  const secNote = hfold('note', 'Une ligne sur ta journée', log.note || log.event || (log.flagRdv ? 'à évoquer au rendez-vous' : 'facultatif'), '', noteBody);
 
   const bodyInner = state.healthExpress
-    ? `<div class="hday-single">${secTrt}${hsec(2, 'Ressenti', '', humRow + eneRow + reglesCheck)}</div>`
+    ? `<div class="hday-single">${secTrt}${hsec('Ressenti', '', humRow + eneRow + reglesCheck)}</div>`
     : `<div class="hday-grid">
-        <div class="hday-col">${secTrt}${secNuit}${secRess}</div>
+        <div class="hday-col">${secTrt}${secRess}${secNuit}</div>
         <div class="hday-col">${secSig}${secCtx}${secNote}</div>
       </div>`;
 
@@ -31718,7 +31784,7 @@ function tplDataFromForm(kind) {
     start: $('fStart').value, end: $('fEnd').value,
     catId: $('fCat').value, projectId: $('fProj').value,
     note: $('fNote').value.trim(), color: draft.color,
-    travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0,
+    travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0, travelNotify: travelDraft.before ? travelDraft.notify : null,
     isBlock: !!draft.block,
     notify: $('fNotify').value === '' ? null : Number($('fNotify').value),
   };
@@ -31758,7 +31824,7 @@ function applyTpl(kind, tpl) {
     $('fAllDay').checked = !!d.allDay;
     $('fStart').value = d.start || '09:00';
     $('fEnd').value = d.end || '10:00';
-    travelDraft = { before: d.travelBefore || 0, after: d.travelAfter || 0 };
+    travelDraft = { before: d.travelBefore || 0, after: d.travelAfter || 0, notify: d.travelNotify ?? null };
     fillNotify(d.notify);
     setType('event');   // réapplique la visibilité (ligne horaire + trajet) après le changement de journée entière
     syncTravelRow();
@@ -32202,6 +32268,10 @@ window.addEventListener('keydown', e => {
    Lu par la fonction serveur (notifications/). Rien n'est envoyé sans choix explicite. */
 const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
 const notifyOptsHtml = v => NOTIFY_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
+/* Rappel de départ : `e.travelNotify` = minutes avant l'heure de départ (début − trajet aller), null/absent = aucun.
+   Vaut aussi pour une session. Pas de choix sous 10 minutes : le serveur vérifie toutes les 5 minutes. */
+const DEPART_OPTS = [['', 'Non'], [10, '10 minutes avant de partir'], [15, '15 minutes avant de partir'], [30, '30 minutes avant de partir'], [60, '1 heure avant de partir'], [90, '1 h 30 avant de partir'], [120, '2 heures avant de partir']];
+const departOptsHtml = v => DEPART_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
 function fillNotify(v) { $('fNotify').innerHTML = notifyOptsHtml(v); }
 /* Champs repliés de la fenêtre « Nouveau » : [clé data-nv, bouton, « a une valeur »].
    Un champ vide et non demandé porte la classe nv-off et laisse place à son bouton « + ».
@@ -32361,7 +32431,7 @@ function setPrio(p) {
 }
 
 /* ---- Temps de trajet : état + logique du formulaire d'événement ---- */
-let travelDraft = { before: 0, after: 0 };
+let travelDraft = { before: 0, after: 0, notify: null };
 const TRAV_QUICK = [[0, 'Aucun'], [15, '15 min'], [30, '30 min'], [60, '1 h']];
 function renderTravelChips(leg) {
   const box = $(leg === 'before' ? 'travBeforeChips' : 'travAfterChips');
@@ -32379,6 +32449,7 @@ function updateTravelText() {
   const s = timeToMin($('fStart').value || '0:0');
   const end = timeToMin($('fEnd').value || $('fStart').value || '0:0');
   const b = travelDraft.before || 0, a = travelDraft.after || 0;
+  $('travNotifyRow').classList.toggle('hidden', !b);   // sans trajet aller, pas d'heure de départ
   const dep = $('travDepTxt'), ret = $('travRetTxt');
   if (dep) dep.textContent = b ? ('Départ à ' + fmtMin(((s - b) % 1440 + 1440) % 1440) + ((s - b) < 0 ? ' (la veille)' : '')) : '';
   if (ret) ret.textContent = a ? ('Retour à ' + fmtMin((end + a) % 1440) + ((end + a) >= 1440 ? ' (le lendemain)' : '')) : '';
@@ -32399,6 +32470,7 @@ function onTravelTimeChange() { if (!$('travelRow').classList.contains('hidden')
 window.onTravelTimeChange = onTravelTimeChange;
 /* (ré)initialise le bloc Trajet d'après travelDraft */
 function syncTravelRow() {
+  $('fTravelNotify').innerHTML = departOptsHtml(travelDraft.notify);
   renderTravelChips('before'); renderTravelChips('after');
   syncTravelFreeInputs('before'); syncTravelFreeInputs('after');
   updateTravelText();
@@ -32432,7 +32504,7 @@ function openModal(kind, id, opts) {
     $('fTitle').value = e.title; $('fDate').value = e.date;
     $('fEndDate').value = e.endDate || e.date;
     $('fStart').value = e.start || '09:00'; $('fEnd').value = e.end || '10:00';
-    travelDraft = { before: e.travelBefore || 0, after: e.travelAfter || 0 };
+    travelDraft = { before: e.travelBefore || 0, after: e.travelAfter || 0, notify: e.travelNotify ?? null };
     $('fCat').value = e.catId || ''; $('fProj').value = e.projectId || ''; $('fNote').value = e.note || '';
   } else if (id && kind === 'task') {
     const t = state.tasks.find(x => x.id === id);
@@ -32441,7 +32513,7 @@ function openModal(kind, id, opts) {
     $('fTitle').value = t.title; $('fDate').value = t.due || '';
     $('fTaskStart').value = t.start || '';
     $('fDueTime').value = t.dueTime || ''; $('fDueEnd').value = t.dueEnd || '';
-    travelDraft = { before: 0, after: 0 };
+    travelDraft = { before: 0, after: 0, notify: null };
     $('fCat').value = t.catId || ''; $('fProj').value = t.projectId || ''; $('fNote').value = t.note || '';
   } else {
     // nouveau
@@ -32454,7 +32526,7 @@ function openModal(kind, id, opts) {
     $('fDate').value = ymd((state.view === 'home' || (state.view === 'month' && !isMobile())) ? new Date() : cursor);
     $('fEndDate').value = $('fDate').value;
     $('fStart').value = '09:00'; $('fEnd').value = '10:00';
-    travelDraft = { before: 0, after: 0 };
+    travelDraft = { before: 0, after: 0, notify: null };
     $('fTaskStart').value = '';
     $('fDueTime').value = ''; $('fDueEnd').value = '';
     $('fCat').value = ''; $('fNote').value = '';
@@ -32514,7 +32586,7 @@ function saveItem() {
     data = { title, date: d0, endDate: (d1 < d0 ? d0 : d1), allDay: $('fAllDay').checked,
       start: $('fStart').value, end: $('fEnd').value, color: draft.color, catId,
       projectId: $('fProj').value, note,
-      travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0,
+      travelBefore: travelDraft.before || 0, travelAfter: travelDraft.after || 0, travelNotify: travelDraft.before ? travelDraft.notify : null,
       isBlock: !!draft.block,
       notify: draft.block || $('fAllDay').checked || $('fNotify').value === '' ? null : Number($('fNotify').value) };
   } else {
@@ -32761,7 +32833,15 @@ function renderIconStyleRow() {
 }
 function setIconStyle(v) { state.iconStyle = v; save(); render(); renderIconStyleRow(); }
 window.setIconStyle = setIconStyle;
-function openSettings() {
+let setTab = 'look';
+function setSettingsTab(k) {
+  setTab = k;
+  $$('#setTabs button').forEach(b => { const on = b.dataset.set === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $$('.set-pane').forEach(p => p.classList.toggle('on', p.dataset.pane === k));
+}
+/* tab : onglet à montrer. Sans lui, une fenêtre déjà ouverte garde le sien et une nouvelle commence par Apparence. */
+function openSettings(tab) {
+  setSettingsTab(typeof tab === 'string' ? tab : $('settingsOverlay').classList.contains('show') ? setTab : 'look');
   renderIconStyleRow();
   $$('#themeToggle button').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
   $('accentPicker').innerHTML = paletteHtml(state.accent, 'setAccent', 'accent', ACCENT_PALETTE);
@@ -33150,7 +33230,7 @@ function renderNotifChoiceBox() {
   box.innerHTML = `${hs.length ? `<p class="hint-txt" style="margin-top:14px">Habitudes qui te préviennent :</p>${hs.map(h => `<label class="health-check" style="margin-top:6px"><input type="checkbox" ${h.notify ? 'checked' : ''} onchange="setHabitNotify('${h.id}', this.checked)"> ${esc(h.name)} <span style="color:var(--text-soft)">${habitTimes(h).join(' · ')}</span></label>`).join('')}` : ''}
     <label class="health-check" style="margin-top:14px"><input type="checkbox" ${pr.enabled ? 'checked' : ''} onchange="setPunchReminder('enabled', this.checked)"> Oubli de pointage</label>
     <div class="morning-row ${pr.enabled ? '' : 'dim'}"><span>Vérifier à</span><input type="time" value="${esc(pr.time)}" onchange="setPunchReminder('time', this.value)"></div>
-    <p class="hint-txt">Une notification seulement si tu as pointé ton arrivée sans pointer ta sortie. Pour un événement, choisis « Me prévenir » dans sa fiche.</p>`;
+    <p class="hint-txt">Une notification seulement si tu as pointé ton arrivée sans pointer ta sortie. Pour un événement, choisis « Me prévenir » dans sa fiche. Avec un trajet aller, tu peux aussi être prévenue de l'heure de départ.</p>`;
 }
 function setHabitNotify(id, on) { const h = state.habits.find(x => x.id === id); if (h) { h.notify = on; save(); } }
 function setPunchReminder(field, value) {
@@ -33322,7 +33402,7 @@ const titleFieldOf = c => TITLE_FIELD[c] || 'title';
 
 // propriétés intégrées affichées dans la page (hors titre)
 const PAGE_BUILTINS = {
-  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['notify','Me prévenir','notify'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
+  events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['notify','Me prévenir','notify'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelNotify','Me prévenir du départ','depart'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   projects: [['start','Début','date'],['end','Fin','date'],['people','Personnes','people'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor'],['tags','Étiquettes','tags']],
   cats:     [['parentId','Rangé dans','catparent'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor']],
@@ -33381,6 +33461,7 @@ function builtinField(c, rec, f) {
     return `<span class="pg-tc"><span class="cat-tc-preview" style="background:${bg};color:${eff}">Aa</span><button type="button" class="cat-tc-btn ${!v?'on':''}" onclick="updDataR(${b},'')">Auto</button><input type="color" value="${v||'#333333'}" onchange="updDataR(${b},this.value)" title="Choisir la couleur du texte"></span>`;
   }
   if (f.kind === 'check') return `<input type="checkbox" ${v?'checked':''} onchange="updDataR(${b},this.checked)">`;
+  if (f.kind === 'depart') return !(rec.travelBefore > 0) || isAllDayEv(rec) ? `<span style="color:var(--text-soft);font-size:13px">Seulement avec un trajet aller et une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${departOptsHtml(v)}</select>`;
   if (f.kind === 'notify') return rec.isBlock || rec.allDay ? `<span style="color:var(--text-soft);font-size:13px">Seulement pour un événement avec une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${notifyOptsHtml(v)}</select>`;
   if (f.kind === 'cancelcheck') return `<label class="fiche-cancel"><input type="checkbox" ${v?'checked':''} onchange="ficheSetCancel('${rec.id}',this.checked)"> <span>marquer abandonnée (sort des listes « à faire »)</span></label>`;
   if (f.kind === 'num')   return `<input type="number" step="any" value="${v==null?'':v}" onchange="updDataNum(${b},this.value)">`;
@@ -33609,7 +33690,7 @@ const FT_ICO = {
   img: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-4 4 3 3-2 4 3"/>', check: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
   sliders: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.600"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 };
-const FT_KEY_ICO = { textColor: 'text', date: 'clock', endDate: 'cal', allDay: 'cal', notify: 'bell', isBlock: 'focus', travelBefore: 'car', travelAfter: 'car', catId: 'cal', projectId: 'folder', people: 'users', color: 'palette', note: 'text', tags: 'tag',
+const FT_KEY_ICO = { textColor: 'text', date: 'clock', endDate: 'cal', allDay: 'cal', notify: 'bell', isBlock: 'focus', travelBefore: 'car', travelNotify: 'bell', travelAfter: 'car', catId: 'cal', projectId: 'folder', people: 'users', color: 'palette', note: 'text', tags: 'tag',
   due: 'cal', dueTime: 'clock', start: 'cal', prio: 'flag', parentId: 'up', cancelled: 'ban' };
 // champs réunis sur une seule ligne : le premier porte la ligne, les autres suivent (masquer / épingler agit sur tout le groupe)
 const FT_GROUP = { events: { date: ['date', 'start', 'end'] }, tasks: { dueTime: ['dueTime', 'dueEnd'] }, projects: { start: ['start', 'end'] } };
@@ -33749,7 +33830,7 @@ function ftRender(coll, rec) {
     // la note a son onglet : elle n'apparaît ici que si elle est épinglée
     const vis = sorted.filter(f => !off.includes(f.key) && !(f.key === 'note' && !pins.includes('note')));
     const show = f => pins.includes(f.key) || ftShown.has(f.key) || ftFilled(coll, rec, f);
-    rows = vis.filter(show); plus = vis.filter(f => !show(f)).filter(f => !(f.key === 'notify' && (rec.allDay || rec.isBlock)));
+    rows = vis.filter(show); plus = vis.filter(f => !show(f)).filter(f => !(f.key === 'notify' && (rec.allDay || rec.isBlock)) && !(f.key === 'travelNotify' && (!(rec.travelBefore > 0) || isAllDayEv(rec))));
   } else if (ftTab === 'n' && noteIn) rows = [noteF];
   $('pageRecur').classList.toggle('hidden', !det);
   $('pageProps').innerHTML = rows.map(f => ftRow(coll, rec, f)).join('')
@@ -34111,8 +34192,8 @@ function fcNewField() {
   openPropModal(coll); reopenData = table; reopenPage = { coll, id };
 }
 function fcRelance(coll, rec) {
-  const n = crmFollowUpIn(rec), d = fcVal(rec, 'followup'), last = fcVal(rec, '__date'), s = crmSinceLast(rec), ex = !!rec.crmNoRelance, a = `'${coll}','${rec.id}'`;
-  const txt = ex ? 'Hors des relances' : n === null ? 'Aucune relance prévue' : n < 0 ? `À relancer, en retard de ${-n} jour${n < -1 ? 's' : ''}` : n === 0 ? "À relancer aujourd'hui" : `À relancer le ${fcDate(d)}`;
+  const n = crmFollowUpIn(rec), d = fcVal(rec, 'followup'), last = fcVal(rec, '__date'), s = crmSinceLast(rec), ex = !!rec.crmNoRelance, rdv = crmNextRdv()[rec.id], a = `'${coll}','${rec.id}'`;
+  const txt = ex ? 'Hors des relances' : n === null ? (rdv ? (rdv <= ymd(new Date()) ? "Rendez-vous aujourd'hui" : `Rendez-vous le ${fcDate(rdv)}`) : 'Aucune relance prévue') : n < 0 ? `À relancer, en retard de ${-n} jour${n < -1 ? 's' : ''}` : n === 0 ? "À relancer aujourd'hui" : `À relancer le ${fcDate(d)}`;
   const il = s === 9999 ? '' : s === 0 ? "aujourd'hui" : s === 1 ? 'hier' : s < 0 ? '' : `il y a ${s} jours`;
   const ouvert = fcRelOpen === rec.id && !ex;
   return `<div class="fc-rel ${!ex && n !== null && n <= 0 ? 'urgent' : ''}">${ftSvg(FT_ICO[ex ? 'ban' : 'bell'])}
@@ -37498,7 +37579,7 @@ document.addEventListener('click', e => {
 // synchro : badge + fenêtre de connexion
 $('syncBadge').onclick = () => {
   if (auth && (syncState === 'error' || syncState === 'offline')) reconnect();
-  else if (auth) openSettings();
+  else if (auth) openSettings('data');
   else openLogin();
 };
 $('signinBtn').onclick = () => doLogin(false);
@@ -38487,6 +38568,7 @@ $('pdAddTaskBtn').onclick = () => {
 };
 
 $('settingsBtn').onclick = openSettings;
+$('setTabs').onclick = e => { const b = e.target.closest('button'); if (b) setSettingsTab(b.dataset.set); };
 $('themeToggle').onclick = e => { const b = e.target.closest('button'); if (b) { state.theme = b.dataset.theme; save(); render(); openSettings(); } };
 $('weekStart').onchange = e => { state.weekStart = Number(e.target.value); save(); render(); };
 $('prioColorReset').onclick = () => { state.prioColors = { ...PRIO_COLOR }; save(); renderPrioColors(); render(); };
