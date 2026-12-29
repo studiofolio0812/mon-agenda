@@ -5391,8 +5391,25 @@
   .pm-e > button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 40px; padding: 9px 0; border: 0; background: none; color: var(--text); font: 400 14px/1.4 var(--font-sans); text-align: left; }
   .pm-e.cur > button > span:first-child { font-weight: 600; } .pm-e > button > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .pm-e .et-dates { padding-left: 0; }
+  .tl-oeil { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 26px; margin-left: auto; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-soft); cursor: pointer; }
+  .tl-oeil:hover { background: var(--surface-2); color: var(--text); }
+  @media (hover: hover) { .tl-name .tl-oeil, .prow .tl-oeil { opacity: 0; } .tl-row:hover .tl-oeil, .prow:hover .tl-oeil, .tl-oeil:focus-visible { opacity: 1; } }
+  .tl-barre { justify-content: space-between; flex-wrap: wrap; } .tl-barre:empty { display: none; }
+  .tl-masq { margin-top: 18px; }
+  .tl-pal { position: absolute; z-index: 2; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+  .tl-pal svg { width: 13px; height: 13px; } .tl-pal.done { color: var(--text-soft); }
+  .op-pj { margin: 4px 0 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .op-pj-t, .et-pal { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-soft); } .op-pj-t { font-weight: 600; }
+  .op-pj-t svg, .et-pal svg, .et-pied svg { width: 14px; height: 14px; flex: none; } .et-pal { padding: 0 0 6px 22px; }
+  .op-t small { display: block; font-size: 12px; color: var(--text-soft); }
+  .op-tk { margin: 2px 0 8px 26px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); }
+  .op-tk p { margin: 0 0 4px; font-size: 13px; color: var(--text-soft); }
+  .op-tk label { display: flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; font-size: 14px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text); cursor: pointer; }
+  .op-tk input { width: auto; flex: none; margin: 0; } .op-tk .btn-ghost { margin-top: 6px; }
+  .ptpl-task.sous { padding-left: 20px; } .ptpl-task .ptpl-step { width: auto; max-width: 150px; padding: 6px 8px; font-size: 12px; }
+  @media (max-width: 640px) { .pm-h .tl-oeil { width: 36px; height: 36px; margin-right: -8px; } #projTplTaskList .ptpl-task { flex-wrap: wrap; } #projTplTaskList .ptpl-tname { flex: 1 0 100%; } }
   .op { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 6px; }
-  .op-r { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; }
+  .op-r { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 0; font-size: 14px; }
   .op-c { position: relative; flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid var(--border-strong); border-radius: 50%; background: none; color: var(--bg); cursor: pointer; }
   .op-c::before { content: ''; position: absolute; inset: -9px; } .op-c svg { width: 12px; height: 12px; }
   .op-r.done .op-c { background: var(--text-soft); border-color: transparent; } .op-r.done .op-t { color: var(--text-soft); }
@@ -6078,6 +6095,7 @@
       <input id="projName" placeholder="Ex : Refonte site client X…" autocomplete="off">
       <label>Couleur</label>
       <div class="color-picker" id="projColorPicker"></div>
+      <div id="projTplDeb" class="hidden"><label for="projTplStart">Premier jour du projet (facultatif, pour placer les étapes)</label><input type="date" id="projTplStart"></div>
       <label style="margin-top:16px">Couleur du texte</label>
       <div class="cat-textcolor" id="projTextPicker"></div>
       <label style="margin-top:16px">Étiquettes</label>
@@ -6222,6 +6240,9 @@
       <input id="projTplName" placeholder="Ex : Projet toile géante…" autocomplete="off">
       <label>Couleur</label>
       <div class="color-picker" id="projTplColorPicker"></div>
+      <label>Étapes du modèle</label>
+      <div class="ptpl-tasks" id="projTplStepList"></div>
+      <button class="ptpl-addtask" onclick="projTplAddStep()">＋ Ajouter une étape</button>
       <label>Tâches du modèle</label>
       <div class="ptpl-tasks" id="projTplTaskList"></div>
       <button class="ptpl-addtask" onclick="projTplAddTask()">＋ Ajouter une tâche</button>
@@ -21538,7 +21559,7 @@ function renderProjectsSpace() {
     ${renderPrSettings()}
     ${radarBandHtml()}
     ${cfg.mode === 'timeline'
-      ? isMobile() ? '' : `<div class="space-bar"><span class="space-sort-lbl">Glisse une étape ou tire son bord pour changer ses dates · Maj + molette pour avancer dans le temps</span>${Math.abs(tlPan) > 0.5 ? `<span class="space-tab on" onclick="resetTlPan()">Recentrer</span>` : ''}</div>`
+      ? `<div class="space-bar tl-barre">${isMobile() ? '' : '<span class="space-sort-lbl">Glisse une étape ou tire son bord pour changer ses dates · Maj + molette pour avancer dans le temps</span>'}${filtered.some(tlPasse) ? `<button class="sec-btn" aria-pressed="${!cfg.tlTous}" onclick="tlPasses()">${cfg.tlTous ? ICON_EYE : ICON_EYE_OFF} ${cfg.tlTous ? 'Masquer' : 'Montrer'} les projets passés</button>` : ''}${!isMobile() && Math.abs(tlPan) > 0.5 ? `<span class="space-tab on" onclick="resetTlPan()">Recentrer</span>` : ''}</div>`
       : all.length ? secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') : ''}
     ${nFilters ? fltQuickChipsHtml('projects') : ''}`;
 
@@ -21559,7 +21580,7 @@ function renderProjectsSpace() {
   if (cfg.sortDir === 'desc') tries = tries.reverse();
   html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
         : cfg.mode === 'table' ? projTableHtml(tries)
-        : projTimelineHtml(tries);
+        : (l => (l.length ? projTimelineHtml(l) : `<div class="space-empty">Tous les projets sont masqués.</div>`) + tlMasquesHtml(tries.filter(tlCache)))(tries.filter(p => !tlCache(p)));
   canvas.innerHTML = html + '</div>';
   if (cfg.mode === 'timeline') { thinTimelineLabels(); wireTimelinePan(); }
 }
@@ -21693,6 +21714,33 @@ function toggleProjRow(id, ev) {
 }
 window.toggleProjRow = toggleProjRow;
 
+/* Chronologie : les projets passés sont masqués d'office, un œil masque ou réaffiche les autres.
+   cfg.vus[id] = choix fait à la main (vrai = montré, faux = masqué) ; cfg.tlTous = montrer aussi les passés. */
+let tlMasq = false;
+function tlPasse(p) {
+  if (projStatut(p) === 'fini') return true;
+  const fin = projEnd(p); return !!fin && fin < ymd(new Date()) && !state.tasks.some(t => t.projectId === p.id && !t.done);
+}
+function tlCache(p) { const c = projSpaceCfg(), v = (c.vus || {})[p.id]; return v !== undefined ? !v : !c.tlTous && tlPasse(p); }
+function tlMontrer(id, voir, ev) {
+  if (ev) ev.stopPropagation();
+  const c = projSpaceCfg(), p = projById(id); if (!p) return;
+  const poser = v => { const m = c.vus || (c.vus = {}); delete m[id]; if (tlCache(p) === v) m[id] = v; save(); render(); };
+  poser(voir);
+  if (!voir) showToast(`« ${p.name} » : masqué de la chronologie`, () => poser(true));
+}
+function tlPasses() {
+  const c = projSpaceCfg(); c.tlTous = !c.tlTous;
+  state.projects.filter(tlPasse).forEach(p => { if (c.vus) delete c.vus[p.id]; }); save(); render();
+}
+function tlVoirMasques() { tlMasq = !tlMasq; render(); }
+const tlOeil = p => `<button class="tl-oeil" onclick="tlMontrer('${p.id}',false,event)" title="Masquer de la chronologie" aria-label="Masquer ${esc(p.name)} de la chronologie">${ICON_EYE}</button>`;
+function tlMasquesHtml(list) {
+  if (!list.length) return '';
+  return `<div class="tl-masq"><button class="et-bulle ${tlMasq ? 'on' : ''}" aria-expanded="${tlMasq}" onclick="tlVoirMasques()">${ICON_EYE_OFF}Projets masqués <b>${list.length}</b><span class="sub-chev ${tlMasq ? 'open' : ''}">${ICON_CHEV}</span></button>
+    ${tlMasq ? list.map(p => `<div class="prow" onclick="openPage('projects','${p.id}')"><span class="pill-dot" style="background:${dotOf(p.color)};width:9px;height:9px;border-radius:50%;flex:none"></span><span class="p-name">${esc(p.name)}</span><button class="btn-ghost" onclick="tlMontrer('${p.id}',true,event)">Réafficher</button></div>`).join('') : ''}</div>`;
+}
+Object.assign(window, { tlMontrer, tlPasses, tlVoirMasques });
 function projTimelineHtml(list) {
   if (isMobile()) return projMobileHtml(list);
   const dated = list.filter(projScheduled);
@@ -21707,7 +21755,10 @@ function projTimelineHtml(list) {
   // la fenêtre doit englober projets ET tâches affichées, sinon des barres sortiraient du cadre
   const bornes = [];
   dated.forEach(p => { bornes.push(projStart(p), projEnd(p)); etListe(p).filter(etDeb).forEach(s => bornes.push(etDeb(s), etFin(s))); });
-  state.tasks.filter(taskDated).forEach(t => { bornes.push(taskFrom(t), taskTo(t)); });
+  // seulement ce qui est montré : un projet masqué ou replié n'étire plus la frise
+  const montres = new Set(dated.map(p => p.id));
+  state.tasks.filter(t => montres.has(t.projectId) && !projCollapsed(t.projectId) && !(t.done && etListe(projById(t.projectId)).length) && taskDated(t)).forEach(t => { bornes.push(taskFrom(t), taskTo(t)); });
+  dated.forEach(p => opDuProjet(p.id).forEach(x => { if (opEch(x.s)) bornes.push(opEch(x.s)); }));
   let min = bornes.reduce((m, k) => parseYmd(k) < m ? parseYmd(k) : m, today);
   let max = bornes.reduce((m, k) => parseYmd(k) > m ? parseYmd(k) : m, today);
   // un peu de marge de chaque côté, et une fenêtre minimale d'un mois
@@ -21846,7 +21897,7 @@ function projTimelineHtml(list) {
 
     let h = rangee(p.name, 0,
       etapes.length || taches.length ? chev(!plie, `toggleProjRow('${p.id}',event)`, (plie ? 'Afficher les ' : 'Masquer les ') + (etapes.length ? 'étapes' : 'tâches')) : '',
-      barre, `openPage('projects','${p.id}')`, p.name, iconOf(p, 'projects'));
+      barre + opDuProjet(p.id).filter(x => opEch(x.s)).map(x => `<button class="tl-pal ${opFait(x.s) ? 'done' : ''}" style="left:${pct(opEch(x.s))}%" onclick="openPage('projects','${p.id}')" title="Palier : ${esc(x.s.title)} · ${esc(fmtDateShort(opEch(x.s)))} · ${opPct(x.s)} %" aria-label="Palier ${esc(x.s.title)}">${ftSvg(FT_ICO.flag)}</button>`).join(''), `openPage('projects','${p.id}')`, p.name, iconOf(p, 'projects'), tlOeil(p));
     if (!plie) h += etapes.length ? lignesEtapes(p) : taches.map(t => ligneTache(t, 1)).join('');
     return h;
   }).join('');
@@ -21857,7 +21908,7 @@ function projTimelineHtml(list) {
       + undated.map(p => `<div class="prow" onclick="openPage('projects','${p.id}')">
           <span class="pill-dot" style="background:${dotOf(p.color)};width:9px;height:9px;border-radius:50%;flex:none"></span>
           <span class="p-name">${esc(p.name)}</span>
-          <span class="p-meta">donne-lui une date de début</span>
+          <span class="p-meta">donne-lui une date de début</span>${tlOeil(p)}
         </div>`).join('');
   }
   return html;
@@ -26121,8 +26172,21 @@ function objHabitAdherence(h) {
   return sched ? Math.round(done / sched * 100) : null;
 }
 // progression globale d'un objectif : moyenne des projets liés (avancement) et des habitudes liées (assiduité)
-/* Paliers (facultatifs) : o.steps = [{ id, title, due, done, projectId }]. S'il y en a, ce sont eux qui font l'avancement. */
+/* Paliers (facultatifs) : o.steps = [{ id, title, due, done, projectId, stepId, taskIds }]. S'il y en a, ce sont eux qui font l'avancement.
+   Un palier relié suit des tâches choisies, sinon une étape, sinon tout le projet ; done = coché à la main. */
 const opListe = o => o.steps || [];
+function opLien(s) {
+  const p = s.projectId ? projById(s.projectId) : null; if (!p) return null;
+  const ts = (s.taskIds || []).map(id => state.tasks.find(t => t.id === id)).filter(Boolean), et = etListe(p).find(x => x.id === s.stepId);
+  if (ts.length) { const l = ts.filter(t => !t.cancelled); return { p, ts, nom: ts.length > 1 ? ts.length + ' tâches' : ts[0].title || 'Sans titre', done: l.filter(t => t.done).length, total: l.length }; }
+  if (et) return { p, et, nom: et.name, ...etCompte(p, et) };
+  const st = projStats(p); return { p, nom: '', done: st.done, total: st.total };
+}
+const opAuto = s => { const l = opLien(s); return !!l && l.total > 0 && l.done === l.total; };
+const opFait = s => !!s.done || opAuto(s);
+const opPct = s => { if (opFait(s)) return 100; const l = opLien(s); return l && l.total ? Math.floor(l.done / l.total * 100) : 0; };
+const opEch = s => { if (s.due) return s.due; const l = opLien(s); return l && l.et ? etFin(l.et) : ''; };   // sans date propre : la fin de son étape
+const opDuProjet = pid => objArr().flatMap(o => opListe(o).filter(s => s.projectId === pid).map(s => ({ o, s })));
 function objProgress(o) {
   const projs = (o.projectIds || []).map(projById).filter(Boolean);
   const habs = (o.habitIds || []).map(id => (state.habits || []).find(h => h.id === id)).filter(Boolean);
@@ -26130,7 +26194,7 @@ function objProgress(o) {
   projs.forEach(p => parts.push(projProgress(p.id).pct));
   habs.forEach(h => { const a = objHabitAdherence(h); if (a != null) parts.push(a); });
   const pal = opListe(o);
-  const pct = pal.length ? Math.round(pal.filter(x => x.done).length / pal.length * 100) : parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null;
+  const pct = pal.length ? Math.floor(pal.reduce((a, x) => a + opPct(x), 0) / pal.length) : parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null;
   return { pct, nbProj: projs.length, nbHab: habs.length };
 }
 // ---- création / édition (modale) ----
@@ -26206,34 +26270,74 @@ function objRemoveHabit(id, hid, ev) { if (ev) ev.stopPropagation(); const o = o
 window.objAddProject = objAddProject; window.objAddHabit = objAddHabit;
 window.objRemoveProject = objRemoveProject; window.objRemoveHabit = objRemoveHabit;
 // ---- paliers (préfixe op) ----
-let opNew = null, opDat = null;
+let opNew = null, opDat = null, opTk = null;
 const opTrouve = (oid, id) => opListe(objById(oid) || {}).find(x => x.id === id);
-function opDraw() { save(); renderObjectivesSpace(); }
+function opDraw() { etDraw(); }
+// un palier se montre dans l'objectif et dans la fiche du projet : on vise la fiche si elle est ouverte
+const opDans = q => (pageCtx && $('pageExtra').querySelector(q)) || canvas.querySelector(q);
+function opVoir() { render(); if (pageCtx) renderPage(); }
 function opNouveau(oid) { opNew = oid; renderObjectivesSpace(); const i = $('opNewIn'); if (i) i.focus(); }
 function opAjout(oid) {
   const o = objById(oid), i = $('opNewIn'), title = i ? i.value.trim() : ''; if (!o || !title) { if (i) i.focus(); return; }
   (o.steps || (o.steps = [])).push({ id: 'op' + uid(), title, due: '', done: false, projectId: '' });
   opDraw(); if ($('opNewIn')) $('opNewIn').focus();
 }
-function opCoche(oid, id) { const s = opTrouve(oid, id); if (!s) return; s.done = !s.done; opDraw(); showToast(s.done ? `Palier atteint : ${s.title}` : `Palier à atteindre : ${s.title}`); }
+function opCoche(oid, id) { const s = opTrouve(oid, id); if (!s) return; if (!s.done && opAuto(s)) { showToast('Ce palier est atteint : tout ce qui lui est relié est fait'); return; } s.done = !s.done; if (!s.done && opAuto(s)) { opDraw(); return; } opDraw(); showToast(s.done ? `Palier atteint : ${s.title}` : `Palier à atteindre : ${s.title}`); }
 function opDate(oid, id, v) { const s = opTrouve(oid, id); if (!s || (v && v < '1900')) return; s.due = v; opDat = null; opDraw(); }
 function opMenu(oid, id, btn) {
   const o = objById(oid), l = opListe(o), i = l.findIndex(x => x.id === id), s = l[i]; if (!s) return;
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('date', s.due ? 'Changer la date' : 'Ajouter une date'), it('proj', s.projectId ? 'Changer de projet' : 'Relier un projet'), ...(s.projectId ? [it('delier', 'Délier le projet')] : []), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', 'Supprimer le palier')] }], null, async v => {
+  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('date', s.due ? 'Changer la date' : 'Ajouter une date'), it('proj', opLien(s) ? 'Changer de projet' : 'Relier à un projet'), ...(opLien(s) ? [it('part', 'Choisir une étape ou des tâches'), it('delier', 'Délier du projet')] : []), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', 'Supprimer le palier')] }], null, async v => {
     if (v === 'nom') { const n = await askPrompt('Nom du palier', s.title, 'Renommer'); if (n && n.trim()) { s.title = n.trim(); opDraw(); } }
-    else if (v === 'date') { opDat = id; renderObjectivesSpace(); const d = $('opDatIn'); if (d) d.focus(); }
-    else if (v === 'proj') setTimeout(() => { const ps = state.projects.map(p => ({ value: p.id, label: p.name || 'Sans titre', dot: dotOf(p.color || '#eae8e4') })); if (!ps.length) { showToast('Aucun projet à relier'); return; } openStyledMenu(btn, [{ label: 'Projets', items: ps }], s.projectId, x => { s.projectId = x; opDraw(); }, { search: true, placeholder: 'Rechercher un projet…' }); }, 0);
-    else if (v === 'delier') { s.projectId = ''; opDraw(); }
+    else if (v === 'date') { opDat = id; opVoir(); const d = opDans('.op-dat'); if (d) d.focus(); }
+    else if (v === 'part') setTimeout(() => opPart(oid, id, btn), 0);
+    else if (v === 'proj') setTimeout(() => { const ps = state.projects.map(p => ({ value: p.id, label: p.name || 'Sans titre', dot: dotOf(p.color || '#eae8e4') })); if (!ps.length) { showToast('Aucun projet à relier'); return; } openStyledMenu(btn, [{ label: 'Projets', items: ps }], s.projectId, x => { if (x !== s.projectId) { s.projectId = x; s.stepId = ''; s.taskIds = []; } opDraw(); const p = projById(x); if (etListe(p).length || state.tasks.some(t => t.projectId === x)) setTimeout(() => opPart(oid, id, opDans(`[data-op="${id}"]`)), 0); }, { search: true, placeholder: 'Rechercher un projet…' }); }, 0);
+    else if (v === 'delier') { s.projectId = ''; s.stepId = ''; s.taskIds = []; opTk = null; opDraw(); }
     else if (v === 'haut' || v === 'bas') { l.splice(i, 1); l.splice(i + (v === 'haut' ? -1 : 1), 0, s); opDraw(); }
     else if (v === 'del') { l.splice(i, 1); opDraw(); showToast(`Palier « ${s.title} » supprimé`, () => { const q = objById(oid); if (q) { (q.steps || (q.steps = [])).splice(i, 0, s); opDraw(); } }); }
   });
 }
-Object.assign(window, { opNouveau, opAjout, opCoche, opDate, opMenu });
+// ce qui compte pour le palier : tout le projet, une étape, ou des tâches cochées une à une
+function opPart(oid, id, btn) {
+  const s = opTrouve(oid, id), l = s && opLien(s); if (!l || !btn) return;
+  const ets = etListe(l.p), ts = state.tasks.some(t => t.projectId === l.p.id);
+  openStyledMenu(btn, [{ label: 'Ce palier avance avec', items: [{ value: 'tout', label: 'Tout le projet' }, ...ets.map((x, i) => ({ value: 'e:' + x.id, label: `Étape ${i + 1}. ${x.name}` }))] }, ...(ts ? [{ items: [{ value: 'ts', label: 'Choisir des tâches…', action: true }] }] : [])],
+    l.ts ? 'ts' : l.et ? 'e:' + l.et.id : 'tout', v => {
+      if (v === 'ts') { opTk = id; opVoir(); const c = opDans('.op-tk input'); if (c) c.focus(); return; }
+      s.taskIds = []; s.stepId = v === 'tout' ? '' : v.slice(2); opTk = null; opDraw();
+    });
+}
+function opTache(oid, id, tid, on) { const s = opTrouve(oid, id); if (!s) return; s.taskIds = (s.taskIds || []).filter(x => x !== tid); if (on) s.taskIds.push(tid); opDraw(); const c = opDans(`.op-tk input[value="${tid}"]`); if (c) c.focus(); }
+function opFinTaches() { opTk = null; opVoir(); }
+// depuis un projet (ou une de ses étapes) : relier un palier existant, ou en créer un dans un objectif
+function opRelier(pid, sid, btn) {
+  const objs = objArr().filter(o => !o.done), poser = s => { s.projectId = pid; s.stepId = sid || ''; s.taskIds = []; opDraw(); };
+  const libres = objs.map(o => ({ label: o.title || 'Sans titre', items: opListe(o).filter(s => !s.done && (!opLien(s) || sid && s.projectId === pid && s.stepId !== sid)).map(s => ({ value: 'r:' + o.id + ':' + s.id, label: s.title })) })).filter(g => g.items.length);
+  const neufs = objs.map(o => ({ value: 'n:' + o.id, label: 'Nouveau palier dans « ' + (o.title || 'Sans titre') + ' »', action: true }));
+  openStyledMenu(btn, [...libres, { items: neufs.length ? neufs : [{ value: 'obj', label: 'Créer d\'abord un objectif', action: true }] }], null, async v => {
+    if (v === 'obj') { closeModals(); openSpace('objectives'); createObjective(); return; }
+    const [k, oid, id] = v.split(':'), o = objById(oid); if (!o) return;
+    if (k === 'r') { const s = opTrouve(oid, id); if (s) poser(s); return; }
+    const n = await askPrompt('Nom du palier', '', 'Ajouter'); if (!n || !n.trim()) return;
+    const s = { id: 'op' + uid(), title: n.trim(), due: '', done: false }; (o.steps || (o.steps = [])).push(s); poser(s);
+  });
+}
+Object.assign(window, { opNouveau, opAjout, opCoche, opDate, opMenu, opTache, opFinTaches, opRelier });
+// une ligne de palier, la même dans l'objectif et dans la fiche du projet
+function opLigne(o, s, dansProjet) {
+  const l = opLien(s), fait = opFait(s), ech = opEch(s), sous = dansProjet ? [o.title, l && l.nom || 'tout le projet'].filter(Boolean).join(' · ') : '', compte = l && l.total && !fait ? `<span class="et-n" title="Tâches faites">${l.done}/${l.total}</span>` : '';
+  return `<div class="op-r ${fait ? 'done' : ''}"><button class="op-c" role="checkbox" aria-checked="${fait}" aria-label="${esc(s.title)}" onclick="opCoche('${o.id}','${s.id}')">${fait ? ftSvg(FT_ICO.ok) : ''}</button><span class="op-t">${esc(s.title)}${!dansProjet && l ? ` <button class="etq" style="${etqStyle(etqProj(l.p))}" onclick="openPage('projects','${l.p.id}')"><span class="etq-t">${esc(l.p.name)}${l.nom ? ' · ' + esc(l.nom) : ''}</span></button>` : ''}${sous ? `<small>${esc(sous)}</small>` : ''}</span>${opDat === s.id ? `<input type="date" class="op-dat" aria-label="Date du palier" value="${esc(s.due || '')}" onchange="opDate('${o.id}','${s.id}',this.value)">` : ech ? `<span class="et-q ${!fait && ech < ymd(new Date()) ? 'late' : ''}">${esc(fmtDateShort(ech))}</span>` : ''}${compte}<button class="et-b" data-op="${s.id}" aria-label="Options du palier ${esc(s.title)}" onclick="opMenu('${o.id}','${s.id}',this)">${ftSvg(FT_ICO.dots)}</button></div>`
+    + (opTk === s.id && l ? `<div class="op-tk"><p>Tâches qui comptent pour ce palier</p>${topLevelTasks(state.tasks.filter(t => t.projectId === l.p.id)).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)).map(t => `<label><input type="checkbox" value="${t.id}" ${(s.taskIds || []).includes(t.id) ? 'checked' : ''} onchange="opTache('${o.id}','${s.id}','${t.id}',this.checked)"><span>${esc(t.title || 'Sans titre')}${t.done ? ' (faite)' : ''}</span></label>`).join('')}<button class="btn-ghost" onclick="opFinTaches()">Terminé</button></div>` : '');
+}
+// en tête de l'onglet Tâches d'un projet
+function opProjHtml(p) {
+  const l = opDuProjet(p.id); if (!l.length) return '';
+  return `<div class="op op-pj"><div class="op-pj-t">${ftSvg(FT_ICO.flag)}Paliers</div>${l.map(x => opLigne(x.o, x.s, true)).join('')}</div>`;
+}
 function opHtml(o) {
-  const l = opListe(o), today = ymd(new Date());
+  const l = opListe(o);
   if (!l.length && opNew !== o.id) return '';
-  return `<div class="op">${l.map(s => { const p = s.projectId ? projById(s.projectId) : null; return `<div class="op-r ${s.done ? 'done' : ''}"><button class="op-c" role="checkbox" aria-checked="${!!s.done}" aria-label="${esc(s.title)}" onclick="opCoche('${o.id}','${s.id}')">${s.done ? ftSvg(FT_ICO.ok) : ''}</button><span class="op-t">${esc(s.title)}${p ? ` <button class="etq" style="${etqStyle(etqProj(p))}" onclick="openPage('projects','${p.id}')"><span class="etq-t">${esc(p.name)} · ${projProgress(p.id).pct} %</span></button>` : ''}</span>${opDat === s.id ? `<input type="date" id="opDatIn" aria-label="Date du palier" value="${esc(s.due || '')}" onchange="opDate('${o.id}','${s.id}',this.value)">` : s.due ? `<span class="et-q ${!s.done && s.due < today ? 'late' : ''}">${esc(fmtDateShort(s.due))}</span>` : ''}<button class="et-b" aria-label="Options du palier ${esc(s.title)}" onclick="opMenu('${o.id}','${s.id}',this)">${ftSvg(FT_ICO.dots)}</button></div>`; }).join('')}
+  return `<div class="op">${l.map(s => opLigne(o, s)).join('')}
     ${opNew === o.id ? `<input class="et-add" id="opNewIn" placeholder="Nom du palier, puis Entrée" aria-label="Nom du palier" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();opAjout('${o.id}')}">` : ''}</div>`;
 }
 // ---- rendu ----
@@ -26260,7 +26364,7 @@ function objCardHtml(o) {
       <div class="obj-card-main">
         <div class="obj-card-title">${esc(o.title || 'Sans titre')}</div>
         ${o.target ? `<div class="obj-card-target">${esc(o.target)}</div>` : ''}
-        <div class="obj-card-meta">${dueBadge}${opListe(o).length ? `<span class="obj-meta-count">${opListe(o).filter(x => x.done).length} palier${opListe(o).filter(x => x.done).length > 1 ? 's' : ''} sur ${opListe(o).length}</span>` : ''}${pr.nbProj || pr.nbHab ? `<span class="obj-meta-count">${pr.nbProj} projet${pr.nbProj > 1 ? 's' : ''} · ${pr.nbHab} habitude${pr.nbHab > 1 ? 's' : ''}</span>` : opListe(o).length ? '' : `<span class="obj-meta-count">rien de relié</span>`}</div>
+        <div class="obj-card-meta">${dueBadge}${opListe(o).length ? `<span class="obj-meta-count">${opListe(o).filter(opFait).length} palier${opListe(o).filter(opFait).length > 1 ? 's' : ''} sur ${opListe(o).length}</span>` : ''}${pr.nbProj || pr.nbHab ? `<span class="obj-meta-count">${pr.nbProj} projet${pr.nbProj > 1 ? 's' : ''} · ${pr.nbHab} habitude${pr.nbHab > 1 ? 's' : ''}</span>` : opListe(o).length ? '' : `<span class="obj-meta-count">rien de relié</span>`}</div>
       </div>
       <div class="obj-card-acts">
         <button class="obj-act" onclick="toggleObjectiveDone('${o.id}',event)" title="${o.done ? 'Marquer à poursuivre' : 'Marquer atteint'}">${o.done ? '↩' : '✓'}</button>
@@ -31860,7 +31964,7 @@ let projDraftTextColor = '';
 let editingProj = null;
 function openProjModal(id) {
   editingProj = id || null;
-  projTplTasks = null;   // on repart sans tâches de modèle
+  projTplTasks = null; projTplSteps = []; $('projTplStart').value = ''; tplSyncDebut();   // on repart sans contenu de modèle
   const isEdit = !!id;
   $('projModalTitle').textContent = isEdit ? 'Modifier le projet' : 'Nouveau projet';
   $('saveProjBtn').textContent = isEdit ? 'Enregistrer' : 'Ajouter';
@@ -31907,14 +32011,18 @@ function saveProj() {
     if (p) { p.name = name; p.color = projDraftColor; p.textColor = projDraftTextColor || ''; p.tags = tagDraft.slice(); }
   } else {
     const pid = uid();
-    state.projects.push({ id: pid, name, color: projDraftColor, textColor: projDraftTextColor || '', tags: tagDraft.slice() });
+    const np = { id: pid, name, color: projDraftColor, textColor: projDraftTextColor || '', tags: tagDraft.slice() }, deb = $('projTplStart').value, ke = {}, kt = {};
+    if (projTplSteps.length) np.steps = projTplSteps.map(s => { const id = ke[s.k] = 'et' + uid(), a = deb && s.off !== undefined ? addDays(parseYmd(deb), s.off) : null; return { id, name: s.name, start: a ? ymd(a) : '', end: a ? ymd(addDays(a, s.dur || 0)) : '' }; });
+    (projTplTasks || []).forEach(t => { if (t.k) kt[t.k] = uid(); });
+    state.projects.push(np);
     // tâches embarquées par un modèle de projet
     if (projTplTasks && projTplTasks.length) projTplTasks.forEach(t => state.tasks.push({
-      id: uid(), done: false, title: t.title, due: '', dueTime: '', dueEnd: '',
+      id: kt[t.k] || uid(), done: false, title: t.title, due: '', dueTime: '', dueEnd: '',
       prio: t.prio || 'med', catId: t.catId || '', projectId: pid, note: t.note || '',
+      ...(ke[t.step] ? { stepId: ke[t.step] } : {}), ...(kt[t.par] ? { parentId: kt[t.par] } : {}),
     }));
   }
-  projTplTasks = null;
+  projTplTasks = null; projTplSteps = [];
   save(); closeModals(); render();
 }
 function deleteProject(id) {
@@ -32408,6 +32516,17 @@ function recentColors(selected) {
    existant embarque aussi sa liste de tâches dans le modèle.
    ============================================================ */
 let projTplTasks = null;   // tâches à créer avec le prochain projet (venant d'un modèle)
+let projTplSteps = [];     // ses étapes : { k, name, off, dur } (jours depuis le début du projet, durée en jours)
+// contenu d'un projet pour un modèle : étapes, tâches et sous-tâches, sans dates fixes (k = repère interne)
+function tplDuProjet(pid) {
+  const p = projById(pid), ts = state.tasks.filter(t => t.projectId === pid), ids = new Set(ts.map(t => t.id)), deb = etBorne(p, 0), j = (a, b) => Math.round((parseYmd(b) - parseYmd(a)) / 86400000);
+  return {
+    steps: etListe(p).map(s => ({ k: s.id, name: s.name, ...(etDeb(s) ? { off: j(deb, etDeb(s)), dur: j(etDeb(s), etFin(s)) } : {}) })),
+    tasks: ts.map(t => ({ k: t.id, title: t.title, prio: t.prio || 'med', catId: t.catId || '', note: t.note || '', step: (etDans(p, t) || {}).id || '', par: ids.has(t.parentId) ? t.parentId : '' })),
+  };
+}
+const tplDatees = l => (l || []).some(s => s.off !== undefined);
+function tplSyncDebut() { $('projTplDeb').classList.toggle('hidden', !tplDatees(projTplSteps)); }
 function tplsOf(kind) {
   if (!state.templates) state.templates = {};
   if (!state.templates[kind]) state.templates[kind] = [];
@@ -32423,8 +32542,7 @@ function tplDataFromForm(kind) {
   if (kind === 'project') {
     const d = { name: $('projName').value.trim(), color: projDraftColor };
     // un projet existant emporte ses tâches (titres, priorités, agendas, notes — pas les dates)
-    if (editingProj) d.tasks = state.tasks.filter(t => t.projectId === editingProj)
-      .map(t => ({ title: t.title, prio: t.prio || 'med', catId: t.catId || '', note: t.note || '' }));
+    if (editingProj) Object.assign(d, tplDuProjet(editingProj));
     return d;
   }
   if (kind === 'event') return {
@@ -32458,6 +32576,7 @@ function applyTpl(kind, tpl) {
     if (d.color) projDraftColor = d.color;
     renderProjPicker();
     projTplTasks = (d.tasks || []).map(t => ({ ...t }));   // créées à l'enregistrement
+    projTplSteps = (d.steps || []).map(x => ({ ...x })); tplSyncDebut();
     return;
   }
   // tâche / événement : on bascule sur le bon type puis on remplit
@@ -32524,8 +32643,7 @@ function saveTplFromProject(pid) {
   const pj = state.projects.find(p => p.id === pid); if (!pj) return;
   const data = {
     name: pj.name, color: pj.color,
-    tasks: state.tasks.filter(t => t.projectId === pid)
-      .map(t => ({ title: t.title, prio: t.prio || 'med', catId: t.catId || '', note: t.note || '' })),
+    ...tplDuProjet(pid),
   };
   tplsOf('project').push({ id: uid(), name: pj.name || 'Modèle ' + (tplsOf('project').length + 1), data });
   save();
@@ -32539,7 +32657,7 @@ function openTplMenuProjDetail(btn, pidArg) {
     label: 'Nouveau projet depuis un modèle',
     items: list.map(t => ({ value: 'use:' + t.id, label: t.name })),
   });
-  const acts = [{ value: 'save', label: 'Enregistrer ce projet comme modèle (tâches comprises)', action: true }];
+  const acts = [{ value: 'save', label: 'Enregistrer ce projet comme modèle (étapes et tâches comprises)', action: true }];
   if (list.length) acts.push({ value: 'gerer', label: 'Supprimer un modèle…', action: true });
   groups.push({ items: acts });
   openStyledMenu(btn, groups, null, v => {
@@ -32565,6 +32683,7 @@ window.openTplMenuProjDetail = openTplMenuProjDetail;
 let tplManagerKind = null;      // 'project' | 'note' — type géré par le gestionnaire ouvert
 let noteTplEdit = null;         // id du modèle de note en cours d'édition (sinon null)
 let projTplEditId = null;       // id du modèle de projet en cours d'édition
+let projTplEditSteps = [];
 let projTplEditTasks = [];      // tâches en cours d'édition (copie de travail)
 let projTplEditColor = PALETTE[2];
 let reopenTplManager = null;    // rouvrir le gestionnaire en fermant un éditeur de modèle
@@ -32585,7 +32704,7 @@ function renderTplManager() {
   const list = tplsOf(kind);
   const cards = list.map(t => {
     const sub = kind === 'project'
-      ? ((t.data && t.data.tasks ? t.data.tasks.length : 0) + ' tâche' + ((t.data && t.data.tasks && t.data.tasks.length > 1) ? 's' : ''))
+      ? ((n => n ? n + ' étape' + (n > 1 ? 's' : '') + ' · ' : '')(((t.data || {}).steps || []).length)) + ((t.data && t.data.tasks ? t.data.tasks.length : 0) + ' tâche' + ((t.data && t.data.tasks && t.data.tasks.length > 1) ? 's' : ''))
       : 'Note';
     return '<div class="tpl-card" onclick="openTplForEdit(\'' + t.id + '\')">'
       + '<div class="tpl-card-name">' + esc(t.name || 'Modèle sans nom') + '</div>'
@@ -32666,8 +32785,10 @@ function openProjTpl(tplId) {
   const d = t.data || {};
   $('projTplName').value = d.name || '';
   projTplEditColor = d.color || PALETTE[2];
-  projTplEditTasks = (d.tasks || []).map(x => ({ title: x.title || '', prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' }));
+  projTplEditSteps = (d.steps || []).map(x => ({ ...x }));
+  projTplEditTasks = (d.tasks || []).map(x => ({ ...x, title: x.title || '', prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' }));
   renderProjTplColor();
+  renderProjTplSteps();
   renderProjTplTasks();
   $('projTplOverlay').classList.add('show');
   setTimeout(() => $('projTplName').focus(), 50);
@@ -32678,12 +32799,22 @@ function pickProjTplColor(c) { projTplEditColor = c; rememberColor(c); renderPro
 window.pickProjTplColor = pickProjTplColor;
 const PRIO_CYCLE = { low: 'med', med: 'high', high: 'low' };
 const PRIO_LBL = { low: 'Basse', med: 'Moyenne', high: 'Haute' };
+function renderProjTplSteps() {
+  $('projTplStepList').innerHTML = projTplEditSteps.map((x, i) => `<div class="ptpl-task"><span class="et-n">${i + 1}.</span><input class="ptpl-tname" value="${esc(x.name)}" placeholder="Nom de l'étape" aria-label="Nom de l'étape ${i + 1}" oninput="projTplSetStep(${i},this.value)" onchange="renderProjTplTasks()"><button class="ptpl-trem" onclick="projTplRemoveStep(${i})" title="Retirer" aria-label="Retirer l'étape ${i + 1}">✕</button></div>`).join('');
+}
+function projTplAddStep() { projTplEditSteps.push({ k: 'k' + uid(), name: '' }); renderProjTplSteps(); renderProjTplTasks(); const l = $('projTplStepList').querySelectorAll('input'); l[l.length - 1].focus(); }
+function projTplSetStep(i, v) { if (projTplEditSteps[i]) projTplEditSteps[i].name = v; }
+function projTplRemoveStep(i) { const [x] = projTplEditSteps.splice(i, 1); projTplEditTasks.forEach(t => { if (t.step === x.k) t.step = ''; }); renderProjTplSteps(); renderProjTplTasks(); }
+function projTplTaskStep(i, k) { if (projTplEditTasks[i]) projTplEditTasks[i].step = k; }
+Object.assign(window, { renderProjTplTasks, projTplAddStep, projTplSetStep, projTplRemoveStep, projTplTaskStep });
 function renderProjTplTasks() {
+  const nommees = projTplEditSteps.filter(x => x.name.trim());
   const box = $('projTplTaskList');
-  if (!projTplEditTasks.length) { box.innerHTML = '<div class="tpl-empty" style="padding:8px 0">Aucune tâche. Ajoute les étapes-types de ce projet.</div>'; return; }
+  if (!projTplEditTasks.length) { box.innerHTML = '<div class="tpl-empty" style="padding:8px 0">Aucune tâche. Ajoute les tâches habituelles de ce projet.</div>'; return; }
   box.innerHTML = projTplEditTasks.map((t, i) =>
-    '<div class="ptpl-task">'
+    '<div class="ptpl-task' + (t.par ? ' sous' : '') + '">'
     + '<input class="ptpl-tname" value="' + esc(t.title) + '" placeholder="Intitulé de la tâche" oninput="projTplSetTitle(' + i + ',this.value)">'
+    + (nommees.length && !t.par ? '<select class="ptpl-step" aria-label="Étape de la tâche" onchange="projTplTaskStep(' + i + ',this.value)"><option value="">Sans étape</option>' + nommees.map(x => '<option value="' + x.k + '"' + (x.k === t.step ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select>' : '')
     + '<button class="ptpl-prio" style="color:' + prioCol(t.prio) + '" onclick="projTplCyclePrio(' + i + ')" title="Priorité">' + PRIO_LBL[t.prio] + '</button>'
     + '<button class="ptpl-trem" onclick="projTplRemoveTask(' + i + ')" title="Retirer">✕</button>'
     + '</div>'
@@ -32692,7 +32823,7 @@ function renderProjTplTasks() {
 function projTplAddTask() { projTplEditTasks.push({ title: '', prio: 'med', catId: '', note: '' }); renderProjTplTasks(); }
 function projTplSetTitle(i, v) { if (projTplEditTasks[i]) projTplEditTasks[i].title = v; }
 function projTplCyclePrio(i) { if (projTplEditTasks[i]) { projTplEditTasks[i].prio = PRIO_CYCLE[projTplEditTasks[i].prio] || 'med'; renderProjTplTasks(); } }
-function projTplRemoveTask(i) { projTplEditTasks.splice(i, 1); renderProjTplTasks(); }
+function projTplRemoveTask(i) { const [x] = projTplEditTasks.splice(i, 1); projTplEditTasks.forEach(t => { if (x.k && t.par === x.k) t.par = ''; }); renderProjTplTasks(); }
 window.projTplAddTask = projTplAddTask;
 window.projTplSetTitle = projTplSetTitle;
 window.projTplCyclePrio = projTplCyclePrio;
@@ -32705,7 +32836,8 @@ function persistProjTplFromForm() {
   t.data = {
     name: name,
     color: projTplEditColor,
-    tasks: projTplEditTasks.filter(x => (x.title || '').trim()).map(x => ({ title: x.title.trim(), prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' })),
+    steps: projTplEditSteps.filter(x => x.name.trim()).map(x => ({ ...x, name: x.name.trim() })),
+    tasks: projTplEditTasks.filter(x => (x.title || '').trim()).map(x => ({ ...x, title: x.title.trim(), prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' })),
   };
   save();
 }
@@ -34694,6 +34826,7 @@ function etHtml(p, s, i) {
       <button class="et-d" onclick="etVoirDates('${s.id}')" aria-expanded="${etDat === s.id}" title="Changer les dates">${dates ? esc(dates) : '＋ Dates'}</button>
       <span class="et-n">${faite ? ftSvg(FT_ICO.ok) : ''}${c.done}/${c.total}</span>
       <button class="et-b" onclick="etMenu('${p.id}','${s.id}',this)" aria-label="Options de l'étape ${esc(s.name)}" title="Renommer, déplacer, supprimer">${ftSvg(FT_ICO.dots)}</button></div>
+    ${opDuProjet(p.id).filter(x => { const l = opLien(x.s); return l && l.et === s; }).map(x => `<div class="et-pal">${ftSvg(FT_ICO.flag)}${esc(x.s.title)}</div>`).join('')}
     ${etDat === s.id ? etDateHtml(p, s) : ''}
     ${on ? `<div class="et-c">${etAFaire(p, etRacines(p, s.id), 0)}<input class="et-add" id="etAdd-${s.id}" placeholder="Ajouter une tâche" aria-label="Ajouter une tâche à l'étape ${esc(s.name)}" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();etAjoutTache('${p.id}','${s.id}',this)}"></div>` : ''}
   </div>`;
@@ -34712,7 +34845,7 @@ function projectTasksHtml(p) {
     corps = (retard ? `<div class="grp-head late" style="margin:14px 0 2px">En retard</div>${retard}` : '') + (reste ? `<div class="grp-head" style="margin:14px 0 2px">À faire</div>${reste}` : '')
       || `<div class="hint-txt">${top.length ? 'Tout est fait.' : "Aucune tâche dans ce projet pour l'instant."}</div>`;
   }
-  return etFiniesHtml(p) + corps + nouveau + `<div class="et-pied">${bouton}<button class="btn-ghost" onclick="addTaskToProject('${p.id}')">${ICON_PLUS} Ajouter une tâche</button></div>`;
+  return opProjHtml(p) + etFiniesHtml(p) + corps + nouveau + `<div class="et-pied">${bouton}<button class="btn-ghost" onclick="addTaskToProject('${p.id}')">${ICON_PLUS} Ajouter une tâche</button><button class="btn-ghost" onclick="opRelier('${p.id}','',this)">${ftSvg(FT_ICO.flag)} Relier un palier</button></div>`;
 }
 function etNouvelle(on) { etNew = on; renderPage(); const i = $('etNewIn'); if (i) i.focus(); }
 function etAjout(pid) {
@@ -34745,9 +34878,10 @@ function etRanger(id, btn) {
 function etMenu(pid, sid, btn) {
   const p = projById(pid), l = etListe(p), i = l.findIndex(x => x.id === sid), s = l[i]; if (!s) return;
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('dates', 'Changer les dates'), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', "Supprimer l'étape")] }], null, async v => {
+  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('dates', 'Changer les dates'), it('pal', 'Relier à un palier'), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', "Supprimer l'étape")] }], null, async v => {
     if (v === 'nom') { const n = await askPrompt("Nom de l'étape", s.name, 'Renommer'); if (n && n.trim()) { s.name = n.trim(); etDraw(); } }
     else if (v === 'dates') { etDat = sid; renderPage(); }
+    else if (v === 'pal') setTimeout(() => opRelier(pid, sid, btn), 0);
     else if (v === 'haut' || v === 'bas') { l.splice(i, 1); l.splice(i + (v === 'haut' ? -1 : 1), 0, s); etDraw(); }
     else if (v === 'del') {
       const ts = state.tasks.filter(t => t.projectId === pid && t.stepId === sid);
@@ -34826,10 +34960,10 @@ Object.assign(window, { etPlier, etVoirDates, etVoirFinies, etOuvrir, etNouvelle
 /* Téléphone : pas de frise, un encart par projet dont la flèche déplie les étapes. */
 function projMobileHtml(list) {
   return '<div class="pm-l">' + list.map(p => {
-    const st = projStats(p), l = etListe(p), on = l.length && !projCollapsed(p.id), cur = l.length ? etEnCours(p) : null, next = cur ? null : projNextTask(p);
-    const info = [projDatesText(p), cur ? 'en cours : ' + cur.name : next ? 'à faire : ' + next.title : ''].filter(Boolean).join(' · ');
+    const st = projStats(p), l = etListe(p), on = l.length && !projCollapsed(p.id), cur = l.length ? etEnCours(p) : null, next = cur ? null : projNextTask(p), pal = opDuProjet(p.id).find(x => !opFait(x.s));
+    const info = [projDatesText(p), cur ? 'en cours : ' + cur.name : next ? 'à faire : ' + next.title : '', pal ? 'palier : ' + pal.s.title + (opEch(pal.s) ? ' (' + fmtDateShort(opEch(pal.s)) + ')' : '') : ''].filter(Boolean).join(' · ');
     return `<div class="pm"><div class="pm-h">${l.length ? `<button class="et-b" aria-expanded="${!!on}" aria-label="Étapes de ${esc(p.name)}" onclick="toggleProjRow('${p.id}',event)"><span class="sub-chev ${on ? 'open' : ''}">${ICON_CHEV}</span></button>` : ''}
-      <button class="pm-t" onclick="openPage('projects','${p.id}')"><span class="etq" style="${etqStyle(etqProj(p))}"><span class="etq-t">${esc(p.name)}</span></span></button><span class="et-n">${st.total ? st.done + '/' + st.total : ''}</span></div>
+      <button class="pm-t" onclick="openPage('projects','${p.id}')"><span class="etq" style="${etqStyle(etqProj(p))}"><span class="etq-t">${esc(p.name)}</span></span></button><span class="et-n">${st.total ? st.done + '/' + st.total : ''}</span>${tlOeil(p)}</div>
       <div class="pj-bar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div><div class="pj-info">${esc(info)}</div>
       ${on ? l.map((s, i) => { const c = etCompte(p, s), d = etDates(s); return `<div class="pm-e ${etFaite(p, s) ? 'faite' : ''} ${s === cur ? 'cur' : ''}"><button onclick="etVoirDates('${s.id}')" aria-expanded="${etDat === s.id}"><span>${i + 1}. ${esc(s.name)}</span><span class="et-q">${d ? esc(d) : '＋ Dates'}</span><span class="et-n">${c.done}/${c.total}</span></button>${etDat === s.id ? etDateHtml(p, s) : ''}</div>`; }).join('') : ''}</div>`;
   }).join('') + '</div>';
