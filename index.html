@@ -1235,8 +1235,9 @@
   .hw-flow > .hw[data-w="half"] { grid-column: span 6; }
   .hw-flow > .hw[data-w="twothirds"] { grid-column: span 8; }
   .hw-flow > .hw[data-w="full"] { grid-column: span 12; }
+  .hw-rail { order: 2; }   /* le programme d'abord, la colonne de widgets à droite */
   @container home (min-width: 740px) {
-    .hw-layout { grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); }
+    .hw-layout { grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); }
   }
   /* En dessous de 740px (fenêtre étroite), tout s'empile sur une colonne. */
   /* trois widgets de front n'ont la place de rien dire sous 1000 px : deux par ligne */
@@ -4892,6 +4893,120 @@
   .sec-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
   .sec-sub { margin: 20px 0 6px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
   .toast.has-undo { width: max-content; max-width: min(calc(100vw - 32px), 460px); box-sizing: border-box; }
+  /* Couleur douce des widgets (accueil et vue Jour ordinateur) */
+  .w-col { background: color-mix(in oklab, var(--w-c) 13%, var(--surface)); border-color: color-mix(in oklab, var(--w-c) 24%, var(--surface)); box-shadow: none; }
+  .w-col > .hw-head { border-bottom-color: color-mix(in oklab, var(--w-c) 22%, var(--surface)); }
+  .w-col .hw-title, .w-col .dw-label { color: var(--text); }
+  .w-col .hw-bar { background: color-mix(in oklab, var(--w-c) 22%, var(--surface)); }
+  /* Semaine en haut de l'accueil et de la grille du jour (préfixe wk) */
+  .wk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+  .wk-bar .sec-tabs, .wk-bar .pw-nav { margin: 0; }
+  .wk-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .wk-d { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 94px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 12px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
+  .wk-d:hover { border-color: var(--border-strong); }
+  .wk-d.on { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .wk-d:focus-visible, .wk-by button:focus-visible, .dj-seg button:focus-visible, .dj-libre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wk-d b { font-size: 18px; font-weight: 600; }
+  .wk-d.today b { color: #6a61cf; }
+  html[data-theme="dark"] .wk-d.today b { color: #b3adf0; }
+  .wk-d span, .wk-d small { color: var(--text-soft); font-size: 12px; }
+  .wk-d i { height: 5px; border-radius: 3px; margin-top: 4px; flex: none; }
+  .wk-d small { margin-top: 4px; }
+  .hw-tasks-h { padding: 12px 4px 4px; font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+  .hw-tasks-h.late { color: #a4463f; }
+  html[data-theme="dark"] .hw-tasks-h.late { color: #e58f88; }
+  .hw-t-h { flex: none; font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .hw-jour { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+  .hw-jour span::first-letter { text-transform: uppercase; }
+  .hw-tl .ev-checklist { margin-left: 120px; }
+  .wk-pan { padding: 14px 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+  .wk-av { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .wk-av span:last-child { color: var(--text-soft); }
+  .wk-prog { display: flex; gap: 2px; margin: 8px 0 14px; }
+  .wk-prog i { flex: 1 1 0; min-width: 0; height: 7px; border-radius: 3px; background: var(--surface-2); }
+  .wk-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 6px; }
+  .wk-by, .dj-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-2); }
+  .wk-by button, .dj-seg button { padding: 5px 12px; border: 0; border-radius: 7px; background: none; color: var(--text-soft); font: 500 13px var(--font-sans); cursor: pointer; white-space: nowrap; }
+  .wk-by button.on, .dj-seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+  .wk-lien { border: 0; background: none; padding: 4px 0; color: var(--text); font: 500 13px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .wk-g { margin-top: 16px; }
+  .wk-g-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+  .wk-g-h .etq { font-size: 13px; }
+  .wk-g-h .j::first-letter { text-transform: uppercase; }
+  .wk-e { display: flex; gap: 12px; margin: 5px 0; padding: 7px 11px; border-radius: 9px; font-size: 13.5px; cursor: pointer; }
+  .wk-e span:first-child { flex: none; min-width: 48px; font-variant-numeric: tabular-nums; }
+  .wk-t { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .wk-t .task-check { flex: none; }
+  .wk-t-n { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+  .wk-t-n small { display: block; font-size: 12px; color: var(--text-soft); }
+  .wk-t.done .wk-t-n { text-decoration: line-through; color: var(--text-faint); }
+  .wk-t .etq { flex: 0 1 auto; max-width: 40%; font-size: 12px; }
+  .wk-j { flex: none; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--text-soft); font: 500 12px var(--font-sans); cursor: pointer; }
+  .wk-j.late { color: #a4463f; }
+  html[data-theme="dark"] .wk-j.late { color: #e58f88; }
+  .wk-j:hover { border-color: var(--accent); color: var(--text); }
+  /* Vue Jour sur ordinateur (préfixe dj) : le fil ou la grille */
+  .dj { padding: 4px; }
+  .dj-band { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 16px 20px; border-radius: 16px; background: color-mix(in oklab, #7F77DD 17%, var(--surface)); }
+  .dj-num { font-size: 42px; font-weight: 600; line-height: 1; }
+  .dj-nom { flex: 1 1 140px; font-size: 18px; font-weight: 600; }
+  .dj-nom::first-letter { text-transform: uppercase; }
+  .dj-nom small, .dj-cnt { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; }
+  .dj-band .dj-seg { background: color-mix(in oklab, #7F77DD 26%, var(--surface)); }
+  .dj-band .dj-seg button { color: var(--text); }
+  .dj .day-split { padding: 0; min-height: 0; align-items: start; }
+  .dj-f.day-split { grid-template-columns: minmax(0, 1fr) var(--day-aside, 340px); gap: 28px; margin-top: 6px; }
+  .dj-g.day-split { grid-template-columns: var(--day-left, 300px) minmax(0, 1fr); gap: 16px; }
+  .dj .day-aside { background: none; border: 0; box-shadow: none; border-radius: 0; }
+  .dj .day-aside-inner { position: static; padding: 0; gap: 10px; max-height: none; overflow: visible; }
+  .dj-f .day-aside-inner { padding-top: 14px; }
+  .dj-f .day-grip { left: -20px; }
+  .dj-g .day-aside-inner, .dj-g .day-main { max-height: max(460px, calc(100vh - 290px)); overflow-y: auto; overflow-x: hidden; }
+  .dj-g .day-main { border-radius: 14px; box-shadow: none; }
+  .dj-g .tg-head { display: none; }
+  .dj-g .tg-allday { top: 0; background: var(--surface); }
+  .dj-g .ev-block, .dj-g .task-block { border-radius: 9px; }
+  .dj .dl-sec { padding: 12px; border-radius: 12px; background: color-mix(in oklab, var(--w-c, #888780) 13%, var(--surface)); }
+  .dj .dl-sec-t { text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--text); }
+  .dj .dl-hint, .dj .dl-empty { font-size: 12px; color: var(--text-soft); margin-top: 0; }
+  .dj .dl-count { background: color-mix(in oklab, var(--w-c, #888780) 26%, var(--surface)); }
+  .dj .dl-tasks { gap: 6px; }
+  .dj .dl-task { padding: 7px 9px; border-radius: 9px; }
+  .dj .dl-task.col { box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 8%, transparent); }
+  .dj .dl-task.col:hover { filter: brightness(.97); }
+  .dj .dl-task.col .task-check:not(.done), .dj .dj-e .task-check:not(.done) { background: #fff; }
+  .dj .dl-task.done .dl-task-title, .dj .dl-hab.done .dl-hab-name { color: var(--text-soft); }
+  .dj .dl-intention { background: var(--surface); border-color: transparent; }
+  .dj .dl-health-btn { margin: 0; padding: 12px; border-radius: 12px; border-color: transparent; background: color-mix(in oklab, #1D9E75 13%, var(--surface)); }
+  .dj .dl-unplace.drop-hover { outline: 2px dashed var(--accent); }
+  .dj .dw { padding: 12px; border-radius: 12px; }
+  .dj .dw-title { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
+  .dj .dw-title .dw-label { cursor: pointer; }
+  .dj .dw-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; padding-left: 21px; }
+  .dj-h { margin: 18px 0 8px; font-size: 14px; font-weight: 600; }
+  .dj-f .dj-h { margin: 8px 0 0; }
+  .dj-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; align-items: start; }
+  .dj-tiles .dw-add { margin: 0; min-height: 44px; }
+  .dj-s { display: flex; align-items: center; gap: 8px; margin: 20px 0 8px; font-size: 14.5px; font-weight: 600; }
+  .dj-s svg { flex: none; }
+  .dj-r { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; margin-bottom: 8px; }
+  .dj-r > time { padding-top: 11px; font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .dj-e { min-width: 0; padding: 10px 14px; border-radius: 12px; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+  .dj-e-t { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .dj-e-s { font-size: 12.5px; margin-top: 2px; }
+  .dj-e.done { opacity: .65; } .dj-e.done .dj-e-t > span:last-child { text-decoration: line-through; }
+  .dj-e .evg-list { margin-top: 8px; gap: 6px; } .dj-e .evg-item { font-size: 13px; } .dj-e .evg-txt { white-space: normal; }
+  .dj-e .evg-check { width: 15px; height: 15px; } .dj-e .evg-check:not(.done) { background: #fff; }
+  .dj-e .ev-people { font-size: 12.5px; }
+  .dj-libre { width: 100%; box-sizing: border-box; padding: 7px 14px; border: 1px dashed var(--border-strong); border-radius: 10px; background: none; color: var(--text-soft); font: 400 12.5px var(--font-sans); text-align: left; cursor: pointer; }
+  .dj-libre:hover { border-color: var(--accent); color: var(--text); }
+  .dj-now { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; font-size: 12.5px; font-weight: 600; color: #b4443c; }
+  .dj-now::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: #c2453d; }
+  html[data-theme="dark"] .dj-now { color: #e58f88; }
+  .dj-rien { font-size: 13px; color: var(--text-soft); padding-left: 60px; }
+  .dj-ad { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+  .dj-ad .dj-e { padding: 6px 12px; font-size: 13px; }
+  @media (max-width: 1000px) { .dj-f.day-split { grid-template-columns: minmax(0, 1fr) minmax(230px, 270px); gap: 20px; } .dj-g.day-split { grid-template-columns: 220px minmax(0, 1fr); } }
   /* Tâches > Préparer ma semaine (préfixe pw) */
   .pw-nav { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; font-weight: 600; }
   .pw-nav .sec-btn.ico:disabled { opacity: .35; cursor: default; }
@@ -17866,7 +17981,7 @@ let lastGridKey = null;  // évite de recadrer la grille à chaque rendu
 /* ---------- Bandeau « toute la journée » (au-dessus des créneaux horaires) ----------
    Y vivent : les événements sans créneau ou sur plusieurs jours (affichés en barre
    continue, sans colorer la grille horaire) et les tâches sans heure définie. */
-function renderAllDayRow(days, colTemplate) {
+function renderAllDayRow(days, colTemplate, sansTaches) {
   const first = ymd(days[0]), last = ymd(days[days.length - 1]);
   const idxOf = dstr => days.findIndex(d => ymd(d) === dstr);
   const items = [];
@@ -17903,7 +18018,7 @@ function renderAllDayRow(days, colTemplate) {
     });
 
   // tâches sans heure : une pastille sur leur jour
-  days.forEach((d, i) => {
+  if (!sansTaches) days.forEach((d, i) => {
     untimedTasksOn(d).forEach(t => {
       items.push({
         kind: 'task', id: t.id, s: i, en: i, done: t.done,
@@ -18044,6 +18159,8 @@ function scrollWeekCompact() {
 // fenêtre redimensionnée : on recale
 new ResizeObserver(() => { if (weekCompactOn() && canvas.querySelector('.time-grid.is-compact') && !canvas.querySelector('.dragging')) fitWeekCompact(viewDayCount()); }).observe(document.getElementById('canvas'));
 function renderTimeGrid(nDays) {
+  const djDesk = state.view === 'day' && !isMobile();
+  if (djDesk && djMode() === 'fil') { renderDayFil(); return; }
   const compact = weekCompactOn();
   gridHourPx = compact ? compactHourPx : 48;
   const minH = compact ? 15 : 22;                                    // hauteur mini d'un bloc
@@ -18143,25 +18260,27 @@ function renderTimeGrid(nDays) {
   });
   body += '</div>';
 
-  const allDay = renderAllDayRow(days, colTemplate);
+  const allDay = renderAllDayRow(days, colTemplate, djDesk);   // ordinateur, vue Jour : elles sont déjà à gauche
   // téléphone, vue Jour : bandeau de dates horizontal pour changer de jour au pouce
   const strip = (nDays === 1) ? dayStripHtml() : '';
   const gridHtml = `<div class="time-grid ${compact?'is-compact':''}" style="--hour-h:${gridHourPx}px">${head}${allDay}${body}</div>`;
-  // Vue Jour sur ordinateur : colonne de droite (widgets du jour), largeur ajustable à la souris.
-  // La grille reste seule sur téléphone et pour les vues Semaine / N jours.
-  if (state.view === 'day' && !isMobile()) {
-    const wR = Math.max(DAY_ASIDE_MIN, Math.min(DAY_ASIDE_MAX, state.dayAsideW || DAY_ASIDE_DEF));
+  // Vue Jour sur ordinateur, affichage « La grille » : tâches à gauche, horaires à droite, widgets dessous.
+  // La grille défile dans son cadre : on garde sa position quand on redessine le même jour.
+  const djTop = djDesk && (canvas.querySelector('.dj-g .day-main') || {}).scrollTop;
+  if (djDesk) {
     const wL = Math.max(DAY_LEFT_MIN, Math.min(DAY_LEFT_MAX, state.dayLeftW || DAY_LEFT_DEF));
-    canvas.innerHTML = `<div class="day-split" style="--day-left:${wL}px;--day-aside:${wR}px">
-      <aside class="day-aside day-left">
-        <div class="day-aside-inner">${dayLeftHtml()}</div>
-        <div class="day-grip day-grip-r" data-grip="left" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
-      </aside>
-      <div class="day-main">${strip}${gridHtml}</div>
-      <aside class="day-aside">
-        <div class="day-grip" data-grip="aside" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
-        <div class="day-aside-inner">${dayAsideHtml()}</div>
-      </aside>
+    canvas.innerHTML = `<div class="dj">
+      <div class="wk-bar"><div class="pw-nav"><span>${wkLabel(djSem(), wkEcart(djSem()))}</span></div>${djSegHtml()}</div>
+      ${wkStripHtml(djSem(), ymd(cursor), 'goToDay')}
+      <div class="day-split dj-g" style="--day-left:${wL}px">
+        <aside class="day-aside day-left">
+          <div class="day-aside-inner">${dayLeftHtml()}</div>
+          <div class="day-grip day-grip-r" data-grip="left" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
+        </aside>
+        <div class="day-main">${gridHtml}</div>
+      </div>
+      <div class="dj-h">Mes widgets</div>
+      <div class="dj-tiles">${dayAsideHtml()}</div>
     </div>`;
     wireDayAside();
   } else {
@@ -18176,12 +18295,104 @@ function renderTimeGrid(nDays) {
   // sinon chaque modification ferait remonter la vue sous les doigts.
   if (compact && fitWeekCompact(nDays)) return;
   const key = state.view + '|' + ymd(days[0]);
+  if (djDesk) {
+    const nouv = key !== lastGridKey || djTop === undefined;
+    canvas.querySelector('.dj-g .day-main').scrollTop = nouv ? 7 * gridHourPx - 12 : djTop;
+    if (nouv) canvas.scrollTop = 0;
+    lastGridKey = key; return;
+  }
   if (key !== lastGridKey) {
     lastGridKey = key;
     if (compact) { scrollWeekCompact(); return; }
     requestAnimationFrame(() => requestAnimationFrame(() => { if (!weekCompactOn()) canvas.scrollTop = 7 * gridHourPx; }));
   }
 }
+
+/* ---- Vue Jour sur ordinateur (préfixe dj) : « Le fil » (journée lue de haut en bas) ou « La grille » ----
+   Choix retenu dans state.dayMode. Le téléphone garde sa grille horaire. */
+const djMode = () => state.dayMode === 'grille' ? 'grille' : 'fil';
+const djSem = () => { const ws = startOfWeek(cursor); return [...Array(7)].map((_, i) => addDays(ws, i)); };
+const djSegHtml = () => `<div class="dj-seg" role="group" aria-label="Affichage de la journée">${[['fil', 'Le fil'], ['grille', 'La grille']].map(([k, l]) => `<button type="button" class="${djMode() === k ? 'on' : ''}" aria-pressed="${djMode() === k}" onclick="djSetMode('${k}')">${l}</button>`).join('')}</div>`;
+function djSetMode(m) { state.dayMode = m; lastGridKey = null; save(); render(); }
+// tâches montrées dans un événement ou une session du jour : jamais en double à côté
+const djLiees = d => new Set(eventsOn(d).flatMap(e => evLinkedTasks(e).map(t => t.id)));
+function djTaskStyle(t) {
+  const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId);
+  return etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t));
+}
+function djWidget(key, ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); if (!c.dayOpen) c.dayOpen = {}; c.dayOpen[key] = !c.dayOpen[key]; save(); render(); }
+// une ligne de résumé sous un widget replié
+function djResume(key) {
+  const auj = new Date();
+  if (key === 'habits') { const l = (state.habits || []).filter(h => habitScheduledOn(h, auj)), n = l.filter(h => habitDayDone(h, auj)).length; return l.length ? `${n} faite${n > 1 ? 's' : ''} sur ${l.length}` : "Rien de prévu aujourd'hui"; }
+  if (key === 'health') { const g = healthLogFor(ymd(auj)) || {}; return g.moodVal != null || g.mood || g.energy != null || g.sleepHours != null || g.note ? 'Journée notée' : 'À remplir'; }
+  if (key === 'projects') { const n = (state.projects || []).filter(p => projStatut(p) !== 'fini').length; return n + ' en cours'; }
+  return '';
+}
+function djUnOver(e, el) { if (!dragItem || dragItem.kind !== 'task') return; e.preventDefault(); el.classList.add('drop-hover'); }
+// tâche ramenée dans « À placer » : elle garde le jour et perd son heure
+function djUnDrop(e, k) {
+  if (!dragItem || dragItem.kind !== 'task') return; e.preventDefault();
+  const t = state.tasks.find(x => x.id === dragItem.id); dragItem = null; if (!t) return;
+  t.due = k; t.dueTime = ''; t.dueEnd = ''; delete t.inbox; save(); render();
+}
+// moment libre cliqué : nouvel événement d'une heure au plus à cet endroit
+function djLibre(a, b) {
+  openModal('event'); const k = ymd(cursor);
+  $('fDate').value = k; $('fEndDate').value = k; $('fStart').value = fmtMin(a); $('fEnd').value = fmtMin(Math.min(b, a + 60, 1425));
+}
+const DJ_ICO = [['Matin', '#BA7517', '<path d="M3 18h18M6 14a6 6 0 0 1 12 0M12 3v2M4.5 7.500l1.500 1.200M19.500 7.500 18 8.700"/>'],
+  ['Après-midi', '#D85A30', '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>'],
+  ['Soir', '#7F77DD', '<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>']];
+function djFilHtml(d) {
+  const k = ymd(d), liees = djLiees(d), its = [], secs = [[], [], []], sec = m => m < 720 ? 0 : m < 1080 ? 1 : 2;
+  const ligne = (h, html) => `<div class="dj-r"><time>${h}</time>${html}</div>`;
+  timedEventsOn(d).forEach(e => {
+    const s = timeToMin(e.start || '09:00'), f = Math.max(s, timeToMin(e.end || fmtMin(Math.min(1439, s + 60)))), tr = evTravel(e);
+    const sous = [f > s ? fmtMinutes(f - s) : '', tr && tr.before ? `départ à ${tr.depStr}${tr.depPrevDay ? ' la veille' : ''}` : '', tr && tr.after ? 'retour à ' + tr.retStr : ''].filter(Boolean).join(', ');
+    its.push({ s, a: tr ? tr.depMin : s, b: tr ? tr.retMin : f, html: ligne(e.start || '', `<div class="dj-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><div class="dj-e-t">${repIco(e)}${iconOf(e, 'events', 15)}<span>${esc(e.title || 'Sans titre')}</span></div>${sous ? `<div class="dj-e-s">${sous}</div>` : ''}${eventPeopleHtml(e)}${eventGridChecklistHtml(e)}</div>`) });
+  });
+  timedTasksOn(d).filter(t => !liees.has(t.id)).forEach(t => {
+    const s = timeToMin(t.dueTime), f = Math.max(s + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1439, s + 30)))), pc = prioCol(t.prio || 'med');
+    its.push({ s, a: s, b: t.cancelled ? s : f, html: ligne(t.dueTime, `<div class="dj-e ${t.done || t.cancelled ? 'done' : ''}" style="${djTaskStyle(t)}" onclick="openEdit('task','${t.id}',event)"><div class="dj-e-t"><span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher">${t.cancelled ? '✕' : ''}</span>${repIco(t)}${iconOf(t, 'tasks', 15)}<span>${esc(t.title || 'Sans titre')}</span></div></div>`) });
+  });
+  its.sort((x, y) => x.s - y.s);
+  const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  let auj = isToday(d), fin = null, prev = 0;
+  const mettreNow = () => { secs[sec(nm)].push(`<div class="dj-now">${fmtMin(nm)}</div>`); auj = false; };
+  its.forEach(it => {
+    if (auj && it.s > nm && fin !== null && fin >= nm) mettreNow();
+    // moment libre entre deux choses, trajets compris
+    if (fin !== null && it.a - fin >= 30) secs[prev].push(ligne('', `<button type="button" class="dj-libre" onclick="djLibre(${fin},${it.a})" title="Ajouter un événement ici">${fmtMinutes(it.a - fin)} ${it.a - fin >= 120 ? 'libres' : 'libre'}</button>`));
+    if (auj && it.s > nm) mettreNow();
+    secs[prev = sec(it.s)].push(it.html); fin = Math.max(fin || 0, it.b);
+  });
+  if (auj) mettreNow();
+  const jour = eventsOn(d).filter(isAllDayEv).map(e => `<div class="dj-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)">${iconOf(e, 'events', 14)} ${esc(e.title || 'Sans titre')}${eventGridChecklistHtml(e)}</div>`)
+    .concat(projectsOn(d).map(p => `<div class="dj-e" style="background:${lighten(p.color)};border:1.5px solid ${dotOf(p.color)};color:${projInk(p)}" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)} ${esc(p.name)}</div>`));
+  return (jour.length ? `<div class="dj-ad">${jour.join('')}</div>` : '')
+    + DJ_ICO.map(([l, c, p], i) => `<div class="dj-s"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${l}</div>${secs[i].join('') || '<div class="dj-rien">Rien de prévu</div>'}`).join('');
+}
+function renderDayFil() {
+  const d = cursor, evs = eventsOn(d), ns = evs.filter(isBlockEv).length, ne = evs.length - ns, nt = tasksOn(d).filter(t => !t.done && !t.cancelled).length;
+  const n = (x, m) => x + ' ' + m + (x > 1 ? 's' : '');
+  const wR = Math.max(DAY_ASIDE_MIN, Math.min(DAY_ASIDE_MAX, state.dayAsideW || DAY_ASIDE_DEF));
+  canvas.innerHTML = `<div class="dj">
+    <div class="dj-band"><span class="dj-num">${d.getDate()}</span><span class="dj-nom">${DOW_LONG[d.getDay()]}<small>${MONTHS[d.getMonth()].toLowerCase()} ${d.getFullYear()}</small></span>
+      <span class="dj-cnt">${[ne ? n(ne, 'événement') : '', ns ? n(ns, 'session') : ''].filter(Boolean).join(', ') || 'Aucun événement'}<br>${nt ? n(nt, 'tâche') + ' à faire' : 'Aucune tâche à faire'}</span>${djSegHtml()}</div>
+    <div class="day-split dj-f" style="--day-aside:${wR}px">
+      <div class="dj-fil">${djFilHtml(d)}</div>
+      <aside class="day-aside">
+        <div class="day-grip" data-grip="aside" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
+        <div class="day-aside-inner">${dayLeftHtml()}<div class="dj-h">Mes widgets</div>${dayAsideHtml()}</div>
+      </aside>
+    </div>
+  </div>`;
+  wireDayAside();
+  const key = 'fil|' + ymd(d);
+  if (key !== lastGridKey) { lastGridKey = key; canvas.scrollTop = 0; }
+}
+Object.assign(window, { djSetMode, djWidget, djUnOver, djUnDrop, djLibre });
 
 /* ---- Colonnes latérales de la vue Jour (ordinateur), largeurs ajustables ---- */
 const DAY_ASIDE_MIN = 240, DAY_ASIDE_MAX = 620, DAY_ASIDE_DEF = 340;
@@ -18192,37 +18403,32 @@ const DA_EYE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stro
 // (état partagé avec l'accueil via c.collapsed[key]) ; eye = bouton masquer (bureau seulement)
 function dwCard(key, opts) {
   const w = homeW(key); if (!w) return '';
-  const replie = !!homeCfg().collapsed[key];
-  const chev = `<button class="dw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>`;
+  // vue Jour ordinateur (opts.jour) : replié par défaut, avec un état propre à cette vue
+  const jour = !!(opts && opts.jour), ouvrir = `${jour ? 'djWidget' : 'homeToggleCollapse'}('${key}',event)`;
+  const replie = jour ? !(homeCfg().dayOpen || {})[key] : !!homeCfg().collapsed[key];
+  const chev = `<button class="dw-chev" onclick="${ouvrir}" title="${replie ? 'Déplier' : 'Replier'}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>`;
   // bouton « œil » : dans la vue Jour (opts.aside) il RETIRE le widget de la vue Jour seulement ;
   // ailleurs (tableau de bord) il masque le widget comme avant.
   const eyeFn = (opts && opts.aside) ? 'dayAsideRemove' : 'homeHide';
   const eyeTitle = (opts && opts.aside) ? 'Retirer de la vue Jour' : 'Masquer ce widget';
   const eye = (opts && opts.eye) ? `<button class="dw-eye" onclick="${eyeFn}('${key}',event)" title="${eyeTitle}">${DA_EYE}</button>` : '';
-  return `<section class="dw ${replie ? 'is-collapsed' : ''}"><div class="dw-title">${chev}<span class="dw-label">${esc(w.label)}</span>${eye}</div>${replie ? '' : `<div class="dw-body">${w.body()}</div>`}</section>`;
+  const res = jour && replie ? djResume(key) : '';
+  return `<section class="dw ${replie ? 'is-collapsed' : ''} ${jour ? 'w-col' : ''}" ${jour ? `style="--w-c:${wCol(key)}"` : ''}><div class="dw-title">${chev}<span class="dw-label" ${jour ? `onclick="${ouvrir}"` : ''}>${esc(w.label)}</span>${eye}</div>${res ? `<div class="dw-sub">${res}</div>` : ''}${replie ? '' : `<div class="dw-body">${w.body()}</div>`}</section>`;
 }
 function dayAsideHtml() {
-  const keys = dayAsideKeys();
-  const today = new Date();
-  const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
-  let inner = `<div class="da-head">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>`;
-  if (!keys.length) {
-    inner += `<div class="da-empty">Aucun widget dans la vue Jour pour l'instant.<br>Ajoute ceux de ton choix ci-dessous.</div>`;
-  } else {
-    inner += keys.map(k => dwCard(k, { eye: true, aside: true })).join('');
-  }
-  inner += `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
-  return inner;
+  return dayAsideKeys().map(k => dwCard(k, { eye: true, aside: true, jour: true })).join('')
+    + `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
 }
 // COLONNE GAUCHE : en retard (glissables), à faire, habitudes, intention du jour affiché
 function dayLeftHtml() {
+  const fil = djMode() === 'fil', liees = djLiees(cursor);
   const d = cursor, k = ymd(d), isTodayD = k === ymd(new Date());
   // 1) tâches en retard (dues avant ce jour, non faites) — glissables sur la grille pour re-planifier
   const overdue = (state.tasks || []).filter(t => !t.done && t.due && t.due < k && catVisible(t.catId))
     .sort((a, b) => (a.due || '').localeCompare(b.due || ''));
-  const overdueSec = overdue.length ? `<div class="dl-sec">
+  const overdueSec = overdue.length ? `<div class="dl-sec" style="--w-c:#D0574F">
       <div class="dl-sec-t">En retard <span class="dl-count">${overdue.length}</span></div>
-      <div class="dl-hint">Glisse une tâche sur la journée, ou clique la flèche pour l'amener ${isTodayD ? "à aujourd'hui" : 'ce jour-là'}.</div>
+      <div class="dl-hint">${fil ? 'Clique la flèche pour amener une tâche' : "Glisse une tâche sur la journée, ou clique la flèche pour l'amener"} ${isTodayD ? "à aujourd'hui" : 'ce jour-là'}.</div>
       <div class="dl-tasks">${overdue.map(t => {
         const pc = prioCol(t.prio || 'med');
         return `<div class="dl-task dl-late" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
@@ -18239,18 +18445,19 @@ function dayLeftHtml() {
   // une tâche en retard cochée ce jour-là rejoint aussi les terminées (au lieu de disparaître)
   const lateDone = (state.tasks || []).filter(t => t.done && t.doneAt && t.due && t.due < k
     && ymd(new Date(t.doneAt)) === k && catVisible(t.catId));
-  const todo = dayTasks.filter(t => !t.done), finished = dayTasks.filter(t => t.done).concat(lateDone);
+  // celles qui ont une heure, ou qui sont dans un événement, sont déjà dans la journée
+  const todo = dayTasks.filter(t => !t.done && !t.cancelled && !t.dueTime && !liees.has(t.id)), reste = dayTasks.some(t => !t.done && !t.cancelled), finished = dayTasks.filter(t => t.done).concat(lateDone);
   const taskRow = t => {
     const pc = prioCol(t.prio || 'med');
     // glissable sur la grille : déposer une tâche (même sans heure) sur un créneau lui donne cet horaire
-    return `<div class="dl-task dl-drag ${t.done ? 'done' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
+    return `<div class="dl-task dl-drag ${t.done ? 'done' : 'col'}" ${t.done ? '' : `style="${djTaskStyle(t)}"`} ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
       <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
       <span class="dl-task-title" onclick="openEdit('task','${t.id}',event)">${t.dueTime ? `<span class="dl-task-time">${t.dueTime}</span> ` : ''}${esc(t.title)}</span>
       ${tagRowHtml(t)}
     </div>`;
   };
   const tasksHtml = todo.length ? todo.map(taskRow).join('')
-    : `<div class="dl-empty">${finished.length ? 'Tout est fait.' : `Rien de prévu ${isTodayD ? "aujourd'hui" : 'ce jour-là'}.`}</div>`;
+    : `<div class="dl-empty">${reste ? 'Tout a déjà une heure.' : finished.length ? 'Tout est fait.' : `Rien de prévu ${isTodayD ? "aujourd'hui" : 'ce jour-là'}.`}</div>`;
   const doneSec = finished.length ? `<div class="dl-sec dl-sec-done">
       <div class="dl-sec-t">Terminées <span class="dl-count">${finished.length}</span></div>
       <div class="dl-tasks">${finished.map(taskRow).join('')}</div>
@@ -18268,16 +18475,17 @@ function dayLeftHtml() {
   // 4) intention du jour
   const intention = (state.dayIntention || {})[k] || '';
   return `${healthDayBtnHtml(k)}${overdueSec}
-    <div class="dl-sec">
-      <div class="dl-sec-t">À faire${todo.length ? ` <span class="dl-count">${todo.length}</span>` : ''}</div>
+    <div class="dl-sec dl-unplace" style="--w-c:#D85A30" ${fil ? '' : `ondragover="djUnOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="djUnDrop(event,'${k}')"`}>
+      <div class="dl-sec-t">${fil ? 'Quand tu veux' : 'À placer'}${todo.length ? ` <span class="dl-count">${todo.length}</span>` : ''}</div>
+      ${fil || !todo.length ? '' : '<div class="dl-hint">Glisse une tâche sur une heure</div>'}
       <div class="dl-tasks">${tasksHtml}</div>
     </div>
     ${doneSec}
-    <div class="dl-sec">
+    <div class="dl-sec" style="--w-c:#7F77DD">
       <div class="dl-sec-t">Habitudes</div>
       <div class="dl-habs">${habsHtml}</div>
     </div>
-    <div class="dl-sec">
+    <div class="dl-sec" style="--w-c:#1D9E75">
       <div class="dl-sec-t">Intention du jour</div>
       <div class="dl-int-bar">
         <button type="button" class="dl-int-b" title="Gras (Ctrl+B)" onmousedown="intCmd(event,'bold')"><b>G</b></button>
@@ -18617,7 +18825,7 @@ function pwHtml() {
   return nav + `<div class="pw">${zone('', 'pw-tray', `<div class="pw-h">${titre}</div><div class="pw-s">En retard et sans date</div>`, tray, true)}<div class="pw-days">${days.map(d => { const k = ymd(d); return zone(k, k < tk ? 'past' : k === tk ? 'today' : '', `<div class="pw-h">${pwJour(d)}</div>${k < tk ? '<div class="pw-s">Passé</div>' : pwDayInfo(d)}`, onDay(k), false); }).join('')}</div></div>`;
 }
 // redessine sans perdre la position dans la colonne « À ranger »
-function pwDraw() { const y = (document.querySelector('.pw-tray') || {}).scrollTop || 0; renderTasksSpace(); const el = document.querySelector('.pw-tray'); if (el) el.scrollTop = y; }
+function pwDraw() { if (state.view !== 'tasks') { render(); return; } const y = (document.querySelector('.pw-tray') || {}).scrollTop || 0; renderTasksSpace(); const el = document.querySelector('.pw-tray'); if (el) el.scrollTop = y; }
 function pwPick(id) { pwSel = pwSel === id ? null : id; pwDraw(); }
 function pwWeek(n) { pwOff = Math.max(0, pwOff + n); pwDraw(); }
 function pwVoirTout() { pwTout = true; pwDraw(); }
@@ -19060,6 +19268,9 @@ window.homeColResizeStart = homeColResizeStart; window.homeColReset = homeColRes
 const hwEmpty = (msg, cta, action) =>
   `<div class="hw-empty"><p>${msg}</p>${cta ? `<button class="hw-cta" onclick="${action}">${cta}</button>` : ''}</div>`;
 
+// couleur douce de chaque widget ; le Focus reste neutre pour laisser parler les couleurs des projets
+const W_COL = { health: '#1D9E75', habits: '#7F77DD', korean: '#D4537E', horoscope: '#EF9F27', zodiac: '#D85A30', humandesign: '#378ADD', projects: '#639922', notes: '#BA7517', bilan: '#378ADD' };
+const wCol = key => key === 'focus' ? '' : W_COL[key] || '#7F77DD';
 function hwCard(key, opts) {
   opts = opts || {};
   const c = homeCfg(), w = homeW(key);
@@ -19084,7 +19295,7 @@ function hwCard(key, opts) {
     ? `ondragover="hwCardOver(event)" ondragleave="hwCardLeave(event)" ondrop="hwCardDrop('${key}',event)"`
     : '';
   const sizeAttr = opts.sized ? ` data-w="${hwSizeOf(key)}"` : '';
-  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''}"${sizeAttr} ${dropAttrs}>
+  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''} ${wCol(key) ? 'w-col' : ''}" style="--w-c:${wCol(key)}"${sizeAttr} ${dropAttrs}>
     <header class="hw-head">
       ${grip}
       <button class="hw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}">
@@ -19122,7 +19333,7 @@ function homeToggleTask(id, ev) {
   if (restait && homeDueTodayCount() === 0) showToast('Journée bouclée ✨');
   render();
 }
-function homePlanDay() { openModal('task'); $('fDate').value = ymd(new Date()); }
+function homePlanDay() { openModal('task'); $('fDate').value = state.view === 'home' ? hoKey() : ymd(new Date()); }
 window.homeToggleTask = homeToggleTask; window.homePlanDay = homePlanDay;
 
 // une ligne de tâche entièrement éditable sans ouvrir la fiche
@@ -19134,7 +19345,7 @@ function hwTaskRow(t, tk) {
   return `<div class="hw-task ${t.done ? 'done' : ''}">
     <span class="task-check ${t.done ? 'done' : ''}" style="border-color:${pc}${t.done ? `;background:${pc}` : ''}"
       onclick="homeToggleTask('${t.id}',event)" title="Priorité ${PRIO_LABEL[pr].toLowerCase()} — cocher"></span>
-    <span class="hw-task-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)}<span class="hw-t-txt">${esc(t.title)}</span></span>
+    <span class="hw-task-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)}${t.dueTime ? `<span class="hw-t-h">${t.dueTime}</span>` : ''}<span class="hw-t-txt">${esc(t.title)}</span></span>
     <span class="hw-cell hw-c-projet" onclick="tblOpenProj('${t.id}',event)" title="Changer le projet">${p
       ? `<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span><span class="pill-txt">${esc(p.name)}</span></span>`
       : '<span class="hw-dim">projet</span>'}</span>
@@ -19146,32 +19357,106 @@ function hwTaskRow(t, tk) {
   </div>`;
 }
 
-function hwFocus() {
-  const today = new Date(), tk = ymd(today);
-  const evs = (state.events || []).filter(e => e.date === tk && catVisible(e.catId))
-    .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-  const taches = homeFocusTasks(5);
-  if (!evs.length && !taches.length)
-    return hwEmpty("Rien d'urgent aujourd'hui. Profites-en !", 'Planifier ma journée', 'homePlanDay()');
+/* ---- Accueil ordinateur : la semaine en haut, puis « Aujourd'hui » ou « Ma semaine » (préfixes wk et ho) ----
+   hoSel = jour choisi dans la bande (null = aujourd'hui) ; hoOff = semaine affichée (0 = celle-ci). */
+let hoTab = 'jour', hoOff = 0, hoSel = null, hoSans = false;
+const hoDays = () => { const ws = startOfWeek(new Date()); return [...Array(7)].map((_, i) => addDays(ws, hoOff * 7 + i)); };
+const hoKey = () => hoSel || (hoOff ? ymd(hoDays()[0]) : ymd(new Date()));
+function hoSetTab(k) { hoTab = k; render(); }
+function hoWeek(n) { hoOff += n; hoSel = null; render(); }
+function hoPick(k) {
+  const c = homeCfg();
+  if (c.hidden.includes('focus') || c.collapsed.focus) { goToDay(k); return; }   // rien ne l'afficherait ici
+  hoSel = k === ymd(new Date()) ? null : k; render();
+}
+function hoBy(k) { homeCfg().weekBy = k; save(); render(); }
+function hoPreparer() { pwOff = Math.max(0, hoOff); openSpace('tasks'); setTasksTab('semaine'); }
+const wkEcart = days => Math.round((days[0] - startOfWeek(new Date())) / 604800000);
+function wkLabel(days, off) {
+  const a = days[0], b = days[6], nom = off === 0 ? 'Cette semaine' : off === 1 ? 'Semaine prochaine' : off === -1 ? 'Semaine dernière' : 'Semaine';
+  return `${nom} · ${a.getDate()}${a.getMonth() !== b.getMonth() ? ' ' + MONTHS_SHORT[a.getMonth()] : ''} au ${b.getDate()} ${MONTHS_SHORT[b.getMonth()]}`;
+}
+// sept jours cliquables : un trait de couleur par événement, le nombre de tâches restantes
+function wkStripHtml(days, sel, fn) {
+  return `<div class="wk-strip">${days.map(d => {
+    const k = ymd(d), evs = eventsOn(d), n = tasksOn(d).filter(t => !t.done && !t.cancelled).length;
+    const titre = evs.map(e => (isAllDayEv(e) ? '' : (e.start || '') + ' ') + (e.title || 'Sans titre')).join('\n');
+    return `<button type="button" class="wk-d ${k === sel ? 'on' : ''} ${isToday(d) ? 'today' : ''}" aria-pressed="${k === sel}" aria-label="${pwJour(d)}, ${evs.length} événement${evs.length > 1 ? 's' : ''}, ${n} à faire" title="${esc(titre)}" onclick="${fn}('${k}')"><span>${DOW_LONG[d.getDay()].slice(0, 3).toLowerCase()}.</span><b>${d.getDate()}</b>${evs.slice(0, 4).map(e => `<i style="background:${eventLook(e).dot}"></i>`).join('')}${evs.length > 4 ? `<small>+${evs.length - 4}</small>` : ''}${n ? `<small>${n} à faire</small>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+function hoBarHtml() {
+  const fl = (n, l) => `<button type="button" class="sec-btn ico" aria-label="${l}" title="${l}" onclick="hoWeek(${n})"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n < 0 ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}"/></svg></button>`;
+  return `<div class="wk-bar">${secTabsHtml([['jour', "Aujourd'hui"], ['semaine', 'Ma semaine']], hoTab, 'hoSetTab')}<div class="pw-nav">${fl(-1, 'Semaine précédente')}${fl(1, 'Semaine suivante')}<span>${wkLabel(hoDays(), hoOff)}</span></div></div>`;
+}
+// changer le jour d'une tâche depuis « Ma semaine »
+function hoJour(id, ev) {
+  const t = state.tasks.find(x => x.id === id), tk = ymd(new Date()); if (!t) return;
+  let ds = hoDays().filter(d => ymd(d) >= tk); if (!ds.length) ds = [...Array(7)].map((_, i) => addDays(new Date(), i));
+  const items = ds.map(d => ({ value: ymd(d), label: pwJour(d).replace(/^./, c => c.toUpperCase()) }));
+  if (t.due) items.push({ value: '-', label: 'Enlever la date' });
+  openStyledMenu(ev.currentTarget, [{ label: 'Choisir un jour', items }], t.due || '', v => { if (v) pwPut(id, v === '-' ? '' : v); });
+}
+function hoTaskHtml(t, droite) {
+  const pc = prioCol(t.prio || 'med'), p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null;
+  const sous = [t.dueTime, par ? 'dans ' + (par.title || 'Sans titre') : ''].filter(Boolean).join(' · '), o = p ? etqProj(p) : c ? etqCat(c) : null;
+  const tag = o && (droite !== 'jour' || !p) ? `<span class="etq" style="${etqStyle(o)}"><span class="etq-t">${esc(o.label)}</span></span>` : '';
+  const j = droite === 'jour' || !t.due ? `<button type="button" class="wk-j ${t.due && !t.done && t.due < ymd(new Date()) ? 'late' : ''}" onclick="hoJour('${t.id}',event)" title="Changer le jour">${t.due ? DOW_LONG[parseYmd(t.due).getDay()].slice(0, 3).toLowerCase() + '. ' + parseYmd(t.due).getDate() : 'Choisir un jour'}</button>` : '';
+  return `<div class="wk-t ${t.done ? 'done' : ''}"><span class="task-check ${t.done ? 'done' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="homeToggleTask('${t.id}',event)" title="Cocher / décocher"></span><span class="wk-t-n" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)} ${esc(t.title || 'Sans titre')}${sous ? `<small>${esc(sous)}</small>` : ''}</span>${tag}${j}</div>`;
+}
+function hoWeekHtml() {
+  const days = hoDays(), a = ymd(days[0]), b = ymd(days[6]), by = homeCfg().weekBy === 'jour' ? 'jour' : 'projet';
+  const l = state.tasks.filter(t => t.due && t.due >= a && t.due <= b && !t.cancelled && catVisible(t.catId))
+    .sort((x, y) => (x.due + (x.dueTime || '99')).localeCompare(y.due + (y.dueTime || '99')));
+  const sans = topLevelTasks(state.tasks).filter(t => !t.due && !t.done && !t.cancelled && catVisible(t.catId));
+  const n = l.filter(t => t.done).length, coul = t => dotOf(djTaskCol(t));
+  const seg = l.length > 60 ? `<i style="flex:${n};background:#1D9E75"></i><i style="flex:${l.length - n}"></i>` : [...l].sort((x, y) => !!y.done - !!x.done).map(t => `<i${t.done ? ` style="background:${coul(t)}"` : ''}></i>`).join('');
+  let h = `<section class="wk-pan"><div class="wk-av"><span>${l.length ? 'Mes tâches de la semaine' : 'Aucune tâche cette semaine'}</span><span>${l.length ? `${n} faite${n > 1 ? 's' : ''} sur ${l.length}` : ''}</span></div>${l.length ? `<div class="wk-prog">${seg}</div>` : ''}
+    <div class="wk-tools"><div class="wk-by" role="group" aria-label="Ranger la semaine">${[['projet', 'Par projet'], ['jour', 'Par jour']].map(([k, t]) => `<button type="button" class="${by === k ? 'on' : ''}" aria-pressed="${by === k}" onclick="hoBy('${k}')">${t}</button>`).join('')}</div><button type="button" class="wk-lien" onclick="hoPreparer()">Préparer ma semaine</button></div>`;
+  const grp = (tete, corps) => { h += `<div class="wk-g"><div class="wk-g-h">${tete}</div>${corps}</div>`; };
+  if (by === 'projet') {
+    state.projects.forEach(p => { const x = l.filter(t => t.projectId === p.id); if (x.length) grp(`<span class="etq" style="${etqStyle(etqProj(p))};cursor:pointer" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)}<span class="etq-t">${esc(p.name)}</span></span>`, x.map(t => hoTaskHtml(t, 'jour')).join('')); });
+    const x = l.filter(t => !t.projectId || !projById(t.projectId)); if (x.length) grp('Sans projet', x.map(t => hoTaskHtml(t, 'jour')).join(''));
+  } else days.forEach(d => {
+    const k = ymd(d), evs = eventsOn(d), x = l.filter(t => t.due === k); if (!evs.length && !x.length) return;
+    grp(`<span class="j">${isToday(d) ? "Aujourd'hui" : pwJour(d)}</span>`, evs.map(e => `<div class="wk-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><span>${isAllDayEv(e) ? 'journée' : e.start || ''}</span><span>${esc(e.title || 'Sans titre')}</span></div>`).join('') + x.map(t => hoTaskHtml(t, 'projet')).join(''));
+  });
+  if (sans.length) grp(`Sans jour (${sans.length}) <button type="button" class="wk-lien" onclick="hoSansJour()" aria-expanded="${hoSans}">${hoSans ? 'Masquer' : 'Afficher'}</button>`, hoSans ? sans.map(t => hoTaskHtml(t, 'projet')).join('') : '');
+  return h + '</section>';
+}
+function hoSansJour() { hoSans = !hoSans; render(); }
+const djTaskCol = t => { const p = t.projectId ? projById(t.projectId) : null; return p ? p.color || '#eae8e4' : taskColor(t); };
+Object.assign(window, { hoSetTab, hoWeek, hoPick, hoBy, hoPreparer, hoJour, hoSansJour });
 
-  let h = '';
+function hwFocus() {
+  const tk = ymd(new Date()), k = hoKey(), d = parseYmd(k), auj = k === tk, liees = djLiees(d);
+  const evs = eventsOn(d), ok = t => !t.cancelled && !liees.has(t.id), ouv = homeFocusTasks().filter(ok);
+  const jour = tasksOn(d).filter(ok).sort((a, b) => !!a.done - !!b.done || (a.dueTime || '99').localeCompare(b.dueTime || '99'));
+  const late = auj ? ouv.filter(t => t.due < tk) : [], vus = late.slice(0, 3);
+  // aujourd'hui, s'il reste de la place : ce qui arrive ensuite
+  const suite = auj ? ouv.filter(t => t.due > tk).slice(0, Math.max(0, 5 - vus.length - jour.filter(t => !t.done).length)) : [];
+  const tete = auj ? '' : `<div class="hw-jour"><span>${pwJour(d)}</span><button class="hw-cta" onclick="goToDay('${k}')">Ouvrir ce jour</button></div>`;
+  if (!evs.length && !jour.length && !vus.length && !suite.length)
+    return tete + hwEmpty(auj ? "Rien d'urgent aujourd'hui. Profites-en !" : 'Rien de prévu ce jour-là.', auj ? 'Planifier ma journée' : 'Ajouter une tâche', 'homePlanDay()');
+
+  let h = tete;
   if (evs.length) h += `<div class="hw-tl">` + evs.map(e => {
     const look = eventLook(e);
     const heure = isAllDayEv(e) ? 'journée' : `${e.start || ''}${e.end ? ' – ' + e.end : ''}`;
     return `<div class="hw-tl-row" onclick="openEdit('event','${e.id}',event)">
       <span class="hw-tl-time">${esc(heure)}</span>
       <span class="hw-tl-chip" style="${look.style}">${iconOf(e, 'events', 13)}<span class="hw-tl-name">${esc(e.title)}</span></span>
-    </div>`;
+    </div>${eventChecklistBlockHtml(e)}`;
   }).join('') + `</div>`;
-  if (taches.length) {
+  if (jour.length || vus.length || suite.length) {
     const grip = (col, lbl) => `<span class="hw-grip" onmousedown="homeColResizeStart('${col}',event)"
       ondblclick="homeColReset('${col}',event)" title="Glisser pour ajuster la colonne ${lbl} · double-clic pour réinitialiser"></span>`;
+    const bloc = (titre, l, cls) => l.length ? `<div class="hw-tasks-h ${cls || ''}">${titre}</div>` + l.map(t => hwTaskRow(t, tk)).join('') : '';
     h += `<div class="hw-tasks" style="${homeColsStyle()}">
-      ${taches.map(t => hwTaskRow(t, tk)).join('')}
+      ${bloc('À faire', jour)}${bloc(late.length > 3 ? `En retard (3 sur ${late.length})` : 'En retard', vus, 'late')}${bloc('À venir', suite)}
       <div class="hw-grips" aria-hidden="true"><span></span><span></span>${grip('projet', 'Projet')}${grip('agenda', 'Agenda')}${grip('prio', 'Priorité')}${grip('due', 'Échéance')}</div>
     </div>`;
   }
-  else h += hwEmpty('Aucune tâche en attente. Tout est à jour !', 'Planifier ma journée', 'homePlanDay()');
+  else if (auj) h += hwEmpty('Aucune tâche en attente. Tout est à jour !', 'Planifier ma journée', 'homePlanDay()');
   return h;
 }
 
@@ -19909,11 +20194,13 @@ function homeLayoutHtml() {
   const flowInner = mainKeys.length
     ? mainKeys.map(k => hwCard(k, { drag: true, sized: true })).join('')
     : `<div class="hw-railhint">Glisse un widget ici<br>pour le placer sous le Focus</div>`;
+  // « Ma semaine » prend la zone principale ; la colonne de widgets reste à côté
+  const semaine = hoTab === 'semaine';
   return `<div class="hw-layout">
     <aside class="hw-rail" ondragover="hwZoneOver(event)" ondrop="hwZoneDrop('rail',event)">${railInner}</aside>
     <div class="hw-main">
-      ${focusHtml}
-      <div class="hw-flow" ondragover="hwZoneOver(event)" ondrop="hwZoneDrop('main',event)">${flowInner}</div>
+      ${semaine ? hoWeekHtml() : `${focusHtml}
+      <div class="hw-flow" ondragover="hwZoneOver(event)" ondrop="hwZoneDrop('main',event)">${flowInner}</div>`}
     </div>
   </div>`;
 }
@@ -19955,6 +20242,8 @@ function renderHomeSpace() {
     </div>
     ${overdueBarHtml()}
     ${inboxBlockHtml()}
+    ${hoBarHtml()}
+    ${hoTab === 'jour' ? wkStripHtml(hoDays(), hoKey(), 'hoPick') : ''}
     ${homeLayoutHtml()}
     <div class="hw-addrow">
       <button class="hw-cta" onclick="homeAddFeedMenu(event)" title="Ajouter un widget alimenté chaque matin par une routine Claude">＋ Widget quotidien</button>
