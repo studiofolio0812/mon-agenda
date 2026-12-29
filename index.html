@@ -1585,6 +1585,8 @@
   .dl-late.dragging, .dl-drag.dragging { opacity: .5; }
   .dl-task.dl-drag .dl-task-title, .dl-late .dl-task-title { cursor: pointer; }
   .dl-late-when { font-size: 12px; color: #b4544f; margin-left: 2px; }
+  .dl-dici .dl-late-when { color: var(--text-soft); }
+  .dj .dl-fin-b + .dl-hint { margin-top: 6px; }
   .dl-pull { margin-left: auto; flex: none; width: 22px; height: 22px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-soft); cursor: pointer; font-size: 14px; line-height: 1; }
   .dl-pull:hover { border-color: var(--accent); color: var(--accent); }
   .dl-hab { display: flex; align-items: center; gap: 8px; padding: 5px 6px; }
@@ -5367,6 +5369,8 @@
   .et-sous { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
   .pd-task .et-b { margin: -5px 0; }
   .et-add { box-sizing: border-box; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font: 400 14px var(--font-sans); }
+  .et-fb { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--text-soft); font: 500 13px var(--font-sans); cursor: pointer; }
+  .et-fb b { font-weight: 600; }
   .et-add:focus { background: var(--surface-2); outline: none; box-shadow: inset 0 0 0 1px var(--border-strong); }
   .et-dates { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 0 10px 22px; }
   .et-dates label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text-soft); }
@@ -18443,6 +18447,9 @@ function djTaskStyle(t) {
   return etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t));
 }
 let djFinies = false;
+let djDici = false;
+function djVoirDici() { djDici = !djDici; render(); }
+window.djVoirDici = djVoirDici;
 function djVoirFinies() { djFinies = !djFinies; render(); }
 function djWidget(key, ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); if (!c.dayOpen) c.dayOpen = {}; c.dayOpen[key] = !c.dayOpen[key]; save(); render(); }
 // une ligne de résumé sous un widget replié
@@ -18587,22 +18594,24 @@ function dayAsideHtml() {
 function dayLeftHtml() {
   const fil = djMode() === 'fil', liees = djLiees(cursor);
   const d = cursor, k = ymd(d), isTodayD = k === ymd(new Date());
-  // 1) tâches en retard (dues avant ce jour, non faites) — glissables sur la grille pour re-planifier
-  const overdue = (state.tasks || []).filter(t => !t.done && t.due && t.due < k && catVisible(t.catId))
+  // 1) tâches non faites d'avant ce jour, glissables pour re-planifier. En retard = date vraiment passée ;
+  //    sur un jour futur, celles d'ici là (aujourd'hui compris) sont à part, repliées
+  const auj = ymd(new Date()), avant = (state.tasks || []).filter(t => !t.done && t.due && t.due < k && catVisible(t.catId))
     .sort((a, b) => (a.due || '').localeCompare(b.due || ''));
-  const overdueSec = overdue.length ? `<div class="dl-sec">
-      <div class="dl-sec-t">En retard <span class="dl-count">${overdue.length}</span></div>
-      <div class="dl-hint">${fil ? 'Clique la flèche pour amener une tâche' : "Glisse une tâche sur la journée, ou clique la flèche pour l'amener"} ${isTodayD ? "à aujourd'hui" : 'ce jour-là'}.</div>
-      <div class="dl-tasks">${overdue.map(t => {
+  const secAvant = (l, late) => l.length ? `<div class="dl-sec">
+      ${late ? `<div class="dl-sec-t">En retard <span class="dl-count">${l.length}</span></div>` : `<button type="button" class="dl-fin-b" aria-expanded="${djDici}" onclick="djVoirDici()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>À faire d'ici là <span class="dl-count">${l.length}</span></button>`}
+      ${late || djDici ? `<div class="dl-hint">${fil ? 'Clique la flèche pour amener une tâche' : "Glisse une tâche sur la journée, ou clique la flèche pour l'amener"} ${isTodayD ? "à aujourd'hui" : 'ce jour-là'}.</div>
+      <div class="dl-tasks">${l.map(t => {
         const pc = prioCol(t.prio || 'med');
-        return `<div class="dl-task dl-late" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
+        return `<div class="dl-task dl-late ${late ? '' : 'dl-dici'}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
           <span class="task-check" style="border-color:${pc}" onclick="toggleTask('${t.id}',event)" title="Cocher"></span>
           <span class="dl-task-title" onclick="openEdit('task','${t.id}',event)">${esc(t.title)} <span class="dl-late-when">${esc(friendlyDate(t.due))}</span></span>
           <button class="dl-pull" onclick="rescheduleTaskToDay('${t.id}','${k}',event)" title="Amener à ce jour">→</button>
           ${tagRowHtml(t)}
         </div>`;
-      }).join('')}</div>
+      }).join('')}</div>` : ''}
     </div>` : '';
+  const overdueSec = secAvant(avant.filter(t => t.due < auj), true) + secAvant(avant.filter(t => t.due >= auj), false);
   // 2) tâches du jour, en deux sections : à faire (en haut) puis terminées (cochées, en dessous)
   const dayTasks = (typeof tasksOn === 'function' ? tasksOn(d) : []).slice()
     .sort((a, b) => (a.dueTime || '99:99').localeCompare(b.dueTime || '99:99'));
@@ -34773,7 +34782,7 @@ function etBorne(p, fin) {
 }
 const etDates = s => { const a = etDeb(s), b = etFin(s); return !a ? '' : a === b ? fmtDateShort(a) : fmtDateShort(a) + ' au ' + fmtDateShort(b); };
 const etDans = (p, t) => etListe(p).find(s => s.id === t.stepId);
-let etPli = {}, etDat = null, etNew = false, etFinies = {}, etDrag = null;
+let etPli = {}, etDat = null, etNew = false, etFinies = {}, etFaites = {}, etDrag = null;
 const etRacines = (p, sid) => topLevelTasks(state.tasks.filter(t => t.projectId === p.id)).filter(t => ((etDans(p, t) || {}).id || '') === sid);
 function etTaches(p, sid) {
   const l = etRacines(p, sid);
@@ -34794,7 +34803,7 @@ const etDateHtml = (p, s) => `<div class="et-dates"><label>Du <input type="date"
 function etTacheHtml(p, t, depth, finie) {
   const today = ymd(new Date()), due = t.due ? formatDue(t.due) + (t.dueTime ? ' · ' + t.dueTime : '') : '', late = !t.done && t.due && t.due < today;
   const pr = !finie && hasSubtasks(t.id) ? subProgress(t.id) : null, par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null, et = finie && !par ? etDans(p, t) : null;
-  const sous = finie ? [t.cancelled ? 'ne sera pas fait' : '', par ? 'dans ' + par.title : et ? et.name : ''].filter(Boolean).join(' · ') : (par && par.done ? 'dans ' + par.title : '');
+  const sous = finie ? [t.cancelled ? 'ne sera pas fait' : '', par ? (finie === 'sous' ? '' : 'dans ' + par.title) : et && finie !== 'etape' ? et.name : ''].filter(Boolean).join(' · ') : (par && par.done ? 'dans ' + par.title : '');
   const range = !finie && !depth && !par && etListe(p).length;
   return `<div class="pd-task ${t.done ? 'done' : ''} ${depth ? 'sub' : ''}" ${range ? `draggable="true" ondragstart="etDragStart(event,'${t.id}')" ondragend="etDragEnd()"` : ''}>
     <div class="task-check ${t.done ? 'done' : ''}" role="checkbox" tabindex="0" aria-checked="${!!t.done}" aria-label="${esc(t.title || 'Sans titre')}" onclick="etCoche('${t.id}',this)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();this.click()}" title="Cocher / décocher"></div>
@@ -34819,6 +34828,15 @@ function etFiniesHtml(p) {
   return `<button class="et-bulle ${on ? 'on' : ''}" aria-expanded="${on}" onclick="etVoirFinies('${p.id}')">${ftSvg(FT_ICO.ok)}Terminées <b>${l.length}</b><span class="sub-chev ${on ? 'open' : ''}">${ICON_CHEV}</span></button>
     ${on ? `<div class="et-finies">${l.map(t => etTacheHtml(p, t, 0, true)).join('')}</div>` : ''}`;
 }
+// tâches faites d'une étape, sous-tâches sous la leur ; ouvertes d'office quand toute l'étape est faite
+const etFaitesOn = (p, s) => etFaites[s.id] !== undefined ? etFaites[s.id] : etFaite(p, s);
+function etVoirFaites(pid, sid) { const p = projById(pid), s = etListe(p).find(x => x.id === sid); if (!s) return; etFaites[sid] = !etFaitesOn(p, s); renderPage(); }
+function etFaitesHtml(p, s) {
+  const n = etTaches(p, s.id).filter(t => t.done).length, on = etFaitesOn(p, s); if (!n) return '';
+  const l = (ts, depth) => ts.slice().sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(t => (t.done ? etTacheHtml(p, t, depth, depth ? 'sous' : 'etape') : '') + l(subtasksOf(t.id).filter(x => x.projectId === p.id), t.done ? 1 : 0)).join('');
+  return `<button class="et-fb" aria-expanded="${on}" onclick="etVoirFaites('${p.id}','${s.id}')"><span class="sub-chev ${on ? 'open' : ''}">${ICON_CHEV}</span>Terminées <b>${n}</b></button>${on ? `<div class="et-finies">${l(etRacines(p, s.id), 0)}</div>` : ''}`;
+}
+window.etVoirFaites = etVoirFaites;
 function etHtml(p, s, i) {
   const c = etCompte(p, s), on = etOuverte(p, s), faite = etFaite(p, s), dates = etDates(s);
   return `<div class="et ${faite ? 'faite' : ''}" ondragover="etOver(event,this)" ondragleave="etLeave(event,this)" ondrop="etDrop(event,'${p.id}','${s.id}')">
@@ -34828,7 +34846,7 @@ function etHtml(p, s, i) {
       <button class="et-b" onclick="etMenu('${p.id}','${s.id}',this)" aria-label="Options de l'étape ${esc(s.name)}" title="Renommer, déplacer, supprimer">${ftSvg(FT_ICO.dots)}</button></div>
     ${opDuProjet(p.id).filter(x => { const l = opLien(x.s); return l && l.et === s; }).map(x => `<div class="et-pal">${ftSvg(FT_ICO.flag)}${esc(x.s.title)}</div>`).join('')}
     ${etDat === s.id ? etDateHtml(p, s) : ''}
-    ${on ? `<div class="et-c">${etAFaire(p, etRacines(p, s.id), 0)}<input class="et-add" id="etAdd-${s.id}" placeholder="Ajouter une tâche" aria-label="Ajouter une tâche à l'étape ${esc(s.name)}" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();etAjoutTache('${p.id}','${s.id}',this)}"></div>` : ''}
+    ${on ? `<div class="et-c">${etAFaire(p, etRacines(p, s.id), 0)}<input class="et-add" id="etAdd-${s.id}" placeholder="Ajouter une tâche" aria-label="Ajouter une tâche à l'étape ${esc(s.name)}" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();etAjoutTache('${p.id}','${s.id}',this)}">${etFaitesHtml(p, s)}</div>` : ''}
   </div>`;
 }
 function projectTasksHtml(p) {
