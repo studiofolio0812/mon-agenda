@@ -2130,7 +2130,7 @@
   .tl-ms.late { box-shadow: 0 0 0 2px #f2d3d0; }
   .tl-sep { font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
     color: var(--text-faint); margin: 18px 0 4px; }
-  .tl-track { position: relative; flex: 1; min-width: 0; }
+  .tl-track { position: relative; flex: 1; min-width: 0; clip-path: inset(-10px 0 0 0); }   /* une barre qui dépasse passe sous les noms ; 10px en haut pour les traits */
   .tl-rail { position: absolute; left: 0; right: 0; top: calc(50% - 3px); height: 6px; background: color-mix(in oklab, var(--c) 13%, var(--surface)); }
   .tl-bar { position: absolute; top: calc(50% - 13px); height: 26px; box-sizing: border-box; border-radius: 99px; overflow: hidden; cursor: pointer; z-index: 1;
     display: flex; align-items: center; gap: 8px; padding: 0 11px; font-size: 12px; color: var(--text); border: 1.5px solid var(--c); background: color-mix(in oklab, var(--c) 10%, var(--surface)); }
@@ -21947,9 +21947,12 @@ function projTimelineHtml(list) {
 
   // une étape : barre qui couvre son dernier jour, à glisser ou à étirer
   const tlPx = w => w / 100 * (canvas.clientWidth - 80) * .67;   // largeur approchée d'une barre, pour savoir si un texte y tient
+  // largeur visible d'une barre, et retrait qui garde son texte à l'écran quand elle dépasse d'un côté
+  const tlVu = (g, w) => tlPx(Math.max(0, Math.min(100, g + w) - Math.max(0, g)));
+  const tlRet = (g, w) => tlVu(g, w) < 40 ? '' : (g < 0 ? `;padding-left:calc(11px + ${-g}%)` : '') + (g + w > 100 ? `;padding-right:calc(11px + ${g + w - 100}%)` : '');
   const barreEtape = (p, s, txt, dehors) => { const c = etCompte(p, s), g = pct(etDeb(s)), w = pct(ymd(addDays(parseYmd(etFin(s)), 1))) - g;
     const pc = c.total ? Math.round(c.done / c.total * 100) : 0;
-    return `<div class="tl-bar tl-et ${etFaite(p, s) ? 'done' : ''}" data-p="${p.id}" data-s="${s.id}" style="left:${g}%;width:${w}%" onclick="etOuvrir('${p.id}','${s.id}')" title="${esc(s.name)} · ${esc(etDates(s))} · ${c.done}/${c.total}"><div class="tl-fill" style="width:${pc}%"></div><span class="tl-lbl">${tlPx(w) > (dehors ? 135 : 80) ? esc(txt) : ''}</span>${tlPx(w) > 185 && c.total ? `<b class="tl-pc">${pc} %</b>` : ''}<i data-g="g"></i><i data-g="d"></i></div>${dehors && tlPx(w) <= 135 ? `<span class="tl-dh" style="${g + w < 78 ? `left:${g + w}%` : `right:${100 - g}%`}">${esc(txt)}</span>` : ''}`; };
+    return `<div class="tl-bar tl-et ${etFaite(p, s) ? 'done' : ''}" data-p="${p.id}" data-s="${s.id}" style="left:${g}%;width:${w}%${tlRet(g, w)}" onclick="etOuvrir('${p.id}','${s.id}')" title="${esc(s.name)} · ${esc(etDates(s))} · ${c.done}/${c.total}"><div class="tl-fill" style="width:${pc}%"></div><span class="tl-lbl">${tlVu(g, w) > (dehors ? 135 : 80) ? esc(txt) : ''}</span>${tlVu(g, w) > 185 && c.total ? `<b class="tl-pc">${pc} %</b>` : ''}<i data-g="g"></i><i data-g="d"></i></div>${dehors && tlVu(g, w) > 0 && tlVu(g, w) <= 135 ? `<span class="tl-dh" style="${g + w < 78 ? `left:${g + w}%` : `right:${100 - g}%`}">${esc(txt)}</span>` : ''}`; };
   function lignesEtapes(p) {
     const col = l => l.filter(t => !t.done).sort((a, b) => (taskFrom(a) || '9999').localeCompare(taskFrom(b) || '9999'));
     return etListe(p).map((s, i) => { const c = etCompte(p, s), l = col(etRacines(p, s.id)), on = etOuverte(p, s);
@@ -21967,8 +21970,8 @@ function projTimelineHtml(list) {
     const plie = projCollapsed(p.id);
 
     /* Déplié : une ligne fine pour tout le projet. Replié : ses étapes en pilules (avec la ligne dessous), ou une seule pilule sans étapes. */
-    const tjs = `data-p="${p.id}" style="left:${left}%;width:${w}%" onclick="openPage('projects','${p.id}')" title="${esc(p.name)} · ${esc(projDatesText(p))} · ${st.pct} %"`, bords = '<i data-g="g"></i><i data-g="d"></i>', deux = plie && posees.length;
-    const barre = plie && !posees.length ? `<div class="tl-bar tl-pj" ${tjs}><div class="tl-fill" style="width:${st.pct}%"></div><span class="tl-lbl">${tlPx(w) > 135 ? esc(projDatesText(p)) : ''}</span>${bords}</div>`
+    const tjs = `data-p="${p.id}" style="left:${left}%;width:${w}%${plie && !posees.length ? tlRet(left, w) : ''}" onclick="openPage('projects','${p.id}')" title="${esc(p.name)} · ${esc(projDatesText(p))} · ${st.pct} %"`, bords = '<i data-g="g"></i><i data-g="d"></i>', deux = plie && posees.length;
+    const barre = plie && !posees.length ? `<div class="tl-bar tl-pj" ${tjs}><div class="tl-fill" style="width:${st.pct}%"></div><span class="tl-lbl">${tlVu(left, w) > 135 ? esc(projDatesText(p)) : ''}</span>${bords}</div>`
       : (deux ? posees.map(s => barreEtape(p, s, s.name)).join('') : '') + `<div class="tl-pj tl-fin" ${tjs}><div class="tl-ligne"><div style="width:${st.pct}%"></div></div><span class="tl-lbl"></span>${bords}</div>`;
 
     let h = rangee(p.name, 0,
