@@ -5034,14 +5034,17 @@
   .pw-act { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
   .pw-act button, .pw-put { padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: 500 12px var(--font-sans); cursor: pointer; }
   .pw-put { width: 100%; margin-top: 8px; }
-  .pw-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .pw-row .pw-t, .pw-dl .pw-t { width: auto; max-width: 100%; margin-top: 0; font-size: 13.5px; cursor: pointer; }
+  .pw-row { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .pw-row .pw-t, .pw-dl .pw-t { display: flex; align-items: baseline; gap: 10px; margin-top: 0; padding: 9px 10px; font-size: 14px; cursor: pointer; }
+  .pw-n { flex: 1; min-width: 0; }
+  .pw-q { flex: none; font-size: 12.5px; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pw-j { display: flex; justify-content: space-between; gap: 4px; margin-top: 8px; max-width: 380px; }
   .pw-j button { flex: 0 0 auto; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); font: 600 14px var(--font-sans); cursor: pointer; }
   .pw-j button.on { background: var(--text); color: var(--bg); border-color: transparent; }
   .pw-j button:disabled { opacity: .3; cursor: default; }
-  .pw-dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .pw-dl > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pw-dl { display: flex; flex-direction: column; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .pw-dt { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .pw-dt .pw-h { font-size: 14.5px; white-space: nowrap; } .pw-dt .pw-s { margin: 0; text-align: right; }
   .pw-dl .pw-j { width: 100%; margin-top: 2px; }
   .pw-dl .pw-j button { flex: 1 1 0; width: auto; min-width: 0; height: 40px; border-radius: 8px; font-size: 13px; }
   .qa-more { flex: none; border: 0; background: none; padding: 4px 6px; border-radius: 6px; font: 500 12.5px var(--font-sans); color: var(--text-soft); cursor: pointer; }
@@ -18840,8 +18843,10 @@ function pwDayInfo(d) {
 function pwTaskHtml(t, tray, glisse) {
   const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null;
   const d = t.due ? parseYmd(t.due) : null;
-  const sub = [tray ? (d ? `En retard, ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}` : 'Sans date') : (t.dueTime || ''), par ? 'dans ' + (par.title || 'Sans titre') : ''].filter(Boolean).join(' · ');
-  return `<button type="button" class="pw-t ${pwSel === t.id ? 'sel' : ''}" aria-pressed="${pwSel === t.id}" style="${etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t))}" ${glisse ? `draggable="true" ondragstart="pwDragStart(event,'${t.id}')" ondragend="pwDragEnd()"` : ''} onclick="pwPick('${t.id}')">${esc(t.title || 'Sans titre')}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
+  const quand = tray ? (d ? `En retard, ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}` : 'Sans date') : (t.dueTime || ''), dans = par ? 'dans ' + (par.title || 'Sans titre') : '';
+  const mob = isMobile(), sub = mob ? dans : [quand, dans].filter(Boolean).join(' · ');   // téléphone : date ou heure au bout de la ligne
+  const nom = `${esc(t.title || 'Sans titre')}${sub ? `<small>${esc(sub)}</small>` : ''}`;
+  return `<button type="button" class="pw-t ${pwSel === t.id ? 'sel' : ''}" aria-pressed="${pwSel === t.id}" style="${etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t))}" ${glisse ? `draggable="true" ondragstart="pwDragStart(event,'${t.id}')" ondragend="pwDragEnd()"` : ''} onclick="pwPick('${t.id}')">${mob ? `<span class="pw-n">${nom}</span>${quand ? `<span class="pw-q">${esc(quand)}</span>` : ''}` : nom}</button>`;
 }
 function pwActHtml(t) {
   return `<div class="pw-act"><button type="button" onclick="openPage('tasks','${t.id}')">Ouvrir</button>${t.due ? `<button type="button" onclick="pwPut('${t.id}','')">Enlever la date</button>` : ''}</div>`;
@@ -18863,7 +18868,7 @@ function pwHtml() {
       + vus.map(t => `<div class="pw-row">${pwTaskHtml(t, true)}${pwBtnsHtml(t, days)}${pwSel === t.id ? pwActHtml(t) : ''}</div>`).join('')
       + (vus.length < tray.length ? `<button type="button" class="pw-put" onclick="pwVoirTout()">Voir les ${tray.length - vus.length} autres</button>` : '')
       + `<div class="sec-sub">Ma semaine</div>`
-      + days.filter(d => ymd(d) >= tk).map(d => `<div class="pw-dl"><div><div class="pw-h">${pwJour(d)}</div>${pwDayInfo(d)}</div><div>${onDay(ymd(d)).map(t => pwTaskHtml(t, false) + (pwSel === t.id ? pwBtnsHtml(t, days) + pwActHtml(t) : '')).join('')}</div></div>`).join('');
+      + days.filter(d => ymd(d) >= tk).map(d => `<div class="pw-dl"><div class="pw-dt"><div class="pw-h">${pwJour(d)}</div>${pwDayInfo(d)}</div>${onDay(ymd(d)).map(t => pwTaskHtml(t, false) + (pwSel === t.id ? pwBtnsHtml(t, days) + pwActHtml(t) : '')).join('')}</div>`).join('');
   }
   const zone = (k, cls, tete, l, isTray) => {
     const past = !isTray && k < tk, ici = sel && !past && (isTray ? sel.due && !tray.includes(sel) : sel.due !== k);
