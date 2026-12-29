@@ -4893,25 +4893,18 @@
   .sec-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
   .sec-sub { margin: 20px 0 6px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
   .toast.has-undo { width: max-content; max-width: min(calc(100vw - 32px), 460px); box-sizing: border-box; }
-  /* Couleur douce des widgets (accueil et vue Jour ordinateur) */
-  .w-col { background: color-mix(in oklab, var(--w-c) 13%, var(--surface)); border-color: color-mix(in oklab, var(--w-c) 24%, var(--surface)); box-shadow: none; }
-  .w-col > .hw-head { border-bottom-color: color-mix(in oklab, var(--w-c) 22%, var(--surface)); }
-  .w-col .hw-title, .w-col .dw-label { color: var(--text); }
-  .w-col .hw-bar { background: color-mix(in oklab, var(--w-c) 22%, var(--surface)); }
   /* Semaine en haut de l'accueil et de la grille du jour (préfixe wk) */
   .wk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
   .wk-bar .sec-tabs, .wk-bar .pw-nav { margin: 0; }
   .wk-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .wk-d { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 94px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 12px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
+  .wk-d { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 88px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 12px/1.35 var(--font-sans); text-align: left; cursor: pointer; }
   .wk-d:hover { border-color: var(--border-strong); }
   .wk-d.on { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
   .wk-d:focus-visible, .wk-by button:focus-visible, .dj-seg button:focus-visible, .dj-libre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .wk-d b { font-size: 18px; font-weight: 600; }
-  .wk-d.today b { color: #6a61cf; }
-  html[data-theme="dark"] .wk-d.today b { color: #b3adf0; }
+  .wk-d.today { background: var(--surface-2); }
   .wk-d span, .wk-d small { color: var(--text-soft); font-size: 12px; }
-  .wk-d i { height: 5px; border-radius: 3px; margin-top: 4px; flex: none; }
-  .wk-d small { margin-top: 4px; }
+  .wk-d small { margin-top: 2px; } .wk-d b + small { margin-top: 5px; }
   .hw-tasks-h { padding: 12px 4px 4px; font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
   .hw-tasks-h.late { color: #a4463f; }
   html[data-theme="dark"] .hw-tasks-h.late { color: #e58f88; }
@@ -4946,14 +4939,12 @@
   html[data-theme="dark"] .wk-j.late { color: #e58f88; }
   .wk-j:hover { border-color: var(--accent); color: var(--text); }
   /* Vue Jour sur ordinateur (préfixe dj) : le fil ou la grille */
-  .dj { padding: 4px; }
-  .dj-band { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 16px 20px; border-radius: 16px; background: color-mix(in oklab, #7F77DD 17%, var(--surface)); }
+  .dj { padding: 4px; max-width: 980px; margin: 0 auto; }   /* resserré : les blocs de la journée n'ont pas besoin de toute la largeur */
+  .dj-band { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
   .dj-num { font-size: 42px; font-weight: 600; line-height: 1; }
   .dj-nom { flex: 1 1 140px; font-size: 18px; font-weight: 600; }
   .dj-nom::first-letter { text-transform: uppercase; }
   .dj-nom small, .dj-cnt { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; }
-  .dj-band .dj-seg { background: color-mix(in oklab, #7F77DD 26%, var(--surface)); }
-  .dj-band .dj-seg button { color: var(--text); }
   .dj .day-split { padding: 0; min-height: 0; align-items: start; }
   .dj-f.day-split { grid-template-columns: minmax(0, 1fr) var(--day-aside, 340px); gap: 28px; margin-top: 6px; }
   .dj-g.day-split { grid-template-columns: var(--day-left, 300px) minmax(0, 1fr); gap: 16px; }
@@ -4966,20 +4957,22 @@
   .dj-g .tg-head { display: none; }
   .dj-g .tg-allday { top: 0; background: var(--surface); }
   .dj-g .ev-block, .dj-g .task-block { border-radius: 9px; }
-  .dj .dl-sec { padding: 12px; border-radius: 12px; background: color-mix(in oklab, var(--w-c, #888780) 13%, var(--surface)); }
+  .dj .dl-sec { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .dj .dl-sec-t { text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--text); }
   .dj .dl-hint, .dj .dl-empty { font-size: 12px; color: var(--text-soft); margin-top: 0; }
-  .dj .dl-count { background: color-mix(in oklab, var(--w-c, #888780) 26%, var(--surface)); }
+  .dj .dl-count { background: var(--surface-2); }
   .dj .dl-tasks { gap: 6px; }
   .dj .dl-task { padding: 7px 9px; border-radius: 9px; }
-  .dj .dl-task.col { box-shadow: 0 0 0 1px color-mix(in oklab, var(--text) 8%, transparent); }
-  .dj .dl-task.col:hover { filter: brightness(.97); }
-  .dj .dl-task.col .task-check:not(.done), .dj .dj-e .task-check:not(.done) { background: #fff; }
+  .dj .dl-task.col { border: 1px solid var(--border); border-left-width: 3px; }
+  .dj .dj-e .task-check:not(.done) { background: #fff; }
   .dj .dl-task.done .dl-task-title, .dj .dl-hab.done .dl-hab-name { color: var(--text-soft); }
-  .dj .dl-intention { background: var(--surface); border-color: transparent; }
-  .dj .dl-health-btn { margin: 0; padding: 12px; border-radius: 12px; border-color: transparent; background: color-mix(in oklab, #1D9E75 13%, var(--surface)); }
+  .dj .dl-fin-b { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 600 13.5px var(--font-sans); cursor: pointer; }
+  .dj .dl-fin-b svg { transition: transform .12s; } .dj .dl-fin-b[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .dj .dl-fin-b + .dl-tasks { margin-top: 8px; }
+  .dj-tiles + .dl-sec { margin-top: 10px; }
+  .dj .dl-health-btn { margin: 0; padding: 12px; border-radius: 12px; }
   .dj .dl-unplace.drop-hover { outline: 2px dashed var(--accent); }
-  .dj .dw { padding: 12px; border-radius: 12px; }
+  .dj .dw { padding: 12px; border-radius: 12px; box-shadow: none; }
   .dj .dw-title { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
   .dj .dw-title .dw-label { cursor: pointer; }
   .dj .dw-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; padding-left: 21px; }
@@ -18269,18 +18262,20 @@ function renderTimeGrid(nDays) {
   const djTop = djDesk && (canvas.querySelector('.dj-g .day-main') || {}).scrollTop;
   if (djDesk) {
     const wL = Math.max(DAY_LEFT_MIN, Math.min(DAY_LEFT_MAX, state.dayLeftW || DAY_LEFT_DEF));
+    const [gauche, finies] = dayLeftHtml();
     canvas.innerHTML = `<div class="dj">
       <div class="wk-bar"><div class="pw-nav"><span>${wkLabel(djSem(), wkEcart(djSem()))}</span></div>${djSegHtml()}</div>
       ${wkStripHtml(djSem(), ymd(cursor), 'goToDay')}
       <div class="day-split dj-g" style="--day-left:${wL}px">
         <aside class="day-aside day-left">
-          <div class="day-aside-inner">${dayLeftHtml()}</div>
+          <div class="day-aside-inner">${gauche}</div>
           <div class="day-grip day-grip-r" data-grip="left" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
         </aside>
         <div class="day-main">${gridHtml}</div>
       </div>
       <div class="dj-h">Mes widgets</div>
       <div class="dj-tiles">${dayAsideHtml()}</div>
+      ${finies}
     </div>`;
     wireDayAside();
   } else {
@@ -18320,6 +18315,8 @@ function djTaskStyle(t) {
   const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId);
   return etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t));
 }
+let djFinies = false;
+function djVoirFinies() { djFinies = !djFinies; render(); }
 function djWidget(key, ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); if (!c.dayOpen) c.dayOpen = {}; c.dayOpen[key] = !c.dayOpen[key]; save(); render(); }
 // une ligne de résumé sous un widget replié
 function djResume(key) {
@@ -18377,6 +18374,7 @@ function renderDayFil() {
   const d = cursor, evs = eventsOn(d), ns = evs.filter(isBlockEv).length, ne = evs.length - ns, nt = tasksOn(d).filter(t => !t.done && !t.cancelled).length;
   const n = (x, m) => x + ' ' + m + (x > 1 ? 's' : '');
   const wR = Math.max(DAY_ASIDE_MIN, Math.min(DAY_ASIDE_MAX, state.dayAsideW || DAY_ASIDE_DEF));
+  const [gauche, finies] = dayLeftHtml();
   canvas.innerHTML = `<div class="dj">
     <div class="dj-band"><span class="dj-num">${d.getDate()}</span><span class="dj-nom">${DOW_LONG[d.getDay()]}<small>${MONTHS[d.getMonth()].toLowerCase()} ${d.getFullYear()}</small></span>
       <span class="dj-cnt">${[ne ? n(ne, 'événement') : '', ns ? n(ns, 'session') : ''].filter(Boolean).join(', ') || 'Aucun événement'}<br>${nt ? n(nt, 'tâche') + ' à faire' : 'Aucune tâche à faire'}</span>${djSegHtml()}</div>
@@ -18384,7 +18382,7 @@ function renderDayFil() {
       <div class="dj-fil">${djFilHtml(d)}</div>
       <aside class="day-aside">
         <div class="day-grip" data-grip="aside" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
-        <div class="day-aside-inner">${dayLeftHtml()}<div class="dj-h">Mes widgets</div>${dayAsideHtml()}</div>
+        <div class="day-aside-inner">${gauche}<div class="dj-h">Mes widgets</div>${dayAsideHtml()}${finies}</div>
       </aside>
     </div>
   </div>`;
@@ -18392,7 +18390,7 @@ function renderDayFil() {
   const key = 'fil|' + ymd(d);
   if (key !== lastGridKey) { lastGridKey = key; canvas.scrollTop = 0; }
 }
-Object.assign(window, { djSetMode, djWidget, djUnOver, djUnDrop, djLibre });
+Object.assign(window, { djVoirFinies, djSetMode, djWidget, djUnOver, djUnDrop, djLibre });
 
 /* ---- Colonnes latérales de la vue Jour (ordinateur), largeurs ajustables ---- */
 const DAY_ASIDE_MIN = 240, DAY_ASIDE_MAX = 620, DAY_ASIDE_DEF = 340;
@@ -18413,10 +18411,10 @@ function dwCard(key, opts) {
   const eyeTitle = (opts && opts.aside) ? 'Retirer de la vue Jour' : 'Masquer ce widget';
   const eye = (opts && opts.eye) ? `<button class="dw-eye" onclick="${eyeFn}('${key}',event)" title="${eyeTitle}">${DA_EYE}</button>` : '';
   const res = jour && replie ? djResume(key) : '';
-  return `<section class="dw ${replie ? 'is-collapsed' : ''} ${jour ? 'w-col' : ''}" ${jour ? `style="--w-c:${wCol(key)}"` : ''}><div class="dw-title">${chev}<span class="dw-label" ${jour ? `onclick="${ouvrir}"` : ''}>${esc(w.label)}</span>${eye}</div>${res ? `<div class="dw-sub">${res}</div>` : ''}${replie ? '' : `<div class="dw-body">${w.body()}</div>`}</section>`;
+  return `<section class="dw ${replie ? 'is-collapsed' : ''}"><div class="dw-title">${chev}<span class="dw-label" ${jour ? `onclick="${ouvrir}"` : ''}>${esc(w.label)}</span>${eye}</div>${res ? `<div class="dw-sub">${res}</div>` : ''}${replie ? '' : `<div class="dw-body">${w.body()}</div>`}</section>`;
 }
 function dayAsideHtml() {
-  return dayAsideKeys().map(k => dwCard(k, { eye: true, aside: true, jour: true })).join('')
+  return dayAsideKeys().filter(k => k !== 'health').map(k => dwCard(k, { eye: true, aside: true, jour: true })).join('')   // la santé est en haut de la colonne
     + `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
 }
 // COLONNE GAUCHE : en retard (glissables), à faire, habitudes, intention du jour affiché
@@ -18426,7 +18424,7 @@ function dayLeftHtml() {
   // 1) tâches en retard (dues avant ce jour, non faites) — glissables sur la grille pour re-planifier
   const overdue = (state.tasks || []).filter(t => !t.done && t.due && t.due < k && catVisible(t.catId))
     .sort((a, b) => (a.due || '').localeCompare(b.due || ''));
-  const overdueSec = overdue.length ? `<div class="dl-sec" style="--w-c:#D0574F">
+  const overdueSec = overdue.length ? `<div class="dl-sec">
       <div class="dl-sec-t">En retard <span class="dl-count">${overdue.length}</span></div>
       <div class="dl-hint">${fil ? 'Clique la flèche pour amener une tâche' : "Glisse une tâche sur la journée, ou clique la flèche pour l'amener"} ${isTodayD ? "à aujourd'hui" : 'ce jour-là'}.</div>
       <div class="dl-tasks">${overdue.map(t => {
@@ -18450,7 +18448,7 @@ function dayLeftHtml() {
   const taskRow = t => {
     const pc = prioCol(t.prio || 'med');
     // glissable sur la grille : déposer une tâche (même sans heure) sur un créneau lui donne cet horaire
-    return `<div class="dl-task dl-drag ${t.done ? 'done' : 'col'}" ${t.done ? '' : `style="${djTaskStyle(t)}"`} ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
+    return `<div class="dl-task dl-drag ${t.done ? 'done' : 'col'}" ${t.done ? '' : `style="border-left-color:${dotOf(djTaskCol(t))}"`} ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}">
       <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
       <span class="dl-task-title" onclick="openEdit('task','${t.id}',event)">${t.dueTime ? `<span class="dl-task-time">${t.dueTime}</span> ` : ''}${esc(t.title)}</span>
       ${tagRowHtml(t)}
@@ -18458,9 +18456,10 @@ function dayLeftHtml() {
   };
   const tasksHtml = todo.length ? todo.map(taskRow).join('')
     : `<div class="dl-empty">${reste ? 'Tout a déjà une heure.' : finished.length ? 'Tout est fait.' : `Rien de prévu ${isTodayD ? "aujourd'hui" : 'ce jour-là'}.`}</div>`;
+  // terminées : tout en bas de la page et repliées
   const doneSec = finished.length ? `<div class="dl-sec dl-sec-done">
-      <div class="dl-sec-t">Terminées <span class="dl-count">${finished.length}</span></div>
-      <div class="dl-tasks">${finished.map(taskRow).join('')}</div>
+      <button type="button" class="dl-fin-b" aria-expanded="${djFinies}" onclick="djVoirFinies()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>Terminées <span class="dl-count">${finished.length}</span></button>
+      ${djFinies ? `<div class="dl-tasks">${finished.map(taskRow).join('')}</div>` : ''}
     </div>` : '';
   // 3) habitudes du jour
   const habs = (state.habits || []).filter(h => habitScheduledOn(h, d));
@@ -18474,18 +18473,19 @@ function dayLeftHtml() {
   }).join('') : `<div class="dl-empty">Aucune habitude ce jour-là.</div>`;
   // 4) intention du jour
   const intention = (state.dayIntention || {})[k] || '';
-  return `${healthDayBtnHtml(k)}${overdueSec}
-    <div class="dl-sec dl-unplace" style="--w-c:#D85A30" ${fil ? '' : `ondragover="djUnOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="djUnDrop(event,'${k}')"`}>
+  // ordre voulu par Clémence : santé, habitudes, tâches, intention, revue ; puis les widgets et les terminées
+  return [`${healthDayBtnHtml(k)}${dayAsideKeys().includes('health') ? dwCard('health', { eye: true, aside: true, jour: true }) : ''}
+    <div class="dl-sec">
+      <div class="dl-sec-t">Habitudes</div>
+      <div class="dl-habs">${habsHtml}</div>
+    </div>
+    ${overdueSec}
+    <div class="dl-sec dl-unplace" ${fil ? '' : `ondragover="djUnOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="djUnDrop(event,'${k}')"`}>
       <div class="dl-sec-t">${fil ? 'Quand tu veux' : 'À placer'}${todo.length ? ` <span class="dl-count">${todo.length}</span>` : ''}</div>
       ${fil || !todo.length ? '' : '<div class="dl-hint">Glisse une tâche sur une heure</div>'}
       <div class="dl-tasks">${tasksHtml}</div>
     </div>
-    ${doneSec}
-    <div class="dl-sec" style="--w-c:#7F77DD">
-      <div class="dl-sec-t">Habitudes</div>
-      <div class="dl-habs">${habsHtml}</div>
-    </div>
-    <div class="dl-sec" style="--w-c:#1D9E75">
+    <div class="dl-sec">
       <div class="dl-sec-t">Intention du jour</div>
       <div class="dl-int-bar">
         <button type="button" class="dl-int-b" title="Gras (Ctrl+B)" onmousedown="intCmd(event,'bold')"><b>G</b></button>
@@ -18497,7 +18497,7 @@ function dayLeftHtml() {
     <button class="dl-review-btn" onclick="openCurrentWeekReview()" title="Compléter ta revue de la semaine au fil des jours">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       Ma revue de la semaine
-    </button>`;
+    </button>`, doneSec];
 }
 /* Intention du jour : petit texte enrichi (gras, italique, souligné, sauts de
    ligne). On ne garde que ces balises, ce qui laisse le bloc de la revue
@@ -19268,9 +19268,6 @@ window.homeColResizeStart = homeColResizeStart; window.homeColReset = homeColRes
 const hwEmpty = (msg, cta, action) =>
   `<div class="hw-empty"><p>${msg}</p>${cta ? `<button class="hw-cta" onclick="${action}">${cta}</button>` : ''}</div>`;
 
-// couleur douce de chaque widget ; le Focus reste neutre pour laisser parler les couleurs des projets
-const W_COL = { health: '#1D9E75', habits: '#7F77DD', korean: '#D4537E', horoscope: '#EF9F27', zodiac: '#D85A30', humandesign: '#378ADD', projects: '#639922', notes: '#BA7517', bilan: '#378ADD' };
-const wCol = key => key === 'focus' ? '' : W_COL[key] || '#7F77DD';
 function hwCard(key, opts) {
   opts = opts || {};
   const c = homeCfg(), w = homeW(key);
@@ -19295,7 +19292,7 @@ function hwCard(key, opts) {
     ? `ondragover="hwCardOver(event)" ondragleave="hwCardLeave(event)" ondrop="hwCardDrop('${key}',event)"`
     : '';
   const sizeAttr = opts.sized ? ` data-w="${hwSizeOf(key)}"` : '';
-  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''} ${wCol(key) ? 'w-col' : ''}" style="--w-c:${wCol(key)}"${sizeAttr} ${dropAttrs}>
+  return `<section class="hw ${w.wide ? 'hw-wide' : ''} ${replie ? 'is-collapsed' : ''}"${sizeAttr} ${dropAttrs}>
     <header class="hw-head">
       ${grip}
       <button class="hw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}">
@@ -19376,12 +19373,12 @@ function wkLabel(days, off) {
   const a = days[0], b = days[6], nom = off === 0 ? 'Cette semaine' : off === 1 ? 'Semaine prochaine' : off === -1 ? 'Semaine dernière' : 'Semaine';
   return `${nom} · ${a.getDate()}${a.getMonth() !== b.getMonth() ? ' ' + MONTHS_SHORT[a.getMonth()] : ''} au ${b.getDate()} ${MONTHS_SHORT[b.getMonth()]}`;
 }
-// sept jours cliquables : un trait de couleur par événement, le nombre de tâches restantes
+// sept jours cliquables : nombre d'événements et de tâches restantes, en mots (traits de couleur refusés par Clémence)
 function wkStripHtml(days, sel, fn) {
   return `<div class="wk-strip">${days.map(d => {
     const k = ymd(d), evs = eventsOn(d), n = tasksOn(d).filter(t => !t.done && !t.cancelled).length;
     const titre = evs.map(e => (isAllDayEv(e) ? '' : (e.start || '') + ' ') + (e.title || 'Sans titre')).join('\n');
-    return `<button type="button" class="wk-d ${k === sel ? 'on' : ''} ${isToday(d) ? 'today' : ''}" aria-pressed="${k === sel}" aria-label="${pwJour(d)}, ${evs.length} événement${evs.length > 1 ? 's' : ''}, ${n} à faire" title="${esc(titre)}" onclick="${fn}('${k}')"><span>${DOW_LONG[d.getDay()].slice(0, 3).toLowerCase()}.</span><b>${d.getDate()}</b>${evs.slice(0, 4).map(e => `<i style="background:${eventLook(e).dot}"></i>`).join('')}${evs.length > 4 ? `<small>+${evs.length - 4}</small>` : ''}${n ? `<small>${n} à faire</small>` : ''}</button>`;
+    return `<button type="button" class="wk-d ${k === sel ? 'on' : ''} ${isToday(d) ? 'today' : ''}" aria-pressed="${k === sel}" aria-label="${pwJour(d)}, ${evs.length} événement${evs.length > 1 ? 's' : ''}, ${n} à faire" title="${esc(titre)}" onclick="${fn}('${k}')"><span>${DOW_LONG[d.getDay()].slice(0, 3).toLowerCase()}.</span><b>${d.getDate()}</b>${evs.length ? `<small>${evs.length} événement${evs.length > 1 ? 's' : ''}</small>` : ''}${n ? `<small>${n} à faire</small>` : ''}${evs.length || n ? '' : '<small>Libre</small>'}</button>`;
   }).join('')}</div>`;
 }
 function hoBarHtml() {
