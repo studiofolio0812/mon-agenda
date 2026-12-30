@@ -1040,8 +1040,18 @@
   .n3-fold.on { background: var(--accent-soft); }
   .n3-fold-tw { background: none; border: 0; color: var(--text-faint); cursor: pointer; width: 18px; flex: none; font-size: 10px; padding: 7px 0; line-height: 1; }
   .n3-fold-tw.nokids { visibility: hidden; }
-  .n3-fold-main { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; background: none; border: 0; font: inherit; font-size: 13px; color: var(--text); padding: 6px 8px 6px 0; cursor: pointer; text-align: left; }
+  .n3-fold-main { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; background: none; border: 0; font: inherit; font-size: 13px; color: var(--text); padding: 6px 30px 6px 0; cursor: pointer; text-align: left; }
   .n3-fold.on .n3-fold-main { font-weight: 500; }
+  /* roue « Modifier » : prend la place du nombre au survol, au clavier et sur le dossier ouvert */
+  .n3-fold { position: relative; }
+  .n3-fold-gear { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 7px; color: var(--text-soft); cursor: pointer; opacity: 0; }
+  .n3-fold-gear svg, .n3-mod svg { width: 15px; height: 15px; }
+  .n3-fold-gear:hover { background: var(--surface); color: var(--text); }
+  .n3-fold-main .n3-count { position: absolute; right: 10px; }
+  .n3-fold:hover .n3-fold-gear, .n3-fold.on .n3-fold-gear, .n3-fold-gear:focus-visible { opacity: 1; }
+  .n3-fold:hover .n3-count, .n3-fold.on .n3-count, .n3-fold:focus-within .n3-count { visibility: hidden; }
+  @media (hover: none) { .n3-fold-gear { opacity: 1; } .n3-fold-main { padding-right: 52px; } .n3-fold-main .n3-count { right: 34px; visibility: visible !important; } }
+  .n3-mod { color: var(--text-soft); } .n3-mod + .n3-new { margin-left: 0; }
   .n3-fold-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .n3-side-empty, .n3-rows-empty { color: var(--text-faint); font-size: 12.5px; padding: 14px 10px; }
 
@@ -25964,7 +25974,8 @@ function n3FolderNode(f, depth) {
   const cnt = notesInFolder(f.id).filter(x => !x.hidden).length;
   let h = `<div class="n3-fold${notesFilter === f.id ? ' on' : ''}" style="padding-left:${depth * 14}px" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'${f.id}',this)">
       <button class="n3-fold-tw${hasKids ? '' : ' nokids'}" onclick="event.stopPropagation();notesToggleFolder('${f.id}')" title="${open ? 'Replier' : 'Déplier'}">${hasKids ? (open ? '▾' : '▸') : '•'}</button>
-      <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')} — double-clic pour modifier">${folderIco(f.color, f.icon, 16, f.iconColor)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
+      <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')}">${folderIco(f.color, f.icon, 16, f.iconColor)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
+      <button type="button" class="n3-fold-gear" onclick="event.stopPropagation();openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier ${esc(f.name || '')}">${ICON_GEAR}</button>
     </div>`;
   if (open && hasKids) h += kids.map(k => n3FolderNode(k, depth + 1)).join('');
   return h;
@@ -25998,7 +26009,7 @@ function renderNotesList() {
   const list = notesFilteredList();
   // la recherche n'est construite qu'une fois : elle garde le curseur pendant la frappe
   if (!document.getElementById('n3Body')) box.innerHTML = `<div class="n3-search">${notesSearchHtml()}</div><div id="n3Body"></div>`;
-  document.getElementById('n3Body').innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${notesQuery.trim() ? 'Résultats' : esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span><button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Note</button></div>
+  document.getElementById('n3Body').innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${notesQuery.trim() ? 'Résultats' : esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span>${!notesQuery.trim() && folderById(notesFilter) ? `<button type="button" class="n3-new n3-mod" onclick="openFolderModal('${notesFilter}')" title="Modifier le dossier" aria-label="Modifier le dossier">${ICON_GEAR}</button>` : ''}<button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Note</button></div>
     <div class="n3-rows">${list.length ? list.map(n3RowHtml).join('') : '<div class="n3-rows-empty">Aucune note ici.</div>'}</div>`;
 }
 function notesPick(id) { if (isNoteDocked()) noteFlush(); openNote(id); }
