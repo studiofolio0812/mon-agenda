@@ -4919,6 +4919,19 @@
   .sec-btn.fort { background: var(--accent-soft); border-color: transparent; }
   .sec-btn.fort:hover { filter: brightness(.97); }
   .sec-btn .ndb-badge { margin: 0; }
+  /* Projets et Mes tâches sur ordinateur : tout sur une ligne (maquette A, 2026-12-30) */
+  .space.haut { padding-top: 0; }
+  .space.haut > .sec-head { margin-bottom: 12px; }
+  .space.haut > .tl { margin-top: 0; }
+  .sec-head .space-sum.colle { flex: none; }
+  .sec-pousse { flex: 1; }
+  .sec-alerte { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 12px; border: 0; border-radius: 999px; background: color-mix(in srgb, #d9605a 14%, var(--surface)); color: color-mix(in srgb, #b4443e 78%, var(--text)); font: 500 13px var(--font-sans); cursor: pointer; }
+  .sec-alerte:hover { background: color-mix(in srgb, #d9605a 22%, var(--surface)); }
+  .sec-alerte:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sec-alerte svg { transition: transform .15s; } .sec-alerte[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sec-head .quick-add { flex: 1; min-width: 260px; margin: 0 0 0 8px; position: relative; }
+  .sec-head .qa-row { padding-top: 5px; padding-bottom: 5px; }
+  .sec-head .qa-preview.show { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: var(--shadow); }
   .sec-btn svg { flex: none; }
   .sec-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 14px; }
   .sec-tab { padding: 6px 12px; border: 0; border-radius: 8px; background: none; font: 400 13.5px var(--font-sans); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
@@ -20650,14 +20663,16 @@ function renderTasksSpace() {
 
   const groups = groupTasks(list, cfg.groupBy);
   const nFilters = fltCount(fltEnsureTree(cfg));
-  let html = `<div class="space wide">
+  const pc = !isMobile();   // ordinateur : l'ajout rapide tient sur la ligne du titre
+  let html = `<div class="space wide${pc ? ' haut' : ''}">
     <div class="space-head sec-head">
       <span class="space-title">Mes tâches</span>
-      <span class="space-sum">${tasksSummary()}</span>
+      <span class="space-sum${pc ? ' colle' : ''}">${tasksSummary()}</span>
+      ${pc ? quickAddHtml('qaTasks', true) : ''}
       <button class="ndb-set ${tsSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, groupe, vues" aria-label="Réglages de l'affichage" onclick="tsToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
     </div>
     ${renderTsSettings()}
-    ${quickAddHtml('qaTasks', true)}
+    ${pc ? '' : quickAddHtml('qaTasks', true)}
     ${tasksTabsHtml(cfg)}
     ${['done', 'nodate', 'upcoming', 'semaine'].includes(cfg.filter) || (cfg.layout !== 'kanban' && cfg.layout !== 'matrix' && cfg.groupBy === 'due') ? '' : overdueBarHtml()}
     ${['done', 'today', 'upcoming', 'semaine'].includes(cfg.filter) ? '' : inboxBlockHtml()}
@@ -21645,6 +21660,7 @@ function projTableHtml(list) {
   </table></div>`;
 }
 
+var prRadar = false;   // ordinateur : liste « à surveiller » dépliée ou non
 function renderProjectsSpace() {
   const cfg = projSpaceCfg();
   const all = state.projects.slice();
@@ -21656,19 +21672,23 @@ function renderProjectsSpace() {
   if (!cfg.tab && !parOnglet(onglet).length) onglet = 'tous';
   const lbl = k => projStatutMeta(k).label;
 
-  let html = `<div class="space wide">
+  // ordinateur : tout tient sur la ligne du titre ; téléphone : bande d'alerte et barre à part, comme avant
+  const pc = !isMobile(), tl = cfg.mode === 'timeline', aVoir = projectRadar().length;
+  const tlOutils = !tl ? '' : `${filtered.some(tlPasse) ? `<button class="sec-btn" aria-pressed="${!cfg.tlTous}" onclick="tlPasses()" title="${cfg.tlTous ? 'Masquer' : 'Montrer'} les projets passés">${cfg.tlTous ? ICON_EYE : ICON_EYE_OFF} ${pc ? 'Passés' : (cfg.tlTous ? 'Masquer' : 'Montrer') + ' les projets passés'}</button>` : ''}${pc && Math.abs(tlPan) > 0.5 ? `<button class="sec-btn on" onclick="resetTlPan()">Recentrer</button>` : ''}`;
+  let html = `<div class="space wide${pc ? ' haut' : ''}">
     <div class="space-head sec-head">
       <span class="space-title">Projets</span>
-      <span class="space-sum">${projSummary(all)}</span>
-      <button class="sec-btn ${cfg.mode === 'timeline' ? 'on' : ''}" aria-pressed="${cfg.mode === 'timeline'}" onclick="setProjSpace('${cfg.mode === 'timeline' ? cfg.avant || 'cards' : 'timeline'}')" title="Tous les projets dans le temps">Chronologie</button>
+      <span class="space-sum${pc ? ' colle' : ''}">${projSummary(all)}</span>
+      ${pc ? `${aVoir ? `<button class="sec-alerte" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()">${aVoir} à surveiller <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}<span class="sec-pousse"></span>${tlOutils}` : ''}
+      <button class="sec-btn ${cfg.mode === 'timeline' ? 'on' : ''}" aria-pressed="${cfg.mode === 'timeline'}" onclick="setProjSpace('${cfg.mode === 'timeline' ? cfg.avant || 'cards' : 'timeline'}')" title="Tous les projets dans le temps${pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}">Chronologie</button>
       <button class="sec-btn" onclick="openTplManager('project')" title="Modèles de projet">${ICON_TPL} Modèles</button>
       <button class="sec-btn fort" onclick="openProjModal()">${ICON_PLUS} Nouveau projet</button>
       <button class="ndb-set ${prSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, tri, vues" aria-label="Réglages de l'affichage" onclick="prToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
     </div>
     ${renderPrSettings()}
-    ${radarBandHtml()}
+    ${pc && !prRadar ? '' : radarBandHtml()}
     ${cfg.mode === 'timeline'
-      ? `<div class="space-bar tl-barre">${isMobile() ? '' : '<span class="space-sort-lbl">Glisse un projet ou une étape, ou tire un bord, pour changer les dates · Maj + molette pour avancer dans le temps</span>'}${filtered.some(tlPasse) ? `<button class="sec-btn" aria-pressed="${!cfg.tlTous}" onclick="tlPasses()">${cfg.tlTous ? ICON_EYE : ICON_EYE_OFF} ${cfg.tlTous ? 'Masquer' : 'Montrer'} les projets passés</button>` : ''}${!isMobile() && Math.abs(tlPan) > 0.5 ? `<span class="space-tab on" onclick="resetTlPan()">Recentrer</span>` : ''}</div>`
+      ? (pc ? '' : `<div class="space-bar tl-barre">${tlOutils}</div>`)
       : all.length ? secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') : ''}
     ${nFilters ? fltQuickChipsHtml('projects') : ''}`;
 
@@ -23632,6 +23652,7 @@ function healthKpiData(days) {
    moyenne réglée par l'utilisatrice (elle garde la main, ça se recale tout seul
    au fil des saisies). 4 phases : règles · folliculaire · ovulation · lutéale.
    ============================================================ */
+const CYCLE_FOND = 0.07;   // fond des graphiques : à peine visible (demande du 2026-12-30)
 const CYCLE_PHASES = {
   regles:       { label: 'Règles',                 get color() { return csCol('regles'); } },
   folliculaire: { label: 'Phase folliculaire',     get color() { return csCol('folli'); } },
@@ -23750,7 +23771,7 @@ function cycleBandsSvg(days, leftAt, rightAt, yTop, yBottom) {
     if (!ph[i]) { i++; continue; }
     let j = i; while (j + 1 < days.length && ph[j + 1] && ph[j + 1].key === ph[i].key) j++;
     const x = leftAt(i), w = rightAt(j) - x;
-    if (w > 0) out += `<rect x="${x.toFixed(1)}" y="${yTop}" width="${w.toFixed(1)}" height="${(yBottom - yTop).toFixed(1)}" fill="${ph[i].color}" opacity="0.15"><title>${esc(ph[i].label)}</title></rect>`;
+    if (w > 0) out += `<rect x="${x.toFixed(1)}" y="${yTop}" width="${w.toFixed(1)}" height="${(yBottom - yTop).toFixed(1)}" fill="${ph[i].color}" opacity="${CYCLE_FOND}"><title>${esc(ph[i].label)}</title></rect>`;
     i = j + 1;
   }
   return out ? `<g class="hc-cycle-bands">${out}</g>` : '';
@@ -24264,7 +24285,7 @@ function healthCycleMoodChartHtml(days) {
   const phaseAt = cd => cd <= periodLen ? 'regles' : (Math.abs(cd - ovDay) <= 1 ? 'ovulation' : (cd < ovDay ? 'folliculaire' : 'luteale'));
   let bands = '';
   let i = 1;
-  while (i <= span) { let j = i; while (j + 1 <= span && phaseAt(j + 1) === phaseAt(i)) j++; const x = xAt(i) - (xAt(2) - xAt(1)) / 2, x2 = xAt(j) + (xAt(2) - xAt(1)) / 2; bands += `<rect x="${Math.max(x0, x).toFixed(1)}" y="${top}" width="${(Math.min(x1, x2) - Math.max(x0, x)).toFixed(1)}" height="${bottom - top}" fill="${CYCLE_PHASES[phaseAt(i)].color}" opacity="0.14"><title>${esc(CYCLE_PHASES[phaseAt(i)].label)}</title></rect>`; i = j + 1; }
+  while (i <= span) { let j = i; while (j + 1 <= span && phaseAt(j + 1) === phaseAt(i)) j++; const x = xAt(i) - (xAt(2) - xAt(1)) / 2, x2 = xAt(j) + (xAt(2) - xAt(1)) / 2; bands += `<rect x="${Math.max(x0, x).toFixed(1)}" y="${top}" width="${(Math.min(x1, x2) - Math.max(x0, x)).toFixed(1)}" height="${bottom - top}" fill="${CYCLE_PHASES[phaseAt(i)].color}" opacity="${CYCLE_FOND}"><title>${esc(CYCLE_PHASES[phaseAt(i)].label)}</title></rect>`; i = j + 1; }
   let grid = '';
   [-5, 0, 5].forEach(m => grid += `<line x1="${x0}" y1="${yAt(m)}" x2="${x1}" y2="${yAt(m)}" class="hc-grid ${m === 0 ? 'hc-grid-mid' : ''}"/>`);
   const dots = pts.map(p => `<circle cx="${xAt(p.cd).toFixed(1)}" cy="${yAt(p.mood).toFixed(1)}" r="3.6" fill="${dotOf(humeurColor(p.mood))}" stroke="var(--surface)" stroke-width="1.1"><title>${esc(fmtDateShort(p.d))} · J${p.cd} · humeur ${p.mood > 0 ? '+' : ''}${p.mood}</title></circle>`).join('');
