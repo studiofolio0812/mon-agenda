@@ -326,6 +326,20 @@
   .bk-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
   .bk-date { font-size: 13px; font-weight: 500; }
   .bk-meta { font-size: 12px; color: var(--text-faint); }
+  /* synchronisation : fenêtre de choix (deux cartes) */
+  .sy-fond { position: fixed; inset: 0; z-index: 2900; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .sy-boite { background: var(--surface); color: var(--text); border-radius: 18px; box-shadow: var(--shadow); width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 22px; }
+  .sy-boite h2 { font-size: 18px; margin: 0 0 6px; }
+  .sy-boite > p { font-size: 14px; line-height: 1.5; color: var(--text-soft); margin: 0 0 14px; }
+  .sy-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sy-carte { border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.45; min-width: 0; }
+  .sy-carte.conseil { background: var(--accent-soft); }
+  .sy-carte b { font-size: 15px; font-weight: 600; }
+  .sy-tag { align-self: flex-start; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); }
+  .sy-carte ul { margin: 0; padding-left: 18px; color: var(--text-soft); overflow-wrap: anywhere; }
+  .sy-carte button { margin-top: auto; min-height: 44px; width: 100%; }
+  .sy-tard { width: 100%; min-height: 44px; margin-top: 12px; color: var(--text-soft); font-size: 14px; }
+  @media (max-width: 560px) { .sy-cartes { grid-template-columns: 1fr; } .sy-boite { padding: 18px; } }
   .bk-restore { flex: none; font-size: 12px; padding: 5px 12px; }
   .morning-row { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; font-size: 13px; color: var(--text-soft); }
   .morning-row.dim { opacity: .5; }
@@ -16709,10 +16723,22 @@ function migrateHiddenCols(s) {
    plein, l'enregistrement échouait en silence : on continuait à travailler et
    tout était perdu au rechargement. On prévient une seule fois par session. */
 let storageWarned = false;
+// place manquante : on retire les plus vieilles sauvegardes automatiques, jamais les données du jour
+function ecrireEtatLocal(texte) {
+  for (;;) {
+    try { localStorage.setItem(STORE_KEY, texte); return; }
+    catch (e) {
+      let l = []; try { l = JSON.parse(localStorage.getItem('mon-agenda-backups')) || []; } catch (x) {}
+      if (!l.length) throw e;
+      l.shift();
+      if (l.length) localStorage.setItem('mon-agenda-backups', JSON.stringify(l)); else localStorage.removeItem('mon-agenda-backups');
+    }
+  }
+}
 function save() {
   try {
     if (typeof crmSyncAllEvents === 'function') crmSyncAllEvents();   // Calendrier → CRM (« Dernier contact »)
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    ecrireEtatLocal(JSON.stringify(state));
     storageWarned = false;
     cloudMarkDirty();          // synchro : signale un changement à envoyer
   } catch (e) {
@@ -16734,7 +16760,8 @@ const uid = () => Math.random().toString(36).slice(2, 10);
    • Sans clé ou sans connexion → tout fonctionne en local, comme avant.
    • Connectée → l'état part en ligne après chaque modification (différé de 1,5 s)
      et revient à l'ouverture de l'app et au retour sur l'onglet.
-   • Conflit (modifs des deux côtés) → on demande quoi garder, jamais d'écrasement muet.
+   • Modifs des deux côtés → réunies élément par élément ; on ne demande qu'en cas de vrai désaccord,
+     et une copie de ce qui est remplacé est toujours gardée (IndexedDB « mon-agenda-surete »).
    ============================================================ */
 const SUPA_URL = 'https://euvoisxasejtiynwxeiw.supabase.co';
 const SUPA_KEY = 'sb_publishable_83APgcfawYHHD1N57zdQmg_FlTWQnzj';   // clé publique (protégée par la sécurité RLS + ton mot de passe)
@@ -16848,107 +16875,325 @@ function scheduleSyncRetry() {
 async function reconnect() {
   if (!cloudReady()) return;
   if (!auth || authExpired) { openLogin(); return; }
-  syncRetryDelay = 0; clearTimeout(syncRetryTimer);
+  syncRetryDelay = 0; clearTimeout(syncRetryTimer); syncReportee = false;
   setSyncState('syncing');
   try { await cloudSyncNow(); } catch (e) { cloudOnError(e); }
 }
 window.reconnect = reconnect;
+/* ---------- copies de sûreté et souvenir de la dernière version commune ----------
+   Rangés dans IndexedDB, pas dans localStorage (limité à 5 Mo et déjà bien rempli). */
+let syncSeq = 0;              // compte les modifications, pour ne pas oublier celles faites pendant un envoi
+let syncEnCours = false, syncEncore = false;
+let syncQuestion = false;     // une fenêtre de choix est ouverte
+let syncReportee = false;     // « Décider plus tard » : on ne redemande qu'au prochain retour dans l'app
+let syncPatience = 0;
+const SURETE_MAX = 8;
+
+function suretePar(mode, boutique, action) {
+  return new Promise((ok, non) => {
+    const o = indexedDB.open('mon-agenda-surete', 1);
+    o.onupgradeneeded = () => {
+      o.result.createObjectStore('copies', { keyPath: 'id', autoIncrement: true });
+      o.result.createObjectStore('base');
+    };
+    o.onerror = () => non(o.error);
+    o.onsuccess = () => {
+      const db = o.result, tx = db.transaction(boutique, mode), r = action(tx.objectStore(boutique));
+      tx.oncomplete = () => { db.close(); ok(r && r.result); };
+      tx.onerror = tx.onabort = () => { db.close(); non(tx.error); };
+    };
+  });
+}
+async function lireCopies() { try { return (await suretePar('readonly', 'copies', b => b.getAll())) || []; } catch (e) { return []; } }
+// renvoie true si la copie est bien enregistrée. « important » : choix fait à la main ou grosse différence
+async function garderCopie(data, motif, important) {
+  try {
+    await suretePar('readwrite', 'copies', b => b.add({ ts: Date.now(), motif, important: !!important, data: JSON.parse(JSON.stringify(data)) }));
+    const trop = (await lireCopies()).filter(c => c.important === !!important).sort((a, b) => b.id - a.id).slice(SURETE_MAX);
+    if (trop.length) await suretePar('readwrite', 'copies', b => { trop.forEach(c => b.delete(c.id)); });
+    return true;
+  } catch (e) { console.error('Copie de sûreté', e); return false; }
+}
+async function ecrireBase(data, t) {
+  try { await suretePar('readwrite', 'base', b => b.put({ t, m: empreintes(data) }, 'commune')); } catch (e) { console.error('Base', e); }
+}
+async function lireBase() {
+  try { const b = await suretePar('readonly', 'base', x => x.get('commune')); return b && b.t === syncMeta.lastSyncedAt ? b.m : null; }
+  catch (e) { return null; }
+}
+
+/* ---------- réunir deux versions ----------
+   On compare chaque élément à la dernière version commune : modifié d'un seul côté, il gagne ;
+   supprimé d'un côté et intact de l'autre, il part ; modifié des deux côtés, c'est un désaccord. */
+function canon(v) {
+  if (v === undefined) return 'null';
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (typeof v.toJSON === 'function') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(canon).join() + ']';
+  return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join() + '}';
+}
+function empreinte(v) {
+  if (v === undefined) return '';
+  const s = canon(v); let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+const estObjet = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const cleElement = x => estObjet(x) && x.id !== undefined ? 'i' + x.id : 'v' + empreinte(x);
+// liste → table des éléments par clé (null si deux éléments portent la même clé)
+function parCle(l) { const m = new Map(); for (const x of l) { const k = cleElement(x); if (m.has(k)) return null; m.set(k, x); } return m; }
+function empreintes(data) {
+  const m = {};
+  (function va(v, ch, n) {
+    m[ch] = empreinte(v);
+    if (n >= 4) return;
+    if (estObjet(v)) { for (const k in v) if (v[k] !== undefined) va(v[k], ch + '/' + k, n + 1); }
+    else if (Array.isArray(v)) { const t = parCle(v); if (t) { for (const [k, x] of t) m[ch + '/' + k] = empreinte(x); m[ch + '#'] = empreinte([...t.keys()]); } }
+  })(JSON.parse(JSON.stringify(data)), '', 0);
+  return m;
+}
+// ce qui mérite une question ; le reste (affichage, réglages) garde le choix de cet appareil
+const SYNC_CONTENU = { tasks: 'tâche', events: 'événement', notes: 'note', projects: 'projet', objectives: 'objectif', habits: 'habitude', healthLogs: 'suivi santé', healthPlan: 'plan santé', customRecords: 'ligne de table', dayIntention: 'intention du jour', timeclock: 'heures de travail', ordo: 'ordonnancement', annualReviews: 'bilan annuel', noteFolders: 'dossier', categories: 'agenda', automations: 'automatisation', templates: 'modèle' };
+function reunir(ici, ligne, base, prefere) {
+  const desaccords = [];
+  const un = (l, r, ch) => {                       // un élément d'un seul tenant
+    const hl = empreinte(l), hr = empreinte(r), hb = base[ch] || '';
+    if (hl === hr) return r;
+    if (hr === hb) return l;
+    if (hl === hb) return r;
+    if (l === undefined) return r;                 // supprimé ici, modifié là-bas : on garde
+    if (r === undefined) return l;
+    const racine = ch.split('/')[1];
+    if (!SYNC_CONTENU[racine]) return l;
+    const x = estObjet(l) ? l : {};
+    desaccords.push({ quoi: SYNC_CONTENU[racine], nom: String(x.title || x.name || x.date || ch.split('/').slice(2).join(' ') || '').slice(0, 80) });
+    return prefere === 'ligne' ? r : l;
+  };
+  const va = (l, r, ch, n) => {
+    if (l === undefined || r === undefined || n >= 4 || empreinte(l) === empreinte(r)) return un(l, r, ch);
+    if (estObjet(l) && estObjet(r)) {
+      const o = {};
+      for (const k of new Set([...Object.keys(r), ...Object.keys(l)])) {
+        // champ de premier niveau absent d'un côté : version plus ancienne de l'app, on ne le retire pas
+        const v = n === 0 && l[k] === undefined ? r[k] : n === 0 && r[k] === undefined ? l[k] : va(l[k], r[k], ch + '/' + k, n + 1);
+        if (v !== undefined) o[k] = v;
+      }
+      return o;
+    }
+    const tl = Array.isArray(l) && Array.isArray(r) && parCle(l), tr = tl && parCle(r);
+    if (!tl || !tr) return un(l, r, ch);
+    // l'ordre vient du côté qui l'a changé ; les éléments propres à l'autre côté suivent
+    const ordreIci = empreinte([...tr.keys()]) === base[ch + '#'];
+    const cles = new Set(ordreIci ? [...tl.keys(), ...tr.keys()] : [...tr.keys(), ...tl.keys()]), out = [];
+    for (const k of cles) { const v = un(tl.get(k), tr.get(k), ch + '/' + k); if (v !== undefined) out.push(v); }
+    return out;
+  };
+  return { data: va(JSON.parse(JSON.stringify(ici)), ligne, '', 0), desaccords };
+}
+// éléments saisis à la main présents dans a et absents de b (sans les événements, qui se répètent par centaines)
+function absents(a, b) {
+  const out = [];
+  for (const k of ['projects', 'objectives', 'tasks', 'notes', 'noteFolders']) {
+    const vus = new Set(((b && b[k]) || []).map(x => x.id));
+    ((a && a[k]) || []).forEach(x => { if (!vus.has(x.id)) out.push(x); });
+  }
+  return out;
+}
+const SYNC_PERTE = 10;        // au-delà, on ne remplace jamais sans demander
+
+/* ---------- synchronisation ---------- */
 function cloudMarkDirty() {
   if (!cloudReady() || !auth || applyingRemote) return;
+  syncSeq++;
   syncMeta.dirty = true; saveSyncMeta();
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => cloudPush().catch(cloudOnError), 1500);
 }
-/* Envoi effectif : écrase la ligne distante sans poser de question. À n'appeler
-   qu'une fois qu'on est sûr de vouloir écraser (juste après vérification de
-   fraîcheur dans cloudPush, ou après un choix explicite de Clémence). */
-async function forcePush() {
-  setSyncState('syncing');
-  const now = new Date().toISOString();
-  try {
-    await supaRest('POST', {
-      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: { user_id: auth.user_id, data: state, updated_at: now },
-    });
-  } catch (e) { cloudOnError(e); return; }
-  syncMeta.lastSyncedAt = Date.parse(now); syncMeta.dirty = false; saveSyncMeta();
-  setSyncState('idle');
-}
-/* ⚠️ cloudPush VÉRIFIE D'ABORD qu'aucune version plus récente n'est arrivée
-   entre-temps (un autre appareil, ou le connecteur Claude) avant d'écraser.
-   Avant ce correctif (2026-07-23), l'envoi était inconditionnel : n'importe
-   quelle sauvegarde locale (même triviale, ex. ouvrir un espace) pouvait
-   écraser en silence un ajout fait ailleurs entre-temps — c'est ainsi qu'une
-   note créée via le connecteur Claude a disparu du cloud alors que Clémence
-   avait pourtant choisi « Récupérer la version en ligne » dans la fenêtre de
-   conflit. Jamais d'écrasement silencieux : c'est la règle du projet. */
 async function cloudPush() {
   if (!cloudReady() || !auth || !syncMeta.dirty) return;
-  setSyncState('syncing');
-  let row = null;
-  try {
-    const rows = await supaRest('GET', { query: '?select=data,updated_at&limit=1' });
-    row = rows && rows[0];
-  } catch (e) { cloudOnError(e); return; }
-  const remoteTime = row ? Date.parse(row.updated_at) : 0;
-  if (row && remoteTime > syncMeta.lastSyncedAt) {
-    setSyncState('idle');
-    askChoice('Deux versions différentes',
-      "Cet appareil a des modifications non envoyées, et une version plus récente existe en ligne (faite sur un autre appareil, ou ajoutée par Claude). Laquelle veux-tu garder ?",
-      'Garder cet appareil', 'Récupérer la version en ligne',
-      choix => { if (choix === 'one') forcePush(); else adoptRemoteFresh(); });
-    return;
-  }
-  await forcePush();
+  await cloudSyncNow(true);
 }
-// remplace l'état local par celui reçu, sans déclencher un renvoi
-function adoptRemote(data, remoteTime) {
-  applyingRemote = true;
-  state = Object.assign(defaultState(), data);
-  save();
-  applyingRemote = false;
-  syncMeta.lastSyncedAt = remoteTime; syncMeta.dirty = false; saveSyncMeta();
-  notesOpenFolder = null;
-  render();
-}
-/* Re-récupère la version en ligne AU MOMENT DU CLIC plutôt que celle mise de
-   côté à l'ouverture de la fenêtre de choix : si Clémence met du temps à
-   répondre, cette dernière peut être périmée (un ajout peut arriver entre
-   l'ouverture de la fenêtre et son clic). */
-async function adoptRemoteFresh() {
-  setSyncState('syncing');
-  try {
-    const rows = await supaRest('GET', { query: '?select=data,updated_at&limit=1' });
-    const row = rows && rows[0];
-    if (row) adoptRemote(row.data, Date.parse(row.updated_at)); else setSyncState('idle');
-  } catch (e) { cloudOnError(e); }
-}
-async function cloudSyncNow() {
-  if (!cloudReady() || !auth) return;
-  setSyncState('syncing');
+async function lireLigne() {
   const rows = await supaRest('GET', { query: '?select=data,updated_at&limit=1' });
-  const row = rows && rows[0];
-  if (!row) { syncMeta.dirty = true; saveSyncMeta(); await cloudPush(); return; }   // rien en ligne → on envoie
-  const remoteTime = Date.parse(row.updated_at);
-  if (remoteTime > syncMeta.lastSyncedAt) {
-    if (syncMeta.dirty) {
-      // modifs des deux côtés : on laisse le choix plutôt que d'écraser en silence
-      setSyncState('idle');
-      askChoice('Deux versions différentes',
-        "Cet appareil a des modifications non envoyées, et une version plus récente existe en ligne (faite sur un autre appareil, ou ajoutée par Claude). Laquelle veux-tu garder ?",
-        'Garder cet appareil', 'Récupérer la version en ligne',
-        choix => {
-          if (choix === 'one') forcePush();
-          else adoptRemoteFresh();
-        });
-      return;
-    }
-    adoptRemote(row.data, remoteTime);
-  } else if (syncMeta.dirty) {
-    await cloudPush();
+  return (rows && rows[0]) || null;
+}
+/* Envoi. L'écriture ne passe que si la ligne en ligne est encore celle qu'on vient de lire :
+   si un autre appareil a écrit entre-temps, on recommence au lieu de l'écraser. */
+async function envoyer(row) {
+  const seq = syncSeq, corps = JSON.parse(JSON.stringify(state));
+  if (row && absents(row.data, corps).length >= SYNC_PERTE) await garderCopie(row.data, 'Version en ligne, avant un envoi', true);
+  const now = new Date().toISOString(), body = { user_id: auth.user_id, data: corps, updated_at: now };
+  if (row) {
+    const r = await supaRest('PATCH', {
+      query: `?user_id=eq.${encodeURIComponent(auth.user_id)}&updated_at=eq.${encodeURIComponent(row.updated_at)}&select=updated_at`,
+      headers: { Prefer: 'return=representation' }, body });
+    if (!r || !r.length) { syncEncore = true; return false; }
+  } else {
+    await supaRest('POST', { headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body });
   }
+  syncMeta.lastSyncedAt = Date.parse(now); syncMeta.dirty = syncSeq !== seq; saveSyncMeta();
+  await ecrireBase(corps, syncMeta.lastSyncedAt);
+  if (syncMeta.dirty) syncEncore = true;
+  return true;
+}
+// remplace l'état local, sans déclencher un renvoi ; « ligne » = ce qui est réellement en ligne
+async function appliquer(data, ligne, t, aRenvoyer) {
+  applyingRemote = true;
+  try { state = Object.assign(defaultState(), data); save(); } finally { applyingRemote = false; }
+  syncMeta.lastSyncedAt = t; syncMeta.dirty = !!aRenvoyer; saveSyncMeta();
+  if (!aRenvoyer) notesOpenFolder = null;
+  render();
+  await ecrireBase(ligne, t);
+}
+async function cloudSyncNow(envoi) {
+  if (!cloudReady() || !auth || syncQuestion || syncReportee) return;
+  if (syncEnCours) { syncEncore = true; return; }
+  syncEnCours = true;
+  try { let n = 0; do { syncEncore = false; await syncPasse(envoi === true); } while (syncEncore && !syncQuestion && ++n < 5); }
+  finally { syncEnCours = false; }
+}
+async function syncPasse(envoi) {
+  setSyncState('syncing');
+  const row = await lireLigne();
+  if (!row) { await envoyer(null); setSyncState('idle'); return; }     // rien en ligne → on envoie
+  const t = Date.parse(row.updated_at);
+  if (t <= syncMeta.lastSyncedAt) {
+    if (syncMeta.dirty) await envoyer(row);
+    else if (t === syncMeta.lastSyncedAt && !(await lireBase())) await ecrireBase(row.data, t);   // première ouverture après la mise à jour
+    setSyncState('idle'); return;
+  }
+  // du nouveau en ligne pendant une saisie : on attend un peu pour ne pas déranger le curseur
+  const el = document.activeElement;
+  if (envoi && el && (el.isContentEditable || /^(INPUT|TEXTAREA)$/.test(el.tagName)) && syncPatience++ < 6) {
+    clearTimeout(pushTimer); pushTimer = setTimeout(() => cloudPush().catch(cloudOnError), 3000);
+    setSyncState('idle'); return;
+  }
+  syncPatience = 0;
+  const base = await lireBase();
+  const pareil = empreinte(JSON.parse(JSON.stringify(state))) === empreinte(row.data);
+  let res = { data: row.data, desaccords: [] };
+  if (syncMeta.dirty && !pareil) {
+    if (!base) { demanderVersion(row); return; }
+    res = reunir(state, row.data, base);
+  }
+  if (absents(state, res.data).length >= SYNC_PERTE) { demanderVersion(row); return; }
+  if (res.desaccords.length) { demanderDesaccords(row, base, res.desaccords); return; }
+  if (!pareil && (syncMeta.dirty || absents(state, res.data).length)) await garderCopie(state, 'Cet appareil, avant de réunir les deux versions');
+  // une modification a pu arriver pendant l'attente : on refait le calcul sur l'état du moment
+  if (syncMeta.dirty && !pareil) {
+    res = reunir(state, row.data, base);
+    if (res.desaccords.length) { syncEncore = true; return; }
+  } else if (syncMeta.dirty && empreinte(JSON.parse(JSON.stringify(state))) !== empreinte(row.data)) { syncEncore = true; return; }
+  const aRenvoyer = empreinte(res.data) !== empreinte(row.data);
+  await appliquer(res.data, row.data, t, aRenvoyer);
+  if (aRenvoyer) syncEncore = true;
   setSyncState('idle');
 }
+
+/* ---------- fenêtres de choix ---------- */
+function fmtSync(t) {
+  if (!t) return 'jamais';
+  const d = new Date(t), h = `${String(d.getHours()).padStart(2, '0')} h ${String(d.getMinutes()).padStart(2, '0')}`;
+  const j = ymd(d), auj = ymd(new Date());
+  return (j === auj ? "aujourd'hui" : j === ymd(addDays(new Date(), -1)) ? 'hier' : `le ${d.getDate()} ${MONTHS[d.getMonth()]}`) + ` à ${h}`;
+}
+function ouvrirSync(html) {
+  fermerSync(); hideToast();
+  syncQuestion = true;
+  const f = document.createElement('div');
+  f.className = 'sy-fond'; f.id = 'syFond';
+  f.innerHTML = `<div class="sy-boite" role="dialog" aria-modal="true" aria-labelledby="syTitre">${html}
+    <button type="button" class="sy-tard" data-sy="tard">Décider plus tard</button></div>`;
+  document.body.appendChild(f); setSyncState('idle');
+  f.querySelector('[data-sy="tard"]').onclick = () => {
+    syncReportee = true; fermerSync(); setSyncState('error');
+    showToast('Rien n\'a été remplacé. La question reviendra à ta prochaine ouverture.', null, { ms: 5000 });
+  };
+  return f;
+}
+function fermerSync() { const f = $('syFond'); if (f) f.remove(); syncQuestion = false; }
+const compter = d => { const n = (k, m) => { const c = ((d && d[k]) || []).length; return `${c} ${m}${c > 1 ? 's' : ''}`; }; return `${n('tasks', 'tâche')} · ${n('notes', 'note')} · ${n('projects', 'projet')}`; };
+function demanderVersion(row) {
+  const ici = absents(state, row.data), la = absents(row.data, state);
+  // on ne conseille que si l'écart est net
+  const conseil = la.length >= 5 && la.length >= 3 * ici.length ? 'ligne' : ici.length >= 5 && ici.length >= 3 * la.length ? 'ici' : '';
+  const carte = (id, titre, date, data, seuls, perdus) => `<div class="sy-carte${conseil === id ? ' conseil' : ''}">
+    ${conseil === id ? '<span class="sy-tag">Conseillée : la plus complète</span>' : ''}
+    <b>${titre}</b><span>${date}</span><span>${compter(data)}</span>
+    ${seuls.length ? `<span>${seuls.length} élément${seuls.length > 1 ? 's' : ''} que l'autre n'a pas :</span><ul>${seuls.slice(0, 3).map(x => `<li>${esc(String(x.title || x.name || 'Sans titre').slice(0, 60))}</li>`).join('')}${seuls.length > 3 ? '<li>…</li>' : ''}</ul>` : '<span>Rien de plus que l\'autre version.</span>'}
+    <button type="button" class="${conseil === id ? 'btn-primary' : 'btn-ghost'}" data-sy="${id}" data-perdus="${perdus}">Garder celle-ci</button></div>`;
+  const f = ouvrirSync(`<h2 id="syTitre">Quelle version garder ?</h2>
+    <p>Les deux versions sont trop différentes pour être réunies toutes seules. Tu peux te tromper sans risque : une copie de l'autre est gardée, et tu pourras annuler.</p>
+    <div class="sy-cartes">${carte('ligne', 'En ligne', `Enregistrée ${fmtSync(Date.parse(row.updated_at))}`, row.data, la, ici.length)}
+    ${carte('ici', 'Sur cet appareil', syncMeta.lastSyncedAt ? `Dernière synchro ${fmtSync(syncMeta.lastSyncedAt)}` : 'Pas encore synchronisée', state, ici, la.length)}</div>`);
+  f.querySelectorAll('[data-sy="ici"],[data-sy="ligne"]').forEach(b => b.onclick = () => {
+    const n = Number(b.dataset.perdus);
+    // choix qui retire beaucoup : il faut appuyer deux fois
+    if (n >= 5 && !b.dataset.sur) { b.dataset.sur = '1'; b.textContent = `Confirmer (${n} éléments retirés)`; return; }
+    appliquerChoix(() => choisirVersion(b.dataset.sy, row)).catch(cloudOnError);
+  });
+}
+// pendant qu'un choix s'applique, aucune autre synchro ne passe ; « true » en retour = comparer à nouveau
+async function appliquerChoix(fn) {
+  fermerSync(); setSyncState('syncing'); syncEnCours = true; syncEncore = false;
+  let refaire; try { refaire = await fn(); } finally { syncEnCours = false; }
+  if (refaire || syncEncore) await cloudSyncNow();
+}
+async function choisirVersion(choix, vue) {
+  const row = await lireLigne();
+  if (!row || row.updated_at !== vue.updated_at) { showToast('La version en ligne vient de changer, je compare à nouveau.'); return true; }
+  const autre = JSON.parse(JSON.stringify(choix === 'ici' ? row.data : state));
+  if (!(await garderCopie(autre, choix === 'ici' ? 'Version en ligne, avant remplacement' : 'Cet appareil, avant remplacement', true))) {
+    setSyncState('error');
+    showToast('Copie de sécurité impossible : rien n\'a été remplacé.', null, { ms: 6000 }); syncReportee = true; return;
+  }
+  if (choix === 'ici') { if (!(await envoyer(row))) return true; }
+  else await appliquer(row.data, row.data, Date.parse(row.updated_at), false);
+  setSyncState('idle');
+  showToast('Version gardée. Une copie de l\'autre est dans les Réglages.', () => remettreCopie(autre, 'Avant annulation'), { ms: 20000 });
+}
+function demanderDesaccords(row, base, liste) {
+  const f = ouvrirSync(`<h2 id="syTitre">${liste.length > 1 ? liste.length + ' éléments modifiés' : 'Un élément modifié'} aux deux endroits</h2>
+    <p>Tout le reste sera réuni tout seul. La question concerne seulement :</p>
+    <div class="sy-carte" style="margin-bottom:12px"><ul>${liste.slice(0, 6).map(d => `<li>${esc(d.nom || 'Sans titre')} (${esc(d.quoi)})</li>`).join('')}${liste.length > 6 ? `<li>et ${liste.length - 6} de plus</li>` : ''}</ul></div>
+    <div class="sy-cartes"><button type="button" class="btn-ghost" data-sy="ligne" style="min-height:44px">Garder la version en ligne</button>
+    <button type="button" class="btn-ghost" data-sy="ici" style="min-height:44px">Garder celle de cet appareil</button></div>`);
+  f.querySelectorAll('[data-sy="ici"],[data-sy="ligne"]').forEach(b => b.onclick = () => appliquerChoix(async () => {
+    const now = await lireLigne();
+    if (!now || now.updated_at !== row.updated_at) return true;
+    const avant = JSON.parse(JSON.stringify(state));
+    const ok = (await garderCopie(avant, 'Cet appareil, avant de réunir les deux versions', true)) && (await garderCopie(row.data, 'Version en ligne, avant de réunir', true));
+    if (!ok) { setSyncState('error'); showToast('Copie de sécurité impossible : rien n\'a été remplacé.', null, { ms: 6000 }); syncReportee = true; return; }
+    const res = reunir(state, row.data, base, b.dataset.sy), renvoi = empreinte(res.data) !== empreinte(row.data);
+    await appliquer(res.data, row.data, Date.parse(row.updated_at), renvoi);
+    setSyncState('idle');
+    showToast('Les deux versions sont réunies.', () => remettreCopie(avant, 'Avant annulation'), { ms: 20000 });
+    return renvoi;
+  }).catch(cloudOnError));
+}
+// revient à une copie ; l'état du moment est lui-même gardé juste avant
+async function remettreCopie(data, motif) {
+  if (!(await garderCopie(state, motif || 'Avant restauration', true))) { showToast('Copie de sécurité impossible : rien n\'a été remplacé.'); return; }
+  state = Object.assign(defaultState(), JSON.parse(JSON.stringify(data)));
+  save(); render();
+  showToast('Version remise en place');
+}
+async function afficherCopies() {
+  const l = (await lireCopies()).sort((a, b) => b.id - a.id), z = $('copiesSynchro');
+  if (!z) return;
+  z.innerHTML = l.length ? `<p class="hint-txt" style="margin:14px 0 0">Copies prises avant chaque synchronisation délicate.</p><div class="bk-list">${l.map(c => `<div class="bk-row">
+    <div class="bk-info"><span class="bk-date">${esc(fmtBackupDate(c.ts))}</span><span class="bk-meta">${esc(c.motif)} · ${compter(c.data)}</span></div>
+    <button class="btn-ghost bk-restore" onclick="restaurerCopieSynchro(${c.id})">Restaurer</button></div>`).join('')}</div>` : '';
+}
+async function restaurerCopieSynchro(id) {
+  const c = (await lireCopies()).find(x => x.id === id); if (!c) return;
+  if (!(await askConfirm(`Restaurer la copie du ${fmtBackupDate(c.ts)} ?\nTes données actuelles seront remplacées (une copie est prise juste avant).`, 'Restaurer', false))) return;
+  closeModals(); await remettreCopie(c.data);
+}
+window.restaurerCopieSynchro = restaurerCopieSynchro;
+
 function cloudOnError(e) {
   console.error('Synchro', e);
   if (e && e.auth) {                               // session expirée : ne pas boucler, demander une reconnexion
@@ -16968,7 +17213,7 @@ function initCloud() {
   renderAccountBox();
   if (auth) cloudSyncNow().catch(cloudOnError);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && auth) cloudSyncNow().catch(cloudOnError);
+    if (!document.hidden && auth) { syncReportee = false; cloudSyncNow().catch(cloudOnError); }
   });
   window.addEventListener('online', () => { if (auth) cloudSyncNow().catch(cloudOnError); });
   window.addEventListener('offline', () => setSyncState('offline'));
@@ -34493,7 +34738,7 @@ function renderAccountBox() {
     ? `<p class="hint-txt" style="margin-top:0">Connectée en tant que <b>${esc(auth.email)}</b>. Tes données se synchronisent entre tes appareils.</p>
        ${errBanner}
        <div class="row-2">
-         <button class="btn-ghost" style="flex:1" onclick="cloudSyncNow().catch(cloudOnError)">Synchroniser maintenant</button>
+         <button class="btn-ghost" style="flex:1" onclick="syncReportee=false;cloudSyncNow().catch(cloudOnError)">Synchroniser maintenant</button>
          <button class="btn-ghost btn-danger" style="flex:1" onclick="cloudSignOut()">Se déconnecter</button>
        </div>`
     : `<p class="hint-txt" style="margin-top:0">Connecte-toi pour retrouver ton agenda sur ton téléphone et ton ordinateur.</p>
@@ -34872,7 +35117,9 @@ function renderBackupBox() {
   }).join('') : `<p class="hint-txt" style="margin:0">Aucune sauvegarde pour l'instant.</p>`;
   box.innerHTML = `<p class="hint-txt" style="margin-top:0">Copies locales de tes données (une par jour, ${BACKUP_MAX} conservées) — un filet de sécurité même sans connexion.</p>
     <div class="bk-list">${rows}</div>
-    <button class="btn-ghost" style="width:100%;margin-top:8px" onclick="backupNow()">Sauvegarder maintenant</button>`;
+    <button class="btn-ghost" style="width:100%;margin-top:8px" onclick="backupNow()">Sauvegarder maintenant</button>
+    <div id="copiesSynchro"></div>`;
+  afficherCopies();
 }
 window.renderBackupBox = renderBackupBox;
 
