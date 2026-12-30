@@ -3818,6 +3818,22 @@
   .kb-hide:hover, .kb-show:hover { background: var(--border); color: var(--text); opacity: 1; }
   .kb-col:hover .kb-hide { opacity: .65; }
   /* rail des groupes épinglés (masqués) */
+  /* colonnes et grille (kp) */
+  .kb-col.tein { background: color-mix(in oklab, var(--kc) 34%, var(--surface)); } html[data-theme="dark"] .kb-col.tein { background: color-mix(in oklab, var(--kc) 16%, var(--surface)); }
+  .kp .kb-col.kb-over, .kp-s.kb-over, .kp-f.kb-over, .kp-k.kb-over { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+  .kp .kb-head { gap: 2px; margin-bottom: 4px; } .kp .kb-head-l { flex: 1; gap: 8px; font-size: 13.5px; } .kp .kb-head b { font-weight: 600; } .kp .grp-n { flex: none; font-size: 12.5px; color: var(--text-soft); }
+  .kp .kb-hide { border: 0; padding: 0; background: none; } .kp .kb-hide:focus-visible { opacity: 1; } .kp-c i { width: 11px; height: 11px; border-radius: 50%; }
+  .kp .kb-cards { min-height: 6px; gap: 7px; } .kp .kb-card, .kp-g .kb-card { box-shadow: none; overflow: visible; padding: 9px 10px; } .kb-card.parti { opacity: 0; transition: opacity .2s .04s; }
+  .kp-l { display: flex; align-items: flex-start; gap: 8px; } .kp-l .task-check { flex: none; width: 16px; height: 16px; margin-top: 1px; } .kp-t { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer; } .kb-card.is-done .kp-t { text-decoration: line-through; color: var(--text-soft); }
+  .kp-l ~ .kb-meta, .kp-l ~ .tag-row { margin: 6px 0 0 24px; } .kp-l ~ .kb-meta .proj-pill { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .kp-l ~ .kb-meta .pill-dot { display: inline-block; vertical-align: 1px; margin-right: 4px; }
+  .kp-add { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 6px; border: 0; border-radius: 7px; background: none; color: var(--text-soft); font: 400 13px var(--font-sans); cursor: pointer; } .kp-add:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); } .kp-add:focus-visible, .kp-e:focus-visible, .kp-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .kp-in { box-sizing: border-box; width: 100%; min-height: 34px; margin: 0 0 6px; padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); color: var(--text); font: 400 13.5px var(--font-sans); }
+  .kp-e { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 32px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--text-soft); font: 500 12.5px/1.35 var(--font-sans); text-align: left; } button.kp-e { cursor: pointer; } .kp-e span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .kp-e b { font-weight: 500; }
+  .kp-f { margin-top: 4px; } .kp-f .et-fb { width: 100%; }
+  .kp-r { display: grid; grid-template-columns: minmax(130px, 190px) repeat(var(--n), minmax(0, 1fr)); gap: 0 12px; border-top: 1px solid var(--border); padding: 10px 0; } .kp-r.kp-h { border-top: 0; padding: 0 0 8px; font-size: 13px; color: var(--text-soft); } .kp-h .late { color: #b4544f; } .kp-h b { font-weight: 600; }
+  .kp-p { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; font-size: 13.5px; } .kp-p > b { font-weight: 600; } .kp-k { display: flex; flex-direction: column; align-items: stretch; gap: 7px; min-width: 0; min-height: 40px; } .kp-k > .kp-add { align-self: flex-start; } .kp-add.court { padding: 0 8px; opacity: .55; } .kp-add.court:hover, .kp-add.court:focus-visible, .kp-k:hover .kp-add.court { opacity: 1; }
+  @media (max-width: 640px) { .kp.kanban { scroll-snap-type: x proximity; } .kp .kb-col { width: min(82vw, 320px) !important; min-width: min(82vw, 320px) !important; scroll-snap-align: start; } .kp .kb-hide { width: 32px; height: 32px; opacity: .6; } .kp-add, .kp-e { min-height: 40px; }
+    .kp-r { display: block; padding: 14px 0; } .kp-r.kp-h, .kp-k.vide { display: none; } .kp-p { flex-direction: row; flex-wrap: wrap; align-items: center; } .kp-k { margin-top: 10px; min-height: 0; } .kp-k::before { content: attr(data-l); font-size: 12.5px; font-weight: 500; color: var(--text-soft); } .kp-k[data-l="En retard"]::before { color: #b4544f; } }
   .kb-rail { flex: none; width: 190px; padding-left: 12px; border-left: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
   .kb-rail-head { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); padding: 2px 4px 4px; }
   .kb-chip { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 9px; background: var(--surface-2); font-size: 12.5px; transition: background .12s; }
@@ -20769,7 +20785,7 @@ function renderTasksSpace() {
 
   const groups = groupTasks(list, cfg.groupBy);
   const pc = !isMobile(), montre = tsMontre(cfg), semaine = cfg.filter === 'semaine';
-  const parDate = cfg.layout === 'fil' || (!['kanban', 'matrix', 'projets'].includes(cfg.layout) && cfg.groupBy === 'due');
+  const parDate = cfg.layout === 'fil' || (!['kanban', 'matrix', 'projets', 'grille'].includes(cfg.layout) && cfg.groupBy === 'due');
   // la boîte de réception et le report des retards passent sous les tâches : la liste reste collée au titre
   const dessous = semaine ? '' : (parDate || !montre.includes('late') ? '' : overdueBarHtml()) + (montre.includes('nodate') ? inboxBlockHtml() : '');
   let html = `<div class="space wide${pc ? ' haut' : ''}">${tsTeteHtml(cfg, semaine)}`;
@@ -20796,40 +20812,19 @@ function renderTasksSpace() {
 
   // ---- vue kanban : une colonne par groupe, cartes déplaçables entre colonnes ----
   if (cfg.layout === 'kanban') {
-    const allCols = groupTasks(list, cfg.groupBy, true);
-    const hiddenKeys = kbHiddenKeys();
-    const cols = allCols.filter(g => !hiddenKeys.includes(g.key));
-    const pinnedCols = allCols.filter(g => hiddenKeys.includes(g.key));
-    poser('<div class="kanban">' + cols.map(g => {
+    if (cfg.groupBy === 'project') { poser(kpColonnesHtml(kpTaches(list, cfg)), 'tsk-cadre plein'); return; }
+    const allCols = groupTasks(list, cfg.groupBy, true), hiddenKeys = kbHiddenKeys();
+    poser('<div class="kanban kp">' + allCols.filter(g => !hiddenKeys.includes(g.key)).map(g => {
       const titre = g.pill
         ? `<span class="grp-pill" style="background:${g.pill};color:${g.ink || inkOn(g.pill)}"><span class="pill-dot" style="background:${dotOf(g.pill)}"></span>${esc(g.label)}</span>`
-        : esc(g.label);
-      const cartes = g.items.map(t => {
-        const p = t.projectId ? projById(t.projectId) : null;
-        const c = catById(t.catId);
-        const late = !t.done && t.due && t.due < today;
-        const pr = subtasksOf(t.id).length ? subProgress(t.id) : null;
-        return `<div class="kb-card ${t.done ? 'is-done' : ''}" draggable="true" ondragstart="kbDragStart(event,'${t.id}')">
-          <div class="kb-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${esc(t.title)}</div>
-          ${cfg.cardProps.tags === false ? '' : tagRowHtml(t)}
-          <div class="kb-meta">
-            ${(cfg.cardProps.prio && cfg.groupBy !== 'prio') ? `<span class="prio-dot" style="background:${prioCol(t.prio)}" title="Priorité ${(PRIO_LABEL[t.prio] || 'moyenne').toLowerCase()}"></span>` : ''}
-            ${(cfg.cardProps.project && p && cfg.groupBy !== 'project') ? `<span class="proj-pill" style="background:${p.color};color:${encreProj(p)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
-            ${(cfg.cardProps.cat && c && cfg.groupBy !== 'cat') ? `<span class="cat-pill" style="background:${catColor(c)};color:${encreCat(c)}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>` : ''}
-            ${(cfg.cardProps.due && t.due) ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : ''}
-            ${(cfg.cardProps.sub && pr) ? `<span class="sub-prog" title="${pr.done} sous-tâche${pr.done !== 1 ? 's' : ''} sur ${pr.total} terminée${pr.done !== 1 ? 's' : ''}">${pr.done}/${pr.total}</span>` : ''}
-            ${tsPlus(cfg.cardProps, cfg.groupBy).filter(k => k !== 'tags').map(k => tsValeur(t, k)).join('')}
-            ${kbCustomCellsHtml(t, cfg)}
-          </div>
-        </div>`;
-      }).join('');
-      const kbw = kbColWidth(cfg, g.key);
-      const kbTint = g.pill ? `--kb-tint:${tblTint(g.pill, .1)};` : '';
-      return `<div class="kb-col" style="${kbTint}width:${kbw}px;min-width:${kbw}px" ondragover="kbDragOver(event,this)" ondragleave="this.classList.remove('kb-over')" ondrop="kbDrop(event,'${g.key}',this)">
-        <div class="kb-head ${g.late ? 'late' : ''}"><span class="kb-head-l">${titre} <span class="grp-n">· ${g.items.length}</span></span><button class="kb-hide" onclick="kbHideGroup('${g.key}',event)" title="Masquer / épingler ce groupe">${ICON_EYE_OFF}</button></div><div class="kb-cards">${cartes}</div><div class="kb-resize" onmousedown="kbColResizeStart(event,'${g.key}')" ondblclick="kbColResizeReset(event,'${g.key}')" title="Glisser pour redimensionner · double-clic pour réinitialiser"></div></div>`;
-    }).join('') + kbPinnedRailHtml(pinnedCols) + '</div>', 'tsk-cadre plein');
+        : `<b>${esc(g.label)}</b>`;
+      const reste = g.key === 'done' ? 12 : 40;
+      return kpColHtml({ cle: g.key, titre: titre + ` <span class="grp-n">${g.items.length}</span>`, late: g.late, couleur: cfg.groupBy + ':' + g.key, auto: g.pill || KP_TEINTES[g.key] || '', depot: `kbDrop(event,'${g.key}',this)`,
+        corps: (['late', 'done'].includes(g.key) ? '' : kpAjoutHtml('G~' + g.key)) + `<div class="kb-cards">${kpListe(g.items, 'g:' + g.key, reste, cfg.cardProps, cfg.groupBy)}</div>` });
+    }).join('') + kbPinnedRailHtml(allCols.filter(g => hiddenKeys.includes(g.key))) + '</div>', 'tsk-cadre plein');
     return;
   }
+  if (cfg.layout === 'grille') { poser(kpGrilleHtml(kpTaches(list, cfg)), 'tsk-cadre plein'); return; }
 
   /* On masque une colonne déjà portée par le regroupement courant (redondance) :
      groupé par Projet -> pas de colonne Projet, etc. */
@@ -21110,10 +21105,11 @@ function tsTeteHtml(cfg, semaine) {
       <button class="sec-btn fort" aria-expanded="${tsAjout}" aria-label="Ajouter une tâche" onclick="tsAjouter()">${ICON_PLUS}<span class="tsk-mot">Ajouter</span></button>
     </div>${tsAjout ? quickAddHtml('qaTasks', true) : ''}`;
 }
-const TS_VISUELS = [['list', 'Liste', '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'], ['fil', 'Fil des jours', '<path d="M6 3v18M11 7h9M11 16h9"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/>'], ['projets', 'Par projet', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'], ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 5v14"/>'], ['kanban', 'Kanban', '<rect x="4" y="4" width="4.500" height="16" rx="1.500"/><rect x="10" y="4" width="4.500" height="11" rx="1.500"/><rect x="16" y="4" width="4.500" height="7" rx="1.500"/>'], ['matrix', 'Matrice', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>']];
+const KP_ICO = '<path d="M4 9h16M4 15h16M9 4v16M15 4v16"/>', KP_ICO_COL = '<rect x="4" y="4" width="4.500" height="16" rx="1.500"/><rect x="9.750" y="4" width="4.500" height="10" rx="1.500"/><rect x="15.500" y="4" width="4.500" height="13" rx="1.500"/>';
+const TS_VISUELS = [['list', 'Liste', '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'], ['fil', 'Fil des jours', '<path d="M6 3v18M11 7h9M11 16h9"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/>'], ['projets', 'Par projet', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'], ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 5v14"/>'], ['grille', 'Grille', KP_ICO], ['kanban', 'Kanban', '<rect x="4" y="4" width="4.500" height="16" rx="1.500"/><rect x="10" y="4" width="4.500" height="11" rx="1.500"/><rect x="16" y="4" width="4.500" height="7" rx="1.500"/>'], ['matrix', 'Matrice', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>']];
 const TS_ICO = { montrer: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', props: '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>', filtre: '<path d="M4 7h16M7 12h10M10 17h4"/>', tri: '<path d="M8 5v14M4.5 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500"/>', groupe: '<rect x="4" y="4" width="16" height="6" rx="1.500"/><rect x="4" y="14" width="16" height="6" rx="1.500"/>', vues: '<path d="M7 4h10v16l-5-4-5 4z"/>' };
 const tsProps = () => [['due', 'Échéance'], ['prio', 'Priorité'], ['project', 'Projet'], ['cat', 'Agenda'], ['sub', 'Sous-tâches']].concat(Object.entries(TS_PLUS), schemaOf('tasks').map(p => ['p:' + p.id, p.name]));
-const tsPropVue = k => { const cp = spaceProps(); return k === 'tags' && tasksSpaceCfg().layout === 'kanban' ? cp.tags !== false : !!cp[k]; };
+const tsPropVue = k => { const cp = spaceProps(); return k === 'tags' && tsCartes() ? cp.tags !== false : !!cp[k]; };
 function tsPropsTout(on) { const cp = spaceProps(); tsProps().forEach(([k]) => { cp[k] = on; }); save(); renderTasksSpace(); }
 function tsPropCherche(v) { const q = v.trim().toLowerCase(); $$('#tsPop .tsp-c').forEach(e => { e.style.display = !q || e.innerText.toLowerCase().includes(q) ? '' : 'none'; }); }
 function tsPanHtml(cfg) {
@@ -21122,7 +21118,7 @@ function tsPanHtml(cfg) {
   const choix = (l, cur, k) => l.map(([v, n]) => `<button class="tsp-r" aria-pressed="${v === cur}" onclick="tsRegler('${k}','${v}')"><span>${esc(n)}</span>${v === cur ? svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>') : ''}</button>`).join('');
   const tete = (t, sous) => `<div class="tsp-h">${sous ? `<button class="et-b" aria-label="Retour" title="Retour" onclick="tsPanneau('menu')">${svg('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>` : ''}<b>${t}</b><button class="et-b" aria-label="Fermer" title="Fermer" onclick="tsPanneau(null)">✕</button></div>`;
   const tris = tsTris(), grps = kbGroupChoices().map(c => [c.value, c.label]), nom = (l, k) => (l.find(x => x[0] === k) || l[0])[1];
-  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === m.join()), noGrp = ['projets', 'matrix'].includes(lay), fil = lay === 'fil', grpF = [['', 'Aucun groupe']].concat(grps.filter(x => !['due', 'status'].includes(x[0])));
+  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === m.join()), noGrp = ['projets', 'matrix', 'grille'].includes(lay), fil = lay === 'fil', grpF = [['', 'Aucun groupe']].concat(grps.filter(x => !['due', 'status'].includes(x[0])));
   if (tsPan === 'visuel') return tete('Visuel', 1) + `<div class="tsp-v">${TS_VISUELS.map(([v, l, d]) => `<button class="${lay === v ? 'on' : ''}" aria-pressed="${lay === v}" onclick="setTasksSpace('layout:${v}')">${svg(d)}<span>${l}</span></button>`).join('')}</div>`;
   if (tsPan === 'montrer') return tete('Montrer', 1) + TS_MOMENTS.map(([k, l]) => coche(m.includes(k), l, `tsCocher('${k}')`)).join('');
   if (tsPan === 'tri') return tete('Trier', 1) + `<div class="tsp-seg"><button aria-pressed="${!cfg.triDesc}" class="${cfg.triDesc ? '' : 'on'}" onclick="tsRegler('triDesc',false)">Croissant</button><button aria-pressed="${!!cfg.triDesc}" class="${cfg.triDesc ? 'on' : ''}" onclick="tsRegler('triDesc',true)">Décroissant</button></div>` + choix(tris, cfg.tri || 'due', 'tri');
@@ -21166,7 +21162,7 @@ function tsDessine(neuf) {
 document.addEventListener('pointerdown', e => { if (tsPan && !e.target.closest('#tsPop, #tsAff, #styledMenu, #dtpPop, #appToast')) tsPanneau(null); });
 document.addEventListener('keydown', e => { if (tsPan && e.key === 'Escape' && $('styledMenu').classList.contains('hidden') && dtpIsHidden()) { e.stopPropagation(); tsPanneau(tsPan === 'menu' ? null : 'menu'); } }, true);
 function tsRegler(k, v) { tasksSpaceCfg()[k] = v; save(); renderTasksSpace(); }
-function tsProp(k) { const cp = spaceProps(); cp[k] = k === 'tags' && tasksSpaceCfg().layout === 'kanban' ? cp.tags === false : !cp[k]; save(); renderTasksSpace(); }
+function tsProp(k) { const cp = spaceProps(); cp[k] = k === 'tags' && tsCartes() ? cp.tags === false : !cp[k]; save(); renderTasksSpace(); }
 
 /* ---- La même petite fenêtre pour les Projets ('pr') et la base de données ('dp') ----
    rg = null, ou { q, sec } : quel écran, quel sous-menu ouvert. */
@@ -21245,6 +21241,139 @@ function tsProjetsHtml(list, cfg, cmp) {
   };
   return `<div class="tsk-pg">${state.projects.map(p => [p, tops.filter(t => t.projectId === p.id)]).concat([[null, tops.filter(t => !t.projectId || !projById(t.projectId))]]).filter(x => x[1].length).map(x => carte(...x)).join('')}</div>`;
 }
+/* ============================================================
+   COLONNES ET GRILLE (2026-12-30, préfixe kp), communes à Mes tâches et Projets.
+   kpColonnesHtml : une colonne par projet, tâches sous leurs étapes, terminées repliées en bas.
+   kpGrilleHtml : projets en lignes, moments en colonnes.
+   Une destination (dépôt ou ajout) s'écrit 'P~projet~étape~moment' ('*' = garder l'étape) ou 'G~groupe'.
+   state.kpCouleurs : couleur de fond choisie pour une colonne ; sans choix, celle du projet ou du groupe.
+   ============================================================ */
+const KP_MOMENTS = [['late', 'En retard'], ['week', 'Cette semaine'], ['later', 'Plus tard'], ['nodate', 'Sans date']];
+const KP_TEINTES = { late: '#f2d3d0', today: '#f6dfb5', week: '#cfe2f2', later: '#e3daf2', todo: '#f6dfb5', done: '#d3e8cf' };
+let kpAdd = null, kpTout = {};   // kpAdd : destination dont le champ d'ajout est ouvert ; kpTout : listes montrées en entier
+const kpMoment = t => { const m = tsMoment(t); return m === 'today' ? 'week' : m; };
+const kpPid = t => t.projectId && projById(t.projectId) ? t.projectId : '';
+const kpFaites = ok => topLevelTasks(state.tasks).filter(t => t.done && ok(t)).sort((a, b) => String(b.doneAt || '').localeCompare(String(a.doneAt || '')));
+function kpTaches(list, cfg) {
+  const m = tsMontre(cfg), l = topLevelTasks(list.filter(t => !t.done)), faites = kpFaites(t => fltMatch('tasks', t)), seul = m.join() === 'done';
+  const vu = p => l.some(t => kpPid(t) === (p ? p.id : '')) || (m.includes('done') && faites.some(t => kpPid(t) === (p ? p.id : '')));
+  return { l, faites, seul, cp: cfg.cardProps, moments: m.map(k => k === 'today' ? 'week' : k), projs: state.projects.concat([null]).filter(p => vu(p) || (cfg.layout === 'kanban' && !seul && (!p || projStatut(p) !== 'fini'))) };
+}
+function kpProjets(projs, cfg) {
+  const ids = projs.map(p => p.id), l = topLevelTasks(state.tasks.filter(t => !t.done && ids.includes(t.projectId)));
+  return { l: l.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')), faites: kpFaites(t => ids.includes(t.projectId)), projs, cp: cfg.cardProps, moments: KP_MOMENTS.map(x => x[0]) };
+}
+function kpCarte(t, cp, g) {
+  const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), late = tsMoment(t) === 'late', pr = subtasksOf(t.id).length ? subProgress(t.id) : null;
+  const pill = (txt, st, coul) => `<span class="proj-pill" style="${st}"><span class="pill-dot" style="background:${dotOf(coul)}"></span>${esc(txt)}</span>`;
+  const infos = (cp.prio && g !== 'prio' ? `<span class="prio-dot" style="background:${prioCol(t.prio)}" title="Priorité ${(PRIO_LABEL[t.prio] || 'moyenne').toLowerCase()}"></span>` : '')
+    + (cp.project && p && g !== 'project' ? pill(p.name, etqStyle(etqProj(p)), p.color) : '')
+    + (cp.cat && c && g !== 'cat' ? pill(c.name, etqStyle(etqCat(c)), catColor(c)) : '')
+    + (cp.sub && pr ? `<span class="sub-prog" title="Sous-tâches terminées">${pr.done}/${pr.total}</span>` : '')
+    + (cp.due && t.due ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : '')
+    + tsPlus(cp, g).filter(k => k !== 'tags').map(k => tsValeur(t, k)).join('') + kbCustomCellsHtml(t, { cardProps: cp, groupBy: g });
+  return `<div class="kb-card ${t.done ? 'is-done' : ''}" draggable="true" ondragstart="kbDragStart(event,'${t.id}')" ondragend="kbDragId=null;kpSur()">
+    <div class="kp-l">${caseHtml(t)}<div class="kp-t" role="button" tabindex="0" onclick="openPage('tasks','${t.id}')" onkeydown="if(event.key==='Enter')this.click()">${iconOf(t, 'tasks')}${repIco(t)}${esc(t.title || 'Sans titre')}${cancelTag(t)}</div></div>
+    ${cp.tags === false ? '' : tagRowHtml(t)}${infos ? `<div class="kb-meta">${infos}</div>` : ''}</div>`;
+}
+function kpListe(l, cle, max, cp, g) {
+  const tout = kpTout[cle] || l.length <= max + 1, n = l.length - max;
+  return (tout ? l : l.slice(0, max)).map(t => kpCarte(t, cp, g)).join('') + (l.length > max + 1 ? `<button class="kp-add" onclick="kpToutVoir('${cle}')">${tout ? 'En voir moins' : `Voir les ${n} autres`}</button>` : '');
+}
+function kpToutVoir(cle) { kpTout[cle] = !kpTout[cle]; render(); }
+const kpAjoutHtml = (cle, court) => kpAdd === cle
+  ? `<input class="kp-in" id="kpIn" type="text" autocomplete="off" placeholder="Nom de la tâche" aria-label="Nom de la nouvelle tâche" onkeydown="kpTouche(event,'${cle}')" onblur="kpQuitte(this,'${cle}',${!!court})">`
+  : `<button class="kp-add ${court ? 'court' : ''}" aria-label="Ajouter une tâche" title="Ajouter une tâche" onclick="kpOuvre('${cle}')">${ICON_PLUS}${court ? '' : 'Ajouter une tâche'}</button>`;
+function kpOuvre(cle) { kpAdd = cle; render(); const i = $('kpIn'); if (i) i.focus(); }
+// champ quitté vide : on remet le bouton, sans redessiner la page (un clic en cours serait perdu)
+function kpQuitte(el, cle, court) { setTimeout(() => { if (!el.isConnected || document.activeElement === el || el.value.trim()) return; if (kpAdd === cle) kpAdd = null; el.outerHTML = kpAjoutHtml(cle, court); }, 0); }
+function kpTouche(e, cle) {
+  if (e.key === 'Escape') { e.stopPropagation(); kpAdd = null; render(); return; }
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const v = e.target.value.trim(); if (!v) return;
+  const q = parseQuickTask(v), [sorte, a, sid, m] = cle.split('~');
+  const t = { id: uid(), done: false, title: q.title || v, due: q.due, start: '', dueTime: q.dueTime, dueEnd: '', prio: q.prio, catId: q.catId, projectId: q.projectId, note: '' };
+  if (sorte === 'P') { t.projectId = a; if (sid && sid !== '*') t.stepId = sid; if (!t.due && m) t.due = kpDate(m); }
+  state.tasks.push(t);
+  if (sorte === 'G') applyGroupDrop(t, a);
+  if (!t.due && !t.projectId) t.inbox = true;
+  save(); render(); showToast(`Ajouté : « ${t.title} » (${friendlyDate(t.due)})`);
+  const i = $('kpIn'); if (i) i.focus();
+}
+const kpDate = m => m === 'week' ? ymd(addDays(startOfWeek(new Date()), 6)) : m === 'later' ? ymd(addDays(new Date(), 14)) : '';
+// montre où la carte va tomber (une seule zone à la fois)
+function kpSur(e, el) { $$('.kb-over').forEach(x => { if (x !== el) x.classList.remove('kb-over'); }); if (e && kbDragId) { e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'move'; el.classList.add('kb-over'); } }
+const KP_CHAMPS = ['projectId', 'stepId', 'due', 'dueTime', 'done', 'doneAt', 'cancelled', 'inbox'];
+function kpDepose(e, cle, el) {
+  e.preventDefault(); e.stopPropagation(); kpSur();
+  const t = state.tasks.find(x => x.id === kbDragId); kbDragId = null; if (!t) return;
+  const [, pid, sid, m] = cle.split('~'), nom = t.title || 'Sans titre', vieux = t.projectId || '', suite = descendantsOf(t.id).map(id => state.tasks.find(x => x.id === id)).filter(x => x && (x.projectId || '') === vieux);
+  const avant = [t, ...suite].map(x => [x.id, KP_CHAMPS.map(k => x[k])]), etat = () => JSON.stringify([t, ...suite].map(x => KP_CHAMPS.map(k => x[k])));
+  const debut = etat();
+  if (kpPid(t) !== pid) { [t, ...suite].forEach(x => { x.projectId = pid; delete x.stepId; }); if (pid) delete t.inbox; }
+  if (sid !== '*' && (t.stepId || '') !== sid) { if (sid) t.stepId = sid; else delete t.stepId; }
+  if (m === 'done') { if (!t.done) setTaskDone(t, true); }
+  else {
+    if (t.done) setTaskDone(t, false);
+    if (m && m !== 'late' && kpMoment(t) !== m) { t.due = kpDate(m); if (m === 'nodate') t.dueTime = ''; else delete t.inbox; }
+  }
+  if (etat() === debut) return;
+  if (m !== 'done') applyAutomations('tasks', t);
+  save(); render();
+  const p = projById(pid);
+  showToast(m === 'done' ? `« ${nom} » : terminée` : m && m !== 'late' ? `« ${nom} » : ${friendlyDate(t.due)}` : `« ${nom} » : ${p ? p.name : 'sans projet'}`, () => {
+    avant.forEach(([id, v]) => { const x = state.tasks.find(y => y.id === id); if (x) KP_CHAMPS.forEach((k, i) => { if (v[i] === undefined) delete x[k]; else x[k] = v[i]; }); });
+    save(); render();
+  });
+}
+const kpZone = cle => `ondragover="kpSur(event,this)" ondrop="kpDepose(event,'${cle}',this)"`;
+// couleur du fond d'une colonne : celle qui a été choisie, sinon l'automatique
+function kpCouleur(cle, btn) {
+  const c = (state.kpCouleurs || {})[cle], choisir = () => {
+    const i = document.createElement('input'); i.value = c || btn.dataset.c || '#eae8e4';
+    i.addEventListener('change', () => { (state.kpCouleurs || (state.kpCouleurs = {}))[cle] = i.value; rememberColor(i.value); save(); render(); });
+    ouvrirNuancier(i);
+  };
+  if (!c) return choisir();
+  openStyledMenu(btn, [{ items: [{ value: 'choix', label: 'Changer la couleur' }, { value: 'auto', label: 'Revenir à la couleur automatique' }] }], '', v => { if (v === 'choix') choisir(); else { delete state.kpCouleurs[cle]; save(); render(); } });
+}
+function kpColHtml(o) {
+  const c = (state.kpCouleurs || {})[o.couleur] || o.auto, w = kbColWidth(tasksSpaceCfg(), o.cle);
+  return `<div class="kb-col ${c ? 'tein' : ''}" style="${c ? `--kc:${teinteVisible(c)};` : ''}width:${w}px;min-width:${w}px" ondragover="kpSur(event,this)" ondrop="${o.depot}">
+    <div class="kb-head ${o.late ? 'late' : ''}"><span class="kb-head-l">${o.titre}</span><button class="kb-hide kp-c" data-c="${o.auto || '#eae8e4'}" onclick="event.stopPropagation();kpCouleur('${o.couleur}',this)" title="Couleur de la colonne" aria-label="Couleur de la colonne"><i style="background:${c ? dotOf(c) : 'var(--text-faint)'}"></i></button><button class="kb-hide" onclick="kbHideGroup('${o.cle}',event)" title="Masquer cette colonne" aria-label="Masquer cette colonne">${ICON_EYE_OFF}</button></div>${o.corps}
+    <div class="kb-resize" onmousedown="kbColResizeStart(event,'${o.cle}')" ondblclick="kbColResizeReset(event,'${o.cle}')" title="Glisser pour changer la largeur, double-clic pour la remettre"></div></div>`;
+}
+const kpNomProj = p => p ? `<button class="pt-pj" style="${etqStyle(etqProj(p))}" title="${esc(p.name)}" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)}<span class="pt-n">${esc(p.name)}</span></button>` : '<b>Sans projet</b>';
+function kpColonnesHtml(o) {
+  const caches = kbHiddenKeys(), col = p => {
+    const pid = p ? p.id : '', af = o.l.filter(t => kpPid(t) === pid), f = o.faites.filter(t => kpPid(t) === pid), et = p ? etListe(p) : [], base = `P~${pid}~`, sid = t => (p && etDans(p, t) || {}).id || '';
+    const libres = af.filter(t => !sid(t)), cartes = (l, k) => `<div class="kb-cards">${kpListe(l, 'c:' + pid + k, 20, o.cp, 'project')}</div>`;
+    const etapes = et.map((x, i) => {
+      const l = af.filter(t => sid(t) === x.id); if (!l.length && etFaite(p, x)) return '';
+      const cle = 'kpe:' + x.id, on = !plie(cle);
+      return `<section class="kp-s" ${kpZone(base + x.id + '~')}><button class="kp-e" aria-expanded="${on}" onclick="plier('${cle}')"><span class="sub-chev ${on ? 'open' : ''}">${ICON_CHEV}</span><span>${i + 1}. ${esc(x.name)}</span><b>${l.length}</b></button>${on ? cartes(l, x.id) : ''}</section>`;
+    }).join('');
+    const ouv = o.seul || kpTout['f:' + pid], pct = p ? projProgress(pid) : null;
+    return kpColHtml({ cle: pid, titre: kpNomProj(p) + `<span class="grp-n">${pct && pct.total ? pct.pct + ' %' : p ? '' : af.length}</span>`, couleur: 'project:' + pid, auto: p ? p.color || '#eae8e4' : '', depot: `kpDepose(event,'${base}*~',this)`,
+      corps: kpAjoutHtml(base + '~') + (libres.length ? (et.length ? `<section class="kp-s" ${kpZone(base + '~')}><div class="kp-e">Sans étape</div>${cartes(libres, '')}</section>` : cartes(libres, '')) : '') + etapes
+        + `<div class="kp-f" ${kpZone(base + '*~done')}><button class="et-fb" aria-expanded="${!!ouv}" onclick="kpToutVoir('f:${pid}')"><span class="sub-chev ${ouv ? 'open' : ''}">${ICON_CHEV}</span>Terminées <b>${f.length}</b></button>${ouv && f.length ? `<div class="kb-cards">${kpListe(f, 'ft:' + pid, 10, o.cp, 'project')}</div>` : ''}</div>` });
+  };
+  return '<div class="kanban kp">' + o.projs.filter(p => !caches.includes(p ? p.id : '')).map(col).join('')
+    + kbPinnedRailHtml(o.projs.filter(p => caches.includes(p ? p.id : '')).map(p => ({ key: p ? p.id : '', label: p ? p.name : 'Sans projet', pill: p ? p.color : '', items: o.l.filter(t => kpPid(t) === (p ? p.id : '')) })), k => `kpDepose(event,'P~${k}~*~',this)`) + '</div>';
+}
+function kpGrilleHtml(o) {
+  const mob = isMobile(), n = k => o.l.filter(t => kpMoment(t) === k).length, cols = KP_MOMENTS.filter(([k]) => n(k) || (['week', 'later'].includes(k) && o.moments.includes(k)));
+  const ligne = p => {
+    const pid = p ? p.id : '', af = o.l.filter(t => kpPid(t) === pid), tout = p ? fbTaches(p) : [];
+    return `<div class="kp-r"><div class="kp-p">${kpNomProj(p)}${p ? bulleHtml('p:' + pid, tout.filter(t => t.done).length, tout.length) : ''}${mob ? kpAjoutHtml(`P~${pid}~*~`) : ''}</div>${cols.map(([k, lib]) => {
+      const l = af.filter(t => kpMoment(t) === k), cle = `P~${pid}~*~${k}`;
+      return `<div class="kp-k ${l.length ? '' : 'vide'}" data-l="${lib}" ${kpZone(cle)}>${kpListe(l, 'k:' + pid + k, 4, o.cp, 'project')}${k === 'late' || mob ? '' : kpAjoutHtml(cle, true)}</div>`;
+    }).join('')}</div>`;
+  };
+  return `<div class="kp-g" style="--n:${cols.length}"><div class="kp-r kp-h"><span></span>${cols.map(([k, lib]) => `<span class="${k === 'late' ? 'late' : ''}">${lib} <b>${n(k)}</b></span>`).join('')}</div>${o.projs.map(ligne).join('')}</div>`;
+}
+Object.assign(window, { kpToutVoir, kpOuvre, kpQuitte, kpTouche, kpSur, kpDepose, kpCouleur });
 Object.assign(window, { tsCocher, tsDebut, tsMenuVues, tsVueSauver, tsVueMaj, tsVueOter, tsPanneau, tsAjouter, tsRegler, tsProp, tsPropsTout, tsPropCherche, tasksSpaceCfg, renderTasksSpace, svApply });
 // replie/déplie le groupe « Terminées » de l'espace Mes tâches (valable pour les 3 regroupements)
 function toggleTasksDone() { state.tasksDoneCollapsed = !state.tasksDoneCollapsed; save(); renderTasksSpace(); }
@@ -21356,7 +21485,8 @@ function kbGroupMenu(e) {
 window.kbGroupMenu = kbGroupMenu;
 let kbPropsOpen = false;
 let taskFilterOpen = false;
-function spaceProps() { const cfg = tasksSpaceCfg(); return cfg.layout === 'kanban' ? cfg.cardProps : cfg.listProps; }
+const tsCartes = () => ['kanban', 'grille'].includes(tasksSpaceCfg().layout);
+function spaceProps() { const cfg = tasksSpaceCfg(); return tsCartes() ? cfg.cardProps : cfg.listProps; }
 function kbToggleProps(e) { e.stopPropagation(); kbPropsOpen = !kbPropsOpen; taskFilterOpen = false; svOpenTasks = false; renderTasksSpace(); }
 function kbToggleProp(k, e) { e.stopPropagation(); const cp = spaceProps(); cp[k] = !cp[k]; save(); renderTasksSpace(); }
 // un clic ailleurs referme les menus (propriétés / filtres)
@@ -21390,25 +21520,27 @@ function kbCustomCellsHtml(t, cfg) {
 window.kbToggleProps = kbToggleProps; window.kbToggleProp = kbToggleProp;
 
 /* ---- Kanban : masquer / épingler des groupes (mémorisé par regroupement) ---- */
-function kbHiddenKeys() { const cfg = tasksSpaceCfg(); return cfg.kbHidden[cfg.groupBy] || []; }
+// Projets et Mes tâches gardent chacun leurs colonnes masquées et leurs largeurs
+const kbCle = () => state.view === 'projects' ? 'pr' : tasksSpaceCfg().groupBy;
+function kbHiddenKeys() { return tasksSpaceCfg().kbHidden[kbCle()] || []; }
 function kbHideGroup(key, e) {
   if (e) e.stopPropagation();
   const cfg = tasksSpaceCfg();
-  const arr = cfg.kbHidden[cfg.groupBy] || (cfg.kbHidden[cfg.groupBy] = []);
+  const arr = cfg.kbHidden[kbCle()] || (cfg.kbHidden[kbCle()] = []);
   if (!arr.includes(key)) arr.push(key);
-  save(); renderTasksSpace();
+  save(); render();
 }
 function kbShowGroup(key, e) {
   if (e) e.stopPropagation();
   const cfg = tasksSpaceCfg();
-  cfg.kbHidden[cfg.groupBy] = (cfg.kbHidden[cfg.groupBy] || []).filter(k => k !== key);
-  save(); renderTasksSpace();
+  cfg.kbHidden[kbCle()] = (cfg.kbHidden[kbCle()] || []).filter(k => k !== key);
+  save(); render();
 }
-function kbPinnedRailHtml(pinned) {
+function kbPinnedRailHtml(pinned, depot) {
   if (!pinned || !pinned.length) return '';
   const chips = pinned.map(g => {
     const dot = g.pill ? dotOf(g.pill) : 'var(--text-faint)';
-    return `<div class="kb-chip" ondragover="kbDragOver(event,this)" ondragleave="this.classList.remove('kb-over')" ondrop="kbDrop(event,'${g.key}',this)">
+    return `<div class="kb-chip" ondragover="kbDragOver(event,this)" ondragleave="this.classList.remove('kb-over')" ondrop="${depot ? depot(g.key) : `kbDrop(event,'${g.key}',this)`}">
       <span class="kb-chip-dot" style="background:${dot}"></span>
       <span class="kb-chip-label">${esc(g.label)}</span>
       <span class="grp-n">${g.items.length}</span>
@@ -21422,8 +21554,8 @@ window.kbHideGroup = kbHideGroup; window.kbShowGroup = kbShowGroup;
 /* ---- Kanban : largeur de colonne réglable (mémorisée par regroupement) ---- */
 function kbColWidth(cfg, key) {
   const store = cfg.kbColWidths || (cfg.kbColWidths = {});
-  const forGroup = store[cfg.groupBy] || (store[cfg.groupBy] = {});
-  return forGroup[key] || 220;
+  const forGroup = store[kbCle()] || (store[kbCle()] = {});
+  return forGroup[key] || 250;
 }
 let kbResize = null;
 function kbColResizeStart(e, key) {
@@ -21431,7 +21563,7 @@ function kbColResizeStart(e, key) {
   const col = e.target.closest('.kb-col');
   if (!col) return;
   const cfg = tasksSpaceCfg();
-  kbResize = { key, groupBy: cfg.groupBy, startX: e.clientX, startW: col.getBoundingClientRect().width, col };
+  kbResize = { key, groupBy: kbCle(), startX: e.clientX, startW: col.getBoundingClientRect().width, col };
   document.addEventListener('mousemove', kbColResizeMove);
   document.addEventListener('mouseup', kbColResizeEnd);
 }
@@ -21711,7 +21843,7 @@ function svToggle(kind, e) {
 function svFieldsToSave(kind) {
   const cfg = fltCfg(kind);
   if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter, montrer: cfg.montrer || [], tri: cfg.tri || 'due', triDesc: !!cfg.triDesc, filGroup: cfg.filGroup || '', listProps: cfg.listProps, cardProps: cfg.cardProps };
-  return { filterTree: cfg.filterTree, tab: cfg.tab || '', sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties) };
+  return { filterTree: cfg.filterTree, tab: cfg.tab || '', sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties), cardProps: Object.assign({}, cfg.cardProps) };
 }
 function svSave(kind, e) {
   if (e) e.stopPropagation();
@@ -21762,12 +21894,15 @@ function projSpaceCfg() {
   if (!state.projSpace.filters) state.projSpace.filters = [];
   if (!state.projSpace.savedViews) state.projSpace.savedViews = [];
   if (!state.projSpace.properties) state.projSpace.properties = { statut: true, dates: true, progress: true, phase: true, late: true, next: true };
+  if (!state.projSpace.cardProps) state.projSpace.cardProps = { due: true, sub: true };
   return state.projSpace;
 }
 const PROJ_SORT_LABEL = { statut: 'Statut', echeance: 'Échéance', avancement: 'Avancement', nom: 'Nom' };
 /* ---- Fenêtre « Affichage » des Projets : même modèle que Mes tâches ---- */
 const PR_VISUELS = [['cards', 'Cartes', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'],
-  ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>'], ['timeline', 'Chronologie', '<path d="M4 6h9M8 12h10M12 18h8"/>']];
+  ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>'], ['timeline', 'Chronologie', '<path d="M4 6h9M8 12h10M12 18h8"/>'], ['cols', 'Kanban', KP_ICO_COL], ['grille', 'Grille', KP_ICO]];
+const prCartes = () => ['cols', 'grille'].includes(projSpaceCfg().mode);   // ces deux visuels montrent des tâches
+const prCible = () => prCartes() ? projSpaceCfg().cardProps : projSpaceCfg().properties, prPropsDe = () => prCartes() ? tsProps().filter(([k]) => k !== 'project') : prProps(), prPropOn = k => prCartes() && k === 'tags' ? prCible().tags !== false : !!prCible()[k];
 const PR_ICO = { statut: '<path d="M4 12.500V5h7.500L20 13.500 13.500 20z"/><circle cx="8.300" cy="9.300" r="1"/>', niveau: '<path d="M5 6h14M9 12h10M13 18h6"/>', passe: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', modele: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>' };
 const prProps = () => [['statut', 'Statut'], ['dates', 'Dates'], ['progress', 'Avancement'], ['phase', 'Phase en cours'], ['late', 'Tâches en retard'], ['next', 'Prochaine échéance']].concat(schemaOf('projects').map(p => ['p:' + p.id, p.name]));
 const prOngletNom = k => k === 'tous' ? 'Tous' : projStatutMeta(k).label;
@@ -21801,13 +21936,13 @@ function prVueOter(id) {
   save(); renderProjectsSpace(); showToast(`Vue « ${v.name} » supprimée`, () => { const c = projSpaceCfg(); c.savedViews.splice(i, 0, v); c.vueId = cur; save(); render(); });
 }
 function prRegler(k, v) { projSpaceCfg()[k] = v; save(); renderProjectsSpace(); }
-function prProp(k) { const cp = projSpaceCfg().properties; cp[k] = !cp[k]; save(); renderProjectsSpace(); }
-function prPropsTout(on) { const cp = projSpaceCfg().properties; prProps().forEach(([k]) => { cp[k] = on; }); save(); renderProjectsSpace(); }
+function prProp(k) { prCible()[k] = !prPropOn(k); save(); renderProjectsSpace(); }
+function prPropsTout(on) { const cp = prCible(); prPropsDe().forEach(([k]) => { cp[k] = on; }); save(); renderProjectsSpace(); }
 function prPanHtml() {
-  const cfg = projSpaceCfg(), cp = cfg.properties, nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(PROJ_SORT_LABEL);
+  const cfg = projSpaceCfg(), nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(PROJ_SORT_LABEL);
   if (sec === 'visuel') return rgTete('Visuel', 1) + rgVisuels(PR_VISUELS, cfg.mode, v => `setProjSpace('${v}')`);
   if (sec === 'props') {
-    const l = prProps(), gr = (t, on, lien) => { const x = l.filter(([k]) => !!cp[k] === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="prPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => rgCoche(on, n, `prProp('${k}')`)).join('')}` : ''; };
+    const l = prPropsDe(), gr = (t, on, lien) => { const x = l.filter(([k]) => prPropOn(k) === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="prPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => rgCoche(on, n, `prProp('${k}')`)).join('')}` : ''; };
     return rgTete('Propriétés affichées', 1) + rgQ + gr('Affichées', true, 'Tout masquer') + gr('Masquées', false, 'Tout afficher');
   }
   if (sec === 'filtre') return rgTete('Filtrer', 1) + fltQuickChipsHtml('projects') + `<div class="tsp-f">${fltGroupHtml('projects', fltEnsureTree(cfg), '', true)}</div>`;
@@ -21820,7 +21955,7 @@ function prPanHtml() {
     + `<div class="tsp-g"><span>Garder les réglages actuels</span></div><div class="tsp-l"><input id="prVueNom" type="text" maxlength="40" placeholder="Nom de la vue" aria-label="Nom de la vue" onkeydown="if(event.key==='Enter'){event.preventDefault();prVueSauver()}"><button class="sec-btn" onclick="prVueSauver()">Garder</button></div>${rgErr ? `<div class="tsp-e" role="alert">${rgErr}</div>` : ''}`;
   const va = k => `rgOuvrir('pr','${k}')`, vis = PR_VISUELS.find(x => x[0] === cfg.mode) || PR_VISUELS[0];
   return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1])
-    + (tl ? '' : rgLigne(va('props'), TS_ICO.props, 'Propriétés affichées', prProps().filter(([k]) => cp[k]).length))
+    + (tl ? '' : rgLigne(va('props'), TS_ICO.props, 'Propriétés affichées', prPropsDe().filter(([k]) => prPropOn(k)).length))
     + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', nf || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', PROJ_SORT_LABEL[cfg.sort] || '')
     + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') : '')
     + (tl ? rgLigne('tlPasses()', PR_ICO.passe, 'Projets passés', cfg.tlTous ? 'montrés' : 'masqués', 1) : '')
@@ -21992,7 +22127,7 @@ function projTableHtml(list) {
 const caseHtml = t => `<span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" role="checkbox" tabindex="0" aria-checked="${!!t.done}" aria-label="${esc(t.title || 'Sans titre')}" title="${t.cancelled ? 'Réactiver' : 'Cocher / décocher'}" onclick="cocheLigne('${t.id}',this,event)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();this.click()}">${t.cancelled ? '✕' : ''}</span>`;
 function cocheLigne(id, el, ev) {
   if (ev) ev.stopPropagation();
-  const t = state.tasks.find(x => x.id === id), row = el.closest('tr, .tsk-l, .fb-l'); if (!t || !row || row.classList.contains('parti')) return;
+  const t = state.tasks.find(x => x.id === id), row = el.closest('tr, .tsk-l, .fb-l, .kb-card'); if (!t || !row || row.classList.contains('parti')) return;
   const snap = taskSnapshot(t), val = !t.done, nom = t.title || 'Sans titre';
   row.classList.add('parti'); el.classList.toggle('done', val);
   setTimeout(() => {
@@ -22077,6 +22212,7 @@ function renderProjectsSpace() {
   if (cfg.sortDir === 'desc') tries = tries.reverse();
   html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
         : cfg.mode === 'table' ? projTableHtml(tries)
+        : prCartes() ? `<div class="tsk-cadre plein">${(cfg.mode === 'cols' ? kpColonnesHtml : kpGrilleHtml)(kpProjets(tries, cfg))}</div>`
         : (l => (l.length ? projTimelineHtml(l) : `<div class="space-empty">Tous les projets sont masqués.</div>`) + tlMasquesHtml(tries.filter(tlCache)))(tries.filter(p => !tlCache(p)));
   canvas.innerHTML = html + '</div>';
   if (cfg.mode === 'timeline') { thinTimelineLabels(); wireTimelinePan(); }
