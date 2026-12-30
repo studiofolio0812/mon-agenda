@@ -1792,6 +1792,16 @@
   .pg-tc .cat-tc-preview { width: 30px; height: 26px; font-size: 13px; }
   .pg-tc input[type="color"] { width: 34px; height: 26px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; cursor: pointer; }
   /* réglage « couleur des priorités » : un libellé + une seule pastille cliquable par niveau */
+  /* couleurs du suivi santé et des heures (Réglages → Apparence) */
+  .cs-amb { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cs-amb button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .cs-amb button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .cs-amb i { display: flex; } .cs-amb i span { width: 12px; height: 12px; border-radius: 50%; margin-left: -3px; border: 1px solid var(--surface); }
+  .cs-t { font-size: 12px; color: var(--text-soft); margin: 14px 0 4px; }
+  .cs-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 2px 12px; }
+  .cs-g button { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 3px 4px; border: none; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; border-radius: 999px; }
+  .cs-g button:hover { background: var(--bg-soft); }
+  .cs-g span { width: 24px; height: 24px; border-radius: 50%; flex: none; border: 1px solid var(--border-strong); }
   .prio-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
   .prio-row-label { font-size: 13px; width: 84px; flex: none; color: var(--text-soft); }
   .prio-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
@@ -2202,8 +2212,8 @@
   .hc-grid { stroke: var(--border); stroke-width: 1; }
   .hc-grid-mid { stroke: var(--border-strong); }
   .hc-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hc-hum { stroke: #e2985e; }
-  .hc-ene { stroke: #c98aa8; }
+  .hc-hum { stroke: var(--cs-haut); }
+  .hc-ene { stroke: var(--cs-ene); }
   .hc-event { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; opacity: .6; }
   .hc-event-dot { fill: var(--text-soft); }
   .hc-quad-lbl { font-size: 11px; fill: var(--text-faint); font-weight: 500; }
@@ -2224,11 +2234,8 @@
   .hr-insights-list li + li { border-top: 1px solid var(--border); }
   .hr-insights-list b { font-weight: 600; color: var(--text); }
   .hr-read-lean { margin-top: 10px; font-size: 12.5px; line-height: 1.5; padding: 9px 12px; border-radius: var(--radius-sm); }
-  .hr-read-lean.up { background: #f6dfb5; color: #6b4f16; }
-  .hr-read-lean.down { background: #cdd6e8; color: #33415c; }
-  :root[data-theme="dark"] .hr-read-lean.up { background: #3a3320; color: #f0d894; }
-  :root[data-theme="dark"] .hr-read-lean.down { background: #23304a; color: #cdd6e8; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hr-read-lean.up { background: #3a3320; color: #f0d894; } :root:not([data-theme="light"]) .hr-read-lean.down { background: #23304a; color: #cdd6e8; } }
+  .hr-read-lean.up { background: color-mix(in srgb, var(--cs-haut) 35%, var(--surface)); color: var(--text); }
+  .hr-read-lean.down { background: color-mix(in srgb, var(--cs-bas) 35%, var(--surface)); color: var(--text); }
   /* bouton + bloc « comment lire » */
   .hr-quad-help-btn { float: right; background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px 10px; font-size: 12px; color: var(--accent); cursor: pointer; font-family: var(--font-sans); font-weight: 500; text-transform: none; letter-spacing: 0; }
   .hr-quad-help-btn:hover { background: var(--bg-soft); }
@@ -2252,7 +2259,7 @@
   .health-slider-top label { font-size: 12.5px; color: var(--text-soft); font-weight: 600; }
   .health-slider-val { font-size: 12.5px; color: var(--accent); font-weight: 600; }
   .health-range { width: 100%; margin: 0; accent-color: var(--accent); }
-  .health-range.hr-ene { accent-color: #c98aa8; }
+  .health-range.hr-ene { accent-color: var(--cs-ene); }
   .health-range-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-faint); margin-top: 2px; }
   /* signaux à surveiller */
   .health-sig-block { margin-bottom: 14px; }
@@ -2262,13 +2269,13 @@
   .health-sig { border: 1px solid var(--border-strong); background: var(--surface); border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; color: var(--text-soft); }
   .health-sig:hover { border-color: var(--accent); }
   .health-sig.on { border-color: transparent; font-weight: 600; color: var(--text); }
-  .health-sig.on.up { background: #f6dfb5; }
-  .health-sig.on.down { background: #cdd6e8; }
-  .health-sig.on.neutral { background: #d3e8cf; }
+  .health-sig.on.up, .hsig-chip.up { background: color-mix(in srgb, var(--cs-haut) 40%, var(--surface)); }
+  .health-sig.on.down, .hsig-chip.down { background: color-mix(in srgb, var(--cs-bas) 40%, var(--surface)); }
+  .health-sig.on.neutral, .hsig-chip.neutral { background: color-mix(in srgb, var(--cs-stable) 45%, var(--surface)); }
   /* Signaux de la période (onglet Mes tendances) — puces compactes */
   .hsig-resume { font-size: 12.5px; color: var(--text-soft); margin: 4px 0 10px; }
   .hsig-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .hsig-chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 5px 3px 11px; border-radius: 999px; font-size: 12px; color: #333; }
+  .hsig-chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 5px 3px 11px; border-radius: 999px; font-size: 12px; color: var(--text); }
   .hsig-chip-n { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: rgba(0,0,0,.12); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
   /* petite ligne d'interprétation sous un graphique (ex. Humeur × Sommeil) */
   .hc-reading-line { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; margin-top: 8px; }
@@ -2281,9 +2288,9 @@
   .health-alert-x { background: transparent; border: none; color: var(--text-soft); cursor: pointer; font-size: 14px; padding: 2px 4px; flex: 0 0 auto; }
   .health-alert-x:hover { color: var(--text); }
   .hc-bar { fill: var(--accent-soft); }
-  .hc-zone { fill: #46c07d; opacity: .14; }
+  .hc-zone { fill: var(--cs-bien); opacity: .14; }
   .hc-avg { stroke: var(--text-faint); stroke-width: 1; stroke-dasharray: 4 3; }
-  .hc-cycle { fill: #e35d6a; }
+  .hc-cycle { fill: var(--cs-regles); }
   .hc-label { font-size: 11px; fill: var(--text-faint); }
   .hc-trend { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; opacity: .7; }
   .hc-corr-empty { font-size: 13px; color: var(--text-faint); line-height: 1.5; padding: 12px 2px; }
@@ -2330,15 +2337,14 @@
   .hnight-cmp { font-weight: 400; color: var(--text-soft); }
   .hquad-line { margin-top: 10px; font-size: 13px; color: var(--text-soft); }
   .hquad-line b { font-weight: 700; }
+  .hquad-line .pill-dot { display: inline-block; width: 10px; height: 10px; margin: 0 2px 0 3px; }
   .hsig-fams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 620px) { .hsig-fams { grid-template-columns: 1fr; } }
   .hsig-fam { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
-  .hsig-fam-up { background: #fdf4e3; }
-  .hsig-fam-down { background: #eef1f8; }
-  :root[data-theme="dark"] .hsig-fam-up { background: #332c1a; } :root[data-theme="dark"] .hsig-fam-down { background: #1e2536; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hsig-fam-up { background: #332c1a; } :root:not([data-theme="light"]) .hsig-fam-down { background: #1e2536; } }
+  .hsig-fam-up { background: color-mix(in srgb, var(--cs-haut) 14%, var(--surface)); }
+  .hsig-fam-down { background: color-mix(in srgb, var(--cs-bas) 16%, var(--surface)); }
   .hsig-fam-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .03em; margin-bottom: 8px; }
-  .hsig-fam-up .hsig-fam-head { color: #a9712a; } .hsig-fam-down .hsig-fam-head { color: #4a5b86; }
+  .hsig-fam-up .hsig-fam-head { color: color-mix(in srgb, var(--cs-haut) 30%, var(--text)); } .hsig-fam-down .hsig-fam-head { color: color-mix(in srgb, var(--cs-bas) 30%, var(--text)); }
   .hsig-fam-count { font-variant-numeric: tabular-nums; background: rgba(0,0,0,.08); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
   .hsig-fam-list { display: flex; flex-direction: column; gap: 2px; }
   .hsig-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text); line-height: 1.35; cursor: pointer; margin: 0; padding: 6px 4px; border-radius: 6px; }
@@ -2369,13 +2375,13 @@
   .htrend-stack .health-card { margin: 0; }
   /* penchant des signaux : barre empilée activation / mixte / ralentissement */
   .hlean-bar { display: flex; width: 100%; height: 30px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; background: var(--surface-2, rgba(0,0,0,.04)); }
-  .hlean-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #3a2f22; min-width: 0; }
-  .hlean-seg.act { background: #f3c98a; }
-  .hlean-seg.mix { background: #e0c6ec; }
-  .hlean-seg.ral { background: #aec0e2; }
+  .hlean-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text); min-width: 0; }
+  .hlean-seg.act { background: color-mix(in srgb, var(--cs-haut) 50%, var(--surface)); }
+  .hlean-seg.mix { background: color-mix(in srgb, color-mix(in srgb, var(--cs-haut), var(--cs-bas)) 50%, var(--surface)); }
+  .hlean-seg.ral { background: color-mix(in srgb, var(--cs-bas) 50%, var(--surface)); }
   .hlean-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-soft); }
   .hlean-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .hlean-dot.act { background: #f3c98a; } .hlean-dot.mix { background: #e0c6ec; } .hlean-dot.ral { background: #aec0e2; }
+  .hlean-dot.act { background: var(--cs-haut); } .hlean-dot.mix { background: color-mix(in srgb, var(--cs-haut), var(--cs-bas)); } .hlean-dot.ral { background: var(--cs-bas); }
   /* lithémie */
   .hlith { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
   .hlith-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -2625,9 +2631,9 @@
     .ft-tabs button { padding: 9px 4px; }
     .ft-plus button { padding: 9px 13px; }
   }
-  .hm-tag.abs { background: #dfe8f3; color: #2f4d70; }
-  .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; background: #57805f; font-family: inherit; }
-  .hm-punch.out { background: #b0504a; }
+  .hm-tag.abs { background: color-mix(in srgb, var(--cs-abs) 45%, var(--surface)); color: var(--text); }
+  .hm-punch { flex: 0 0 auto; border: none; border-radius: var(--radius-md); padding: 13px 20px; font-size: 15px; font-weight: 600; color: var(--cs-fait-e); cursor: pointer; background: var(--cs-fait); font-family: inherit; }
+  .hm-punch.out { background: var(--cs-plus); color: var(--cs-plus-e); }
   .hm-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
   .hm-btn:hover { border-color: var(--accent); }
   .hm-btn.pri { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
@@ -2649,10 +2655,10 @@
   .hm-err:not(:empty) { margin-top: 8px; }
   .hm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; }
   .hm-bar { height: 7px; border-radius: 4px; background: var(--border); overflow: hidden; margin-top: 8px; }
-  .hm-bar div { height: 100%; background: #6f9e78; border-radius: 4px; }
+  .hm-bar div { height: 100%; background: var(--cs-fait); border-radius: 4px; }
   .hm-carry { margin-top: 14px; }
-  .hm-chart { position: relative; margin-top: 10px; --eff: #2f8550; }
-  html[data-theme="dark"] .hm-chart { --eff: #4fa56c; }
+  .hm-chart { position: relative; margin-top: 10px; --eff: var(--cs-plus); }
+  html[data-theme="dark"] .hm-chart { --eff: color-mix(in srgb, var(--cs-plus) 70%, white); }
   .hm-chart svg { display: block; width: 100%; overflow: visible; }
   .hm-chart text { font-family: var(--font-sans); font-size: 11px; fill: var(--text-soft); }
   .hm-chart text.v { font-size: 12px; font-weight: 600; fill: var(--text); }
@@ -6481,6 +6487,8 @@
       <div class="color-picker" id="accentPicker"></div>
       <label>Style des icônes <span class="hint-inline">agendas, projets, habitudes… chaque icône peut avoir le sien</span></label>
       <div class="ico-c" id="iconStyleRow"></div>
+      <label id="suiviLabel">Couleurs du suivi santé et des heures <span class="hint-inline">choisis une ambiance, puis touche une pastille pour la changer</span></label>
+      <div id="suiviBox"></div>
       <label>Logo</label>
       <div class="row-2" style="align-items:center">
         <button class="btn-ghost" id="logoPickBtn" style="flex:1;">Choisir une image…</button>
@@ -16966,6 +16974,7 @@ function render() {
      modulaire. L'aiguillage se fait au rendu (comme pour la vue Mois). */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.style.setProperty('--accent', state.accent);
+  appliquerSuivi();
   document.documentElement.style.setProperty('--accent-soft', state.accent + '33');
   $('appTitle').textContent = state.title;
   $('navTimeclock').textContent = tcName();   // nom choisi par l'utilisatrice
@@ -23188,14 +23197,57 @@ function renderCrmSpace() {
    bien/pas bien) pour repérer les deux sens de la variation, avec une case
    « règles ce jour » à côté pour chercher des liens avec le cycle.
    ============================================================ */
+/* ---------- Couleurs du suivi santé et des heures (2026-12-30) ----------
+   Une ambiance (state.suiviAmb) + les couleurs changées à la main (state.suiviCouleurs { clé: hex }).
+   Lues en JS par csCol(clé), en CSS par var(--cs-clé) ; --cs-clé-e = encre lisible dessus. */
+const SUIVI_GROUPES = [
+  ['Humeur et énergie', { bas: 'Côté bas', stable: 'Stable', haut: 'Côté haut', ene: 'Énergie' }],
+  ['Sommeil', { bien: 'Bon sommeil', moyen: 'Un peu à côté', court: 'Nuit courte' }],
+  ['Heures', { fait: 'Heures faites, arrivée', plus: 'Efficience, sortie', abs: 'Absences' }],
+  ['Cycle', { regles: 'Règles', folli: 'Folliculaire', ovul: 'Ovulation', lut: 'Lutéale' }],
+  ['Zones de la journée', { enth: 'Enthousiasme', anx: 'Agitation', calme: 'Calme', fatig: 'Fatigue' }],
+];
+const SUIVI_CLES = SUIVI_GROUPES.flatMap(g => Object.keys(g[1]));
+const suiviAmb = t => Object.fromEntries(t.split(' ').map((c, i) => [SUIVI_CLES[i], '#' + c]));
+const SUIVI_AMBIANCES = {
+  'Bonbon doux':    suiviAmb('9fb4e8 b9dcc6 f2a3b8 b79ae0 a9d8bd f6cf8e ec8ea6 b79ae0 8a66c4 f3c3d2 e8879f b9dcc6 a9c6ee cdb8ea f2a3b8 f6cf8e b9dcc6 9fb4e8'),
+  'Bord de mer':    suiviAmb('7f9fd0 8ecbc0 f2b179 5b8fb9 6dbdb0 f3cf8f ea9480 5b9fbf 2f7391 d8c7ae ea9480 8ecbc0 7fb3d5 b5b3dc 6dbdb0 ea9480 7fb3d5 a3adb8'),
+  'Terre et prune': suiviAmb('8f8bb8 a8bd95 dc9a72 a8658a 94ad80 e3bf78 c9736b a8658a 74405f d9b9a4 c9736b a8bd95 8fa9b8 b89ac0 dc9a72 c9736b a8bd95 8f8bb8'),
+  "D'origine":      suiviAmb('92a8d1 a9cfa2 e2985e c98aa8 46c07d f5b23c f4726a 6f9e78 2f8550 9db7d6 e07a86 8fcf9f 7fb3d5 c3b2e6 46c07d f4726a 7fb3d5 9aa0b0'),
+};
+const suiviNom = () => SUIVI_AMBIANCES[state.suiviAmb] ? state.suiviAmb : 'Bonbon doux';
+function csCol(k) {
+  const c = (state.suiviCouleurs || {})[k];
+  return /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : SUIVI_AMBIANCES[suiviNom()][k];
+}
+// nuance plus claire : part de la couleur mélangée à du blanc
+function csClair(k, part) { const v = hexRgb(csCol(k)); return '#' + v.map(x => Math.round(255 - (255 - x) * part).toString(16).padStart(2, '0')).join(''); }
+function appliquerSuivi() {
+  const st = document.documentElement.style;
+  SUIVI_CLES.forEach(k => { const c = csCol(k); st.setProperty('--cs-' + k, c); st.setProperty('--cs-' + k + '-e', inkOn(c)); });
+}
+function renderSuiviBox() {
+  const box = $('suiviBox'); if (!box) return;
+  const perso = Object.keys(state.suiviCouleurs || {}).length, nom = suiviNom();
+  box.innerHTML = `<div class="cs-amb">${Object.keys(SUIVI_AMBIANCES).map(n => `<button type="button" class="${n === nom ? 'on' : ''}" aria-pressed="${n === nom}" onclick="suiviChoisir('${jsStr(n)}')"><i>${['bas', 'stable', 'haut', 'ene', 'fait'].map(k => `<span style="background:${SUIVI_AMBIANCES[n][k]}"></span>`).join('')}</i>${n}</button>`).join('')}</div>`
+    + SUIVI_GROUPES.map(([t, l]) => `<div class="cs-t">${t}</div><div class="cs-g">${Object.keys(l).map(k => `<button type="button" title="Changer la couleur : ${l[k]}" onclick="addCustomColor('suivi:${k}')"><span style="background:${csCol(k)}"></span>${l[k]}</button>`).join('')}</div>`).join('')
+    + (perso ? `<button type="button" class="btn-ghost" style="width:100%;margin-top:10px" onclick="suiviChoisir('${jsStr(nom)}')">Annuler mes changements (${perso})</button>` : '');
+}
+async function suiviChoisir(n) {
+  if (Object.keys(state.suiviCouleurs || {}).length && !await askConfirm('Tes couleurs changées à la main seront remplacées par celles de « ' + n + ' ». Continuer ?', 'Remplacer', false)) return;
+  state.suiviAmb = n; state.suiviCouleurs = {}; save(); render(); renderSuiviBox();
+}
+function suiviReglages() { openSettings('look'); $('suiviLabel').scrollIntoView({ block: 'start' }); }
+Object.assign(window, { suiviChoisir, suiviReglages });
+
 const MOOD_SCALE = [
-  { v: -3, label: 'Dépression forte', color: '#92a8d1' },
-  { v: -2, label: 'Dépression', color: '#aebfdb' },
-  { v: -1, label: 'Un peu bas', color: '#cdd6e8' },
-  { v: 0, label: 'Stable', color: '#d3e8cf' },
-  { v: 1, label: 'Un peu haut', color: '#f6dfb5' },
-  { v: 2, label: 'Hypomanie', color: '#eec089' },
-  { v: 3, label: 'Hypomanie forte', color: '#e2985e' },
+  { v: -3, label: 'Dépression forte', get color() { return csCol('bas'); } },
+  { v: -2, label: 'Dépression', get color() { return csClair('bas', .74); } },
+  { v: -1, label: 'Un peu bas', get color() { return csClair('bas', .48); } },
+  { v: 0, label: 'Stable', get color() { return csCol('stable'); } },
+  { v: 1, label: 'Un peu haut', get color() { return csClair('haut', .48); } },
+  { v: 2, label: 'Hypomanie', get color() { return csClair('haut', .74); } },
+  { v: 3, label: 'Hypomanie forte', get color() { return csCol('haut'); } },
 ];
 const moodInfo = v => MOOD_SCALE.find(m => m.v === v);
 /* Traduit une journée (humeur −5..+5 + énergie 0..10) en un point sur l'axe
@@ -23422,19 +23474,20 @@ window.healthSaveDay = healthSaveDay;
 const HUMEUR_WORDS = ['Très désagréable', 'Désagréable', 'Plutôt désagréable', 'Un peu désagréable', 'Légèrement bas', 'Neutre', 'Légèrement agréable', 'Un peu agréable', 'Plutôt agréable', 'Agréable', 'Très agréable'];
 function humeurWord(v) { return HUMEUR_WORDS[Math.max(-5, Math.min(5, Math.round(v))) + 5] || 'Neutre'; }
 function energyWord(v) { v = Math.max(0, Math.min(10, Math.round(v))); return v <= 1 ? 'Très basse' : v <= 3 ? 'Basse' : v <= 6 ? 'Moyenne' : v <= 8 ? 'Haute' : 'Très haute'; }
-// couleur d'une valence −5..+5 (froid/mat = désagréable, chaud/vif = agréable)
+// couleur d'une valence −5..+5 (de « côté bas » à « côté haut », mêmes nuances que MOOD_SCALE)
 function humeurColor(v) {
   if (v == null) return null;
-  if (v <= -4) return '#92a8d1'; if (v <= -2) return '#aebfdb'; if (v <= -1) return '#cdd6e8';
-  if (v === 0) return '#d3e8cf'; if (v <= 1) return '#f6dfb5'; if (v <= 3) return '#eec089'; return '#e2985e';
+  const m = n => moodInfo(n).color;
+  if (v <= -4) return m(-3); if (v <= -2) return m(-2); if (v <= -1) return m(-1);
+  if (v === 0) return m(0); if (v <= 1) return m(1); if (v <= 3) return m(2); return m(3);
 }
 // les 4 quadrants du modèle circumplexe (activation × valence)
 function healthQuadrant(mood, energy) {
   const hi = energy >= 5, pos = mood >= 0;
-  if (hi && pos) return { key: 'enth', label: 'Enthousiasme', color: '#46c07d' };
-  if (hi && !pos) return { key: 'anx', label: 'Anxiété / agitation', color: '#f4726a' };
-  if (!hi && pos) return { key: 'calme', label: 'Calme / repos', color: '#7fb3d5' };
-  return { key: 'fatig', label: 'Fatigue / tristesse', color: '#9aa0b0' };
+  if (hi && pos) return { key: 'enth', label: 'Enthousiasme', color: csCol('enth') };
+  if (hi && !pos) return { key: 'anx', label: 'Anxiété / agitation', color: csCol('anx') };
+  if (!hi && pos) return { key: 'calme', label: 'Calme / repos', color: csCol('calme') };
+  return { key: 'fatig', label: 'Fatigue / tristesse', color: csCol('fatig') };
 }
 // signaux à surveiller (relevé cochable, JAMAIS un diagnostic) — 'up' = côté activation/hypomanie,
 // 'down' = côté dépressif, 'neutral' = marqueur perso sans versant clair. `hint` = infobulle au survol.
@@ -23580,10 +23633,10 @@ function healthKpiData(days) {
    au fil des saisies). 4 phases : règles · folliculaire · ovulation · lutéale.
    ============================================================ */
 const CYCLE_PHASES = {
-  regles:       { label: 'Règles',                 color: '#e07a86' },
-  folliculaire: { label: 'Phase folliculaire',     color: '#8fcf9f' },
-  ovulation:    { label: 'Ovulation (fenêtre fertile)', color: '#7fb3d5' },
-  luteale:      { label: 'Phase lutéale (prémenstruel)', color: '#c3b2e6' },
+  regles:       { label: 'Règles',                 get color() { return csCol('regles'); } },
+  folliculaire: { label: 'Phase folliculaire',     get color() { return csCol('folli'); } },
+  ovulation:    { label: 'Ovulation (fenêtre fertile)', get color() { return csCol('ovul'); } },
+  luteale:      { label: 'Phase lutéale (prémenstruel)', get color() { return csCol('lut'); } },
 };
 function healthCycleCfg() {
   const c = state.healthCycle || {};
@@ -23732,7 +23785,7 @@ function healthSleepChartHtml(days) {
   const step = (x1 - x0) / n;
   const barW = Math.min(20, step * 0.6);
   const yAt = h => base - Math.min(h, MAXH) / MAXH * (base - top);
-  const sleepColor = h => h < 6 ? '#f4726a' : (h < 7 ? '#f5b23c' : (h <= 9 ? '#46c07d' : '#f5b23c'));
+  const sleepColor = h => csCol(h < 6 ? 'court' : h < 7 || h > 9 ? 'moyen' : 'bien');
   const zone = `<rect x="${x0}" y="${yAt(9)}" width="${x1 - x0}" height="${yAt(7) - yAt(9)}" class="hc-zone"/>`;
   const bands = cycleBandsSvg(days, i => x0 + i * step, j => x0 + (j + 1) * step, top, base);
   let grid = '';
@@ -23766,14 +23819,14 @@ function healthMoodEnergyChartHtml(days) {
   const segPath = (pts, cls) => { let out = '', seg = []; pts.forEach((p, i) => { if (p) seg.push(p); if (!p || i === pts.length - 1) { if (seg.length > 1) out += `<path d="${smoothPath(seg)}" class="${cls}"/>`; seg = []; } }); return out; };
   const humLine = segPath(humPts, 'hc-line hc-hum'), eneLine = segPath(enePts, 'hc-line hc-ene');
   const humDots = humPts.filter(Boolean).map(p => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="${dotOf(humeurColor(p.v))}" stroke="var(--surface)" stroke-width="1.1"><title>${esc(fmtDateShort(p.d))} · humeur ${p.v > 0 ? '+' : ''}${p.v} (${esc(humeurWord(p.v))})</title></circle>`).join('');
-  const eneDots = enePts.filter(Boolean).map(p => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="#c98aa8" stroke="var(--surface)" stroke-width="1.1"><title>${esc(fmtDateShort(p.d))} · énergie ${p.v}/10 (${esc(energyWord(p.v))})</title></circle>`).join('');
+  const eneDots = enePts.filter(Boolean).map(p => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="var(--cs-ene)" stroke="var(--surface)" stroke-width="1.1"><title>${esc(fmtDateShort(p.d))} · énergie ${p.v}/10 (${esc(energyWord(p.v))})</title></circle>`).join('');
   // repères d'événement (annotations)
   const events = days.map((d, i) => { const l = healthLogFor(d); if (!l || !l.event) return ''; const x = xAt(i); return `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" class="hc-event"/><circle cx="${x}" cy="${top}" r="3" class="hc-event-dot"><title>${esc(fmtDateShort(d))} · ${esc(l.event)}</title></circle>`; }).join('');
   const yLab = `<text x="${x0 - 6}" y="${yHum(5) + 3}" class="hc-axis" text-anchor="end">+5</text>
     <text x="${x0 - 6}" y="${yHum(0) + 3}" class="hc-axis" text-anchor="end">0</text>
     <text x="${x0 - 6}" y="${yHum(-5) + 3}" class="hc-axis" text-anchor="end">−5</text>`;
   const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
-  const legend = `<g class="hc-legend"><circle cx="${x0 + 6}" cy="10" r="4" fill="#e2985e"/><text x="${x0 + 15}" y="13" class="hc-axis">Humeur</text><circle cx="${x0 + 92}" cy="10" r="4" fill="#c98aa8"/><text x="${x0 + 101}" y="13" class="hc-axis">Énergie</text></g>`;
+  const legend = `<g class="hc-legend"><circle cx="${x0 + 6}" cy="10" r="4" fill="var(--cs-haut)"/><text x="${x0 + 15}" y="13" class="hc-axis">Humeur</text><circle cx="${x0 + 92}" cy="10" r="4" fill="var(--cs-ene)"/><text x="${x0 + 101}" y="13" class="hc-axis">Énergie</text></g>`;
   if (!humPts.some(Boolean) && !enePts.some(Boolean)) return `<div class="hc-corr-empty">Renseigne ton humeur et ton énergie du jour : les deux courbes se rempliront ici.</div>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="hc-moodene">${bands}${grid}${events}${yLab}${legend}${humLine}${eneLine}${humDots}${eneDots}${labels}</svg>`;
 }
@@ -23788,10 +23841,10 @@ function healthQuadrantChartHtml(days) {
   const midX = xAt(0), midY = yAt(5);
   // fonds des 4 zones (teintes très douces)
   const zones = `
-    <rect x="${midX}" y="${top}" width="${x1 - midX}" height="${midY - top}" fill="#46c07d" opacity="0.08"/>
-    <rect x="${x0}" y="${top}" width="${midX - x0}" height="${midY - top}" fill="#f4726a" opacity="0.08"/>
-    <rect x="${midX}" y="${midY}" width="${x1 - midX}" height="${bottom - midY}" fill="#7fb3d5" opacity="0.09"/>
-    <rect x="${x0}" y="${midY}" width="${midX - x0}" height="${bottom - midY}" fill="#9aa0b0" opacity="0.10"/>`;
+    <rect x="${midX}" y="${top}" width="${x1 - midX}" height="${midY - top}" fill="var(--cs-enth)" opacity="0.13"/>
+    <rect x="${x0}" y="${top}" width="${midX - x0}" height="${midY - top}" fill="var(--cs-anx)" opacity="0.13"/>
+    <rect x="${midX}" y="${midY}" width="${x1 - midX}" height="${bottom - midY}" fill="var(--cs-calme)" opacity="0.13"/>
+    <rect x="${x0}" y="${midY}" width="${midX - x0}" height="${bottom - midY}" fill="var(--cs-fatig)" opacity="0.13"/>`;
   const axes = `<line x1="${midX}" y1="${top}" x2="${midX}" y2="${bottom}" class="hc-grid-mid"/><line x1="${x0}" y1="${midY}" x2="${x1}" y2="${midY}" class="hc-grid-mid"/>
     <rect x="${x0}" y="${top}" width="${x1 - x0}" height="${bottom - top}" fill="none" class="hc-grid"/>`;
   const zoneLabels = `
@@ -23922,14 +23975,13 @@ function healthSignalTally(days) {
 }
 function healthSignalsCardHtml(days) {
   const tally = healthSignalTally(days);
-  const head = `<div class="health-card-title">Signaux de la période<span class="health-card-hint">chaque puce = un signal coché, avec le nombre de jours · couleur = côté (chaud = haut, vert = repère, froid = bas)</span></div>`;
+  const head = `<div class="health-card-title">Signaux de la période<span class="health-card-hint">chaque puce = un signal coché, avec le nombre de jours · couleur = côté haut, côté bas ou simple repère, comme dans « Ma journée »</span></div>`;
   if (!tally.length) return `<div class="health-card">${head}<div class="hr-read-empty">Aucun signal coché sur cette période. Coche ce qui te parle dans « Ma journée » : tu verras ici lesquels reviennent le plus.</div></div>`;
   const upDays = days.filter(k => { const l = healthLogFor(k); return l && Array.isArray(l.signals) && l.signals.some(sk => (HEALTH_SIGNALS.find(x => x.k === sk) || {}).type === 'up'); }).length;
   const downDays = days.filter(k => { const l = healthLogFor(k); return l && Array.isArray(l.signals) && l.signals.some(sk => (HEALTH_SIGNALS.find(x => x.k === sk) || {}).type === 'down'); }).length;
-  const bg = { up: '#f6dfb5', down: '#cdd6e8', neutral: '#d3e8cf' };
   // puces compactes triées par fréquence ; la couleur porte le côté (haut/repère/bas)
   const chips = tally.slice().sort((a, b) => b.count - a.count).map(s =>
-    `<span class="hsig-chip" style="background:${bg[s.type]}" title="${esc(s.hint || '')}">${esc(s.label)}<span class="hsig-chip-n">${s.count}</span></span>`
+    `<span class="hsig-chip ${s.type}" title="${esc(s.hint || '')}">${esc(s.label)}<span class="hsig-chip-n">${s.count}</span></span>`
   ).join('');
   const resume = `<div class="hsig-resume">${upDays} jour${upDays > 1 ? 's' : ''} côté haut · ${downDays} jour${downDays > 1 ? 's' : ''} côté bas</div>`;
   return `<div class="health-card">${head}${resume}<div class="hsig-chips">${chips}</div></div>`;
@@ -24138,7 +24190,7 @@ function healthScheduleChartHtml(days) {
   const bars = rows.map((r, i) => {
     if (!r) return '';
     const x = x0 + i * step + (step - barW) / 2, y1 = yAt(r.b), y2 = yAt(r.w);
-    return `<rect x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${barW}" height="${(y2 - y1).toFixed(1)}" rx="4" fill="#8aa0d6"><title>${esc(fmtDateShort(r.d))} · ${esc(r.bed)} → ${esc(r.wake)}</title></rect>`;
+    return `<rect x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${barW}" height="${(y2 - y1).toFixed(1)}" rx="4" fill="var(--cs-bien)"><title>${esc(fmtDateShort(r.d))} · ${esc(r.bed)} → ${esc(r.wake)}</title></rect>`;
   }).join('');
   const medLines = (medBed != null && medWake != null)
     ? `<line x1="${x0}" y1="${yAt(medBed)}" x2="${x1}" y2="${yAt(medBed)}" class="hc-avg"/><text x="${x1}" y="${yAt(medBed) - 4}" class="hc-axis" text-anchor="end">coucher médian</text>
@@ -24553,7 +24605,7 @@ function renderHealthSpace() {
       <div class="health-range-ends"><span>Basse (calme)</span><span></span><span>Haute (activée)</span></div>
     </div>`;
   const reglesCheck = `<label class="health-check" style="margin-top:6px"><input type="checkbox" ${log.cycle ? 'checked' : ''} onchange="setHealthCycle(this.checked)"> Règles ce jour</label>`;
-  const quadLine = quad ? `<div class="hquad-line">Ta journée se place dans <b style="color:${quad.color}">${esc(quad.label)}</b>.</div>` : '';
+  const quadLine = quad ? `<div class="hquad-line">Ta journée se place dans <span class="pill-dot" style="background:${quad.color}"></span> <b>${esc(quad.label)}</b>.</div>` : '';
 
   const trtBody = medOccs.length
     ? `<div class="hmed-list">${medOccs.map(occ => habitChip(occ, healthEditDate)).join('')}</div>`
@@ -24662,7 +24714,7 @@ function renderHealthSpace() {
           ${healthReadingCardHtml()}`;
       } else if (healthTrendTab === 'sommeil') {
         content = `
-          ${card('Durée de sommeil', 'barres = nuits · ligne = ta moyenne · bande verte = 7-9 h', clickWrap('sleep', healthSleepChartHtml(days)), expandBtn('sleep'))}
+          ${card('Durée de sommeil', 'barres = nuits · ligne = ta moyenne · bande colorée = 7-9 h', clickWrap('sleep', healthSleepChartHtml(days)), expandBtn('sleep'))}
           ${card('Régularité des horaires', 'coucher → lever, une barre par nuit', healthScheduleChartHtml(days) + readingLine(healthScheduleReading(days)))}
           ${card('Humeur × sommeil', 'y a-t-il un lien entre ton sommeil et ton humeur ?', healthMoodSleepHelpHtml() + clickWrap('moodsleep', healthMoodSleepChartHtml(days)) + readingLine(healthMoodSleepReading(days)), `<button type="button" class="hr-quad-help-btn" onclick="healthToggleMoodSleepHelp()">${healthMoodSleepHelpOpen ? 'Masquer' : 'Comment lire ?'}</button>${expandBtn('moodsleep')}`)}`;
       } else if (healthTrendTab === 'signaux') {
@@ -24705,6 +24757,7 @@ function renderHealthSpace() {
     <div class="space-head">
       <span class="space-title">Suivi santé</span>
       <span class="space-count">${nbEntrees} entrée${nbEntrees > 1 ? 's' : ''}</span>
+      <button class="hm-ren" onclick="suiviReglages()">Couleurs</button>
       ${tabs}
     </div>
     ${alertHtml}
@@ -27065,7 +27118,7 @@ function renderTimeclockSpace() {
     ? `<input id="hmName" class="hm-name" value="${esc(tcName())}" maxlength="30" aria-label="Nom de la section" onblur="hmRenameEnd(this.value,true)" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){event.stopPropagation();hmRenameEnd('',false)}">`
     : `${esc(tcName())}<button class="hm-ren" onclick="hmRename()">Renommer</button>`;
   const y = canvas.scrollTop;
-  canvas.innerHTML = `<div class="space wide"><div class="space-head"><span class="space-title">${title}</span><span style="flex:1"></span></div>
+  canvas.innerHTML = `<div class="space wide"><div class="space-head"><span class="space-title">${title}</span><span style="flex:1"></span><button class="hm-ren" onclick="suiviReglages()">Couleurs</button></div>
     <div class="ko-tabs"><button class="ko-tab ${tab === 'punch' ? 'on' : ''}" aria-pressed="${tab === 'punch'}" onclick="hmTab('punch')">Pointages</button><button class="ko-tab ${tab === 'ordo' ? 'on' : ''}" aria-pressed="${tab === 'ordo'}" onclick="hmTab('ordo')">Ordo</button><button class="ko-tab ${tab === 'count' ? 'on' : ''}" aria-pressed="${tab === 'count'}" onclick="hmTab('count')">Congés et récup</button></div>
     ${tab === 'ordo' ? hmOrdoHtml() : tab === 'count' ? hmCountHtml() : hmPunchHtml()}</div>`;
   if (tab === 'ordo') drawOrdoChart();
@@ -33064,6 +33117,7 @@ let colorCtx = 'item';
 function addCustomColor(ctx) {
   colorCtx = ctx;
   const cur = ctx.startsWith('prio:') ? prioCol(ctx.slice(5))
+            : ctx.startsWith('suivi:') ? csCol(ctx.slice(6))
             : ctx.startsWith('mailfolder:') ? gmailFolderColor(ctx.slice(11))
             : ctx === 'cattext' ? (catDraft.textColor || '#333333')
             : ctx === 'projtext' ? (projDraftTextColor || '#333333')
@@ -33747,6 +33801,7 @@ function openSettings(tab) {
   $$('#themeToggle button').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
   $('accentPicker').innerHTML = paletteHtml(state.accent, 'setAccent', 'accent', ACCENT_PALETTE);
   renderPrioColors();
+  renderSuiviBox();
   $('weekStart').value = state.weekStart;
   $('logoClearBtn').classList.toggle('hidden', !state.logo);
   renderAccountBox();
@@ -38738,6 +38793,7 @@ $('hexInput').onchange = e => {
   if (colorCtx !== 'accent') rememberColor(c);   // la couleur choisie au nuancier rejoint la ligne
   save();
   if (colorCtx.startsWith('prio:')) { if (!state.prioColors) state.prioColors = { ...PRIO_COLOR }; state.prioColors[colorCtx.slice(5)] = c; save(); renderPrioColors(); render(); }
+  else if (colorCtx.startsWith('suivi:')) { state.suiviCouleurs = { ...(state.suiviCouleurs || {}), [colorCtx.slice(6)]: c }; save(); render(); renderSuiviBox(); }
   else if (colorCtx.startsWith('mailfolder:')) { gmailSetFolderColor(colorCtx.slice(11), c); }
   else if (colorCtx.startsWith('mailsender:')) { gmailSetSenderColor(colorCtx.slice(11), c); }
   else if (colorCtx === 'item') { draft.color = c; renderColorPicker(); }
