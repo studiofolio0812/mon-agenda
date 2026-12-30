@@ -17554,18 +17554,16 @@ function projectsOn(d) {
   const k = ymd(d);
   return state.projects.filter(p => projScheduled(p) && projStart(p) <= k && k <= projEnd(p));
 }
-/* Couleurs d'une session. L'écriture choisie est gardée telle quelle dès qu'elle se voit sur le fond clair ;
-   trop claire, elle est foncée dans SA teinte ; blanche ou presque (pas de teinte), elle laisse place à la couleur de l'agenda, foncée. */
-const melHex = (a, b, k) => { const x = hexRgb(a), y = hexRgb(b); return '#' + x.map((v, i) => Math.round(v * k + y[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+/* Couleurs d'une session : uniquement les codes couleurs choisis (demande de Clémence), jamais foncés ni mélangés entre eux.
+   Fond : la couleur, éclaircie ; déjà très pâle, elle est gardée telle quelle. Écriture : la couleur de texte choisie ;
+   si elle ne se voit pas sur ce fond (blanc sur rose pâle), la couleur du projet ou de l'agenda, sinon l'encre habituelle. */
 const contraste = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 function sessionTeintes(base, txt) {
-  if (!hexRgb(base)) return { fond: lighten(base), ink: txt || 'var(--ink-on-pastel)' };
-  const vive = dotOf(base), teinte = t => { const c = hexRgb(t); return !!c && Math.max(...c) - Math.min(...c) > 50; };
-  const fond = relLum(base) > .7 ? melHex(base, teinte(txt) ? txt : vive, .92) : melHex(base, '#ffffff', .26);
-  if (txt && (!hexRgb(txt) || contraste(txt, fond) >= 1.7)) return { fond, ink: txt };
-  let ink = teinte(txt) ? txt : vive;
-  for (let k = 0; k < 40 && contraste(ink, fond) < 4.5; k++) ink = melHex(ink, '#000000', .95);
-  return { fond, ink };
+  const c = hexRgb(base);
+  if (!c) return { fond: lighten(base), ink: txt || 'var(--ink-on-pastel)' };
+  const fond = relLum(base) > .7 ? base : '#' + c.map(v => Math.round(v * .26 + 255 * .74).toString(16).padStart(2, '0')).join('');
+  const seVoit = t => !!t && (!hexRgb(t) || contraste(t, fond) >= 1.7);
+  return { fond, ink: seVoit(txt) ? txt : seVoit(base) ? base : 'var(--ink-on-pastel)' };
 }
 /* Apparence d'un événement :
    - rattaché à un projet → look « projet » (fond clair + contour foncé, couleur du projet),
