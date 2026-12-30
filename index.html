@@ -1211,10 +1211,15 @@
   .overdue-btn:hover { background: #c0564f; color: #fff; }
 
   /* --- Accueil : tableau de bord (ordinateur) --- */
-  .hs-banner { margin: 0 0 18px; }
-  .hs-hello { font-size: 26px; font-weight: 600; letter-spacing: -.015em; }
-  .hs-date { font-size: 13.5px; color: var(--text-faint); margin-top: 3px; }
-  .hs-resume { font-size: 14px; color: var(--text-soft); margin-top: 8px; }
+  .home > .ho-chips + .overdue-bar { margin-top: 12px; }
+  .hs-tete { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 38px; margin-bottom: 6px; }
+  .hs-hello { font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
+  .hs-resume { flex: 1 1 240px; min-width: 0; font-size: 13.5px; color: var(--text-soft); }
+  .sec-alerte.doux { background: var(--accent-soft); color: var(--text); }
+  .home-space .hs-actions, .home-space > .overdue-bar, .home-space > .inbox-block { margin-bottom: 10px; }
+  .home-space > .wk-bar { margin-top: 0; margin-bottom: 8px; }
+  .home-space > .wk-strip { margin-bottom: 12px; }
+  .home-space > .wk-strip .wk-d { flex-flow: row wrap; align-items: baseline; align-content: flex-start; column-gap: 5px; min-height: 72px; } .home-space > .wk-strip .wk-d > small { flex: 1 0 100%; min-width: 0; }
   .hs-resume b { color: var(--text); font-weight: 600; }
   .hs-actions { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
   .hs-actions .quick-add { flex: 1; min-width: 260px; margin: 0; }
@@ -20601,6 +20606,11 @@ function homeLayoutHtml() {
   </div>`;
 }
 
+/* Haut de l'accueil sur une ligne (2026-12-30) : retards, boîte de réception et ajout rapide sont des boutons
+   qui déplient leur bloc, pour que la semaine et le focus du jour arrivent tout de suite. */
+let hsOuvert = null;   // null, 'retard', 'tri' ou 'ajout'
+function hsVoir(k) { hsOuvert = hsOuvert === k ? null : k; render(); if (hsOuvert === 'ajout' && $('qaHome')) $('qaHome').focus(); }
+window.hsVoir = hsVoir;
 function renderHomeSpace() {
   const c = homeCfg();
   const today = new Date(), tk = ymd(today);
@@ -20622,22 +20632,24 @@ function renderHomeSpace() {
   if (habRest) bouts.push(`<b>${habRest}</b> habitude${habRest > 1 ? 's' : ''} à cocher`);
   const resume = bouts.length ? bouts.join(', ') + '.' : 'Rien de prévu : la journée est à toi.';
 
-  let html = `<div class="space wide home-space">
-    <div class="hs-banner">
-      <div class="hs-hello">${salut} ${esc(prenom)}</div>
-      <div class="hs-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
-      <div class="hs-resume">${resume}</div>
+  const nRet = overdueTasks().length, nTri = inboxTasks().length;
+  if ((hsOuvert === 'retard' && !nRet) || (hsOuvert === 'tri' && !nTri)) hsOuvert = null;
+  const puce = (k, txt) => `<button class="sec-alerte ${k === 'tri' ? 'doux' : ''}" aria-expanded="${hsOuvert === k}" onclick="hsVoir('${k}')">${txt} ${TS_CHEV}</button>`;
+  let html = `<div class="space wide home-space haut">
+    <div class="hs-tete">
+      <span class="hs-hello">${salut} ${esc(prenom)}</span>
+      <span class="hs-resume">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)} · ${resume.replace(/\.$/, '')}</span>
+      ${nRet ? puce('retard', nRet + ' en retard') : ''}${nTri ? puce('tri', nTri + ' à trier') : ''}
+      <button class="sec-btn fort" aria-expanded="${hsOuvert === 'ajout'}" onclick="hsVoir('ajout')">${ICON_PLUS} Ajouter</button>
     </div>
-    <div class="hs-actions">
+    ${hsOuvert === 'ajout' ? `<div class="hs-actions">
       ${quickAddHtml('qaHome')}
       <div class="hs-btns">
         <button class="hw-cta" onclick="openModal('task')">＋ Tâche</button>
         <button class="hw-cta" onclick="openModal('event')">＋ Événement</button>
         <button class="hw-cta" onclick="openNote()">＋ Note</button>
       </div>
-    </div>
-    ${overdueBarHtml()}
-    ${inboxBlockHtml()}
+    </div>` : hsOuvert === 'retard' ? overdueBarHtml() : hsOuvert === 'tri' ? inboxBlockHtml() : ''}
     ${hoBarHtml()}
     ${hoTab === 'jour' ? wkStripHtml(hoDays(), hoKey(), 'hoPick') : ''}
     ${homeLayoutHtml()}
@@ -40161,6 +40173,7 @@ document.addEventListener('keydown', e => {
     case '/': {
       e.preventDefault();
       let qa = $('qaTasks') || $('qaHome');
+      if (!qa && state.view === 'home' && !isMobile()) { hsVoir('ajout'); break; }
       if (!qa) { if (state.view !== 'tasks') openSpace('tasks'); tsAjouter(true); qa = $('qaTasks'); }
       if (qa) qa.focus();
       break;
