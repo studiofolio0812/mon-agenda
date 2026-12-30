@@ -212,7 +212,7 @@
   .task-item.completed .task-name { text-decoration: line-through; color: var(--text-soft); }
   .task-meta { font-size: 12px; color: var(--text-soft); margin-top: 3px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .prio-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .cat-pill { font-size: 12px; padding: 2px 8px 2px 6px; border-radius: var(--radius-pill, 999px); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+  .cat-pill { font-size: 12px; padding: 2px 8px 2px 6px; border-radius: 6px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
   .pill-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   .empty-hint { font-size: 12.5px; color: var(--text-soft); padding: 8px 10px; line-height: 1.5; }
 
@@ -295,7 +295,7 @@
   .proj-banner .clear { color: var(--text-soft); font-size: 15px; }
   .proj-banner .clear:hover { color: var(--text); }
 
-  .proj-pill { font-size: 12px; padding: 1px 7px; border-radius: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+  .proj-pill { font-size: 12px; padding: 1px 7px; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 
   /* ---------- Main ---------- */
   .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -1937,6 +1937,8 @@
   /* Vue Liste « Mes tâches » : bandes de groupe pleine largeur + tableau éditable */
   .grp-band { display: flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
     margin: 22px 0 6px; font-size: 12px; background: var(--surface-2); color: var(--text-soft); }
+  .tnt, .grp-band.tnt { background: color-mix(in oklab, var(--g) var(--gp), var(--surface)); color: color-mix(in oklab, var(--gd) 38%, var(--text)); }
+  html[data-theme="dark"] .tnt { background: color-mix(in oklab, var(--g) 30%, var(--surface)); color: color-mix(in oklab, var(--gd) 25%, var(--text)); }
   .grp-band.late { background: #f7e4e2; color: #b4544f; }
   .grp-band.done-head { cursor: pointer; }
   .grp-band.done-head:hover { filter: brightness(.97); }
@@ -2123,7 +2125,7 @@
   .pt-name { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; max-width: 460px; }
   .pt-name.sub { font-weight: 400; } .pt-name .task-check { flex: none; }
   .pt-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .pt-n small { font-size: 12px; color: var(--text-soft); }
-  .pt-pj { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; min-height: 28px; padding: 3px 13px; border: 0; border-radius: 999px; font: 600 13.5px var(--font-sans); white-space: nowrap; }
+  .pt-pj { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; min-height: 28px; padding: 3px 13px; border: 0; border-radius: 8px; font: 600 13.5px var(--font-sans); white-space: nowrap; }
   button.pt-pj { cursor: pointer; }
   .pt-v { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-soft); }
   button.pt-v { cursor: pointer; } button.pt-v:hover { background: var(--surface-2); color: var(--text); } .pt-v svg { transition: transform .15s; } .pt-v[aria-expanded="true"] svg { transform: rotate(90deg); }
@@ -2199,7 +2201,7 @@
   .tl-row { display: flex; align-items: stretch; height: 34px; }
   .tl-row.tl-r-p { height: 40px; } .tl-row.tl-r-p.deux { height: 54px; } .tl-row.tl-r-t { height: 28px; }
   .tl-name { width: clamp(210px, 33%, 420px); flex: none; box-sizing: border-box; padding: 0 10px; font-size: 13px; cursor: pointer; display: flex; align-items: center; border-right: 1px solid var(--border); }
-  .tl-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; box-sizing: border-box; border-radius: 99px; }
+  .tl-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; box-sizing: border-box; border-radius: 8px; }
   .tl-r-p .tl-n { height: 32px; background: var(--c); color: var(--ci); font-weight: 600; }
   .tl-r-s .tl-n { background: color-mix(in oklab, var(--c) 16%, var(--surface)); color: var(--text); }
   .tl-r-s .tl-name:hover .tl-n { background: color-mix(in oklab, var(--c) 28%, var(--surface)); }
@@ -5052,7 +5054,17 @@
   .wk-by button, .dj-seg button { padding: 5px 12px; border: 0; border-radius: 7px; background: none; color: var(--text-soft); font: 500 13px var(--font-sans); cursor: pointer; white-space: nowrap; }
   .wk-by button.on, .dj-seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
   .wk-lien { border: 0; background: none; padding: 4px 0; color: var(--text); font: 500 13px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .wk-g { margin-top: 16px; }
+  .wk-g { margin-top: 16px; } .wk-g.plie { margin-top: 8px; }
+  .wk-tout { display: inline-flex; gap: 14px; margin-left: auto; }
+  .wk-g[data-pli] .wk-g-h { min-height: 32px; margin: 0; border-radius: 8px; cursor: pointer; } .wk-g[data-pli] > .wk-g-h:hover, .wk-et > .wk-g-h:hover { background: var(--surface-2); }
+  .wk-chev { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; } .plie > .wk-g-h .wk-chev svg, .tsk-fg > [aria-expanded="false"] svg { transform: rotate(-90deg); } .wk-chev:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .wk-n { margin-left: auto; flex: none; padding-right: 8px; font-size: 12.5px; font-weight: 400; color: var(--text-soft); font-variant-numeric: tabular-nums; } .wk-nom { min-width: 0; overflow-wrap: anywhere; }
+  .wk-g > .wk-corps { padding-left: 34px; }
+  .wk-et { margin-top: 4px; } .wk-et > .wk-g-h { font-size: 13.5px; font-weight: 500; } .wk-et > .wk-corps { padding-left: 34px; }
+  .wk-s { margin: 8px 0; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; } .wk-g .wk-s > .wk-g-h { min-height: 36px; border-radius: 0; border-width: 0 !important; font-size: 13.5px; font-weight: 500; } .wk-s .wk-n { color: inherit; } .wk-s > .wk-corps { padding: 0 10px; } .wk-s .wk-t:last-child { border-bottom: 0; }
+  .wk-sn { display: flex; gap: 12px; min-width: 0; } .wk-sn span:first-child { flex: none; font-variant-numeric: tabular-nums; } .wk-sn:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .wk-autres { margin: 12px 0 2px; font-size: 12.5px; color: var(--text-soft); }
+  .tsk-fg > .grp-band { width: 100%; min-height: 34px; margin: 6px 0 8px; border: 0; font: 400 13px var(--font-sans); text-align: left; cursor: pointer; } .tsk-fg > .grp-band .grp-head-label { text-transform: none; letter-spacing: 0; }
   .wk-g-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
   .wk-g-h .etq { font-size: 13px; }
   .wk-g-h .j::first-letter { text-transform: uppercase; }
@@ -19025,6 +19037,16 @@ function groupTasks(list, mode, all) {
   return groups;
 }
 
+/* Bandes et pastilles teintées : une couleur choisie très pâle est un peu soutenue (même teinte), pour rester
+   visible. La douceur se règle dans le CSS (.tnt). La couleur enregistrée ne change pas. */
+function teinteVisible(hex) {
+  const c = hexRgb(hex); if (!c) return hex || 'var(--surface-2)';
+  const [r, g, b] = c.map(v => v / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m;
+  if (l <= .87 || d < .015) return hex;
+  const S = Math.min(1, d / (1 - Math.abs(2 * l - 1))), h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return `hsl(${Math.round(h * 60)} ${Math.round(Math.min(S, .85) * 100)}% 87%)`;
+}
+const teinte = c => `--g:${teinteVisible(c)};--gd:${dotOf(c)};--gp:${relLum(c) > .6 ? 58 : 28}%`;
 // texte d'échéance d'une ligne : l'heure si elle en a une, sinon la date relative
 function taskDueText(t) {
   if (!t.due) return '';
@@ -19686,7 +19708,7 @@ function hwTaskRow(t, tk) {
     <span class="hw-cell hw-c-agenda" onclick="tblOpenCat('${t.id}',event)" title="Changer l'agenda">${c
       ? `<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span><span class="pill-txt">${esc(c.name)}</span></span>`
       : '<span class="hw-dim">agenda</span>'}</span>
-    <span class="hw-cell hw-c-prio" onclick="tblOpenPrio('${t.id}',event)" title="Changer la priorité"><span class="prio-pill" style="background:${tblTint(pc, .2)};color:${dotOf(pc)}"><span class="pill-dot" style="background:${pc}"></span><span class="pill-txt">${PRIO_LABEL[pr]}</span></span></span>
+    <span class="hw-cell hw-c-prio" onclick="tblOpenPrio('${t.id}',event)" title="Changer la priorité"><span class="prio-pill tnt" style="${teinte(pc)}"><span class="pill-dot" style="background:${pc}"></span><span class="pill-txt">${PRIO_LABEL[pr]}</span></span></span>
     <input type="date" class="hw-due ${late ? 'late' : ''}" value="${t.due || ''}" onchange="tblSetDue('${t.id}',event)" onclick="event.stopPropagation()" title="Changer l'échéance">
   </div>`;
 }
@@ -19777,19 +19799,49 @@ function hoWeekHtml() {
   const n = l.filter(t => t.done).length, coul = t => dotOf(djTaskCol(t));
   const seg = l.length > 60 ? `<i style="flex:${n};background:#1D9E75"></i><i style="flex:${l.length - n}"></i>` : [...l].sort((x, y) => !!y.done - !!x.done).map(t => `<i${t.done ? ` style="background:${coul(t)}"` : ''}></i>`).join('');
   let h = `<section class="wk-pan"><div class="wk-av"><span>${l.length ? 'Mes tâches de la semaine' : 'Aucune tâche cette semaine'}</span><span>${l.length ? `${n} faite${n > 1 ? 's' : ''} sur ${l.length}` : ''}</span></div>${l.length ? `<div class="wk-prog">${seg}</div>` : ''}
-    <div class="wk-tools"><div class="wk-by" role="group" aria-label="Ranger la semaine">${[['projet', 'Par projet'], ['jour', 'Par jour']].map(([k, t]) => `<button type="button" class="${by === k ? 'on' : ''}" aria-pressed="${by === k}" onclick="hoBy('${k}')">${t}</button>`).join('')}</div><button type="button" class="wk-lien" onclick="hoPreparer()">Préparer ma semaine</button></div>`;
+    <div class="wk-tools"><div class="wk-by" role="group" aria-label="Ranger la semaine">${[['projet', 'Par projet'], ['jour', 'Par jour']].map(([k, t]) => `<button type="button" class="${by === k ? 'on' : ''}" aria-pressed="${by === k}" onclick="hoBy('${k}')">${t}</button>`).join('')}</div><button type="button" class="wk-lien" onclick="hoPreparer()">Préparer ma semaine</button><span class="wk-tout"><button type="button" class="wk-lien" onclick="hoToutPlier(true)">Tout replier</button><button type="button" class="wk-lien" onclick="hoToutPlier(false)">Tout déplier</button></span></div>`;
   const grp = (tete, corps) => { h += `<div class="wk-g"><div class="wk-g-h">${tete}</div>${corps}</div>`; };
+  // un bloc que l'on replie : flèche, titre, avancement. niv : 'wk-g' (jour, projet), 'wk-s' (session), 'wk-et' (étape)
+  const cpt = x => x.length ? `<span class="wk-n">${x.filter(t => t.done).length} sur ${x.length}</span>` : '';
+  const pli = (niv, cle, nom, tete, x, corps, style) => { const on = !plie(cle);
+    return `<div class="${niv} ${on ? '' : 'plie'}" data-pli="${esc(cle)}"><div class="wk-g-h" ${style ? `style="${style}"` : ''} onclick="plier('${esc(cle)}')"><button type="button" class="wk-chev" aria-expanded="${on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(nom)}">${TS_CHEV}</button>${tete}${cpt(x)}</div>${on ? `<div class="wk-corps">${corps()}</div>` : ''}</div>`; };
+  const rangs = (x, d) => x.map(t => hoTaskHtml(t, d)).join('');
   if (by === 'projet') {
-    state.projects.forEach(p => { const x = l.filter(t => t.projectId === p.id); if (x.length) grp(`<span class="etq" style="${etqStyle(etqProj(p))};cursor:pointer" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)}<span class="etq-t">${esc(p.name)}</span></span>`, x.map(t => hoTaskHtml(t, 'jour')).join('')); });
-    const x = l.filter(t => !t.projectId || !projById(t.projectId)); if (x.length) grp('Sans projet', x.map(t => hoTaskHtml(t, 'jour')).join(''));
+    state.projects.forEach(p => {
+      const x = l.filter(t => t.projectId === p.id); if (!x.length) return;
+      // une sous-tâche sans étape suit celle de sa tâche
+      const et = t => etDans(p, t) || (t.parentId ? etDans(p, state.tasks.find(y => y.id === t.parentId) || {}) : null);
+      const parEt = etListe(p).map(e => [e, x.filter(t => et(t) === e)]).filter(y => y[1].length), hors = x.filter(t => !et(t));
+      h += pli('wk-g', 'wk:p:' + p.id, p.name, `<span class="etq" style="${etqStyle(etqProj(p))};cursor:pointer" title="Ouvrir le projet" onclick="event.stopPropagation();openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)}<span class="etq-t">${esc(p.name)}</span></span>`, x, () => !parEt.length ? rangs(x, 'jour')
+        : parEt.map(([e, y]) => pli('wk-et', 'wk:e:' + p.id + ':' + e.id, e.name, `${etIco(p, e, 14)}<span class="wk-nom">${esc(e.name)}</span>`, y, () => rangs(y, 'jour'))).join('')
+          + (hors.length ? pli('wk-et', 'wk:e:' + p.id + ':', 'Sans étape', '<span class="wk-nom">Sans étape</span>', hors, () => rangs(hors, 'jour')) : ''));
+    });
+    const x = l.filter(t => !t.projectId || !projById(t.projectId)); if (x.length) h += pli('wk-g', 'wk:p:', 'Sans projet', 'Sans projet', x, () => rangs(x, 'jour'));
   } else days.forEach(d => {
     const k = ymd(d), evs = eventsOn(d), x = l.filter(t => t.due === k); if (!evs.length && !x.length) return;
-    grp(`<span class="j">${isToday(d) ? "Aujourd'hui" : pwJour(d)}</span>`, evs.map(e => `<div class="wk-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><span>${isAllDayEv(e) ? 'journée' : e.start || ''}</span><span>${esc(e.title || 'Sans titre')}</span></div>`).join('') + x.map(t => hoTaskHtml(t, 'projet')).join(''));
+    // chaque tâche va dans la première session (ou le premier événement) à laquelle elle est liée ; une sous-tâche suit sa tâche
+    const place = {}, pris = new Set();
+    evs.forEach(e => { const ids = new Set(evLinkedTasks(e).map(t => t.id)); place[e.id] = x.filter(t => !pris.has(t.id) && (ids.has(t.id) || ids.has(t.parentId))); place[e.id].forEach(t => pris.add(t.id)); });
+    const reste = x.filter(t => !pris.has(t.id)), jour = isToday(d) ? "Aujourd'hui" : pwJour(d);
+    h += pli('wk-g', 'wk:j:' + k, jour, `<span class="j">${jour}</span>`, x, () => evs.map(e => {
+      const y = place[e.id], st = eventLook(e).style, nom = e.title || 'Sans titre', ouvre = `openEdit('event','${e.id}',event)`, dedans = `<span>${isAllDayEv(e) ? 'journée' : e.start || ''}</span><span>${esc(nom)}</span>`;
+      return y.length ? pli('wk-s', 'wk:s:' + k + ':' + e.id, nom, `<span class="wk-sn" title="Ouvrir" onclick="event.stopPropagation();${ouvre}">${dedans}</span>`, y, () => rangs(y, 'projet'), st) : `<div class="wk-e" style="${st}" onclick="${ouvre}">${dedans}</div>`;
+    }).join('') + (reste.length && pris.size ? '<div class="wk-autres">Autres tâches</div>' : '') + rangs(reste, 'projet'));
   });
   if (sans.length) grp(`Sans jour (${sans.length}) <button type="button" class="wk-lien" onclick="hoSansJour()" aria-expanded="${hoSans}">${hoSans ? 'Masquer' : 'Afficher'}</button>`, hoSans ? sans.map(t => hoTaskHtml(t, 'projet')).join('') : '');
   return h + '</section>';
 }
 function hoSansJour() { hoSans = !hoSans; render(); }
+/* Blocs repliés (semaine de l'accueil, fil groupé) : liste de clés dans state.plis. Les jours de plus de deux mois sont oubliés. */
+const plie = k => (state.plis || []).includes(k);
+function plier(k, on) {
+  const l = new Set(state.plis || []), vieux = ymd(addDays(new Date(), -60));
+  [].concat(k).forEach(x => (on === undefined ? !l.has(x) : on) ? l.add(x) : l.delete(x));
+  state.plis = [...l].filter(x => { const d = /^wk:.*?(\d{4}-\d\d-\d\d)/.exec(x); return !d || d[1] >= vieux; });
+  save(); render();
+}
+function hoToutPlier(on) { plier([...document.querySelectorAll('.wk-g[data-pli]')].map(e => e.dataset.pli), on); }
+Object.assign(window, { plier, hoToutPlier });
 const djTaskCol = t => { const p = t.projectId ? projById(t.projectId) : null; return p ? p.color || '#eae8e4' : taskColor(t); };
 Object.assign(window, { hoSetTab, hoWeek, hoPick, hoBy, hoPreparer, hoJour, hoSansJour });
 
@@ -20853,7 +20905,7 @@ function renderTasksSpace() {
   };
   const prioCell = t => {
     const pr = t.prio || 'med';
-    return `<td class="tbl-cell" onclick="tblOpenPrio('${t.id}',event)"><span class="prio-pill" style="background:${tblTint(prioCol(pr), .2)};color:${dotOf(prioCol(pr))}"><span class="pill-dot" style="background:${prioCol(pr)}"></span>${PRIO_LABEL[pr]}</span></td>`;
+    return `<td class="tbl-cell" onclick="tblOpenPrio('${t.id}',event)"><span class="prio-pill tnt" style="${teinte(prioCol(pr))}"><span class="pill-dot" style="background:${prioCol(pr)}"></span>${PRIO_LABEL[pr]}</span></td>`;
   };
 
   const ligne = (t, sub, gkey) => {
@@ -20896,8 +20948,8 @@ function renderTasksSpace() {
     } else {
       /* couleur de bande dérivée de g.pill (couleurs de statut personnalisables) : teinte
          claire en fond, version soutenue pour le texte. « En retard » garde sa teinte rouge. */
-      const tinted = g.pill ? `style="background:${tblTint(g.pill, .16)};color:${dotOf(g.pill)}"` : '';
-      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
+      const tinted = g.pill ? `style="${teinte(g.pill)}"` : '';
+      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : g.pill ? 'tnt' : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
     }
 
     g.items.forEach(t => {
@@ -21101,11 +21153,11 @@ function tsPanHtml(cfg) {
   const choix = (l, cur, k) => l.map(([v, n]) => `<button class="tsp-r" aria-pressed="${v === cur}" onclick="tsRegler('${k}','${v}')"><span>${esc(n)}</span>${v === cur ? svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>') : ''}</button>`).join('');
   const tete = (t, sous) => `<div class="tsp-h">${sous ? `<button class="et-b" aria-label="Retour" title="Retour" onclick="tsPanneau('menu')">${svg('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>` : ''}<b>${t}</b><button class="et-b" aria-label="Fermer" title="Fermer" onclick="tsPanneau(null)">✕</button></div>`;
   const tris = tsTris(), grps = kbGroupChoices().map(c => [c.value, c.label]), nom = (l, k) => (l.find(x => x[0] === k) || l[0])[1];
-  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === m.join()), noGrp = ['fil', 'projets', 'matrix'].includes(lay);
+  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === m.join()), noGrp = ['projets', 'matrix'].includes(lay), fil = lay === 'fil', grpF = [['', 'Aucun groupe']].concat(grps.filter(x => !['due', 'status'].includes(x[0])));
   if (tsPan === 'visuel') return tete('Visuel', 1) + `<div class="tsp-v">${TS_VISUELS.map(([v, l, d]) => `<button class="${lay === v ? 'on' : ''}" aria-pressed="${lay === v}" onclick="setTasksSpace('layout:${v}')">${svg(d)}<span>${l}</span></button>`).join('')}</div>`;
   if (tsPan === 'montrer') return tete('Montrer', 1) + TS_MOMENTS.map(([k, l]) => coche(m.includes(k), l, `tsCocher('${k}')`)).join('');
   if (tsPan === 'tri') return tete('Trier', 1) + `<div class="tsp-seg"><button aria-pressed="${!cfg.triDesc}" class="${cfg.triDesc ? '' : 'on'}" onclick="tsRegler('triDesc',false)">Croissant</button><button aria-pressed="${!!cfg.triDesc}" class="${cfg.triDesc ? 'on' : ''}" onclick="tsRegler('triDesc',true)">Décroissant</button></div>` + choix(tris, cfg.tri || 'due', 'tri');
-  if (tsPan === 'groupe') return tete('Grouper', 1) + choix(grps, cfg.groupBy, 'groupBy');
+  if (tsPan === 'groupe') return tete('Grouper', 1) + (fil ? choix(grpF, cfg.filGroup || '', 'filGroup') : choix(grps, cfg.groupBy, 'groupBy'));
   if (tsPan === 'props') {
     const l = tsProps(), gr = (t, on, lien) => { const x = l.filter(([k]) => tsPropVue(k) === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="tsPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => coche(on, n, `tsProp('${k}')`)).join('')}` : ''; };
     return tete('Propriétés affichées', 1) + `<input type="text" class="tsp-q" placeholder="Rechercher une propriété" aria-label="Rechercher une propriété" oninput="tsPropCherche(this.value)">` + gr('Affichées', true, 'Tout masquer') + gr('Masquées', false, 'Tout afficher');
@@ -21118,7 +21170,7 @@ function tsPanHtml(cfg) {
   const li = (k, d, l, val) => `<button class="tsp-r" onclick="tsPanneau('${k}')">${svg(d)}<span>${l}</span><i>${esc(String(val))}</i>${svg('<path d="M9 6l6 6-6 6"/>')}</button>`;
   return tete('Affichage') + li('visuel', TS_VISUELS.find(x => x[0] === lay)[2], 'Visuel', nom(TS_VISUELS, lay)) + li('montrer', TS_ICO.montrer, 'Montrer', base === 'active' ? 'À faire' : base === 'all' ? 'Tout' : m.length + ' sur ' + TS_MOMENTS.length)
     + (lay === 'matrix' ? '' : li('props', TS_ICO.props, 'Propriétés affichées', tsProps().filter(([k]) => tsPropVue(k)).length)) + li('filtre', TS_ICO.filtre, 'Filtrer', nf || '')
-    + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', nom(grps, cfg.groupBy)))
+    + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', fil ? nom(grpF, cfg.filGroup || '') : nom(grps, cfg.groupBy)))
     + '<hr>' + li('vues', TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '');
 }
 // dessine ou retire la fenêtre ; neuf = on vient de changer de menu
@@ -21148,7 +21200,7 @@ function tsLigneHtml(t, cfg, cmp, o, depth = 0) {
   const enf = lp.sub ? subtasksOf(t.id) : [], vus = enf.filter(x => avec || !x.done), plie = subCollapsed(t.id), nom = esc(t.title || 'Sans titre'), late = tsMoment(t) === 'late';
   const infos = (lp.project && p && o !== 'projet' && !depth ? `<span class="tbl-cell-inner" style="${etqStyle(etqProj(p))}">${esc(p.name)}</span>` : '')
     + (lp.cat && c && !depth ? `<span class="tbl-cell-inner" style="${etqStyle(etqCat(c))}">${esc(c.name)}</span>` : '')
-    + (lp.prio ? `<span class="prio-pill" style="background:${tblTint(prioCol(t.prio || 'med'), .2)};color:${dotOf(prioCol(t.prio || 'med'))}">${PRIO_LABEL[t.prio || 'med']}</span>` : '')
+    + (lp.prio ? `<span class="prio-pill tnt" style="${teinte(prioCol(t.prio || 'med'))}">${PRIO_LABEL[t.prio || 'med']}</span>` : '')
     + tsPlus(lp, '').filter(k => !(depth && k === 'parent')).map(k => tsValeur(t, k)).join('') + kbCustomCellsHtml(t, { cardProps: lp, groupBy: '' });
   return `<div class="tsk-l ${t.done ? 'fait' : ''}" style="${depth ? `padding-left:${depth * 24}px` : ''}">
     ${vus.length ? `<button class="pt-v" aria-expanded="${!plie}" aria-label="${plie ? 'Déplier' : 'Replier'} ${nom}" onclick="toggleSubtasks('${t.id}',event)">${ICON_CHEV}</button>` : '<span class="pt-v"></span>'}${caseHtml(t)}
@@ -21159,13 +21211,22 @@ function tsLigneHtml(t, cfg, cmp, o, depth = 0) {
 }
 const tsFaitesHtml = (l, cfg, cmp) => !l.length ? '' : `<button class="et-fb" aria-expanded="${!state.tasksDoneCollapsed}" onclick="toggleTasksDone()"><span class="sub-chev ${state.tasksDoneCollapsed ? '' : 'open'}">${ICON_CHEV}</span>Terminées <b>${l.length}</b></button>${state.tasksDoneCollapsed ? '' : l.map(t => tsLigneHtml(t, cfg, cmp)).join('')}`;
 function tsFilHtml(list, cfg, cmp) {
+  const g = cfg.filGroup && kbGroupChoices().some(c => c.value === cfg.filGroup) ? cfg.filGroup : '';
+  if (!g) return tsFilJours(list, cfg, cmp);
+  const l = groupTasks(list, g).filter(x => !x.done), ret = topLevelTasks(list).filter(t => !t.done && t.due && t.due < ymd(new Date())).length;
+  return tsFilReport(ret) + l.map(x => { const cle = 'fil:' + g + ':' + x.key, on = !plie(cle);
+    return `<section class="tsk-fg"><button class="grp-band ${x.pill ? 'tnt' : ''}" ${x.pill ? `style="${teinte(x.pill)}"` : ''} aria-expanded="${on}" onclick="plier('${esc(cle)}')">${TS_CHEV}<span class="grp-head-label">${esc(x.label)}</span> <span class="grp-n">· ${x.items.length}</span></button>${on ? tsFilJours(x.items, cfg, cmp, true) : ''}</section>`; }).join('')
+    + tsFaitesHtml(topLevelTasks(list).filter(t => t.done), cfg, cmp);
+}
+const tsFilReport = n => n ? `<div class="tsk-rep"><span>${n} en retard</span><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button></div>` : '';
+function tsFilJours(list, cfg, cmp, groupe) {
   const today = ymd(new Date()), tops = topLevelTasks(list), l = tops.filter(t => !t.done), jours = {};
   l.forEach(t => (jours[t.due || ''] = jours[t.due || ''] || []).push(t));
-  if (tsMontre(cfg).includes('today') && !jours[today]) jours[today] = [];
+  if (!groupe && tsMontre(cfg).includes('today') && !jours[today]) jours[today] = [];
   const cles = Object.keys(jours).sort((a, b) => (a || '9999').localeCompare(b || '9999')), demain = ymd(addDays(new Date(), 1)), retards = l.filter(t => t.due && t.due < today).length;
-  return (retards ? `<div class="tsk-rep"><span>${retards} en retard</span><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button></div>` : '')
+  return (groupe ? '' : tsFilReport(retards))
     + cles.map(k => `<div class="tsk-j ${k === today ? 'auj' : k && k < today ? 'late' : ''}"><div class="tsk-jd"><b>${k ? fmtDateShort(k) : 'Sans date'}</b>${k ? `<span>${k === today ? "aujourd'hui" : k === demain ? 'demain' : DOW_LONG[parseYmd(k).getDay()].toLowerCase()}</span>` : ''}</div><div class="tsk-jl">${jours[k].map(t => tsLigneHtml(t, cfg, cmp, 'jour')).join('') || '<div class="tsk-0">Rien de prévu</div>'}</div></div>`).join('')
-    + tsFaitesHtml(tops.filter(t => t.done), cfg, cmp);
+    + (groupe ? '' : tsFaitesHtml(tops.filter(t => t.done), cfg, cmp));
 }
 function tsProjetsHtml(list, cfg, cmp) {
   const tops = topLevelTasks(list);
@@ -21656,7 +21717,7 @@ function svToggle(kind, e) {
 }
 function svFieldsToSave(kind) {
   const cfg = fltCfg(kind);
-  if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter, montrer: cfg.montrer || [], tri: cfg.tri || 'due', triDesc: !!cfg.triDesc, listProps: cfg.listProps, cardProps: cfg.cardProps };
+  if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter, montrer: cfg.montrer || [], tri: cfg.tri || 'due', triDesc: !!cfg.triDesc, filGroup: cfg.filGroup || '', listProps: cfg.listProps, cardProps: cfg.cardProps };
   return { filterTree: cfg.filterTree, sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties) };
 }
 function svSave(kind, e) {
@@ -38768,8 +38829,8 @@ function renderKanban(c, rows, view) {
 }
 // bande de groupe pour la vue Table (ligne pleine largeur, colspan)
 function groupBandRow(g, colspan) {
-  const style = g.color ? `style="background:${tblTint(g.color, .16)};color:${dotOf(g.color)}"` : '';
-  return `<tr class="grp-band-row"><td colspan="${colspan}"><div class="grp-band" ${style}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span></div></td></tr>`;
+  const style = g.color ? `style="${teinte(g.color)}"` : '';
+  return `<tr class="grp-band-row"><td colspan="${colspan}"><div class="grp-band ${g.color ? 'tnt' : ''}" ${style}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span></div></td></tr>`;
 }
 // en-tête de groupe pour les vues Liste / Galerie / blocs de note
 function groupHeaderHtml(g) {
