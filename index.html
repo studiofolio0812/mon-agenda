@@ -1211,7 +1211,6 @@
   .overdue-btn:hover { background: #c0564f; color: #fff; }
 
   /* --- Accueil : tableau de bord (ordinateur) --- */
-  .home > .ho-chips + .overdue-bar { margin-top: 12px; }
   .hs-tete { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; min-height: 38px; margin-bottom: 6px; }
   .hs-hello { font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
   .hs-resume { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--text-soft); }
@@ -4101,32 +4100,18 @@
     .day-strip + .time-grid .tg-head { display: none; }
 
     /* --- Accueil « Aujourd'hui » --- */
-    .home { padding: 16px 14px 30px; }
-    .ho-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .ho-head-main { min-width: 0; }
-    .ho-hello { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
-    .ho-date { font-size: 13.5px; color: var(--text-faint); margin-top: 2px; }
-    /* Bulle « i » (prédiction des règles), petite, en haut à droite : cachée, montrée au clic/survol. */
-    .ho-info-wrap { position: relative; flex: none; margin-top: 2px; }
-    .ho-info { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border-strong);
-      background: var(--surface); color: var(--text-soft); display: grid; place-items: center; cursor: pointer; padding: 0; }
-    .ho-info:active { transform: scale(.93); }
-    .ho-info-pop { position: absolute; top: 32px; right: 0; width: 210px; max-width: 72vw;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      box-shadow: var(--shadow-md); padding: 10px 12px; font-size: 13px; line-height: 1.42;
-      color: var(--text); z-index: 60; cursor: pointer; display: none; }
-    .ho-info-pop::after { content: ''; position: absolute; top: -6px; right: 8px; width: 11px; height: 11px;
-      background: var(--surface); border-left: 1px solid var(--border); border-top: 1px solid var(--border);
-      transform: rotate(45deg); }
-    .ho-info-pop.open { display: block; }
-    .ho-info-wrap:hover .ho-info-pop { display: block; }
-    /* Ligne de synthèse compacte (remplace les 4 tuiles le 2026-12-27) : une seule ligne,
-       le planning du jour remonte d'autant. */
-    .ho-summary { font-size: 14px; color: var(--text-soft); line-height: 1.5; }
-    .ho-summary b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
-    .ho-sum-sep { margin: 0 7px; color: var(--text-faint); }
-    .ho-sum-warn, .ho-sum-warn b { color: #b4544f; }
-    /* Raccourcis santé + habitudes en petites pastilles, qui disparaissent une fois faites. */
+    .home { padding: 8px 14px 30px; }
+    .hm-l { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .hm-d { flex: none; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font: 600 17px var(--font-sans); letter-spacing: -.01em; white-space: nowrap; }
+    .hm-is { display: flex; min-width: 0; margin-right: -4px; }
+    .hm-i { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; min-height: 40px; padding: 0 6px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 500 14px var(--font-sans); font-variant-numeric: tabular-nums; }
+    .hm-i svg { flex: none; color: var(--text-soft); } .hm-i[aria-expanded="true"] { background: var(--surface-2); }
+    .hm-i.late, .hm-i.late svg { color: #b4544f; } html[data-theme="dark"] .hm-i.late, html[data-theme="dark"] .hm-i.late svg { color: #e59a94; }
+    .hm-pt { width: 7px; height: 7px; margin-left: -4px; align-self: flex-start; margin-top: 10px; border-radius: 50%; background: var(--accent); }
+    .hm-pan { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); } .hm-pan.late { background: rgba(180,84,79,.12); }
+    .hm-pan .ho-chips, .hm-pan .ho-habdots { margin-top: 0; } .hm-cyc { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: none; text-align: left; font: 400 14px/1.45 var(--font-sans); color: var(--text); }
+    .hm-t { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0; border: 0; background: none; color: var(--text); font: 400 14.5px var(--font-sans); text-align: left; } .hm-t span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hm-t small { flex: none; font-size: 12.5px; color: var(--text-soft); }
+    .hm-pb { display: flex; align-items: center; gap: 12px; margin-top: 8px; } .hm-plus { min-height: 36px; padding: 0; border: 0; background: none; color: var(--text-soft); font: 400 13.5px var(--font-sans); text-decoration: underline; }
     .ho-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
     .ho-chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
       padding: 6px 12px; font-size: 12.5px; color: var(--text-soft); cursor: pointer; line-height: 1.2;
@@ -4216,20 +4201,23 @@
        toute la largeur. L'heure passe à droite (et disparaît si absente, au lieu de
        réserver une colonne vide à gauche) ; la case à cocher reste alignée à gauche
        sur toutes les lignes. Les titres longs s'affichent sur 2 lignes au lieu d'être coupés. */
-    .ho-list .ag-item, .mm-day .ag-item { gap: 8px; }
-    .ho-list .ag-time, .mm-day .ag-time { order: 9; width: auto; flex: none; margin-left: 4px;
+    .ho-list .ag-item, .mm-day .ag-item, .agenda .ag-item { gap: 8px; }
+    .ho-list .ag-time, .mm-day .ag-time, .agenda .ag-time { order: 9; width: auto; flex: none; margin-left: 4px;
       font-size: 12px; align-self: flex-start; padding-top: 2px; }
-    .ho-list .ag-time:empty, .mm-day .ag-time:empty { display: none; margin: 0; }
-    .ho-list .ag-chip, .mm-day .ag-chip { align-items: flex-start; }
-    .ho-list .ag-chip.task-lite, .mm-day .ag-chip.task-lite { padding: 8px 10px; }
-    .ho-list .ag-title, .mm-day .ag-title { white-space: normal; line-height: 1.35;
+    .ho-list .ag-time:empty, .mm-day .ag-time:empty, .agenda .ag-time:empty { display: none; margin: 0; }
+    .ho-list .ag-chip, .mm-day .ag-chip, .agenda .ag-chip { align-items: flex-start; }
+    .ho-list .ag-chip.task-lite, .mm-day .ag-chip.task-lite, .agenda .ag-chip.task-lite { padding: 8px 10px; }
+    .ho-list .ag-title, .mm-day .ag-title, .agenda .ag-title { white-space: normal; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     /* tâches d'une session : barre alignée sur le bord gauche du bloc (retrait = padding de .ag-item), titres sur 2 lignes */
-    .ho-list .ev-checklist, .mm-day .ev-checklist { margin-left: 8px; }
-    .ho-list .evc-item, .mm-day .evc-item { align-items: flex-start; }
-    .ho-list .evc-txt, .mm-day .evc-txt { white-space: normal; line-height: 1.35;
+    .ho-list .ev-checklist, .mm-day .ev-checklist, .agenda .ev-checklist { margin-left: 8px; }
+    .ho-list .evc-item, .mm-day .evc-item, .agenda .evc-item { align-items: flex-start; }
+    .ho-list .evc-txt, .mm-day .evc-txt, .agenda .evc-txt { white-space: normal; line-height: 1.35;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
+    .agenda .ag-day { gap: 10px; }
+    .agenda .ag-item.habit .ag-title { flex: 1; }
+    .agenda .ag-item { padding: 5px 0; } .agenda .ev-checklist { margin-left: 0; }
     /* --- Mail mobile épuré (façon Gmail) — tâche C, 2026-12-27 --- */
     .mail-mob { padding: 0; }
     .mmail-top { display: flex; align-items: center; gap: 6px; padding: 8px 8px 4px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
@@ -17621,73 +17609,42 @@ function dayEntries(d, styled, opts) {
    (Propre au téléphone ; sur ordinateur on retombe sur le mois.)
    ============================================================ */
 function renderHomeMobile() {
-  const today = new Date();
-  const tk = ymd(today);
-  const nowMin = today.getHours() * 60 + today.getMinutes();
-
-  const tasksToday = state.tasks.filter(t => t.due === tk && !t.done && catVisible(t.catId));
-  const overdue = state.tasks.filter(t => !t.done && t.due && t.due < tk && catVisible(t.catId));
-  let habDue = 0, habDone = 0;
-  (state.habits || []).forEach(h => { if (habitScheduledOn(h, today)) { habDue++; if (habitDayDone(h, today)) habDone++; } });
-  const evToday = state.events.filter(e => e.date === tk && !isAllDayEv(e) && e.start && catVisible(e.catId))
-    .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-  const nextEv = evToday.find(e => timeToMin(e.start) >= nowMin);
-
-  const heure = today.getHours();
-  const greet = heure < 12 ? 'Bonjour' : heure < 18 ? 'Bon après-midi' : 'Bonsoir';
-  const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
-
-  // Ligne de synthèse compacte (remplace les 4 grosses tuiles) : « 7 tâches · 0/3 habitudes · 2 événements ».
-  // Le retard n'apparaît qu'en cas de retard. (Demandé le 2026-12-27 pour remonter le planning.)
-  const sumSeg = [];
-  sumSeg.push(`<b>${tasksToday.length}</b> ${tasksToday.length > 1 ? 'tâches' : 'tâche'}`);
-  if (habDue) sumSeg.push(`<b>${habDone}/${habDue}</b> habitudes`);
+  const today = new Date(), tk = ymd(today);
+  const retard = overdueTasks();
+  const nTaches = state.tasks.filter(t => t.due === tk && !t.done && catVisible(t.catId)).length;
+  const evToday = state.events.filter(e => e.date === tk && !isAllDayEv(e) && e.start && catVisible(e.catId));
   const nBlocs = evToday.filter(isBlockEv).length, nEvts = evToday.length - nBlocs;
-  sumSeg.push(`<b>${nEvts}</b> ${nEvts > 1 ? 'événements' : 'événement'}`);
-  if (nBlocs) sumSeg.push(`<b>${nBlocs}</b> ${nBlocs > 1 ? 'sessions' : 'session'}`);
-  if (overdue.length) sumSeg.push(`<span class="ho-sum-warn"><b>${overdue.length}</b> en retard</span>`);
-  const summaryHtml = `<div class="ho-summary">${sumSeg.join('<span class="ho-sum-sep">·</span>')}</div>`;
+  const occs = habitsOn(today), habFaites = occs.filter(x => habitIsDone(x.habit.id, tk, x.time)).length;
+  const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
-  // Raccourcis santé + habitudes regroupés en une ligne de petites pastilles, qui disparaissent
-  // une fois faites (2026-12-27). « Noter ma journée » et « Règles ? » s'effacent dès que la
-  // journée santé est renseignée ; la pastille habitudes dès qu'il n'en reste aucune à cocher.
   const hlog = (typeof healthLogFor === 'function' ? healthLogFor(tk) : null) || {};
   const healthNoted = hlog.moodVal != null || !!hlog.mood || hlog.energy != null || hlog.sleepHours != null
     || !!hlog.bedTime || !!hlog.wakeTime || !!hlog.note || (Array.isArray(hlog.signals) && hlog.signals.length);
-  const reglesOn = !!hlog.cycle;
-  const chips = [];
-  if (!healthNoted) chips.push(`<button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">+ Noter ma journée santé</button>`);
-  if (!healthNoted) chips.push(reglesOn
-    ? `<button class="ho-chip ho-chip-on" onclick="event.stopPropagation(); toggleCycleToday()" title="Retirer : je n\u2019ai pas mes règles aujourd\u2019hui">\u2713 Règles notées</button>`
-    : `<button class="ho-chip" onclick="event.stopPropagation(); toggleCycleToday()">Règles aujourd\u2019hui ?</button>`);
-  const chipsHtml = chips.length ? `<div class="ho-chips">${chips.join('')}</div>` : '';
-  // Les habitudes du jour sont des pastilles colorées (couleur + icône), cochables d'un tap.
-  const habDotsHtml = homeHabitDots(today, tk);
-  // La prédiction des règles (« Tes règles devraient arriver dans X jours… ») passe dans une
-  // petite bulle « i » en haut à droite (2026-12-27) : cachée par défaut, montrée au clic / au
-  // survol, pour ne pas prendre de place. Le tap sur le texte ouvre la section Santé.
   const cyc = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
-  const infoHtml = cyc ? `<div class="ho-info-wrap">
-      <button class="ho-info" onclick="toggleHomeInfo(event)" aria-label="Infos cycle" title="Infos cycle">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.3v4.7"/><circle cx="12" cy="7.8" r="0.5" fill="currentColor" stroke="none"/></svg>
-      </button>
-      <div class="ho-info-pop" id="homeInfoPop" onclick="openSpace('health')">${esc(cyc.text)}</div>
-    </div>` : '';
+
+  /* Haut de page sur UNE ligne (maquette C, 2026-12-30) : la date, puis une icône + un nombre par information.
+     Tâches et événements ouvrent leur écran ; retard, habitudes et santé déplient un panneau juste dessous (hsOuvert, un seul à la fois). */
+  if ((hsOuvert === 'retard' && !retard.length) || (hsOuvert === 'hab' && !occs.length)) hsOuvert = null;
+  const ico = (d, n, titre, clic, cle, cls) => `<button class="hm-i ${cls || ''}" title="${titre}" aria-label="${titre}" ${cle ? `aria-expanded="${hsOuvert === cle}"` : ''} onclick="${cle ? `hsVoir('${cle}')` : clic}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${n}</button>`;
+  const icones = [
+    retard.length ? ico('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16h.01"/>', retard.length, pl(retard.length, 'tâche') + ' en retard', '', 'retard', 'late') : '',
+    ico('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.500 2.500 4.500-5.500"/>', nTaches, pl(nTaches, 'tâche') + " aujourd'hui", "openSpace('tasks')"),
+    ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', evToday.length, pl(nEvts, 'événement') + (nBlocs ? ' et ' + pl(nBlocs, 'session') : ''), `goToDay('${tk}')`),
+    occs.length ? ico('<path d="M5 11V9.500a3.500 3.500 0 0 1 3.500-3.500H19M16 3l3 3-3 3M19 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5M8 21l-3-3 3-3"/>', habFaites + '/' + occs.length, 'Habitudes du jour : ' + habFaites + ' sur ' + occs.length, '', 'hab') : '',
+    ico('<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.600 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>', healthNoted ? '' : '<i class="hm-pt"></i>', healthNoted ? 'Santé : journée notée' : 'Santé : journée à noter', '', 'sante')
+  ].join('');
+
+  let pan = '';
+  if (hsOuvert === 'retard') pan = `<div class="hm-pan late">${retard.slice().sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5).map(t => `<button class="hm-t" onclick="openPage('tasks','${t.id}')"><span>${esc(t.title || 'Sans titre')}</span><small>${esc(fmtDateShort(t.due))}</small></button>`).join('')}
+      <div class="hm-pb"><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button>${retard.length > 5 ? `<button class="hm-plus" onclick="openSpace('tasks')">Voir les ${retard.length}</button>` : ''}</div></div>`;
+  else if (hsOuvert === 'hab') pan = `<div class="hm-pan">${homeHabitDots(today, tk)}</div>`;
+  else if (hsOuvert === 'sante') pan = `<div class="hm-pan">${cyc ? `<button class="hm-cyc" onclick="openSpace('health')">${esc(cyc.text)}</button>` : ''}<div class="ho-chips">
+      <button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">${healthNoted ? '\u2713 Journée notée' : '+ Noter ma journée santé'}</button>
+      ${hlog.cycle ? `<button class="ho-chip ho-chip-on" onclick="toggleCycleToday()" title="Retirer : je n\u2019ai pas mes règles aujourd\u2019hui">\u2713 Règles notées</button>` : `<button class="ho-chip" onclick="toggleCycleToday()">Règles aujourd\u2019hui ?</button>`}</div></div>`;
 
   let html = `<div class="home">
-    <div class="ho-head">
-      <div class="ho-head-main">
-        <div class="ho-hello">${greet}</div>
-        <div class="ho-date">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
-      </div>
-      ${infoHtml}
-    </div>
-    ${summaryHtml}
-    ${chipsHtml}
-    ${habDotsHtml}`;
-
-  // Les tâches en retard (bandeau court, conditionnel) restent en tête : actionnables d'un coup d'œil.
-  html += overdueBarHtml();
+    <div class="hm-l"><button class="hm-d" onclick="goToDay('${tk}')" title="Ouvrir la journée">${DOW_SHORT[today.getDay()].replace(/^./, x => x.toUpperCase())}. ${today.getDate()} ${MONTHS_SHORT[today.getMonth()]}</button><div class="hm-is">${icones}</div></div>
+    ${pan}`;
 
   // L'encadré « prochain événement » a été retiré de l'accueil mobile le 2026-12-27 :
   // le déroulé complet de la journée juste en dessous montre déjà les événements à venir.
@@ -17696,7 +17653,6 @@ function renderHomeMobile() {
   // on ne devait plus scroller longtemps avant de le voir). L'ajout rapide + la boîte de
   // réception passent EN DESSOUS de la liste.
   const entrees = dayEntries(today, true, { skipHabits: true });
-  html += `<div class="ho-sec-title">Aujourd'hui</div>`;
   html += entrees.length
     ? `<div class="ag-items ho-list">${entrees.map(e => e.html).join('')}</div>`
     : `<div class="mm-empty">Rien de prévu aujourd'hui. Touche <b>+</b> pour ajouter.</div>`;
@@ -17967,19 +17923,6 @@ function homeHabitDots(d, k) {
   }).join('');
   return `<div class="ho-habdots">${dots}</div>`;
 }
-
-// Bulle « i » de l'accueil : ouvre/ferme l'info cycle ; se referme si on tape ailleurs.
-function toggleHomeInfo(ev) {
-  if (ev) ev.stopPropagation();
-  const pop = document.getElementById('homeInfoPop');
-  if (!pop) return;
-  const open = pop.classList.toggle('open');
-  if (open) {
-    const close = e => { if (!e.target.closest('.ho-info-wrap')) { pop.classList.remove('open'); document.removeEventListener('click', close); } };
-    setTimeout(() => document.addEventListener('click', close), 0);
-  }
-}
-window.toggleHomeInfo = toggleHomeInfo;
 
 /* ============================================================
    ESPACE HABITUDES — séries (streaks) + vue de la semaine
@@ -37636,13 +37579,30 @@ const ICON_LIB = {
   manette:   '<path d="M7.6 7h8.8a5 5 0 0 1 4.8 6.4l-1 3.6a2.2 2.2 0 0 1-4 .5L15 15H9l-1.2 2.5a2.2 2.2 0 0 1-4-.5l-1-3.6A5 5 0 0 1 7.6 7z"/><path d="M6.5 11h3M8 9.5v3"/><circle cx="15.5" cy="10.5" r=".95" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12.5" r=".95" fill="currentColor" stroke="none"/>',
   skincare:  '<circle cx="12" cy="13.5" r="8"/><path d="M4.4 11.6a8 8 0 0 1 15.2 0c-2.2-1.1-4.8-1.7-7.6-1.7s-5.4.6-7.6 1.7z"/><path d="M12 2.8c1.2.6 1.2 2.2 0 2.8-1.2-.6-1.2-2.2 0-2.8z"/><circle cx="8.8" cy="14" r="1.8"/><circle cx="15.2" cy="14" r="1.8"/><circle cx="8.8" cy="14" r=".45" fill="currentColor" stroke="none"/><circle cx="15.2" cy="14" r=".45" fill="currentColor" stroke="none"/><path d="M9.8 17.8a3 3 0 0 0 4.4 0"/>',
   sushi:     '<ellipse cx="12" cy="8.500" rx="8" ry="4.500"/><path d="M4 8.500v7C4 18 7.600 20 12 20s8-2 8-4.500v-7"/><ellipse cx="12" cy="8.500" rx="3.400" ry="1.700"/>',
+  // — idées de Clémence (Notion, 2026-12-30) —
+  formes: '<rect x="3.5" y="8" width="8" height="8" rx="1.8"/><circle cx="17" cy="6.5" r="3"/><path d="M16.500 13l4 7h-8z"/>',
+  curseurs: '<path d="M3.500 8h9M18.500 8h2M3.500 16h3M12.500 16h8"/><circle cx="15.500" cy="8" r="3"/><circle cx="9.500" cy="16" r="3"/>',
+  planning: '<rect x="3.500" y="4.500" width="11" height="3.600" rx="1.800"/><rect x="9" y="10.200" width="11.500" height="3.600" rx="1.800"/><rect x="5" y="15.900" width="9" height="3.600" rx="1.800"/>',
+  tendance: '<path d="M3.500 17.500l5.500-6 4 4 7-8.500"/><path d="M15 6.500h5.500V12"/>',
+  coche: '<path d="M4.500 12.800l5 5L19.500 7"/>',
+  duo: '<circle cx="8" cy="5.500" r="2.300"/><circle cx="16" cy="5.500" r="2.300"/><rect x="6" y="10" width="4" height="11" rx="2"/><rect x="14" y="10" width="4" height="11" rx="2"/>',
+  engrenages: '<circle cx="9" cy="14.500" r="4.200"/><circle cx="9" cy="14.500" r="1.200"/><path d="M9 8.300v2M9 18.700v2M2.800 14.500h2M13.200 14.500h2M4.600 10.100l1.400 1.400M12 17.500l1.400 1.400M4.600 18.900L6 17.500M12 11.500l1.400-1.400"/><circle cx="18" cy="6" r="2.300"/><path d="M18 2.200v1.500M18 8.300v1.500M14.200 6h1.500M20.300 6h1.500"/>',
+  lignes: '<rect x="3.500" y="4" width="17" height="4" rx="1.500"/><rect x="3.500" y="10" width="17" height="4" rx="1.500"/><rect x="3.500" y="16" width="17" height="4" rx="1.500"/>',
+  plus: '<path d="M12 4.500v15M4.500 12h15"/>',
+  fleche: '<path d="M4 12h16M13.500 5.500L20 12l-6.500 6.500"/>',
+  debut: '<path d="M4.500 4v16"/><path d="M8.500 12H20M15 7l5 5-5 5"/>',
+  avancement: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5h5a5 5 0 1 1-5-5z"/>',
+  reception: '<path d="M6.500 5h11l3 8v4.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V13z"/><path d="M3.500 13H8l1.500 2.500h5L16 13h4.500"/>',
+  contact: '<rect x="4" y="3.500" width="16" height="17" rx="2.500"/><circle cx="12" cy="10" r="2.500"/><path d="M7.500 17a4.600 4.600 0 0 1 9 0"/>',
+  copie: '<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>',
+  curseur: '<path d="M11 11l9.500 3.500-4.200 1.800-1.800 4.200z"/><path d="M8.300 18.600A8 8 0 1 1 19.200 9"/>',
 };
 const ICON_NAMES = Object.keys(ICON_LIB);
 // ===== Catégories thématiques du sélecteur d'icônes =====
 const ICON_CATS = [
-  { id: 'reperes',   label: 'Repères',               names: ['etoile', 'coeur', 'drapeau', 'marque', 'epingle', 'cible', 'valide', 'loupe', 'cadeau', 'trophee', 'medaille', 'couronne', 'diamant', 'oeil', 'pouce', 'smiley'] },
-  { id: 'perso',     label: 'Personnes',             names: ['personne', 'equipe', 'famille', 'patte'] },
-  { id: 'travail',   label: 'Travail & études',      names: ['idee', 'crayon', 'livre', 'document', 'dossier', 'bloc', 'graphique', 'mallette', 'regle', 'calcul', 'etiquette', 'archive', 'plume', 'presentation', 'ecole'] },
+  { id: 'reperes',   label: 'Repères',               names: ['etoile', 'coeur', 'drapeau', 'marque', 'epingle', 'cible', 'valide', 'loupe', 'cadeau', 'trophee', 'medaille', 'couronne', 'diamant', 'oeil', 'pouce', 'smiley', 'coche', 'plus', 'fleche', 'debut', 'formes'] },
+  { id: 'perso',     label: 'Personnes',             names: ['personne', 'equipe', 'duo', 'contact', 'famille', 'patte'] },
+  { id: 'travail',   label: 'Travail & études',      names: ['idee', 'crayon', 'livre', 'document', 'dossier', 'bloc', 'graphique', 'mallette', 'regle', 'calcul', 'etiquette', 'archive', 'plume', 'presentation', 'ecole', 'planning', 'tendance', 'lignes', 'avancement', 'copie'] },
   { id: 'cuisine',   label: 'Cuisine & restaurant',  names: ['cafe', 'gateau', 'couverts', 'casserole', 'bol', 'verre', 'sushi'] },
   { id: 'transport', label: 'Transport & voyage',    names: ['voiture', 'train', 'bus', 'velo', 'avion', 'valise', 'carte', 'boussole', 'monde', 'fusee'] },
   { id: 'loisirs',   label: 'Loisirs & culture',     names: ['kdrama', 'clap', 'video', 'image', 'appareil', 'musique', 'micro', 'casque', 'manette', 'palette', 'pinceau', 'ciseaux'] },
@@ -37650,8 +37610,8 @@ const ICON_CATS = [
   { id: 'sante',     label: 'Santé & bien-être',     names: ['pouls', 'halteres', 'pilule', 'croix_med', 'stethoscope', 'thermometre', 'seringue', 'pansement', 'dent', 'skincare'] },
   { id: 'nature',    label: 'Nature & météo',        names: ['soleil', 'lune', 'nuage', 'parapluie', 'eclair', 'goutte', 'flamme', 'montagne', 'arbre', 'fleur', 'feuille'] },
   { id: 'argent',    label: 'Argent & courses',      names: ['euro', 'billet', 'carte_b', 'panier', 'boutique', 'colis'] },
-  { id: 'tech',      label: 'Tech & écrans',         names: ['ecran', 'portable', 'telephone', 'serveur', 'imprimante', 'wifi', 'batterie', 'code', 'reglages'] },
-  { id: 'com',       label: 'Communication & temps', names: ['courrier', 'message', 'megaphone', 'envoi', 'partage', 'lien', 'attache', 'hashtag', 'horloge', 'calendrier', 'sablier', 'alarme', 'cloche'] },
+  { id: 'tech',      label: 'Tech & écrans',         names: ['ecran', 'portable', 'telephone', 'serveur', 'imprimante', 'wifi', 'batterie', 'code', 'reglages', 'engrenages', 'curseurs', 'curseur'] },
+  { id: 'com',       label: 'Communication & temps', names: ['courrier', 'reception', 'message', 'megaphone', 'envoi', 'partage', 'lien', 'attache', 'hashtag', 'horloge', 'calendrier', 'sablier', 'alarme', 'cloche'] },
 ];
 // table nom -> catégorie, avec filet de sécurité : tout nom non classé va dans « Divers »
 const ICON_CAT_OF = (() => {
@@ -37700,7 +37660,7 @@ function icoPickCat(btn, cat) {
 window.icoPickCat = icoPickCat;
 /* Partie remplie de chaque icône, pour le style « touche de couleur » : par défaut le premier
    élément fermé ; ici les exceptions (numéros d'éléments) et les fonds dessinés à part. */
-const ICO_PLEIN = { epingle: [1], video: [0, 1], musique: [1, 2], personne: [0, 1], equipe: [0, 1], graphique: [], code: [], lien: [],
+const ICO_PLEIN = { formes: [0, 1, 2], curseurs: [1, 2], planning: [0, 1, 2], tendance: [], duo: [0, 1, 2, 3], engrenages: [0, 3], lignes: [0, 1, 2], avancement: [1], epingle: [1], video: [0, 1], musique: [1, 2], personne: [0, 1], equipe: [0, 1], graphique: [], code: [], lien: [],
   attache: [], ciseaux: [0, 1], voiture: [0], velo: [0, 1], patte: [4], halteres: [1, 2], pouls: [], casque: [1, 2], serveur: [0, 1], wifi: [],
   sablier: [1], archive: [0, 1], corbeille: [2], partage: [0, 1, 2], stethoscope: [2], plante: [0, 2], hashtag: [], pouce: [0, 1], euro: [],
   bol: [1], famille: [0, 1, 2, 3], sushi: [1], maison: [], panier: [], lit: [], plume: [] };
