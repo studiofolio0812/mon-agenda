@@ -1684,7 +1684,7 @@
   /* session (« bloc » dans le code) : posée DERRIÈRE les événements et tâches du même créneau */
   /* sessions : pas de contour ; un filet de la couleur de la page sépare deux sessions qui se touchent */
   .ev-block.is-tblock { z-index: 1; border: 0; box-shadow: 0 0 0 1px var(--bg); }
-  .is-tblock .evg-item, .is-tblock .ev-people, .dj-e.est-session .evg-item, .dj-e.est-session .dj-e-s, .dj-e.est-session .ev-people { color: var(--ink-on-pastel); }
+  .is-tblock .evg-item, .is-tblock .ev-people, .dj-e.est-session .evg-item, .dj-e.est-session .dj-e-s, .dj-e.est-session .ev-people { color: var(--ses-ink, var(--ink-on-pastel)); }
   .wk-s.est-session { border-color: transparent; }
   .wk-s.est-session > .wk-g-h, .wk-e.est-session { font-weight: 500; }
   .ev-block.on-tblock { left: 46%; }   /* moitié droite : le titre et les tâches du bloc restent lisibles */
@@ -3486,6 +3486,15 @@
   #settingsOverlay .modal { max-width: 520px; margin-top: 4vh; max-height: 86vh; }
   .set-tabs { position: sticky; top: 0; z-index: 2; margin-bottom: 4px; }
   .set-tabs i { font-style: normal; }
+  .lk-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+  .lk-ex { flex: none; width: 92px; box-sizing: border-box; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 13px; font-weight: 500; }
+  .lk-row input[type=range] { flex: 1; min-width: 0; margin: 0; padding: 0; min-height: 32px; accent-color: var(--accent); }
+  .lk-val { flex: none; width: 44px; text-align: right; font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+  .lk-ct { flex: none; min-height: 32px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text-soft); font: inherit; font-size: 13px; cursor: pointer; }
+  .lk-ct.on { background: var(--accent-soft); color: var(--text); font-weight: 500; border-color: var(--accent); }
+  .lk-reset { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 13px; color: var(--text-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .lk-reset.hidden { display: none; }
+  @media (max-width: 640px) { .lk-row { gap: 9px; } .lk-ex { width: 84px; } .lk-val { width: 40px; } .lk-ct { padding: 0 9px; min-height: 38px; } .lk-row input[type=range] { min-height: 38px; } }
   .set-pane { display: none; min-height: 340px; }
   .set-pane.on { display: block; }
   .settings-mobile-only { display: none; }   /* agendas : téléphone seulement */
@@ -6650,6 +6659,8 @@
       <div class="color-picker" id="accentPicker"></div>
       <label>Style des icônes <span class="hint-inline">agendas, projets, habitudes… chaque icône peut avoir le sien</span></label>
       <div class="ico-c" id="iconStyleRow"></div>
+      <label id="looksLabel">Événements, sessions et tâches <span class="hint-inline">opacité de la couleur dans le calendrier, avec ou sans contour</span></label>
+      <div id="looksBox"></div>
       <label id="suiviLabel">Couleurs du suivi santé et des heures <span class="hint-inline">choisis une ambiance, puis touche une pastille pour la changer</span></label>
       <div id="suiviBox"></div>
       <label>Logo</label>
@@ -17568,12 +17579,38 @@ function projectsOn(d) {
    Fond : la couleur, éclaircie ; déjà très pâle, elle est gardée telle quelle. Écriture : la couleur de texte choisie ;
    si elle ne se voit pas sur ce fond (blanc sur rose pâle), la couleur du projet ou de l'agenda, sinon l'encre habituelle. */
 const contraste = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-function sessionTeintes(base, txt) {
+function sessionTeintes(base, txt, op = 26, regle, exact = true) {
   const c = hexRgb(base);
   if (!c) return { fond: lighten(base), ink: txt || 'var(--ink-on-pastel)' };
-  const fond = relLum(base) > .7 ? base : '#' + c.map(v => Math.round(v * .26 + 255 * .74).toString(16).padStart(2, '0')).join('');
-  const seVoit = t => !!t && (!hexRgb(t) || contraste(t, fond) >= 1.7);
-  return { fond, ink: seVoit(txt) ? txt : seVoit(base) ? base : 'var(--ink-on-pastel)' };
+  // session : une couleur déjà très pâle reste exacte jusqu'à 26 %, puis s'efface
+  const k = exact && relLum(base) > .7 ? Math.min(1, op / 26) : op / 100;
+  // dessous : blanc ; en thème sombre, un réglage choisi s'efface vers le fond sombre et non vers le blanc
+  const mur = regle && document.documentElement.dataset.theme === 'dark' ? [33, 32, 28] : [255, 255, 255];
+  const fond = k === 1 ? base : '#' + c.map((v, i) => Math.round(v * k + mur[i] * (1 - k)).toString(16).padStart(2, '0')).join('');
+  const seuil = mur[0] < 255 ? 3 : 1.7, seVoit = t => !!t && (!hexRgb(t) || contraste(t, fond) >= seuil);
+  return { fond, ink: (op >= 100 && txt) || seVoit(txt) ? txt : seVoit(base) ? base : encreSur(fond) };
+}
+// encre claire ou foncée, la plus lisible des deux sur ce fond
+const encreSur = fond => contraste(INK_ON_DARK, fond) > contraste('#33312c', fond) ? INK_ON_DARK : 'var(--ink-on-pastel)';
+/* Réglages › Apparence : opacité (0 à 100) et contour des événements, sessions et tâches.
+   state.looks[genre] = { op, contour } ; une valeur absente = affichage d'origine. */
+const LOOK_GENRES = [['event', 'Événement', 100], ['session', 'Session', 26], ['task', 'Tâche', 0]];
+const lookDe = g => (state.looks && state.looks[g]) || {};
+// contour : la couleur choisie ; si elle est presque blanche, la couleur de texte, pour qu'il se voie
+const contourCol = (base, txt) => hexRgb(base) && relLum(base) > .7 && hexRgb(txt) && relLum(txt) < relLum(base) ? txt : dotOf(base);
+function lookStyle(g, base, txt) {
+  const l = lookDe(g), op = l.op ?? LOOK_GENRES.find(x => x[0] === g)[2], { fond, ink } = sessionTeintes(base, txt, op, l.op !== undefined, g === 'session'), col = contourCol(base, txt);
+  const bord = l.contour ? `;border:1.5px solid ${col}` : g === 'event' ? `;border-left:3px solid ${dotOf(base)}` : '';
+  return { style: `background:${fond}${bord};color:${ink}${g === 'event' ? (hexRgb(ink) ? `;--ev-ink:${ink}` : '') : l.op !== undefined && hexRgb(fond) ? `;--ses-ink:${encreSur(fond)}${encreSur(fond) === INK_ON_DARK || document.documentElement.dataset.theme === 'dark' ? `;--ev-ink:${encreSur(fond)}` : ''}` : ''}`, bord: l.contour ? col : '', ink };
+}
+// style d'une tâche dans le calendrier ; dOrigine = fond et écriture d'origine là où elle en a (vue Jour en fil)
+function taskStyle(t, dOrigine) {
+  const l = lookDe('task'), c = catById(t.catId), p = !c && t.projectId ? projById(t.projectId) : null, src = c || p, bande = `border-left:3px solid ${taskStripe(t)}`;
+  if (!l.op && !l.contour) return dOrigine || bande;
+  if (!src) return l.contour ? (dOrigine ? dOrigine + ';' : '') + 'border:1.5px solid var(--text-faint)' : dOrigine || bande;   // sans agenda ni projet : pas de couleur à doser
+  const base = (c ? catColor(c) : p.color) || PALETTE[0], txt = (c ? catTextColor(c) : p.textColor) || '';
+  const k = l.op ? sessionTeintes(base, txt, l.op, true, false) : null, st = k ? `background:${k.fond};color:${k.ink}` : dOrigine || '';
+  return st + (st ? ';' : '') + (l.contour ? `border:1.5px solid ${contourCol(base, txt)}` : `border:1px solid transparent;${bande}`);
 }
 /* Apparence d'un événement :
    - rattaché à un projet → look « projet » (fond clair + contour foncé, couleur du projet),
@@ -17585,8 +17622,12 @@ function eventLook(e) {
     // une session = fond clair, sans contour, titre dans la couleur de texte choisie (projet, sinon agenda, sinon la sienne)
     const c = !p && e.catId ? catById(e.catId) : null;
     const base = (p ? p.color : c ? catColor(c) : e.color) || PALETTE[0];
-    const { fond, ink } = sessionTeintes(base, (p ? p.textColor : c ? catTextColor(c) : '') || '');
-    return { style: `background:${fond};color:${ink}`, dot: dotOf(base), ink, isProject: true, session: true };
+    return { ...lookStyle('session', base, (p ? p.textColor : c ? catTextColor(c) : '') || ''), dot: dotOf(base), isProject: true, session: true };
+  }
+  const le = lookDe('event');
+  if (le.op !== undefined || le.contour !== undefined) {   // réglé dans Réglages › Apparence
+    const c = !p && e.catId ? catById(e.catId) : null, base = (p ? p.color : c ? catColor(c) : e.color) || PALETTE[0];
+    return { ...lookStyle('event', base, (p ? p.textColor : c ? catTextColor(c) : '') || ''), dot: dotOf(base), isProject: !!p };
   }
   if (p) {
     // look « projet » : fond éclairci ; encre foncée par défaut, ou la couleur de texte choisie sur le projet
@@ -17873,7 +17914,7 @@ function dayEntries(d, styled, opts) {
     const pr = t.prio || 'med', pc = prioCol(pr);
     const inner = `${repIco(t)}${iconOf(t, 'tasks', 13)}<span class="ag-title">${esc(t.title)}${cancelTag(t)}</span>`;
     const body = styled
-      ? `<span class="ag-chip task-lite" style="border-left:3px solid ${taskStripe(t)}">${inner}</span>`
+      ? `<span class="ag-chip task-lite" style="${taskStyle(t)}">${inner}</span>`
       : inner;
     // la case à cocher porte la couleur de priorité (contour ; pleine une fois cochée) :
     // la priorité se lit sans rien ajouter à la ligne, le titre garde toute la largeur (idée de Clémence)
@@ -18499,7 +18540,7 @@ function renderMonth() {
           const look = eventLook(it.o);
           chips += `<div class="chip event ${look.isProject ? 'as-project' : ''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${it.o.id}" style="${look.style}" onclick="openEdit('event','${it.o.id}',event)"><span class="ev-dot" style="background:${look.dot}"></span>${it.o.start ? `<span class="ev-h">${it.o.start}</span> ` : ''}${repIco(it.o)}${iconOf(it.o, 'events', 11)}${esc(it.o.title)}</div>`;
         } else {
-          chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="border-left:3px solid ${taskStripe(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : (it.o.done ? '✓' : '○')}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${esc(it.o.title)}</div>`;
+          chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="${taskStyle(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : (it.o.done ? '✓' : '○')}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${esc(it.o.title)}</div>`;
         }
       });
       if (extra > 0) chips += `<div class="more-link" onclick="goToDay('${k}')">+${extra} de plus</div>`;
@@ -18560,7 +18601,7 @@ function renderAllDayRow(days, colTemplate, sansTaches) {
       items.push({
         kind: 'task', id: t.id, s: i, en: i, done: t.done,
         html: `<span class="tk-tick" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher">${t.done?'✓':'○'}</span>${repIco(t)}${iconOf(t,'tasks',11)}${esc(t.title)}`,
-        style: `border-left:3px solid ${taskStripe(t)}`,
+        style: taskStyle(t),
       });
     });
   });
@@ -18776,13 +18817,12 @@ function renderTimeGrid(nDays) {
     // (on saute celles déjà affichées DANS un bloc événement)
     timedTasksOn(d).forEach(t => {
       if (evTaskIds.has(t.id)) return;
-      const border = taskStripe(t);
       const label = `<span class="tk-tick ${t.cancelled?'cancelled':''}" onclick="toggleTask('${t.id}',event)" title="${t.cancelled?'Réactiver':'Cocher / décocher'}">${t.cancelled?'✕':(t.done?'✓':'○')}</span><span class="tk-title">${repIco(t)}${iconOf(t,'tasks',12)}${esc(t.title)}${cancelTag(t)}</span>`;
       const startMin = timeToMin(t.dueTime);
       const endMin = Math.max(startMin + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1440, startMin + 30))));
       const top = startMin *gridHourPx/60;
       const height = Math.max(minH, (endMin - startMin) *gridHourPx/60);
-      body += `<div class="task-block ${shortCls(height)} ${t.done?'done':''} ${t.cancelled?'cancelled':''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}" style="top:${top}px;height:${height}px;border-left:3px solid ${border}" onclick="openEdit('task','${t.id}',event)" title="${esc(t.title)} · ${t.dueTime}–${fmtMin(endMin)}">
+      body += `<div class="task-block ${shortCls(height)} ${t.done?'done':''} ${t.cancelled?'cancelled':''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}" style="top:${top}px;height:${height}px;${taskStyle(t)}" onclick="openEdit('task','${t.id}',event)" title="${esc(t.title)} · ${t.dueTime}–${fmtMin(endMin)}">
         <div class="ev-resize top" data-edge="top"></div>
         ${label}
         <div class="ev-resize bottom" data-edge="bottom"></div>
@@ -18866,7 +18906,7 @@ function djSetMode(m) { state.dayMode = m; lastGridKey = null; save(); render();
 const djLiees = d => new Set(eventsOn(d).flatMap(e => evLinkedTasks(e).map(t => t.id)));
 function djTaskStyle(t) {
   const p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId);
-  return etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t));
+  return taskStyle(t, etqStyle(p ? etqProj(p) : c ? etqCat(c) : etqTask(t)));
 }
 let djFinies = false;
 let djDici = false;
@@ -20063,8 +20103,8 @@ function hoWeekHtml() {
   const grp = (tete, corps) => { h += `<div class="wk-g"><div class="wk-g-h">${tete}</div>${corps}</div>`; };
   // un bloc que l'on replie : flèche, titre, avancement. niv : 'wk-g' (jour, projet), 'wk-s' (session), 'wk-et' (étape)
   const cpt = x => x.length ? `<span class="wk-n">${x.filter(t => t.done).length} sur ${x.length}</span>` : '';
-  const pli = (niv, cle, nom, tete, x, corps, style) => { const on = !plie(cle);
-    return `<div class="${niv} ${on ? '' : 'plie'}" data-pli="${esc(cle)}"><div class="wk-g-h" ${style ? `style="${style}"` : ''} onclick="plier('${esc(cle)}')"><button type="button" class="wk-chev" aria-expanded="${on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(nom)}">${TS_CHEV}</button>${tete}${cpt(x)}</div>${on ? `<div class="wk-corps">${corps()}</div>` : ''}</div>`; };
+  const pli = (niv, cle, nom, tete, x, corps, style, bord) => { const on = !plie(cle);
+    return `<div class="${niv} ${on ? '' : 'plie'}" data-pli="${esc(cle)}"${bord ? ` style="border-color:${bord}"` : ''}><div class="wk-g-h" ${style ? `style="${style}"` : ''} onclick="plier('${esc(cle)}')"><button type="button" class="wk-chev" aria-expanded="${on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(nom)}">${TS_CHEV}</button>${tete}${cpt(x)}</div>${on ? `<div class="wk-corps">${corps()}</div>` : ''}</div>`; };
   const rangs = (x, d) => x.map(t => hoTaskHtml(t, d)).join('');
   if (by === 'projet') {
     state.projects.forEach(p => {
@@ -20085,7 +20125,7 @@ function hoWeekHtml() {
     const reste = x.filter(t => !pris.has(t.id)), jour = isToday(d) ? "Aujourd'hui" : pwJour(d);
     h += pli('wk-g', 'wk:j:' + k, jour, `<span class="j">${jour}</span>`, x, () => evs.map(e => {
       const y = place[e.id], st = eventLook(e).style, nom = e.title || 'Sans titre', ouvre = `openEdit('event','${e.id}',event)`, dedans = `<span>${isAllDayEv(e) ? 'journée' : e.start || ''}</span><span>${esc(nom)}</span>`;
-      return y.length ? pli('wk-s' + (isBlockEv(e) ? ' est-session' : ''), 'wk:s:' + k + ':' + e.id, nom, `<span class="wk-sn" title="Ouvrir" onclick="event.stopPropagation();${ouvre}">${dedans}</span>`, y, () => rangs(y, 'projet'), st) : `<div class="wk-e ${isBlockEv(e) ? 'est-session' : ''}" style="${st}" onclick="${ouvre}">${dedans}</div>`;
+      return y.length ? pli('wk-s' + (isBlockEv(e) ? ' est-session' : ''), 'wk:s:' + k + ':' + e.id, nom, `<span class="wk-sn" title="Ouvrir" onclick="event.stopPropagation();${ouvre}">${dedans}</span>`, y, () => rangs(y, 'projet'), st, eventLook(e).bord) : `<div class="wk-e ${isBlockEv(e) ? 'est-session' : ''}" style="${st}" onclick="${ouvre}">${dedans}</div>`;
     }).join('') + (reste.length && pris.size ? '<div class="wk-autres">Autres tâches</div>' : '') + rangs(reste, 'projet'));
   });
   if (sans.length) grp(`Sans jour (${sans.length}) <button type="button" class="wk-lien" onclick="hoSansJour()" aria-expanded="${hoSans}">${hoSans ? 'Masquer' : 'Afficher'}</button>`, hoSans ? sans.map(t => hoTaskHtml(t, 'projet')).join('') : '');
@@ -34653,6 +34693,7 @@ function openSettings(tab) {
   $('accentPicker').innerHTML = paletteHtml(state.accent, 'setAccent', 'accent', ACCENT_PALETTE);
   renderPrioColors();
   renderSuiviBox();
+  renderLooksBox();
   $('weekStart').value = state.weekStart;
   $('logoClearBtn').classList.toggle('hidden', !state.logo);
   renderAccountBox();
@@ -34664,6 +34705,40 @@ function openSettings(tab) {
   renderBackupBox();
   $('settingsOverlay').classList.add('show');
 }
+/* ---------- Opacité et contour (événement, session, tâche) ---------- */
+function lookApercu(g) {
+  const c = (state.categories || []).find(x => { const h = catColor(x); return hexRgb(h) && relLum(h) < .6; }), base = c ? catColor(c) : '#7ba0c4', txt = c ? catTextColor(c) : '';
+  if (g !== 'task') return lookStyle(g, base, txt).style;
+  const l = lookDe('task'), k = l.op > 0 ? sessionTeintes(base, txt, l.op, true, false) : null;
+  return (k ? `background:${k.fond};color:${k.ink};` : 'background:var(--surface);color:var(--text);') + (l.contour ? `border:1.5px solid ${contourCol(base, txt)}` : `border:1px solid ${k ? 'transparent' : 'var(--border-strong)'};border-left:3px solid ${dotOf(base)}`);
+}
+function renderLooksBox() {
+  const box = $('looksBox'); if (!box) return;
+  box.innerHTML = LOOK_GENRES.map(([g, nom, def]) => { const l = lookDe(g), op = l.op ?? def; return `<div class="lk-row" data-look="${g}">
+      <span class="lk-ex" style="${lookApercu(g)}">${nom}</span>
+      <input type="range" min="0" max="100" step="1" value="${op}" aria-label="Opacité : ${nom}" aria-valuetext="${op} %" oninput="lookGlisse('${g}',this)" onchange="lookFin()">
+      <span class="lk-val">${op} %</span>
+      <button type="button" class="lk-ct${l.contour ? ' on' : ''}" aria-pressed="${!!l.contour}" onclick="lookContour('${g}')">Contour</button>
+    </div>`; }).join('') + `<button type="button" class="lk-reset${state.looks ? '' : ' hidden'}" onclick="lookReset()">Rétablir l'affichage d'origine</button>`;
+}
+// revenir à la valeur de départ efface le réglage : l'affichage d'origine revient tel quel
+function lookPose(g, o) {
+  const l = { ...lookDe(g), ...o }, tous = { ...(state.looks || {}), [g]: l };
+  if (l.op === LOOK_GENRES.find(x => x[0] === g)[2]) delete l.op;
+  if (!l.contour) delete l.contour;
+  if (!Object.keys(l).length) delete tous[g];
+  if (Object.keys(tous).length) state.looks = tous; else delete state.looks;
+}
+function lookGlisse(g, el) {
+  const v = +el.value, row = el.closest('.lk-row'); lookPose(g, { op: v });
+  row.querySelector('.lk-val').textContent = v + ' %'; el.setAttribute('aria-valuetext', v + ' %');
+  row.querySelector('.lk-ex').style.cssText = lookApercu(g);
+  $('looksBox').querySelector('.lk-reset').classList.toggle('hidden', !state.looks);
+}
+function lookFin() { save(); render(); }
+function lookContour(g) { lookPose(g, { contour: !lookDe(g).contour }); lookFin(); renderLooksBox(); const b = document.querySelector(`.lk-row[data-look="${g}"] .lk-ct`); if (b) b.focus(); }
+function lookReset() { delete state.looks; lookFin(); renderLooksBox(); }
+Object.assign(window, { lookGlisse, lookFin, lookContour, lookReset });
 function setAccent(c) { state.accent = c; save(); render(); openSettings(); }
 window.setAccent = setAccent;
 
