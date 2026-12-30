@@ -1444,6 +1444,11 @@
   .hw-horo-rich { max-height: 15em; overflow: hidden; color: var(--text); font-size: 13.5px; }
   .hw-horo-rich > *:first-child { margin-top: 0; }
   .hw-horo-maj { margin-top: 9px; font-size: 12px; }
+  .hw-horo2 .hw-horo-rich { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  .hw-horo2 .hw-horo-rich::after { display: none; }
+  .hw-horo-plus { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; margin-top: 10px; padding: 6px 0; border: none; border-top: 1px solid var(--border); background: none; color: var(--text-soft); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+  .hw-horo-plus:hover { color: var(--accent); }
+  .hw-horo-plus svg { flex: none; transition: transform .12s; } .hw-horo-plus.on svg { transform: rotate(90deg); }
   .hw-horo-maj.frais { color: var(--accent); }
   .hw-horo-maj.vieux { color: var(--text-faint); }
 
@@ -19340,7 +19345,7 @@ const HOME_WIDGETS = {
   health:   { label: 'Suivi santé',               body: () => hwHealth() },
   notes:    { label: 'Notes récentes',            body: () => hwNotes() },
   bilan:    { label: 'Bilan express',             body: () => hwBilan() },
-  horoscope:{ label: 'Horoscope du jour',         body: () => hwAstro() },
+  horoscope:{ label: 'Horoscope du jour',         body: () => hwHoroscope() },
   zodiac:   { label: 'Horoscope des signes',      body: () => hwZodiac() },
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
   korean:   { label: 'Langue du jour',            body: () => hwKorean() },
@@ -19852,7 +19857,8 @@ function homeCreateFeedNote(title) {
 window.homeCreateFeedNote = homeCreateFeedNote;
 
 // rendu générique d'un widget « note du jour » (partagé par l'horoscope et les widgets ajoutés)
-function hwNoteFeed(noteTitle) {
+// corps (facultatif) : n'afficher qu'une partie de la note (un signe de l'horoscope)
+function hwNoteFeed(noteTitle, corps) {
   const n = noteByTitle(noteTitle);
   if (!n) return hwEmpty(`Aucune note « ${esc(noteTitle)} ».<br>Crée-la une fois : ta routine Claude la remplira ensuite chaque matin.`,
     'Créer la note', `homeCreateFeedNote('${jsStr(noteTitle)}')`);
@@ -19865,11 +19871,45 @@ function hwNoteFeed(noteTitle) {
   // on affiche la VRAIE mise en forme de la note (gras, couleurs, listes…), nettoyée
   // par le même assainisseur que les tuiles de notes — plus besoin de cliquer pour la voir
   return `<div class="hw-horo" onclick="openNote('${n.id}')">
-    <div class="hw-horo-rich note-card-body">${sanitizeNoteHtml(n.body)}</div>
+    <div class="hw-horo-rich note-card-body">${sanitizeNoteHtml(corps == null ? n.body : corps)}</div>
     <div class="hw-horo-maj ${dujour ? 'frais' : 'vieux'}">${dujour ? "Mis à jour aujourd'hui" : `Dernière mise à jour : ${esc(friendlyDate(jour))}`}</div>
   </div>`;
 }
-const hwHoroscope = () => hwNoteFeed('Horoscope du jour');
+/* Horoscope du jour (2026-12-30) : la note réécrite par la routine en haut, en entier, puis
+   l'horoscope calculé (hwAstro) replié dessous. Sans note remplie : le calculé seul, comme avant.
+   État du repli : state.home.horoCalc (vrai = déplié). */
+/* Note écrite pour les 12 signes (un titre par signe, ex. « ## Bélier ») : découpée en { signe: html }.
+   Renvoie null si la note n'a pas au moins deux titres de signe : elle s'affiche alors en entier. */
+function horoSignes(html) {
+  const box = document.createElement('div'); box.innerHTML = html || '';
+  const net = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').trim();
+  const out = {}; let cur = null;
+  [...box.childNodes].forEach(el => {
+    if (/^H[1-4]$/.test(el.nodeName || '')) {
+      const mots = net(el.textContent).split(/\s+/), sg = mots.length <= 4 && ASTRO_SIGNS.find(x => net(x) === mots[0]);
+      if (sg) { cur = sg; out[sg] = ''; return; }
+    }
+    if (cur && el.nodeName !== 'HR') out[cur] += el.outerHTML || esc(el.textContent);
+  });
+  return Object.keys(out).length > 1 ? out : null;
+}
+const horoSigne = () => ASTRO_SIGNS.includes(homeCfg().horoSign) ? homeCfg().horoSign : ZOD_SIGN_DEFAULT;
+function horoChoisir(s) { if (ASTRO_SIGNS.includes(s)) { homeCfg().horoSign = s; save(); render(); } }
+window.horoChoisir = horoChoisir;
+function hwHoroscope() {
+  const n = noteByTitle('Horoscope du jour');
+  if (!n || (!texteExtrait(n.body, 40) && !/<img/i.test(n.body || ''))) return hwAstro();
+  const ouvert = !!homeCfg().horoCalc;
+  // la routine écrit parfois des citations à moitié converties (« > » en début de ligne) : on ne les montre pas
+  const signes = horoSignes(n.body), sg = horoSigne();
+  const choix = signes ? `<div class="zod-top"><select class="zod-select" aria-label="Signe" onchange="horoChoisir(this.value)">${ASTRO_SIGNS.map(x => `<option value="${x}" ${x === sg ? 'selected' : ''}>${x}</option>`).join('')}</select></div>` : '';
+  const note = choix + hwNoteFeed('Horoscope du jour', signes ? (signes[sg] || `<p>Ce signe manque dans la note d'aujourd'hui.</p>`) : null).replace(/<p>\s*&gt;\s*<\/p>/g, '').replace(/<p>\s*&gt;\s*/g, '<p>');
+  return `<div class="hw-horo2">${note}
+    <button class="hw-horo-plus ${ouvert ? 'on' : ''}" onclick="horoCalcBascule(event)" aria-expanded="${ouvert}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>Horoscope calculé avec ton thème</button>
+    ${ouvert ? hwAstro() : ''}</div>`;
+}
+function horoCalcBascule(ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); c.horoCalc = !c.horoCalc; save(); render(); }
+window.horoCalcBascule = horoCalcBascule;
 
 /* ============================================================
    HUMAN DESIGN DU JOUR — transit Soleil+Lune calculé (librairie astronomy-engine
