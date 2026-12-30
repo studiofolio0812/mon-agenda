@@ -1670,7 +1670,7 @@
   .bt-item button { color: var(--text-faint); padding: 2px 4px; }
   .bt-add { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .bt-add input { flex: 1 1 160px; min-width: 0; }
-  .ev-block .h { font-size: 12px; color: var(--ink-soft-on-pastel); }
+  .ev-block .h { font-size: 12px; color: var(--ev-ink, var(--ink-soft-on-pastel)); }
   /* checklist empilée à l'intérieur d'un bloc événement (grille horaire) */
   .evg-list { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
   .evg-item { display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.25; }
@@ -1940,6 +1940,7 @@
     margin: 22px 0 6px; font-size: 12px; background: var(--surface-2); color: var(--text-soft); }
   .tnt, .grp-band.tnt { background: color-mix(in oklab, var(--g) var(--gp), var(--surface)); color: color-mix(in oklab, var(--gd) 38%, var(--text)); }
   html[data-theme="dark"] .tnt { background: color-mix(in oklab, var(--g) 30%, var(--surface)); color: color-mix(in oklab, var(--gd) 25%, var(--text)); }
+  .tnt.enc, .grp-band.tnt.enc { color: var(--gi); } html[data-theme="dark"] .tnt.enc { background: var(--g); color: var(--gi); }
   .grp-band.late { background: #f7e4e2; color: #b4544f; }
   .grp-band.done-head { cursor: pointer; }
   .grp-band.done-head:hover { filter: brightness(.97); }
@@ -2203,7 +2204,7 @@
   .tl-row.tl-r-p { height: 40px; } .tl-row.tl-r-p.deux { height: 54px; } .tl-row.tl-r-t { height: 28px; }
   .tl-name { width: clamp(210px, 33%, 420px); flex: none; box-sizing: border-box; padding: 0 10px; font-size: 13px; cursor: pointer; display: flex; align-items: center; border-right: 1px solid var(--border); }
   .tl-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; box-sizing: border-box; border-radius: 8px; }
-  .tl-r-p .tl-n { height: 32px; background: var(--c); color: var(--ci); font-weight: 600; }
+  .tl-r-p .tl-n { height: 32px; background: var(--cn); color: var(--ci); font-weight: 600; }
   .tl-r-s .tl-n { background: color-mix(in oklab, var(--c) 16%, var(--surface)); color: var(--text); }
   .tl-r-s .tl-name:hover .tl-n { background: color-mix(in oklab, var(--c) 28%, var(--surface)); }
   .tl-r-t .tl-n { color: var(--text-soft); } .tl-r-t .tl-name:hover .tl-n { color: var(--text); }
@@ -3242,7 +3243,7 @@
   .ko-home-done { font-size: 13px; color: var(--text-soft); display: flex; align-items: center; gap: 6px; }
   .hw-muted { font-size: 13px; color: var(--text-faint); }
   /* ---- Espace Objectifs ---- */
-  .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+  .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
   .obj-card.done { opacity: .6; }
   .obj-card-top { display: flex; align-items: flex-start; gap: 14px; }
@@ -3270,6 +3271,31 @@
   .obj-chip-x:hover { color: #d0574f; }
   .obj-add { background: transparent; border: 1px dashed var(--border-strong); border-radius: 999px; padding: 3px 11px; font-size: 12px; color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); }
   .obj-add:hover { border-color: var(--accent); color: var(--accent); }
+  .ob-h { display: flex; align-items: center; gap: 8px; } .ob-tt { flex: 1; min-width: 0; margin: 0 4px; }
+  .ob-pt { flex: none; width: 11px; height: 11px; border-radius: 4px; }
+  .ob-t { display: block; width: 100%; padding: 2px 0; border: 0; background: none; text-align: left; font: 600 16.5px/1.35 var(--font-sans); color: var(--text); cursor: pointer; overflow-wrap: anywhere; }
+  .obj-card.done .ob-t { text-decoration: line-through; }
+  .ob-s, .ob-note { font-size: 13px; line-height: 1.5; color: var(--text-soft); overflow-wrap: anywhere; } .ob-s .late { color: #c0504a; font-weight: 500; } .ob-note { margin-top: 10px; white-space: pre-wrap; }
+  .ob-rs { margin-top: 10px; }
+  .ob-r { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .ob-n { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ob-n small { margin-left: 6px; font-size: 12px; color: var(--text-soft); } .ob-n .etq { border: 0; cursor: pointer; max-width: 100%; }
+  .ob-l { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ob-l:hover { text-decoration: underline; }
+  .ob-c { padding: 4px 6px; font: 400 13px var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-soft); white-space: nowrap; } .ob-c b { font-weight: 600; color: var(--text); }
+  .ob-cb { border: 1px solid var(--border); border-radius: 7px; background: var(--surface); cursor: pointer; } .ob-cb:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .ob-v { box-sizing: border-box; width: 74px; height: 30px; padding: 2px 6px; }
+  .ob-x { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-soft); font-size: 16px; cursor: pointer; } .ob-x:hover { background: var(--surface-2); color: var(--text); }
+  .ob-a { flex: none; width: 30px; height: 30px; } .ob-a svg { display: block; }
+  .ob-plus { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 8px 0 0; border: 0; background: none; color: var(--text-soft); font: 400 13.5px var(--font-sans); cursor: pointer; } .ob-plus:hover { color: var(--text); }
+  .ob-r:last-of-type + .ob-plus { width: 100%; border-top: 1px solid var(--border); }
+  .ob-d { border-top: 1px solid var(--border); }
+  .ob-dh { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text); font: 400 14px var(--font-sans); text-align: left; cursor: pointer; } .ob-dh > span:first-of-type { flex: 1; } .ob-dh svg { flex: none; color: var(--text-soft); }
+  .ob-dn { font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; } .ob-dh > svg:last-child { transition: transform .15s; } .ob-dh[aria-expanded="true"] > svg:last-child { transform: rotate(90deg); }
+  .ob-d .op { padding: 0 0 8px; }
+  .ob-q { padding: 0 0 12px; } .ob-q label { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 4px 12px; align-items: start; margin: 0 0 8px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-soft); } .ob-q label > span { padding-top: 8px; }
+  .ob-q textarea { width: 100%; box-sizing: border-box; min-height: 36px; padding: 7px 10px; resize: none; overflow: hidden; font: 400 14px/1.45 var(--font-sans); } .ob-q input { width: auto; justify-self: start; margin: 0; }
+  .ob-f { padding: 12px; margin: 8px 0; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); } .ob-f label { display: block; margin: 0; min-width: 0; font-size: 12.5px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-soft); } .ob-f input { box-sizing: border-box; width: 100%; margin-top: 4px; }
+  .ob-f4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; } .ob-err { min-height: 18px; margin-top: 6px; font-size: 13px; color: #c0504a; } .ob-fb { display: flex; justify-content: flex-end; gap: 8px; }
+  @media (max-width: 760px) { .ob-q label { grid-template-columns: minmax(0, 1fr); } .ob-q label > span { padding-top: 0; } .ob-r { gap: 8px; } .ob-n small { display: block; margin: 2px 0 0; } .ob-cb, .ob-x { min-height: 36px; } .ob-x { width: 34px; } .ob-f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .obj-empty { text-align: center; color: var(--text-soft); padding: 48px 20px; max-width: 460px; margin: 0 auto; }
   .obj-empty-ico { color: var(--border-strong); margin-bottom: 8px; }
   .obj-empty p { margin: 6px 0; font-size: 14px; }
@@ -6219,13 +6245,13 @@
     <div class="modal-body">
       <label>Objectif</label>
       <input id="objTitle" placeholder="Ex : Reprendre le sport, Lancer mon studio…" autocomplete="off">
-      <label style="margin-top:16px">Détail / cible (facultatif)</label>
+      <label style="margin-top:16px">Comment je le mesure (facultatif)</label>
       <input id="objTarget" placeholder="Ex : courir 3× par semaine, 10 clients…" autocomplete="off">
       <label style="margin-top:16px">Échéance (facultative)</label>
       <input type="date" id="objDue">
       <label style="margin-top:16px">Couleur</label>
       <div class="color-picker" id="objColorPicker"></div>
-      <label style="margin-top:16px">Note (facultative)</label>
+      <label style="margin-top:16px">Pourquoi, ou une note (facultatif)</label>
       <textarea id="objNote" rows="3" placeholder="Pourquoi cet objectif compte pour toi…"></textarea>
     </div>
     <div class="modal-foot">
@@ -17281,12 +17307,11 @@ function eventLook(e) {
     // avec la couleur du projet, sinon de l'agenda, sinon la sienne
     const c = !p && e.catId ? catById(e.catId) : null;
     const base = p ? p.color : c ? catColor(c) : e.color;
-    // couleur de texte choisie sur le projet ; celle d'un agenda est prévue pour un aplat plein :
-    // on ne la garde que si elle est assez foncée pour rester lisible sur le fond éclairci
+    // la couleur de texte choisie est toujours gardée ; si celle d'un agenda est claire, le fond reste plein pour qu'on la lise
     const txt = p ? p.textColor : c ? catTextColor(c) : '';
-    const custom = txt && (p || relLum(txt) < 0.4) ? txt : '';
+    const custom = txt || '', plein = custom && !p && relLum(custom) >= 0.4;
     const ink = custom || 'var(--ink-on-pastel)';
-    return { style: `background:${lighten(base)};border:1.5px solid ${dotOf(base)};color:${ink}${custom ? `;--ev-ink:${custom}` : ''}`, dot: dotOf(base), ink, isProject: true };
+    return { style: `background:${plein ? base : lighten(base)};border:1.5px solid ${dotOf(base)};color:${ink}${custom ? `;--ev-ink:${custom}` : ''}`, dot: dotOf(base), ink, isProject: true };
   }
   if (p) {
     // look « projet » : fond éclairci ; encre foncée par défaut, ou la couleur de texte choisie sur le projet
@@ -17306,6 +17331,9 @@ function eventLook(e) {
 }
 // couleur d'écriture d'un projet dans le calendrier : celle choisie sur le projet, sinon l'encre auto (foncée)
 const projInk = p => (p && p.textColor) || 'var(--ink-on-pastel)';
+// encre d'une étiquette pleine : la couleur d'écriture choisie passe TOUJOURS avant le calcul automatique
+const encreProj = p => p.textColor || inkOn(p.color || '#eae8e4');
+const encreCat = c => catTextColor(c) || inkOn(catColor(c));
 const projInkStyle = p => (p && p.textColor) ? `;color:${p.textColor}` : '';
 // couleur de la bande d'une tâche : son agenda, sinon son projet
 function taskStripe(t) {
@@ -17748,7 +17776,7 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
       const e = projEnd(p) > fin ? 6 : idxOf(projEnd(p));
       if (s < 0 || e < 0) return;
       barres.push({ s, e, cut: { l: projStart(p) < debut, r: projEnd(p) > fin },
-        style: `background:${lighten(p.color)};border:1px solid ${dotOf(p.color)};color:var(--text)`,
+        style: `background:${lighten(p.color)};border:1px solid ${dotOf(p.color)};color:${projInk(p)}`,
         open: `openPage('projects','${p.id}')`, label: esc(p.name) });
     });
   state.events.filter(e => catVisible(e.catId) && evEnd(e) > evStart(e) && evStart(e) <= fin && evEnd(e) >= debut)
@@ -18998,7 +19026,7 @@ function groupTasks(list, mode, all) {
   const todo = list.filter(t => !t.done);
   const groups = [];
   // key : identifiant stable du groupe (utilisé par la vue kanban pour les dépôts)
-  const push = (label, items, late, pill, done, key) => { if (items.length || all) groups.push({ label, items, late, pill, done, key }); };
+  const push = (label, items, late, pill, done, key, ink) => { if (items.length || all) groups.push({ label, items, late, pill, done, key, ink }); };
   // seules les tâches de premier niveau sont classées : les sous-tâches suivent leur parent
   const todoTop = topLevelTasks(todo);
 
@@ -19013,16 +19041,16 @@ function groupTasks(list, mode, all) {
     tagAll().forEach(tg => push(tg.name, todoTop.filter(t => tagsOf(t).includes(tg.id)), false, tg.color, false, tg.id));
     push('Sans étiquette', todoTop.filter(t => !tagsOf(t).length), false, null, false, '');
   } else if (mode === 'cat') {
-    state.categories.forEach(c => push(catPath(c), todoTop.filter(t => t.catId === c.id), false, catColor(c), false, c.id));
+    state.categories.forEach(c => push(catPath(c), todoTop.filter(t => t.catId === c.id), false, catColor(c), false, c.id, catTextColor(c)));
     push('Sans agenda', todoTop.filter(t => !t.catId || !catById(t.catId)), false, null, false, '');
   } else if (mode === 'status') {
     push('À faire', todoTop, false, null, false, 'todo');
   } else if (mode === 'project') {
     // pilule de la couleur du projet en tête de groupe
-    state.projects.forEach(p => push(p.name, todoTop.filter(t => t.projectId === p.id), false, p.color, false, p.id));
+    state.projects.forEach(p => push(p.name, todoTop.filter(t => t.projectId === p.id), false, p.color, false, p.id, p.textColor));
     push('Sans projet', todoTop.filter(t => !t.projectId || !projById(t.projectId)), false, null, false, '');
   } else if (mode === 'step') {
-    state.projects.forEach(p => etListe(p).forEach(x => { const l = todoTop.filter(t => t.projectId === p.id && t.stepId === x.id); if (l.length) push(p.name + ' · ' + x.name, l, false, p.color, false, p.id + '|' + x.id); }));
+    state.projects.forEach(p => etListe(p).forEach(x => { const l = todoTop.filter(t => t.projectId === p.id && t.stepId === x.id); if (l.length) push(p.name + ' · ' + x.name, l, false, p.color, false, p.id + '|' + x.id, p.textColor); }));
     push('Sans étape', todoTop.filter(t => !(t.projectId && etDans(projById(t.projectId), t))), false, null, false, '');
   } else if (mode === 'prio') {
     ['high', 'med', 'low', 'none'].forEach(p =>
@@ -19047,7 +19075,8 @@ function teinteVisible(hex) {
   const S = Math.min(1, d / (1 - Math.abs(2 * l - 1))), h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return `hsl(${Math.round(h * 60)} ${Math.round(Math.min(S, .85) * 100)}% 87%)`;
 }
-const teinte = c => `--g:${teinteVisible(c)};--gd:${dotOf(c)};--gp:${relLum(c) > .6 ? 58 : 28}%`;
+// ink = couleur d'écriture choisie : gardée telle quelle ; si elle est claire, le fond reste plein pour qu'on la lise
+const teinte = (c, ink) => `--g:${teinteVisible(c)};--gd:${dotOf(c)};--gp:${ink && relLum(ink) >= .4 ? 100 : relLum(c) > .6 ? 58 : 28}%${ink ? `;--gi:${ink}` : ''}`;
 // texte d'échéance d'une ligne : l'heure si elle en a une, sinon la date relative
 function taskDueText(t) {
   if (!t.due) return '';
@@ -19704,10 +19733,10 @@ function hwTaskRow(t, tk) {
       onclick="homeToggleTask('${t.id}',event)" title="Priorité ${PRIO_LABEL[pr].toLowerCase()} — cocher"></span>
     <span class="hw-task-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)}${t.dueTime ? `<span class="hw-t-h">${t.dueTime}</span>` : ''}<span class="hw-t-txt">${esc(t.title)}</span></span>
     <span class="hw-cell hw-c-projet" onclick="tblOpenProj('${t.id}',event)" title="Changer le projet">${p
-      ? `<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span><span class="pill-txt">${esc(p.name)}</span></span>`
+      ? `<span class="proj-pill" style="background:${p.color};color:${encreProj(p)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span><span class="pill-txt">${esc(p.name)}</span></span>`
       : '<span class="hw-dim">projet</span>'}</span>
     <span class="hw-cell hw-c-agenda" onclick="tblOpenCat('${t.id}',event)" title="Changer l'agenda">${c
-      ? `<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span><span class="pill-txt">${esc(c.name)}</span></span>`
+      ? `<span class="cat-pill" style="background:${catColor(c)};color:${encreCat(c)}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span><span class="pill-txt">${esc(c.name)}</span></span>`
       : '<span class="hw-dim">agenda</span>'}</span>
     <span class="hw-cell hw-c-prio" onclick="tblOpenPrio('${t.id}',event)" title="Changer la priorité"><span class="prio-pill tnt" style="${teinte(pc)}"><span class="pill-dot" style="background:${pc}"></span><span class="pill-txt">${PRIO_LABEL[pr]}</span></span></span>
     <input type="date" class="hw-due ${late ? 'late' : ''}" value="${t.due || ''}" onchange="tblSetDue('${t.id}',event)" onclick="event.stopPropagation()" title="Changer l'échéance">
@@ -20777,7 +20806,7 @@ function ezGridHtml(list) {
     return `<div class="ez-card" draggable="true" ondragstart="ezDragStart(event,'${t.id}')">
       <div class="ez-card-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${esc(t.title)}</div>
       ${(p || t.due) ? `<div class="ez-card-meta">
-        ${p ? `<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
+        ${p ? `<span class="proj-pill" style="background:${p.color};color:${encreProj(p)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
         ${t.due ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : ''}
       </div>` : ''}
     </div>`;
@@ -20837,7 +20866,7 @@ function renderTasksSpace() {
     const pinnedCols = allCols.filter(g => hiddenKeys.includes(g.key));
     poser('<div class="kanban">' + cols.map(g => {
       const titre = g.pill
-        ? `<span class="grp-pill" style="background:${g.pill};color:${inkOn(g.pill)}"><span class="pill-dot" style="background:${dotOf(g.pill)}"></span>${esc(g.label)}</span>`
+        ? `<span class="grp-pill" style="background:${g.pill};color:${g.ink || inkOn(g.pill)}"><span class="pill-dot" style="background:${dotOf(g.pill)}"></span>${esc(g.label)}</span>`
         : esc(g.label);
       const cartes = g.items.map(t => {
         const p = t.projectId ? projById(t.projectId) : null;
@@ -20849,8 +20878,8 @@ function renderTasksSpace() {
           ${cfg.cardProps.tags === false ? '' : tagRowHtml(t)}
           <div class="kb-meta">
             ${(cfg.cardProps.prio && cfg.groupBy !== 'prio') ? `<span class="prio-dot" style="background:${prioCol(t.prio)}" title="Priorité ${(PRIO_LABEL[t.prio] || 'moyenne').toLowerCase()}"></span>` : ''}
-            ${(cfg.cardProps.project && p && cfg.groupBy !== 'project') ? `<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
-            ${(cfg.cardProps.cat && c && cfg.groupBy !== 'cat') ? `<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>` : ''}
+            ${(cfg.cardProps.project && p && cfg.groupBy !== 'project') ? `<span class="proj-pill" style="background:${p.color};color:${encreProj(p)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
+            ${(cfg.cardProps.cat && c && cfg.groupBy !== 'cat') ? `<span class="cat-pill" style="background:${catColor(c)};color:${encreCat(c)}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>` : ''}
             ${(cfg.cardProps.due && t.due) ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : ''}
             ${(cfg.cardProps.sub && pr) ? `<span class="sub-prog" title="${pr.done} sous-tâche${pr.done !== 1 ? 's' : ''} sur ${pr.total} terminée${pr.done !== 1 ? 's' : ''}">${pr.done}/${pr.total}</span>` : ''}
             ${tsPlus(cfg.cardProps, cfg.groupBy).filter(k => k !== 'tags').map(k => tsValeur(t, k)).join('')}
@@ -20952,8 +20981,8 @@ function renderTasksSpace() {
     } else {
       /* couleur de bande dérivée de g.pill (couleurs de statut personnalisables) : teinte
          claire en fond, version soutenue pour le texte. « En retard » garde sa teinte rouge. */
-      const tinted = g.pill ? `style="${teinte(g.pill)}"` : '';
-      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : g.pill ? 'tnt' : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
+      const tinted = g.pill ? `style="${teinte(g.pill, g.ink)}"` : '';
+      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : g.pill ? 'tnt' + (g.ink ? ' enc' : '') : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
     }
 
     g.items.forEach(t => {
@@ -21219,7 +21248,7 @@ function tsFilHtml(list, cfg, cmp) {
   if (!g) return tsFilJours(list, cfg, cmp);
   const l = groupTasks(list, g).filter(x => !x.done), ret = topLevelTasks(list).filter(t => !t.done && t.due && t.due < ymd(new Date())).length;
   return tsFilReport(ret) + l.map(x => { const cle = 'fil:' + g + ':' + x.key, on = !plie(cle);
-    return `<section class="tsk-fg"><button class="grp-band ${x.pill ? 'tnt' : ''}" ${x.pill ? `style="${teinte(x.pill)}"` : ''} aria-expanded="${on}" onclick="plier('${esc(cle)}')">${TS_CHEV}<span class="grp-head-label">${esc(x.label)}</span> <span class="grp-n">· ${x.items.length}</span></button>${on ? tsFilJours(x.items, cfg, cmp, true) : ''}</section>`; }).join('')
+    return `<section class="tsk-fg"><button class="grp-band ${x.pill ? 'tnt' : ''} ${x.ink ? 'enc' : ''}" ${x.pill ? `style="${teinte(x.pill, x.ink)}"` : ''} aria-expanded="${on}" onclick="plier('${esc(cle)}')">${TS_CHEV}<span class="grp-head-label">${esc(x.label)}</span> <span class="grp-n">· ${x.items.length}</span></button>${on ? tsFilJours(x.items, cfg, cmp, true) : ''}</section>`; }).join('')
     + tsFaitesHtml(topLevelTasks(list).filter(t => t.done), cfg, cmp);
 }
 const tsFilReport = n => n ? `<div class="tsk-rep"><span>${n} en retard</span><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button></div>` : '';
@@ -22249,12 +22278,6 @@ function tlTeinte(p) {
   const t = Math.min(e / (1 - Math.abs(2 * l - 1) || 1), .62), a = t * .3, f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (.7 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
   return '#' + f(0) + f(8) + f(4);
 }
-// encre du nom : celle choisie pour le projet si elle se lit sur ce fond, sinon la plus lisible
-function tlEncre(p, c) {
-  const L = relLum(c), t = p.textColor && hexRgb(p.textColor) ? relLum(p.textColor) : null;
-  if (t !== null && (Math.max(L, t) + .05) / (Math.min(L, t) + .05) >= 4.5) return p.textColor;
-  return L < .2 ? '#fff' : 'oklch(22% 0.015 260)';
-}
 function projTimelineHtml(list) {
   if (isMobile()) return projMobileHtml(list);
   const dated = list.filter(projScheduled);
@@ -22419,7 +22442,7 @@ function projTimelineHtml(list) {
       barre + opDuProjet(p.id).filter(x => opEch(x.s)).map(x => `<button class="tl-pal ${opFait(x.s) ? 'done' : ''}" style="left:${pct(opEch(x.s))}%" onclick="openPage('projects','${p.id}')" title="Palier : ${esc(x.s.title)} · ${esc(fmtDateShort(opEch(x.s)))} · ${opPct(x.s)} %" aria-label="Palier ${esc(x.s.title)}">${ftSvg(FT_ICO.flag)}</button>`).join(''), `openPage('projects','${p.id}')`, p.name, icoRec(p, 14, tlTeinte(p), { fond: p.color }), `<span class="tl-count">${st.pct} %</span>${tlOeil(p)}`, 'tl-r-p' + (deux ? ' deux' : ''));
     if (!plie) h += etapes.length ? lignesEtapes(p) : taches.map(t => ligneTache(t, 1)).join('');
     const c = tlTeinte(p);
-    return `<div class="tl-g" style="--c:${c};--ci:${tlEncre(p, c)}">${h}</div>`;
+    return `<div class="tl-g" style="--c:${c};--cn:${p.color || '#eae8e4'};--ci:${encreProj(p)}">${h}</div>`;
   }).join('');
 
   html += '</div>';
@@ -22524,8 +22547,8 @@ function renderTasks() {
           <span class="prio-dot" style="background:${prioColor[t.prio]||'#999'}"></span>
           ${dueTxt?`<span> ${dueTxt}</span>`:''}
           ${pr?`<span class="sub-prog">${pr.done}/${pr.total}</span>`:''}
-          ${!projectFilter && p?`<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>`:''}
-          ${c?`<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>`:''}
+          ${!projectFilter && p?`<span class="proj-pill" style="background:${p.color};color:${encreProj(p)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>`:''}
+          ${c?`<span class="cat-pill" style="background:${catColor(c)};color:${encreCat(c)}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>`:''}
         </div>
       </div>
     </div>`;
@@ -26725,16 +26748,23 @@ window.renderAnnualReview = renderAnnualReview;
 function objArr() { return state.objectives || (state.objectives = []); }
 function objById(id) { return objArr().find(o => o.id === id); }
 // assiduité d'une habitude sur ~30 jours (jours prévus faits / jours prévus), en %
-function objHabitAdherence(h) {
+function objHabitCompte(h) {
   const base = new Date(); base.setHours(0, 0, 0, 0);
+  let done = 0, total = 0;
   if (habitIsWeekly(h)) {
-    let done = 0; for (let i = 1; i <= 28; i++) { if (habitDayDone(h, addDays(base, -i))) done++; }
-    const target = habitWeekTargetN(h) * 4;
-    return target ? Math.min(100, Math.round(done / target * 100)) : null;
+    for (let i = 1; i <= 28; i++) if (habitDayDone(h, addDays(base, -i))) done++;
+    return { done, total: habitWeekTargetN(h) * 4 };
   }
-  let done = 0, sched = 0;
-  for (let i = 1; i <= 30; i++) { const d = addDays(base, -i); if (habitScheduledOn(h, d)) { sched++; if (habitDayDone(h, d)) done++; } }
-  return sched ? Math.round(done / sched * 100) : null;
+  for (let i = 1; i <= 30; i++) { const d = addDays(base, -i); if (habitScheduledOn(h, d)) { total++; if (habitDayDone(h, d)) done++; } }
+  return { done, total };
+}
+function objHabitAdherence(h) { const c = objHabitCompte(h); return c.total ? Math.min(100, Math.round(c.done / c.total * 100)) : null; }
+/* Résultats chiffrés : o.results = [{ id, title, start, value, target, unit }], des nombres. Le but peut être plus petit que le départ (une dette à rembourser). */
+const obListe = o => o.results || [];
+function obPct(r) {
+  const de = r.start || 0, a = r.target || 0, v = r.value == null ? de : r.value;
+  if (a === de) return v === a ? 100 : 0;
+  return Math.max(0, Math.min(100, Math.floor((v - de) / (a - de) * 100 + 1e-9)));
 }
 // progression globale d'un objectif : moyenne des projets liés (avancement) et des habitudes liées (assiduité)
 /* Paliers (facultatifs) : o.steps = [{ id, title, due, done, projectId, stepId, taskIds }]. S'il y en a, ce sont eux qui font l'avancement.
@@ -26759,7 +26789,9 @@ function objProgress(o) {
   projs.forEach(p => parts.push(projProgress(p.id).pct));
   habs.forEach(h => { const a = objHabitAdherence(h); if (a != null) parts.push(a); });
   const pal = opListe(o);
-  const pct = pal.length ? Math.floor(pal.reduce((a, x) => a + opPct(x), 0) / pal.length) : parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null;
+  // dès qu'un résultat chiffré existe, l'avancement = moyenne de tous les anneaux affichés ; sinon les paliers, sinon projets et habitudes
+  const nums = obListe(o).map(obPct), tous = nums.concat(parts);
+  const pct = nums.length ? Math.floor(tous.reduce((a, b) => a + b, 0) / tous.length) : pal.length ? Math.floor(pal.reduce((a, x) => a + opPct(x), 0) / pal.length) : parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null;
   return { pct, nbProj: projs.length, nbHab: habs.length };
 }
 // ---- création / édition (modale) ----
@@ -26900,62 +26932,122 @@ function opProjHtml(p) {
   return `<div class="op op-pj"><div class="op-pj-t">${ftSvg(FT_ICO.flag)}Paliers</div>${l.map(x => opLigne(x.o, x.s, true)).join('')}</div>`;
 }
 function opHtml(o) {
-  const l = opListe(o);
-  if (!l.length && opNew !== o.id) return '';
-  return `<div class="op">${l.map(s => opLigne(o, s)).join('')}
-    ${opNew === o.id ? `<input class="et-add" id="opNewIn" placeholder="Nom du palier, puis Entrée" aria-label="Nom du palier" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();opAjout('${o.id}')}">` : ''}</div>`;
+  return `<div class="op">${opListe(o).map(s => opLigne(o, s)).join('')}
+    ${opNew === o.id ? `<input class="et-add" id="opNewIn" placeholder="Nom du palier, puis Entrée" aria-label="Nom du palier" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();opAjout('${o.id}')}">` : `<button class="ob-plus" onclick="opNouveau('${o.id}')">${ICON_PLUS} Ajouter un palier</button>`}</div>`;
 }
 // ---- rendu ----
+let obForm = null, obVal = null;   // résultat en cours de modification { oid, id } / valeur en cours de saisie (id)
+const obNum = v => { const t = String(v == null ? '' : v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'); return t !== '' && isFinite(t) ? +t : null; };
+const obFmt = n => (n || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const obTrouve = (oid, id) => obListe(objById(oid) || {}).find(r => r.id === id);
+function obFocus(q) { const i = canvas.querySelector(q); if (i) { i.focus(); if (i.select) i.select(); } }
+function obAjouter(oid, btn) {
+  openStyledMenu(btn, [{ items: [{ value: 'num', label: 'Un chiffre que je note' }, { value: 'hab', label: 'Une habitude' }, { value: 'proj', label: 'Un projet' }] }], null, v => {
+    if (v === 'num') { obForm = { oid, id: '' }; obVal = null; render(); obFocus('.ob-f [name=title]'); return; }
+    const ev = { currentTarget: btn, stopPropagation() {} };
+    setTimeout(() => (v === 'hab' ? objAddHabit : objAddProject)(oid, ev), 0);
+  });
+}
+function obEnregistrer(f) {
+  const o = objById(obForm && obForm.oid); if (!o) return;
+  const title = f.title.value.trim(), start = f.start.value.trim() ? obNum(f.start.value) : 0, target = obNum(f.target.value), value = f.value.value.trim() ? obNum(f.value.value) : start;
+  const dire = (champ, m) => { f.querySelector('.ob-err').textContent = m; f[champ].focus(); };
+  if (!title) return dire('title', 'Donne un nom à ce résultat.');
+  if (start == null) return dire('start', 'Le départ doit être un nombre.');
+  if (value == null) return dire('value', 'La valeur du jour doit être un nombre.');
+  if (target == null) return dire('target', 'Indique le but avec un nombre.');
+  if (target === start) return dire('target', 'Le but doit être différent du départ.');
+  const patch = { title, start, target, value, unit: f.unit.value.trim() }, r = obForm.id && obTrouve(o.id, obForm.id);
+  if (r) Object.assign(r, patch); else (o.results || (o.results = [])).push({ id: 'or' + uid(), ...patch });
+  obForm = null; opDraw();
+}
+function obAnnuler() { obForm = null; obVal = null; render(); }
+function obNoter(id) { obVal = id; obForm = null; render(); obFocus('.ob-v'); }
+function obValeur(oid, id, brut, quitte) {
+  if (obVal !== id) return;
+  const r = obTrouve(oid, id), n = obNum(brut); if (!r) return;
+  if (n == null) { showToast('Écris un nombre, par exemple 6 ou 6,5'); obVal = null; render(); return; }
+  // en quittant le champ, on redessine un peu après : sinon le clic qui l'a fait quitter se perdrait
+  const avant = obPct(r); r.value = n; obVal = null;
+  if (quitte) { save(); setTimeout(() => { if (!obVal && !obForm && state.view === 'objectives') render(); }, 220); } else opDraw();
+  if (avant < 100 && obPct(r) === 100) showToast('Résultat atteint : ' + r.title);
+}
+function obMenu(oid, id, btn) {
+  const o = objById(oid), l = obListe(o), i = l.findIndex(r => r.id === id), r = l[i]; if (!r) return;
+  const it = (value, label) => ({ value, label, action: true });
+  openStyledMenu(btn, [{ items: [it('mod', 'Modifier'), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', 'Supprimer')] }], null, v => {
+    if (v === 'mod') { obForm = { oid, id }; obVal = null; render(); obFocus('.ob-f [name=title]'); }
+    else if (v === 'del') { l.splice(i, 1); opDraw(); showToast(`Résultat « ${r.title} » supprimé`, () => { const q = objById(oid); if (q) { (q.results || (q.results = [])).splice(i, 0, r); opDraw(); } }); }
+    else { l.splice(i, 1); l.splice(v === 'haut' ? i - 1 : i + 1, 0, r); opDraw(); }
+  });
+}
+function obRepondre(oid, champ, v) { const o = objById(oid); if (!o || (champ === 'due' && v && v < '1900')) return; o[champ] = v.trim(); save(); obCompte(oid); }
+// réponses comptées sans redessiner la fiche : on peut passer d'une question à l'autre sans perdre le curseur
+function obCompte(oid) { const e = canvas.querySelector(`[data-obq="${oid}"]`), o = objById(oid); if (e && o) e.textContent = obFaites(o) + ' sur 5'; }
+const obFaites = o => [o.quoi, o.target || obListe(o).length, o.faisable, o.note, o.due].filter(Boolean).length;
+Object.assign(window, { obAjouter, obEnregistrer, obAnnuler, obNoter, obValeur, obMenu, obRepondre });
+
+const obFormHtml = r => `<form class="ob-f" onsubmit="event.preventDefault();obEnregistrer(this)" onkeydown="if(event.key==='Escape'){event.stopPropagation();obAnnuler()}">
+    <label>Résultat<input name="title" value="${esc(r ? r.title : '')}" placeholder="Ex : Ma plus longue sortie" autocomplete="off"></label>
+    <div class="ob-f4"><label>Départ<input name="start" inputmode="decimal" value="${r ? obSaisie(r.start) : ''}" placeholder="0" autocomplete="off"></label><label>Aujourd'hui<input name="value" inputmode="decimal" value="${r ? obSaisie(r.value) : ''}" placeholder="6" autocomplete="off"></label><label>But<input name="target" inputmode="decimal" value="${r ? obSaisie(r.target) : ''}" placeholder="10" autocomplete="off"></label><label>Unité<input name="unit" value="${esc(r ? r.unit || '' : '')}" placeholder="km" autocomplete="off"></label></div>
+    <div class="ob-err" aria-live="polite"></div>
+    <div class="ob-fb"><button type="button" class="btn-ghost" onclick="obAnnuler()">Annuler</button><button class="btn-primary">Enregistrer</button></div></form>`;
+const obSaisie = n => n == null ? '' : String(n).replace('.', ',');
+const obAnneau = (pct, col) => `<span class="ob-a" title="${pct} %">${progressRing(pct, col, 30, 4)}</span>`;
+const OB_POINTS = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+function obLignes(o, col) {
+  const nums = obListe(o).map(r => {
+    if (obForm && obForm.oid === o.id && obForm.id === r.id) return obFormHtml(r);
+    const u = r.unit ? ' ' + esc(r.unit) : '', but = `sur ${obFmt(r.target)}${u}`;
+    // un but plus petit que le départ se lit « 400 vers 0 € », pas « 400 sur 0 € »
+    const vers = r.target < (r.start || 0) ? `vers ${obFmt(r.target)}${u}` : but;
+    return `<div class="ob-r">${obAnneau(obPct(r), col)}<span class="ob-n">${esc(r.title)}</span>${obVal === r.id
+      ? `<span class="ob-c"><input class="ob-v" inputmode="decimal" value="${obSaisie(r.value)}" aria-label="Valeur du jour : ${esc(r.title)}" onkeydown="if(event.key==='Enter'){event.preventDefault();obValeur('${o.id}','${r.id}',this.value)}else if(event.key==='Escape'){event.stopPropagation();obAnnuler()}" onblur="obValeur('${o.id}','${r.id}',this.value,true)"> ${vers}</span>`
+      : `<button class="ob-c ob-cb" onclick="obNoter('${r.id}')" title="Noter la valeur du jour"><b>${obFmt(r.value)}</b> ${vers}</button>`}<button class="ob-x" onclick="obMenu('${o.id}','${r.id}',this)" aria-label="Options : ${esc(r.title)}">${OB_POINTS}</button></div>`;
+  });
+  const lie = (nom, compte, pct, x, qui) => `<div class="ob-r">${obAnneau(pct, col)}<span class="ob-n">${nom}</span><span class="ob-c">${compte}</span><button class="ob-x ob-del" onclick="${x}" title="Délier" aria-label="Délier ${esc(qui)}">×</button></div>`;
+  const habs = (o.habitIds || []).map(id => (state.habits || []).find(h => h.id === id)).filter(Boolean).map(h => { const c = objHabitCompte(h);
+    return lie(`<button class="ob-l" onclick="openSpace('habits')" title="Série de ${habitStreak(h)} j">${esc(h.name || 'Sans titre')}</button><small>habitude, ${habitIsWeekly(h) ? '4 dernières semaines' : '30 derniers jours'}</small>`, c.total ? `<b>${c.done}</b> sur ${c.total}` : 'rien de prévu', objHabitAdherence(h) || 0, `objRemoveHabit('${o.id}','${h.id}',event)`, h.name || ''); });
+  const projs = (o.projectIds || []).map(projById).filter(Boolean).map(p => { const st = projStats(p);
+    return lie(`<button class="etq" style="${etqStyle(etqProj(p))}" onclick="openPage('projects','${p.id}')" title="Ouvrir le projet"><span class="etq-t">${esc(p.name || 'Sans titre')}</span></button><small>projet</small>`, st.total ? `<b>${st.done}</b> sur ${st.total} tâche${st.total > 1 ? 's' : ''}` : 'aucune tâche', projProgress(p.id).pct, `objRemoveProject('${o.id}','${p.id}',event)`, p.name || ''); });
+  return nums.concat(habs, projs).join('') + (obForm && obForm.oid === o.id && !obForm.id ? obFormHtml(null) : `<button class="ob-plus" onclick="obAjouter('${o.id}',this)">${ICON_PLUS} Ajouter un résultat</button>`);
+}
+// bloc replié par défaut : la clé dans state.plis veut donc dire « ouvert »
+function obBloc(cle, ico, titre, compte, corps, force) {
+  const ouvert = force || plie(cle);
+  return `<div class="ob-d"><button class="ob-dh" aria-expanded="${ouvert}" onclick="opNew=null;plier('${cle}',${!ouvert})">${ftSvg(ico)}<span>${titre}</span>${compte}${ICON_CHEV}</button>${ouvert ? corps() : ''}</div>`;
+}
+function obQuestions(o) {
+  const q = (champ, titre, aide) => `<label><span>${titre}</span><textarea rows="1" placeholder="${aide}" oninput="obHaut(this)" onchange="obRepondre('${o.id}','${champ}',this.value)">${esc(o[champ] || '')}</textarea></label>`;
+  return `<div class="ob-q">${q('quoi', 'Quoi, précisément ?', 'Ce que je veux réussir')}${q('target', 'Comment je le mesure ?', obListe(o).length ? 'Avec mes résultats chiffrés' : 'Ce qui prouvera que c\'est fait')}${q('faisable', 'Est-ce faisable ?', 'Le temps et les moyens que j\'ai')}${q('note', 'Pourquoi ça compte ?', 'Ce que ça va changer pour moi')}<label><span>Pour quand ?</span><input type="date" value="${esc(o.due || '')}" onchange="obRepondre('${o.id}','due',this.value)"></label></div>`;
+}
+function obHaut(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+window.obHaut = obHaut;
 function objCardHtml(o) {
-  const col = dotOf(o.color || '#eae8e4');
-  const pr = objProgress(o);
-  const ringHtml = pr.pct != null
-    ? `<div class="obj-ring">${progressRing(pr.pct, col, 52, 5)}<span class="obj-ring-val">${pr.pct}%</span></div>`
-    : `<div class="obj-ring obj-ring-empty" title="Relie un projet ou une habitude pour voir ta progression">—</div>`;
-  const projs = (o.projectIds || []).map(projById).filter(Boolean);
-  const habs = (o.habitIds || []).map(id => (state.habits || []).find(h => h.id === id)).filter(Boolean);
-  const projChips = projs.map(p => `<span class="obj-chip" onclick="openPage('projects','${p.id}')" title="Ouvrir le projet">
-      <span class="obj-chip-dot" style="background:${dotOf(p.color || '#eae8e4')}"></span>${esc(p.name || 'Sans titre')}
-      <span class="obj-chip-val">${projProgress(p.id).pct}%</span>
-      <button class="obj-chip-x" onclick="objRemoveProject('${o.id}','${p.id}',event)" title="Délier">×</button></span>`).join('');
-  const habChips = habs.map(h => { const a = objHabitAdherence(h); const st = habitStreak(h); return `<span class="obj-chip" onclick="openSpace('habits')" title="${esc(h.name || '')} · série ${st} j">
-      <span class="obj-chip-dot" style="background:${dotOf(h.color || PALETTE[1])}"></span>${esc(h.name || 'Sans titre')}
-      <span class="obj-chip-val">${a != null ? a + '%' : '—'}</span>
-      <button class="obj-chip-x" onclick="objRemoveHabit('${o.id}','${h.id}',event)" title="Délier">×</button></span>`; }).join('');
-  const dueBadge = o.due ? `<span class="obj-due ${o.due < ymd(new Date()) && !o.done ? 'late' : ''}">◷ ${esc(friendlyDate(o.due))}</span>` : '';
-  return `<div class="obj-card ${o.done ? 'done' : ''}" style="border-top:3px solid ${col}">
-    <div class="obj-card-top">
-      ${ringHtml}
-      <div class="obj-card-main">
-        <div class="obj-card-title">${esc(o.title || 'Sans titre')}</div>
-        ${o.target ? `<div class="obj-card-target">${esc(o.target)}</div>` : ''}
-        <div class="obj-card-meta">${dueBadge}${opListe(o).length ? `<span class="obj-meta-count">${opListe(o).filter(opFait).length} palier${opListe(o).filter(opFait).length > 1 ? 's' : ''} sur ${opListe(o).length}</span>` : ''}${pr.nbProj || pr.nbHab ? `<span class="obj-meta-count">${pr.nbProj} projet${pr.nbProj > 1 ? 's' : ''} · ${pr.nbHab} habitude${pr.nbHab > 1 ? 's' : ''}</span>` : opListe(o).length ? '' : `<span class="obj-meta-count">rien de relié</span>`}</div>
-      </div>
-      <div class="obj-card-acts">
-        <button class="obj-act" onclick="toggleObjectiveDone('${o.id}',event)" title="${o.done ? 'Marquer à poursuivre' : 'Marquer atteint'}">${o.done ? '↩' : '✓'}</button>
-        <button class="obj-act" onclick="openObjectiveModal('${o.id}')" title="Modifier">✎</button>
-      </div>
-    </div>
-    ${o.note ? `<div class="obj-card-note">${esc(o.note)}</div>` : ''}
-    ${opHtml(o)}
-    <div class="obj-links">
-      ${projChips}${habChips}
-      <button class="obj-add" onclick="opNouveau('${o.id}')">${opListe(o).length ? '＋ Palier' : 'Découper en paliers'}</button>
-      <button class="obj-add" onclick="objAddProject('${o.id}',event)">＋ Projet</button>
-      <button class="obj-add" onclick="objAddHabit('${o.id}',event)">＋ Habitude</button>
-    </div>
+  const col = tlTeinte(o), pr = objProgress(o), pal = opListe(o), faits = pal.filter(opFait).length;
+  const retard = o.due && o.due < ymd(new Date()) && !o.done;
+  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(fmtDateShort(o.due))}</span>` : '', o.target ? esc(o.target) : ''].filter(Boolean).join(' · ');
+  return `<div class="obj-card ${o.done ? 'done' : ''}">
+    <div class="ob-h">${pr.pct != null ? `<div class="obj-ring" title="Avancement">${progressRing(pr.pct, col, 52, 5)}<span class="obj-ring-val">${pr.pct}%</span></div>` : `<span class="ob-pt" style="background:${col}"></span>`}<div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}</div>
+      <button class="obj-act" onclick="toggleObjectiveDone('${o.id}',event)" title="${o.done ? 'Marquer à poursuivre' : 'Marquer atteint'}">${o.done ? '↩' : '✓'}</button>
+      <button class="obj-act" onclick="openObjectiveModal('${o.id}')" title="Modifier">✎</button></div>
+    ${o.note ? `<div class="ob-note">${esc(o.note)}</div>` : ''}
+    <div class="ob-rs">${obLignes(o, col)}</div>
+    ${obBloc('ob:p:' + o.id, FT_ICO.flag, 'Paliers', `<span class="ob-dn">${pal.length ? faits + ' sur ' + pal.length : 'aucun'}</span>`, () => opHtml(o), opNew === o.id)}
+    ${obBloc('ob:q:' + o.id, FT_ICO.text, 'Bien définir mon objectif', `<span class="ob-dn" data-obq="${o.id}">${obFaites(o)} sur 5</span>`, () => obQuestions(o))}
   </div>`;
 }
 function renderObjectivesSpace() {
   const list = objArr().slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0));
-  const head = `<div class="space-head"><span class="space-title">Objectifs</span><span class="space-count">${objArr().length}</span><span style="flex:1"></span><button class="btn primary" onclick="createObjective()">✎ Nouvel objectif</button></div>`;
+  const head = `<div class="space-head"><span class="space-title">Objectifs</span><span class="space-count">${objArr().length}</span><span style="flex:1"></span><button class="sec-btn fort" onclick="createObjective()">${ICON_PLUS} Nouvel objectif</button></div>`;
   const body = list.length
     ? `<div class="obj-grid">${list.map(objCardHtml).join('')}</div>`
     : `<div class="obj-empty"><div class="obj-empty-ico"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></div>
       <p>Pas encore d'objectif.</p>
       <p class="obj-empty-sub">Crée un grand but (reprendre le sport, lancer ton studio…) et relie-lui des projets ou des habitudes : ta progression se calcule toute seule.</p>
-      <button class="btn primary" style="margin-top:16px" onclick="createObjective()">Créer mon premier objectif</button></div>`;
+      <button class="sec-btn fort" style="margin-top:16px" onclick="createObjective()">Créer mon premier objectif</button></div>`;
   canvas.innerHTML = `<div class="space wide">${head}${body}</div>`;
+  canvas.querySelectorAll('.ob-q textarea').forEach(obHaut);
 }
 window.renderObjectivesSpace = renderObjectivesSpace;
 
@@ -41857,7 +41949,7 @@ function renderMailSpace() {
       + '<div class="mail-connect">'
       + '<div class="mail-connect-t">Connecte ta boîte Gmail</div>'
       + '<div class="mail-connect-p">Google va te demander une seule fois l\'autorisation pour laisser Mon Agenda lire, ranger et envoyer des mails depuis ta boîte. Aucun mot de passe n\'est stocké — juste un jeton qui expire régulièrement.</div>'
-      + '<button class="btn primary" onclick="gmailConnect()">Se connecter à Gmail</button>'
+      + '<button class="sec-btn fort" onclick="gmailConnect()">Se connecter à Gmail</button>'
       + '</div></div>';
   } else {
     // Colonne latérale du Mail : Boîte de réception, Étoilés, puis les dossiers (couleur locale)
