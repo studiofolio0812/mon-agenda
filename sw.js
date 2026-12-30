@@ -1,8 +1,10 @@
 /* Service worker de Mon Agenda.
-   Stratégie « réseau d'abord » : on tente toujours le réseau (pour avoir la
-   dernière version de l'app), et on retombe sur le cache si pas de connexion.
+   • La page de l'app : « copie d'abord ». Elle s'ouvre tout de suite depuis la copie
+     gardée sur l'appareil, puis on vérifie en arrière-plan s'il existe une version plus
+     récente ; si oui, on la range et on prévient l'app (message « maj »).
+   • Le reste (cours, icônes…) : « réseau d'abord », la copie ne sert que hors ligne.
    Les appels à Supabase (données vivantes) ne sont jamais mis en cache. */
-const CACHE = 'mon-agenda-v2';
+const CACHE = 'mon-agenda-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -10,7 +12,7 @@ self.addEventListener('install', e => {
     caches.open(CACHE)
       // un par un : si un fichier échoue, les autres sont quand même mis en cache
       // (addAll() en bloc annulerait TOUT à la moindre erreur)
-      .then(c => Promise.all(ASSETS.map(u => c.add(u).catch(() => {}))))
+      .then(c => Promise.all(ASSETS.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -94,15 +96,39 @@ self.addEventListener('notificationclick', e => {
   );
 });
 
+// va voir s'il existe une version plus récente de la page ; la range et prévient l'app si elle a changé
+async function verifierPage(ancienne) {
+  const res = await fetch('./index.html', { cache: 'no-cache' });
+  if (!res.ok) return;
+  const tag = r => r.headers.get('ETag');
+  if (tag(res) && tag(res) === tag(ancienne)) return;
+  const [avant, apres] = await Promise.all([ancienne.text(), res.clone().text()]);
+  const c = await caches.open(CACHE);
+  await c.put('./index.html', res);
+  if (avant === apres) return;            // republié à l'identique : rien à signaler
+  const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  list.forEach(x => x.postMessage({ type: 'maj' }));
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // Supabase, polices… : on laisse passer
 
+  // la page de l'app, quels que soient ses paramètres (?go=…, ?widget=1)
+  const racine = new URL('./', self.registration.scope).pathname;
+  if (req.mode === 'navigate' && (url.pathname === racine || url.pathname === racine + 'index.html')) {
+    const copie = caches.open(CACHE).then(c => c.match('./index.html'));
+    e.respondWith(copie.then(r => r ? r.clone() : fetch(req)));
+    e.waitUntil(copie.then(r => r && verifierPage(r.clone())).catch(() => {}));
+    return;
+  }
+
   e.respondWith(
     fetch(req)
       .then(res => {
+        if (!res.ok) return res;
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
