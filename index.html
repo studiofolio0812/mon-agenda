@@ -749,10 +749,6 @@
   .ndb-set.act { color: var(--text); }
   .ndb-badge { min-width: 15px; height: 15px; padding: 0 4px; border-radius: 999px; background: var(--accent);
     color: #fff; font-size: 12px; line-height: 15px; text-align: center; }
-  .data-toolbar .data-add-mini { margin-left: auto; }
-  .data-add-mini { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px;
-    color: var(--text-soft); font-size: 18px; line-height: 1; border: 1px solid var(--border); }
-  .data-add-mini:hover { background: var(--surface-2); color: var(--accent); }
   /* cellules « sélection » : bouton pastille + nom, ouvrant un menu maison arrondi */
   .dm-cell { display: inline-flex; align-items: center; gap: 7px; width: 100%; min-width: 0; padding: 5px 8px;
     border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 13px; color: var(--text);
@@ -3449,7 +3445,7 @@
   .set-tabs i { font-style: normal; }
   .set-pane { display: none; min-height: 340px; }
   .set-pane.on { display: block; }
-  .settings-mobile-only { display: none; }   /* agendas + base de données : téléphone seulement */
+  .settings-mobile-only { display: none; }   /* agendas : téléphone seulement */
   .hint-inline { font-weight: 400; font-size: 12px; color: var(--text-faint); text-transform: none; letter-spacing: 0; }
   .settings-cats { display: flex; flex-direction: column; gap: 1px; }
   .theme-toggle-row { display: flex; gap: 10px; }
@@ -3628,22 +3624,24 @@
   /* mode « en grand » : le panneau remplit tout l'écran */
   #dataOverlay.maxi { padding: 0; }
   #dataOverlay.maxi .data-panel { width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
-  .data-head { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-  .data-head h2 { font-size: 17px; flex-shrink: 0; }
-  .data-tabs { display: flex; gap: 4px; background: var(--surface-2); border-radius: 10px; padding: 3px; flex: 1; }
-  .data-tabs button { padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--text-soft); }
-  .data-tabs button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .data-tabs button.tab-add { color: var(--accent); font-weight: 700; font-size: 15px; padding: 7px 12px; }
-  .data-tabs button.tab-add:hover { background: var(--accent-soft); }
-  .table-tool { font-size: 12.5px; font-weight: 500; color: var(--text-soft); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; }
-  .table-tool:hover { background: var(--surface-2); color: var(--text); }
-  .table-tool.danger:hover { color: #e74c3c; border-color: #e74c3c; }
+  .data-head { display: flex; align-items: center; gap: 4px; padding: 14px 18px 12px; flex-shrink: 0; }
+  #dataTete { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; margin-right: 6px; }
+  .dp-titre { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 36px; margin-left: -8px; padding: 2px 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 19px var(--font-sans); cursor: pointer; }
+  .dp-titre:hover { background: var(--surface-2); } .dp-titre span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dp-titre svg { flex: none; color: var(--text-soft); } .dp-titre:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #dataTete .tsk-vue { max-width: 200px; min-width: 0; }
+  /* fenêtre « Affichage » : une propriété par ligne, à glisser */
+  .dp-p { display: flex; align-items: center; border-radius: 8px; } .dp-p .tsp-c { flex: 1; min-width: 0; } .dp-p .tsp-c span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dp-g { flex: none; display: grid; place-items: center; width: 18px; color: var(--text-faint); cursor: grab; } .dp-p.pd-dragging { opacity: .4; } .dp-p.pd-over { box-shadow: inset 0 2px 0 var(--accent); }
+  .tsp-f .flt-row select, .tsp-f .flt-row input { flex: 1 1 100%; min-width: 0; min-height: 32px; box-sizing: border-box; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 13px; }
+  /* Projets : les trois visuels à portée de clic */
+  .sec-seg { display: inline-flex; flex: none; padding: 2px; gap: 2px; border-radius: 9px; background: var(--surface-2); }
+  .sec-seg button { display: grid; place-items: center; width: 34px; height: 30px; border: 0; border-radius: 7px; background: none; color: var(--text-soft); cursor: pointer; } .sec-seg button:hover { color: var(--text); } .sec-seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .sec-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (min-width: 1100px) { .sec-head.pr-tete { flex-wrap: nowrap; } .sec-head.pr-tete .space-sum.colle { flex: 0 1 auto; } .pr-tete .sec-alerte { flex: none; } }
+  @media (max-width: 640px) { .sec-seg { order: 10; } .sec-seg button { width: 42px; height: 38px; } .sec-head.pr-tete .space-sum { order: 12; flex: 1 1 0; }
+    #dataMaxBtn { display: none; } .data-head { align-items: flex-start; } #dataTete { flex-wrap: wrap; } #dataTete .sec-pousse { display: none; } .dp-titre { flex: 1; } #dataTete .tsk-vue { order: 10; } }
   .hint-txt { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin-top: 12px; }
-  .data-body { flex: 1; overflow: auto; padding: 16px 18px; }
-  .data-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .data-toolbar .count { font-size: 12.5px; color: var(--text-soft); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-  .data-add { background: var(--accent); color: #fff; font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 9px; }
-  .data-add:hover { filter: brightness(1.08); }
+  .data-body { flex: 1; overflow: auto; padding: 4px 18px 18px; }
   table.data-table { border-collapse: collapse; width: 100%; font-size: 13px; }
   table.data-table th, table.data-table td { border: none; border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: middle; }
   table.data-table tbody tr:last-child td { border-bottom: none; }
@@ -3736,12 +3734,14 @@
   .sf-add:hover { text-decoration: underline; }
   .sf-empty { font-size: 12.5px; color: var(--text-faint); }
 
-  /* ---- barre des vues ---- */
-  .view-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-  .view-chip { font-size: 13px; font-weight: 500; color: var(--text-soft); padding: 6px 12px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 6px; }
-  .view-chip:hover { background: var(--surface-2); color: var(--text); }
-  .view-chip.active { background: var(--accent-soft); color: var(--accent); }
-  .view-chip.add, .view-chip.cog { color: var(--text-soft); font-weight: 500; }
+  /* tableau du panneau : en-têtes discrets, champs qui ne se dessinent qu'au passage */
+  #dataBody table.data-table th { background: var(--surface); font-size: 12.5px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+  #dataBody table.data-table select { appearance: none; cursor: pointer; text-overflow: ellipsis; }
+  html[data-theme="dark"] #dataBody { color-scheme: dark; }
+  #dataBody table.data-table .cid { font-family: var(--font-sans); font-size: 13px; }
+  #dataBody table.data-table input[type="checkbox"] { accent-color: var(--accent); }
+  #dataBody table.data-table input[type="date"][value=""]:not(:hover):not(:focus), #dataBody table.data-table input[type="time"][value=""]:not(:hover):not(:focus) { color: var(--text-faint); opacity: .55; }
+  @media (hover: hover) { #dataBody .row-open, #dataBody .row-del { opacity: 0; } #dataBody tr:hover .row-open, #dataBody tr:hover .row-del, #dataBody .row-open:focus-visible, #dataBody .row-del:focus-visible { opacity: 1; } }
 
   /* ---- redimensionnement des colonnes ---- */
   .table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 14px; }
@@ -3956,7 +3956,7 @@
     #sidebarToggle { display: none; }          /* remplacé par le logo → Réglages */
     .tb-logo { display: grid; }
     .set-tabs i { display: none; }   /* « Compte » tout court : les quatre onglets tiennent sur la ligne */
-    .settings-mobile-only { display: block; }  /* agendas + base de données dans les Réglages */
+    .settings-mobile-only { display: block; }  /* agendas dans les Réglages */
 
     /* --- barre d'outils sur deux lignes --- */
     .toolbar { height: auto; min-height: 52px; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
@@ -5601,7 +5601,6 @@
       <div class="logo" id="logo" title="Choisir une image">M</div>
       <input type="file" id="logoInput" accept="image/*" class="hidden">
       <h1 id="appTitle" contenteditable="true" spellcheck="false">Mon Agenda</h1>
-      <button class="icon-btn" id="dataBtn" title="Base de données (vue back-office)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></button>
       <button class="icon-btn" id="settingsBtn" title="Réglages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
 
@@ -6437,14 +6436,7 @@
 <div class="overlay" id="dataOverlay">
   <div class="data-panel">
     <div class="data-head">
-      <h2>Base de données</h2>
-      <div class="data-tabs" id="dataTabs">
-        <button data-tab="events">Événements</button>
-        <button data-tab="tasks" class="active">Tâches</button>
-        <button data-tab="projects">Projets</button>
-        <button data-tab="cats">Agendas</button>
-      </div>
-      <button class="icon-btn" id="automBtn" title="Automatisations">⚡</button>
+      <div id="dataTete"></div>
       <button class="icon-btn" id="dataMaxBtn" title="Ouvrir en grand" onclick="toggleDataMax()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
       <button class="icon-btn" data-close title="Fermer">✕</button>
     </div>
@@ -6639,9 +6631,10 @@
       <label style="margin-top:20px;">Application</label>
       <div id="installBox"></div>
 
-      <div class="settings-mobile-only">
-        <label style="margin-top:20px;">Base de données</label>
-        <button class="btn-ghost" id="settingsDataBtn" style="width:100%;">Ouvrir la base de données</button>
+      <label style="margin-top:20px;">Base de données <span class="hint-inline">toutes tes données en tableaux, et les règles automatiques</span></label>
+      <div class="row-2">
+        <button class="btn-ghost" id="settingsDataBtn" style="flex:1;">Ouvrir la base</button>
+        <button class="btn-ghost" id="settingsAutomBtn" style="flex:1;">Automatisations</button>
       </div>
 
       <label style="margin-top:20px;">Données</label>
@@ -21149,6 +21142,13 @@ function tsPanHtml(cfg) {
     + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', fil ? nom(grpF, cfg.filGroup || '') : nom(grps, cfg.groupBy)))
     + '<hr>' + li('vues', TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '');
 }
+// place une petite fenêtre de réglages sous son bouton
+function tspPlacer(e, b) {
+  const r = b.getBoundingClientRect();
+  e.style.left = Math.max(12, Math.min(r.right - e.offsetWidth, innerWidth - e.offsetWidth - 12)) + 'px';
+  e.style.top = Math.max(12, r.bottom + 6) + 'px';
+  e.style.maxHeight = Math.max(240, innerHeight - r.bottom - (isMobile() ? 84 : 20)) + 'px';
+}
 // dessine ou retire la fenêtre ; neuf = on vient de changer de menu
 function tsDessine(neuf) {
   let e = $('tsPop'); const b = $('tsAff');
@@ -21159,16 +21159,49 @@ function tsDessine(neuf) {
   const foc = () => [...e.querySelectorAll('button, input, select')], i = foc().indexOf(document.activeElement), y = e.scrollTop;
   e.innerHTML = tsPanHtml(tasksSpaceCfg());
   e.scrollTop = neuf === true ? 0 : y;
-  const r = b.getBoundingClientRect(), l = foc();
-  e.style.left = Math.max(12, Math.min(r.right - e.offsetWidth, innerWidth - e.offsetWidth - 12)) + 'px';
-  e.style.top = Math.max(12, r.bottom + 6) + 'px';
-  e.style.maxHeight = Math.max(240, innerHeight - r.bottom - (isMobile() ? 84 : 20)) + 'px';
+  tspPlacer(e, b);
+  const l = foc();
   const x = neuf === true ? l[0] : i >= 0 ? l[Math.min(i, l.length - 1)] : null; if (x) x.focus({ preventScroll: true });
 }
 document.addEventListener('pointerdown', e => { if (tsPan && !e.target.closest('#tsPop, #tsAff, #styledMenu, #dtpPop, #appToast')) tsPanneau(null); });
 document.addEventListener('keydown', e => { if (tsPan && e.key === 'Escape' && $('styledMenu').classList.contains('hidden') && dtpIsHidden()) { e.stopPropagation(); tsPanneau(tsPan === 'menu' ? null : 'menu'); } }, true);
 function tsRegler(k, v) { tasksSpaceCfg()[k] = v; save(); renderTasksSpace(); }
 function tsProp(k) { const cp = spaceProps(); cp[k] = k === 'tags' && tasksSpaceCfg().layout === 'kanban' ? cp.tags === false : !cp[k]; save(); renderTasksSpace(); }
+
+/* ---- La même petite fenêtre pour les Projets ('pr') et la base de données ('dp') ----
+   rg = null, ou { q, sec } : quel écran, quel sous-menu ouvert. */
+let rg = null, rgErr = '';
+const RG = {
+  pr: { btn: 'prAff', html: () => prPanHtml(), ici: () => state.view === 'projects' },
+  dp: { btn: 'dpAff', html: () => dpPanHtml(), ici: () => $('dataOverlay').classList.contains('show'), apres: () => { if (rg.sec === 'props') wireDPPropDrag(dataTab); } },
+};
+function rgOuvrir(q, sec) { rg = sec === undefined ? (rg ? null : { q, sec: 'menu' }) : sec ? { q, sec } : null; rgErr = ''; rgDessine(true); }
+function rgFermer() { if (rg) { rg = null; rgDessine(); } }
+function rgDessine(neuf) {
+  let e = $('rgPop'); const d = rg && RG[rg.q], b = d && d.ici() ? $(d.btn) : null;
+  if (!b) rg = null;
+  ['prAff', 'dpAff'].forEach(id => { const x = $(id); if (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); } });
+  if (!rg) { if (e) { const q = e.dataset.b, f = e.contains(document.activeElement); e.remove(); if (f && $(q)) $(q).focus({ preventScroll: true }); } return; }
+  if (!e) { e = document.createElement('div'); e.id = 'rgPop'; e.className = 'tsp'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', "Réglages de l'affichage"); document.body.appendChild(e); }
+  e.dataset.b = d.btn;
+  const foc = () => [...e.querySelectorAll('button, input, select')], i = foc().indexOf(document.activeElement), y = e.scrollTop;
+  e.innerHTML = d.html();
+  e.scrollTop = neuf === true ? 0 : y;
+  tspPlacer(e, b);
+  const l = foc(), x = neuf === true ? l[0] : i >= 0 ? l[Math.min(i, l.length - 1)] : null; if (x) x.focus({ preventScroll: true });
+  if (d.apres) d.apres();
+}
+document.addEventListener('pointerdown', e => { if (rg && !e.target.closest('#rgPop, #prAff, #dpAff, #styledMenu, #dtpPop, #appToast')) rgFermer(); });
+document.addEventListener('keydown', e => { if (rg && e.key === 'Escape' && $('styledMenu').classList.contains('hidden') && dtpIsHidden()) { e.stopPropagation(); rgOuvrir(rg.q, rg.sec === 'menu' ? null : 'menu'); } }, true);
+function rgCherche(v) { const q = v.trim().toLowerCase(); $$('#rgPop .rg-p').forEach(e => { e.style.display = !q || e.innerText.toLowerCase().includes(q) ? '' : 'none'; }); }
+const rgSvg = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const rgTete = (t, sous) => `<div class="tsp-h">${sous ? `<button class="et-b" aria-label="Retour" title="Retour" onclick="rgOuvrir(rg.q,'menu')">${rgSvg('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>` : ''}<b>${t}</b><button class="et-b" aria-label="Fermer" title="Fermer" onclick="rgFermer()">✕</button></div>`;
+const rgLigne = (js, d, l, val, fin) => `<button class="tsp-r" onclick="${js}">${rgSvg(d)}<span>${l}</span><i>${esc(String(val === undefined ? '' : val))}</i>${fin ? '' : rgSvg('<path d="M9 6l6 6-6 6"/>')}</button>`;
+const rgCoche = (on, l, js) => `<label class="tsp-c rg-p"><input type="checkbox" ${on ? 'checked' : ''} onchange="${js}"><span>${esc(l)}</span></label>`;
+const rgChoix = (l, cur, js) => l.map(([v, n]) => `<button class="tsp-r" aria-pressed="${v === cur}" onclick="${js(v)}"><span>${esc(n)}</span>${v === cur ? rgSvg('<path d="M5 12.500l4.500 4.500L19 7.500"/>') : ''}</button>`).join('');
+const rgVisuels = (l, cur, js) => `<div class="tsp-v">${l.map(([v, n, d]) => `<button class="${cur === v ? 'on' : ''}" aria-pressed="${cur === v}" onclick="${js(v)}">${rgSvg(d)}<span>${n}</span></button>`).join('')}</div>`;
+const rgQ = '<input type="text" class="tsp-q" placeholder="Rechercher une propriété" aria-label="Rechercher une propriété" oninput="rgCherche(this.value)">';
+Object.assign(window, { rgOuvrir, rgFermer, rgCherche });
 
 /* une tâche en ligne, avec ses sous-tâches dépliables (fil des jours, cartes par projet) */
 function tsLigneHtml(t, cfg, cmp, o, depth = 0) {
@@ -21667,34 +21700,18 @@ function fltToggleQuick(kind, key, e) {
 function fltQuickChipsHtml(kind) {
   return `<div class="flt-quick">${fltQuickPresets(kind).map(p => `<span class="flt-chip flt-chip-quick ${fltQuickActive(kind, p.key) ? 'on' : ''}" onclick="fltToggleQuick('${kind}','${p.key}',event)">${esc(p.label)}</span>`).join('')}</div>`;
 }
-function fltMenuHtml(kind) {
-  const cfg = fltCfg(kind);
-  const root = fltEnsureTree(cfg);
-  const statusRow = kind === 'tasks' ? `<div class="flt-sec">Statut</div>
-      <div class="kbp-row" onclick="setTaskStatus('active',event)"><span class="kbp-radio ${(cfg.filter || 'active') === 'active' ? 'on' : ''}"></span><span>À faire</span></div>
-      <div class="kbp-row" onclick="setTaskStatus('done',event)"><span class="kbp-radio ${cfg.filter === 'done' ? 'on' : ''}"></span><span>Terminées</span></div>
-      <div class="kbp-row" onclick="setTaskStatus('all',event)"><span class="kbp-radio ${cfg.filter === 'all' ? 'on' : ''}"></span><span>Toutes</span></div>` : '';
-  return `<div class="kb-props flt-menu flt-menu-wide" onclick="event.stopPropagation()">
-      <div class="ntoc-cap">Filtrer</div>
-      ${statusRow}
-      ${fltQuickChipsHtml(kind)}
-      <div class="flt-sec">Filtre avancé</div>
-      ${fltGroupHtml(kind, root, '', true)}
-    </div>`;
-}
-let svTmp = 0;
 function svIsOpen(kind) { return kind === 'tasks' ? svOpenTasks : svOpenProjects; }
 function svSetOpen(kind, val) { if (kind === 'tasks') svOpenTasks = val; else svOpenProjects = val; }
 function svToggle(kind, e) {
   if (e) e.stopPropagation();
   svSetOpen(kind, !svIsOpen(kind));
   if (kind === 'tasks') { taskFilterOpen = false; kbPropsOpen = false; renderTasksSpace(); }
-  else { projFilterOpen = false; projPropsOpen = false; projSortOpen = false; renderProjectsSpace(); }
+  else renderProjectsSpace();
 }
 function svFieldsToSave(kind) {
   const cfg = fltCfg(kind);
   if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter, montrer: cfg.montrer || [], tri: cfg.tri || 'due', triDesc: !!cfg.triDesc, filGroup: cfg.filGroup || '', listProps: cfg.listProps, cardProps: cfg.cardProps };
-  return { filterTree: cfg.filterTree, sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties) };
+  return { filterTree: cfg.filterTree, tab: cfg.tab || '', sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties) };
 }
 function svSave(kind, e) {
   if (e) e.stopPropagation();
@@ -21724,16 +21741,6 @@ function svDelete(kind, id, e) {
   cfg.savedViews = (cfg.savedViews || []).filter(x => x.id !== id);
   save(); if (kind === 'tasks') renderTasksSpace(); else renderProjectsSpace();
 }
-function svMenuHtml(kind) {
-  const cfg = fltCfg(kind);
-  const views = cfg.savedViews || [];
-  const rows = views.map(v => `<div class="kbp-row" style="justify-content:space-between"><span onclick="svApply('${kind}','${v.id}',event)" style="flex:1;cursor:pointer">${esc(v.name)}</span><span class="flt-chip-x" onclick="svDelete('${kind}','${v.id}',event)">✕</span></div>`).join('');
-  return `<div class="kb-props flt-menu" onclick="event.stopPropagation()">
-      <div class="ntoc-cap">Vues enregistrées</div>
-      ${rows || '<div class="flt-empty-hint">Aucune vue enregistrée pour l’instant.</div>'}
-      <div class="sv-save-row"><input id="svNameInput_${kind}" type="text" placeholder="Nom de la vue" onclick="event.stopPropagation()"><span class="flt-add-btn" onclick="svSave('${kind}',event)">Enregistrer</span></div>
-    </div>`;
-}
 function toggleTaskFilter(e) { e.stopPropagation(); taskFilterOpen = !taskFilterOpen; kbPropsOpen = false; svOpenTasks = false; renderTasksSpace(); }
 function setTaskStatus(v, e) { if (e) e.stopPropagation(); tasksSpaceCfg().filter = v; save(); renderTasksSpace(); }
 window.fltAddCond = fltAddCond; window.fltAddGroup = fltAddGroup; window.fltRemove = fltRemove; window.fltToggleOp = fltToggleOp;
@@ -21757,43 +21764,70 @@ function projSpaceCfg() {
   if (!state.projSpace.properties) state.projSpace.properties = { statut: true, dates: true, progress: true, phase: true, late: true, next: true };
   return state.projSpace;
 }
-function toggleProjSortDir(e) { if (e) e.stopPropagation(); const cfg = projSpaceCfg(); cfg.sortDir = cfg.sortDir === 'desc' ? 'asc' : 'desc'; save(); renderProjectsSpace(); }
-window.toggleProjSortDir = toggleProjSortDir;
 const PROJ_SORT_LABEL = { statut: 'Statut', echeance: 'Échéance', avancement: 'Avancement', nom: 'Nom' };
-function setProjSortDir(d, e) { if (e) e.stopPropagation(); projSpaceCfg().sortDir = d; save(); renderProjectsSpace(); }
-function projToggleSort(e) { e.stopPropagation(); projSortOpen = !projSortOpen; projFilterOpen = false; projPropsOpen = false; svOpenProjects = false; renderProjectsSpace(); }
-function projSortMenuHtml() {
-  const cfg = projSpaceCfg();
-  const row = (k, label) => `<div class="kbp-row" onclick="setProjSort('${k}')"><span class="kbp-check ${cfg.sort === k ? 'on' : ''}"></span><span>${esc(label)}</span></div>`;
-  const dirRow = (d, label) => `<div class="kbp-row" onclick="setProjSortDir('${d}',event)"><span class="kbp-check ${cfg.sortDir === d ? 'on' : ''}"></span><span>${esc(label)}</span></div>`;
-  return `<div class="kb-props flt-menu" onclick="event.stopPropagation()">
-      <div class="ntoc-cap">Trier par</div>
-      ${row('statut', 'Statut')}${row('echeance', 'Échéance')}${row('avancement', 'Avancement')}${row('nom', 'Nom')}
-      <div class="ntoc-cap" style="margin-top:6px">Ordre</div>
-      ${dirRow('asc', 'Croissant')}${dirRow('desc', 'Décroissant')}
-    </div>`;
+/* ---- Fenêtre « Affichage » des Projets : même modèle que Mes tâches ---- */
+const PR_VISUELS = [['cards', 'Cartes', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'],
+  ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>'], ['timeline', 'Chronologie', '<path d="M4 6h9M8 12h10M12 18h8"/>']];
+const PR_ICO = { statut: '<path d="M4 12.500V5h7.500L20 13.500 13.500 20z"/><circle cx="8.300" cy="9.300" r="1"/>', niveau: '<path d="M5 6h14M9 12h10M13 18h6"/>', passe: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', modele: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>' };
+const prProps = () => [['statut', 'Statut'], ['dates', 'Dates'], ['progress', 'Avancement'], ['phase', 'Phase en cours'], ['late', 'Tâches en retard'], ['next', 'Prochaine échéance']].concat(schemaOf('projects').map(p => ['p:' + p.id, p.name]));
+const prOngletNom = k => k === 'tous' ? 'Tous' : projStatutMeta(k).label;
+const prDans = (l, k) => k === 'tous' ? l : l.filter(p => PROJ_TABS[k].includes(projStatut(p)));
+// un onglet vide ne doit pas laisser croire que les projets ont disparu
+function prOnglet(cfg, l) { const k = cfg.tab === 'tous' || PROJ_TABS[cfg.tab] ? cfg.tab : 'encours'; return !cfg.tab && !prDans(l, k).length ? 'tous' : k; }
+const prVue = () => { const c = projSpaceCfg(); return c.savedViews.find(v => v.id === c.vueId) || null; };
+function prVueChangee(v) { const d = svFieldsToSave('projects'); return Object.keys(v.data).some(k => JSON.stringify(v.data[k]) !== JSON.stringify(d[k])); }
+function prMenuVues(btn) {
+  const cfg = projSpaceCfg(), l = state.projects.filter(p => fltMatch('projects', p));
+  const gr = [{ items: Object.keys(PROJ_TABS).concat('tous').map(k => ({ value: 'b:' + k, label: `${prOngletNom(k)} (${prDans(l, k).length})` })) }];
+  if (cfg.savedViews.length) gr.push({ label: 'Mes vues', items: cfg.savedViews.map(v => ({ value: 'v:' + v.id, label: v.name })) });
+  openStyledMenu(btn, gr, prVue() ? 'v:' + cfg.vueId : 'b:' + prOnglet(cfg, l), x => {
+    if (x.startsWith('v:')) return prVueOuvrir(x.slice(2));
+    if (prVue()) cfg.filterTree = null;   // on quitte une vue enregistrée : ses filtres partent avec elle
+    cfg.vueId = ''; setProjTab(x.slice(2));
+  });
 }
-/* ---- Réglages « Projets » : même UX que les bases de données (bouton unique + panneau sectionné) ---- */
-let prSec = null, prLast = 'sort';
-function prToggleSettings(e) { if (e) e.stopPropagation(); prSec = prSec ? null : (prLast || 'sort'); renderProjectsSpace(); }
-function prSetSection(sec, e) { if (e) e.stopPropagation(); prLast = sec; prSec = sec; renderProjectsSpace(); }
-window.prToggleSettings = prToggleSettings; window.prSetSection = prSetSection;
-function renderPrSettings() {
-  if (!prSec) return '';
-  const cfg = projSpaceCfg();
-  const secs = [['layout', 'Disposition'], ['props', 'Propriétés'], ['filter', 'Filtrer'], ['sort', 'Trier'], ['status', 'Statut'], ['views', 'Vues']];
-  const tabs = secs.map(([k, l]) => `<button class="ndb-seg ${prSec === k ? 'on' : ''}" onclick="prSetSection('${k}',event)">${l}</button>`).join('');
-  let body = '';
-  if (prSec === 'layout') {
-    const b = (m, l) => `<button class="ndb-lay ${cfg.mode === m ? 'on' : ''}" onclick="setProjSpace('${m}')">${l}</button>`;
-    body = `<div class="ndb-lay-row">${b('cards', 'Cartes')}${b('table', 'Tableau')}${b('timeline', 'Chronologie')}</div><div class="ndb-sec-hint">Mode d'affichage des projets.</div>`;
-  } else if (prSec === 'props') body = projPropsMenuHtml();
-  else if (prSec === 'filter') body = fltMenuHtml('projects');
-  else if (prSec === 'sort') body = projSortMenuHtml();
-  else if (prSec === 'status') body = prSecStatus();
-  else if (prSec === 'views') body = svMenuHtml('projects');
-  return `<div class="note-db ndb-panelwrap"><div class="ndb-settings" onclick="event.stopPropagation()"><div class="ndb-seg-row">${tabs}</div><div class="ndb-sec-body">${body}</div></div></div>`;
+function prVueOuvrir(id) { projSpaceCfg().vueId = id; tlPan = 0; svApply('projects', id); }
+function prVueSauver() {
+  const cfg = projSpaceCfg(), i = $('prVueNom'), name = i ? i.value.trim() : '';
+  if (!name) { rgErr = 'Donne un nom à ta vue.'; rgDessine(); $('prVueNom').focus(); return; }
+  rgErr = '';
+  const v = { id: fltUid(), name, data: JSON.parse(JSON.stringify(svFieldsToSave('projects'))) };
+  cfg.savedViews.push(v); cfg.vueId = v.id; save(); renderProjectsSpace(); showToast(`Vue « ${name} » enregistrée`);
 }
+function prVueMaj() { const v = prVue(); if (!v) return; v.data = JSON.parse(JSON.stringify(svFieldsToSave('projects'))); save(); renderProjectsSpace(); showToast(`Vue « ${v.name} » mise à jour`); }
+function prVueOter(id) {
+  const cfg = projSpaceCfg(), i = cfg.savedViews.findIndex(v => v.id === id); if (i < 0) return;
+  const [v] = cfg.savedViews.splice(i, 1), cur = cfg.vueId; if (cur === id) cfg.vueId = '';
+  save(); renderProjectsSpace(); showToast(`Vue « ${v.name} » supprimée`, () => { const c = projSpaceCfg(); c.savedViews.splice(i, 0, v); c.vueId = cur; save(); render(); });
+}
+function prRegler(k, v) { projSpaceCfg()[k] = v; save(); renderProjectsSpace(); }
+function prProp(k) { const cp = projSpaceCfg().properties; cp[k] = !cp[k]; save(); renderProjectsSpace(); }
+function prPropsTout(on) { const cp = projSpaceCfg().properties; prProps().forEach(([k]) => { cp[k] = on; }); save(); renderProjectsSpace(); }
+function prPanHtml() {
+  const cfg = projSpaceCfg(), cp = cfg.properties, nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(PROJ_SORT_LABEL);
+  if (sec === 'visuel') return rgTete('Visuel', 1) + rgVisuels(PR_VISUELS, cfg.mode, v => `setProjSpace('${v}')`);
+  if (sec === 'props') {
+    const l = prProps(), gr = (t, on, lien) => { const x = l.filter(([k]) => !!cp[k] === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="prPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => rgCoche(on, n, `prProp('${k}')`)).join('')}` : ''; };
+    return rgTete('Propriétés affichées', 1) + rgQ + gr('Affichées', true, 'Tout masquer') + gr('Masquées', false, 'Tout afficher');
+  }
+  if (sec === 'filtre') return rgTete('Filtrer', 1) + fltQuickChipsHtml('projects') + `<div class="tsp-f">${fltGroupHtml('projects', fltEnsureTree(cfg), '', true)}</div>`;
+  if (sec === 'tri') { const d = cfg.sortDir === 'desc'; return rgTete('Trier', 1) + `<div class="tsp-seg"><button aria-pressed="${!d}" class="${d ? '' : 'on'}" onclick="prRegler('sortDir','asc')">Croissant</button><button aria-pressed="${d}" class="${d ? 'on' : ''}" onclick="prRegler('sortDir','desc')">Décroissant</button></div>` + rgChoix(tris, cfg.sort, v => `setProjSort('${v}')`); }
+  if (sec === 'niveau') return rgTete('Déplier le tableau', 1) + [[0, 'Projets seulement'], [1, 'Projets et étapes'], [2, 'Tout ouvrir']].map(([n, l]) => `<button class="tsp-r" onclick="ptNiveau(${n})"><span>${l}</span></button>`).join('');
+  if (sec === 'statuts') return rgTete('Noms et couleurs des statuts', 1) + prSecStatus();
+  if (sec === 'vues') return rgTete('Mes vues', 1)
+    + (cfg.savedViews.map(v => `<div class="tsp-m ${v.id === cfg.vueId ? 'on' : ''}"><button onclick="prVueOuvrir('${v.id}')">${esc(v.name)}</button><button class="et-b" aria-label="Supprimer la vue ${esc(v.name)}" title="Supprimer cette vue" onclick="prVueOter('${v.id}')">✕</button></div>`).join('') || '<div class="tsp-n">Aucune vue enregistrée pour l\'instant.</div>')
+    + (vue && prVueChangee(vue) ? `<button class="sec-btn tsp-w" onclick="prVueMaj()">Mettre à jour « ${esc(vue.name)} »</button>` : '')
+    + `<div class="tsp-g"><span>Garder les réglages actuels</span></div><div class="tsp-l"><input id="prVueNom" type="text" maxlength="40" placeholder="Nom de la vue" aria-label="Nom de la vue" onkeydown="if(event.key==='Enter'){event.preventDefault();prVueSauver()}"><button class="sec-btn" onclick="prVueSauver()">Garder</button></div>${rgErr ? `<div class="tsp-e" role="alert">${rgErr}</div>` : ''}`;
+  const va = k => `rgOuvrir('pr','${k}')`, vis = PR_VISUELS.find(x => x[0] === cfg.mode) || PR_VISUELS[0];
+  return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1])
+    + (tl ? '' : rgLigne(va('props'), TS_ICO.props, 'Propriétés affichées', prProps().filter(([k]) => cp[k]).length))
+    + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', nf || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', PROJ_SORT_LABEL[cfg.sort] || '')
+    + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') : '')
+    + (tl ? rgLigne('tlPasses()', PR_ICO.passe, 'Projets passés', cfg.tlTous ? 'montrés' : 'masqués', 1) : '')
+    + '<hr>' + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '')
+    + rgLigne(va('statuts'), PR_ICO.statut, 'Noms et couleurs des statuts') + rgLigne("rgFermer();openTplManager('project')", PR_ICO.modele, 'Modèles de projet', '', 1);
+}
+Object.assign(window, { prMenuVues, prVueOuvrir, prVueSauver, prVueMaj, prVueOter, prRegler, prProp, prPropsTout, tlPasses });
 // éditeur d'apparence des statuts projet (intitulé + couleur). La valeur reste calculée.
 function prSecStatus() {
   const rows = projStatuts().map(([k, label, color]) => `<div class="ps-row">
@@ -22007,33 +22041,24 @@ function renderProjectsSpace() {
   const all = state.projects.slice();
   const filtered = all.filter(p => fltMatch('projects', p));
   const nFilters = fltCount(fltEnsureTree(cfg));
-  const parOnglet = k => k === 'tous' ? filtered : filtered.filter(p => PROJ_TABS[k].includes(projStatut(p)));
-  // un onglet vide ne doit pas laisser croire que les projets ont disparu
-  let onglet = cfg.tab === 'tous' || PROJ_TABS[cfg.tab] ? cfg.tab : 'encours';
-  if (!cfg.tab && !parOnglet(onglet).length) onglet = 'tous';
-  const lbl = k => projStatutMeta(k).label;
+  const onglet = prOnglet(cfg, filtered);
 
   // ordinateur : tout tient sur la ligne du titre ; téléphone : bande d'alerte et barre à part, comme avant
   const pc = !isMobile(), tl = cfg.mode === 'timeline', aVoir = projectRadar().length;
-  const tlOutils = !tl ? '' : `${filtered.some(tlPasse) ? `<button class="sec-btn" aria-pressed="${!cfg.tlTous}" onclick="tlPasses()" title="${cfg.tlTous ? 'Masquer' : 'Montrer'} les projets passés">${cfg.tlTous ? ICON_EYE : ICON_EYE_OFF} ${pc ? 'Passés' : (cfg.tlTous ? 'Masquer' : 'Montrer') + ' les projets passés'}</button>` : ''}${pc && Math.abs(tlPan) > 0.5 ? `<button class="sec-btn on" onclick="resetTlPan()">Recentrer</button>` : ''}`;
-  const ptNiveaux = `<div class="pt-niv"><button class="sec-btn" onclick="ptNiveau(2)">Tout ouvrir</button><button class="sec-btn" onclick="ptNiveau(1)">Projets et étapes</button><button class="sec-btn" onclick="ptNiveau(0)">Projets seulement</button></div>`;
+  const vue = prVue(), nomVue = vue ? vue.name + (prVueChangee(vue) ? ' (modifiée)' : '') : prOngletNom(onglet);
+  requestAnimationFrame(rgDessine);   // la petite fenêtre « Affichage », si elle est ouverte
   let html = `<div class="space wide${pc ? ' haut' : ''}">
-    <div class="space-head sec-head">
+    <div class="space-head sec-head tsk-tete pr-tete">
       <span class="space-title">Projets</span>
       <span class="space-sum${pc ? ' colle' : ''}">${projSummary(all)}</span>
-      ${pc ? `${aVoir ? `<button class="sec-alerte" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()">${aVoir} à surveiller <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}<span class="sec-pousse"></span>${tlOutils}` : ''}
-      <button class="sec-btn ${cfg.mode === 'table' ? 'on' : ''}" aria-pressed="${cfg.mode === 'table'}" onclick="setProjSpace('${cfg.mode === 'table' ? 'cards' : 'table'}')" title="Projets, étapes et tâches dans un tableau">Tableau</button>
-      <button class="sec-btn ${cfg.mode === 'timeline' ? 'on' : ''}" aria-pressed="${cfg.mode === 'timeline'}" onclick="setProjSpace('${cfg.mode === 'timeline' ? cfg.avant || 'cards' : 'timeline'}')" title="Tous les projets dans le temps${pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}">Chronologie</button>
-      <button class="sec-btn" onclick="openTplManager('project')" title="Modèles de projet">${ICON_TPL} Modèles</button>
-      <button class="sec-btn fort" onclick="openProjModal()">${ICON_PLUS} Nouveau projet</button>
-      <button class="ndb-set ${prSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, tri, vues" aria-label="Réglages de l'affichage" onclick="prToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
+      ${pc ? `${aVoir ? `<button class="sec-alerte" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()">${aVoir} à surveiller <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}<span class="sec-pousse"></span>${tl && Math.abs(tlPan) > 0.5 ? `<button class="sec-btn on" onclick="resetTlPan()">Recentrer</button>` : ''}` : ''}
+      <div class="sec-seg" role="group" aria-label="Visuel">${PR_VISUELS.map(([v, l, d]) => `<button class="${cfg.mode === v ? 'on' : ''}" aria-pressed="${cfg.mode === v}" aria-label="${l}" title="${l}${v === 'timeline' && pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}" onclick="setProjSpace('${v}')">${rgSvg(d)}</button>`).join('')}</div>
+      ${tl && !vue ? '' : `<button class="sec-btn tsk-vue" aria-haspopup="menu" title="Choisir une vue" onclick="event.stopPropagation();prMenuVues(this)"><span>${esc(nomVue)}</span>${TS_CHEV}</button>`}
+      <button id="prAff" class="sec-btn" aria-haspopup="dialog" aria-expanded="false" title="Visuel, propriétés, filtres, tri et vues" onclick="rgOuvrir('pr')">${NDB_ICON_SETTINGS}<span class="tsk-mot">Affichage</span>${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
+      <button class="sec-btn fort" aria-label="Nouveau projet" title="Nouveau projet" onclick="openProjModal()">${ICON_PLUS}<span class="tsk-mot">Ajouter</span></button>
     </div>
-    ${renderPrSettings()}
     ${pc && !prRadar ? '' : radarBandHtml()}
-    ${cfg.mode === 'timeline'
-      ? (pc ? '' : `<div class="space-bar tl-barre">${tlOutils}</div>`)
-      : all.length ? (cfg.mode === 'table' ? `<div class="pt-barre">${ptNiveaux}` : '') + secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') + (cfg.mode === 'table' ? '</div>' : '') : ''}
-    ${nFilters ? fltQuickChipsHtml('projects') : ''}`;
+    `;
 
   if (!all.length) {
     canvas.innerHTML = html + `<div class="space-empty">Aucun projet pour l'instant.<br>Clique sur « Nouveau projet » pour en créer un.</div></div>`;
@@ -22043,9 +22068,9 @@ function renderProjectsSpace() {
     canvas.innerHTML = html + `<div class="space-empty">Aucun projet ne correspond à ce filtre.</div></div>`;
     return;
   }
-  const montres = cfg.mode === 'timeline' ? filtered : parOnglet(onglet);
+  const montres = tl ? filtered : prDans(filtered, onglet);
   if (!montres.length) {
-    canvas.innerHTML = html + `<div class="space-empty">Aucun projet dans cet onglet.</div></div>`;
+    canvas.innerHTML = html + `<div class="space-empty">Aucun projet dans « ${esc(prOngletNom(onglet))} ».</div></div>`;
     return;
   }
   let tries = sortProjects(montres, cfg.sort);
@@ -22406,19 +22431,6 @@ function setProjSort(s) { projSpaceCfg().sort = s; save(); render(); }
 window.setProjSort = setProjSort;
 
 /* ---- Projets : filtres et propriétés affichées (même mécanique que Mes tâches) ---- */
-let projFilterOpen = false;
-let projPropsOpen = false;
-let projSortOpen = false;
-function toggleProjFilter(e) { e.stopPropagation(); projFilterOpen = !projFilterOpen; projPropsOpen = false; svOpenProjects = false; projSortOpen = false; renderProjectsSpace(); }
-function projToggleProps(e) { e.stopPropagation(); projPropsOpen = !projPropsOpen; projFilterOpen = false; svOpenProjects = false; projSortOpen = false; renderProjectsSpace(); }
-function projToggleProp(k, e) { e.stopPropagation(); const cp = projSpaceCfg().properties; cp[k] = !cp[k]; save(); renderProjectsSpace(); }
-function projPropsMenuHtml() {
-  const cp = projSpaceCfg().properties;
-  const row = (k, label) => `<div class="kbp-row" onclick="projToggleProp('${k}',event)"><span class="kbp-check ${cp[k] ? 'on' : ''}"></span><span>${esc(label)}</span></div>`;
-  let rows = row('statut', 'Statut') + row('dates', 'Dates') + row('progress', 'Avancement') + row('phase', 'Phase en cours') + row('late', 'Tâches en retard') + row('next', 'Prochaine échéance');
-  schemaOf('projects').forEach(p => { rows += row('p:' + p.id, p.name); });
-  return `<div class="kb-props" onclick="event.stopPropagation()">${rows}</div>`;
-}
 function projCustomCellsHtml(p) {
   const cp = projSpaceCfg().properties;
   return schemaOf('projects').filter(sp => cp['p:' + sp.id]).map(sp => {
@@ -22430,12 +22442,6 @@ function projCustomCellsHtml(p) {
     return val ? `<span class="kb-cell" title="${esc(sp.name)}">${esc(val)}</span>` : '';
   }).join('');
 }
-document.addEventListener('click', () => {
-  if ((projPropsOpen || projFilterOpen || svOpenProjects || projSortOpen) && state.view === 'projects') { projPropsOpen = false; projFilterOpen = false; svOpenProjects = false; projSortOpen = false; renderProjectsSpace(); }
-});
-window.toggleProjFilter = toggleProjFilter;
-window.projToggleProps = projToggleProps; window.projToggleProp = projToggleProp;
-
 /* ============================================================
    SIDEBAR : tâches & catégories
    ============================================================ */
@@ -34771,6 +34777,7 @@ function closeModals() {
   if (typeof notes3Active === 'function' && notes3Active() && state.noteDoc && !noteStillOpen && typeof notesSel !== 'undefined' && notesSel !== null) {
     state.noteDoc = false; save(); renderNotesSpace();
   }
+  rgDessine();   // retire la petite fenêtre de réglages si son panneau vient de se fermer
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -38178,9 +38185,6 @@ function applyViewRules(c, rows, view) {
 }
 
 /* ---------- Panneau « Trier / Filtrer » ---------- */
-let sfOpen = null;   // 'sort' | 'filter' | null
-function toggleSF(which) { sfOpen = (sfOpen === which) ? null : which; renderDataPanel(); }
-window.toggleSF = toggleSF;
 // choisit les propriétés affichées sur les cartes/lignes d'une vue (kanban, galerie, liste)
 function toggleViewProp(key) { const v = curView(); const a = v.cardProps || []; v.cardProps = a.includes(key) ? a.filter(x => x !== key) : a.concat([key]); save(); renderDataPanel(); }
 window.toggleViewProp = toggleViewProp;
@@ -38195,11 +38199,9 @@ function fieldOptions(c, sel) {
   return `<option value="">— propriété —</option>` +
     ruleFields(c).map(([k, l]) => `<option value="${k}" ${k===sel?'selected':''}>${esc(l)}</option>`).join('');
 }
-function addSort()  { const v = curView(); (v.sorts = v.sorts || []).push({ key:'', dir:'asc' }); save(); renderDataPanel(); }
 function delSort(i) { const v = curView(); v.sorts.splice(i,1); save(); renderDataPanel(); }
 function updSort(i, field, val) { const v = curView(); v.sorts[i][field] = val; save(); renderDataPanel(); }
-window.addSort = addSort; window.delSort = delSort; window.updSort = updSort;
-function addFilter()  { const v = curView(); (v.filters = v.filters || []).push({ key:'', op:'contains', value:'' }); save(); renderDataPanel(); }
+window.delSort = delSort; window.updSort = updSort;
 function delFilter(i) { const v = curView(); v.filters.splice(i,1); save(); renderDataPanel(); }
 function updFilter(i, field, val) {
   const v = curView(); const f = v.filters[i];
@@ -38216,7 +38218,7 @@ function updFilterRel(i, part, val) {
   if (part === 'dir') dir = val; else unit = val;
   f.value = dir + ':' + unit; save(); renderDataPanel();
 }
-window.addFilter = addFilter; window.delFilter = delFilter; window.updFilter = updFilter; window.updFilterRel = updFilterRel;
+window.delFilter = delFilter; window.updFilter = updFilter; window.updFilterRel = updFilterRel;
 // champ de saisie de la valeur, adapté au type de la propriété
 function filterValueInput(c, f, i) {
   if (['is_true','is_false','empty','notempty'].includes(f.op)) return '';
@@ -38248,43 +38250,6 @@ function filterValueInput(c, f, i) {
   }
   return `<input value="${esc(f.value||'')}" placeholder="valeur" ${on}>`;
 }
-function renderSFPanel(c, view) {
-  if (!sfOpen) return '';
-  if (sfOpen === 'sort') {
-    const sorts = view.sorts || [];
-    return `<div class="sf-panel">
-      ${sorts.length ? sorts.map((s, i) => `<div class="sf-row">
-        <span class="sf-pre">${i === 0 ? 'Trier par' : 'puis par'}</span>
-        <select onchange="updSort(${i},'key',this.value)">${fieldOptions(c, s.key)}</select>
-        <select onchange="updSort(${i},'dir',this.value)">
-          <option value="asc"  ${s.dir==='asc'?'selected':''}>Croissant</option>
-          <option value="desc" ${s.dir==='desc'?'selected':''}>Décroissant</option>
-        </select>
-        <button class="sf-del" onclick="delSort(${i})" title="Retirer">✕</button>
-      </div>`).join('') : `<div class="sf-empty">Aucun tri. Les lignes gardent leur ordre d'ajout.</div>`}
-      <button class="sf-add" onclick="addSort()">＋ Ajouter un tri</button>
-    </div>`;
-  }
-  if (sfOpen === 'props') {
-    const chosen = view.cardProps || [];
-    return `<div class="sf-panel"><div class="vp-checks">${ruleFields(c).filter(([k]) => !['title', 'name', 'tags'].includes(k)).map(([k, l]) =>
-      `<label><input type="checkbox" ${chosen.includes(k) ? 'checked' : ''} onchange="toggleViewProp('${k}')"> ${esc(l)}</label>`).join('')}
-      </div><div class="sf-empty" style="padding-top:6px">Choisis les propriétés affichées ${view.type === 'list' ? 'sur chaque ligne' : 'sur chaque carte'} (en plus du nom).</div></div>`;
-  }
-  const filters = view.filters || [];
-  return `<div class="sf-panel">
-    ${filters.length ? filters.map((f, i) => `<div class="sf-row">
-      <span class="sf-pre">${i === 0 ? 'Où' : 'et'}</span>
-      <select onchange="updFilter(${i},'key',this.value)">${fieldOptions(c, f.key)}</select>
-      <select onchange="updFilter(${i},'op',this.value)">${opsFor(kindOf(c, f.key)).map(([o, l]) =>
-        `<option value="${o}" ${o===f.op?'selected':''}>${l}</option>`).join('')}</select>
-      ${filterValueInput(c, f, i)}
-      <button class="sf-del" onclick="delFilter(${i})" title="Retirer">✕</button>
-    </div>`).join('') : `<div class="sf-empty">Aucun filtre. Toutes les lignes sont affichées.</div>`}
-    <button class="sf-add" onclick="addFilter()">＋ Ajouter un filtre</button>
-  </div>`;
-}
-
 /* ---------- Colonnes du tableau : définition, ordre, masquage ---------- */
 // colonnes intégrées de chaque table : clé stable + libellé + rendu de la cellule
 function builtinCols(c) {
@@ -38424,11 +38389,31 @@ function wireColDrag(c) {
   });
 }
 
-function renderDataTabs() {
-  $('dataTabs').innerHTML = allTables().map(([id, label]) =>
-    `<button data-tab="${id}" class="${id===dataTab?'active':''}">${esc(label)}</button>`).join('')
-    + `<button data-action="addtable" class="tab-add" title="Créer une nouvelle table">＋</button>`;
+// en-tête : quelle table, quelle vue, puis « Affichage » et « Ajouter »
+function dpTeteHtml(c, view) {
+  const nom = (allTables().find(([id]) => id === c) || ['', ''])[1], n = dpFiltres(view).length + dpTris(view).length;
+  return `<button class="dp-titre" aria-haspopup="menu" title="Choisir une table" onclick="dpMenuTables(this)"><span>${esc(nom)}</span>${TS_CHEV}</button>
+    ${viewsOf(c).length > 1 ? `<button class="sec-btn tsk-vue" aria-haspopup="menu" title="Choisir une vue" onclick="dpMenuVues(this)"><span>${esc(view.name)}</span>${TS_CHEV}</button>` : ''}
+    <span class="sec-pousse"></span>
+    <button id="dpAff" class="sec-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Affichage" title="Visuel, propriétés, filtres, tri, groupes et vues" onclick="rgOuvrir('dp')">${NDB_ICON_SETTINGS}<span class="tsk-mot">Affichage</span>${n ? `<span class="ndb-badge">${n}</span>` : ''}</button>
+    <button class="sec-btn fort" aria-label="Ajouter une ligne" onclick="dpAjouter()">${ICON_PLUS}<span class="tsk-mot">Ajouter</span></button>`;
 }
+function dpMenuTables(btn) {
+  const l = allTables().map(([id, label]) => ({ value: id, label: `${label} (${collArr(id).length})` })), m = l.filter(x => !isBuiltinTable(x.value));
+  const gr = [{ items: l.filter(x => isBuiltinTable(x.value)) }];
+  if (m.length) gr.push({ label: 'Mes tables', items: m });
+  gr.push({ items: [{ value: '+', label: '＋ Nouvelle table', action: true }] });
+  openStyledMenu(btn, gr, dataTab, x => { if (x === '+') return openTableModal(); dataTab = x; renderDataPanel(); $('dataBody').scrollTop = 0; });
+}
+function dpMenuVues(btn) { openStyledMenu(btn, [{ items: viewsOf(dataTab).map(v => ({ value: v.id, label: v.name })) }], currentView(dataTab).id, x => setView(dataTab, x)); }
+// ajoute une ligne puis y amène l'œil : elle arrive en bas d'un tableau parfois long
+function dpAjouter() {
+  const c = dataTab; addData(c);
+  const r = collArr(c)[collArr(c).length - 1], tr = r && document.querySelector(`#dataBody tr[data-rid="${r.id}"]`);
+  if (!tr) { if (currentView(c).type === 'table') showToast('Ligne ajoutée, mais masquée par tes filtres'); return; }
+  tr.scrollIntoView({ block: 'center' }); const i = tr.querySelector('input:not([type]), input[type="text"]'); if (i) { i.focus({ preventScroll: true }); i.select(); }
+}
+Object.assign(window, { dpMenuTables, dpMenuVues, dpAjouter });
 /* ============================================================
    AUTOMATISATIONS (v1)
    Une règle = une condition simple sur une tâche ou un projet →
@@ -38532,57 +38517,43 @@ window.automAdd = automAdd; window.automDelete = automDelete; window.automToggle
 window.automSetOn = automSetOn; window.automSetIfProp = automSetIfProp; window.automSetIfCond = automSetIfCond;
 window.automSetThenProp = automSetThenProp; window.automSetVal = automSetVal;
 
-/* ---------- Réglages homogènes du grand panneau (même UX que les blocs de note) ---------- */
-let dpLastSection = 'props';
-let dpEdit = null;   // pilule en cours d'édition : { which:'filter'|'sort', i }
-function dpToggleSettings() { sfOpen = sfOpen ? null : (dpLastSection || 'props'); dpEdit = null; renderDataPanel(); }
-function dpSetSection(sec) { dpLastSection = sec; sfOpen = sec; dpEdit = null; renderDataPanel(); }
-window.dpToggleSettings = dpToggleSettings; window.dpSetSection = dpSetSection;
-function renderDPSettings(c, view) {
-  if (!sfOpen) return '';
-  const hasGroup = groupByChoices(c).length > 0;
-  let sec = sfOpen; if (sec === 'group' && !hasGroup) sec = 'props';
-  if (!['layout', 'props', 'filter', 'sort', 'group'].includes(sec)) sec = 'props';
-  const tabs = NDB_SECTIONS.filter(([k]) => k !== 'group' || hasGroup).map(([k, lbl]) =>
-    `<button class="ndb-seg ${sec === k ? 'on' : ''}" onclick="dpSetSection('${k}')">${lbl}</button>`).join('');
-  let body;
-  if (sec === 'layout') body = dpSecLayout(c, view);
-  else if (sec === 'filter') body = dpSecFilter(c, view);
-  else if (sec === 'sort') body = dpSecSort(c, view);
-  else if (sec === 'group') body = dpSecGroup(c, view);
-  else body = dpSecProps(c, view);
-  return `<div class="note-db ndb-panelwrap"><div class="ndb-settings"><div class="ndb-seg-row">${tabs}</div><div class="ndb-sec-body">${body}</div></div></div>`;
-}
-// Disposition : type d'affichage de la vue active (les vues nommées multiples restent gérées par la barre de vues)
-function dpSecLayout(c, view) {
-  const btns = NDB_VIEWS.map(([t, lbl]) => `<button class="ndb-lay ${view.type === t ? 'on' : ''}" onclick="dpSetType('${t}')">${lbl}</button>`).join('');
-  return `<div class="ndb-lay-row">${btns}</div><div class="ndb-sec-hint">Type d'affichage de la vue « ${esc(view.name)} ».</div>`;
+/* ---------- Fenêtre « Affichage » du grand panneau : même modèle que Mes tâches ---------- */
+const dpFiltres = v => (v.filters || []).filter(f => f.key), dpTris = v => (v.sorts || []).filter(x => x.key);
+const DP_VISUELS = NDB_VIEWS.map(([t, l]) => [t, l, (TS_VISUELS.find(x => x[0] === (t === 'cards' ? 'projets' : t)) || TS_VISUELS[0])[2]]);
+function dpPanHtml() {
+  const c = dataTab, view = currentView(c), sec = rg.sec, isTable = view.type === 'table', mots = isTable ? 'Colonnes affichées' : 'Propriétés affichées', grps = groupByChoices(c), perso = !isBuiltinTable(c);
+  if (sec === 'visuel') return rgTete('Visuel', 1) + rgVisuels(DP_VISUELS, view.type, v => `dpSetType('${v}')`);
+  if (sec === 'props') return rgTete(mots, 1) + dpSecProps(c, view, isTable);
+  if (sec === 'filtre') return rgTete('Filtrer', 1) + `<div class="tsp-f">${(view.filters || []).map((f, i) => `<div class="flt-row"><select class="flt-prop-sel" aria-label="Propriété" onchange="updFilter(${i},'key',this.value)">${fieldOptions(c, f.key)}</select><select class="flt-cond-sel" aria-label="Condition" onchange="updFilter(${i},'op',this.value)">${opsFor(kindOf(c, f.key)).map(([o, l]) => `<option value="${o}" ${o === f.op ? 'selected' : ''}>${l}</option>`).join('')}</select>${filterValueInput(c, f, i)}<button class="flt-row-del" aria-label="Retirer ce filtre" title="Retirer" onclick="delFilter(${i})">✕</button></div>`).join('') || '<div class="tsp-n">Aucun filtre : toutes les lignes sont montrées.</div>'}<button class="sec-btn tsp-w" onclick="dpPickField(this,'filters')">${ICON_PLUS} Filtre</button></div>`;
+  if (sec === 'tri') return rgTete('Trier', 1) + `<div class="tsp-f">${(view.sorts || []).map((s, i) => `<div class="flt-row"><select class="flt-prop-sel" aria-label="Propriété" onchange="updSort(${i},'key',this.value)">${fieldOptions(c, s.key)}</select><select class="flt-cond-sel" aria-label="Sens" onchange="updSort(${i},'dir',this.value)"><option value="asc" ${s.dir !== 'desc' ? 'selected' : ''}>Croissant</option><option value="desc" ${s.dir === 'desc' ? 'selected' : ''}>Décroissant</option></select><button class="flt-row-del" aria-label="Retirer ce tri" title="Retirer" onclick="delSort(${i})">✕</button></div>`).join('') || '<div class="tsp-n">Aucun tri : les lignes restent dans leur ordre d\'ajout.</div>'}<button class="sec-btn tsp-w" onclick="dpPickField(this,'sorts')">${ICON_PLUS} Tri</button></div>`;
+  if (sec === 'groupe') return rgTete('Grouper', 1) + rgChoix([['', 'Aucun groupe']].concat(grps), view.groupBy || '', v => `dpSetGroupBy('${v}')`);
+  if (sec === 'vues') return rgTete('Mes vues', 1) + viewsOf(c).map(v => `<div class="tsp-m ${v.id === view.id ? 'on' : ''}"><button onclick="setView('${c}','${v.id}')">${esc(v.name)}</button><button class="et-b" aria-label="Modifier la vue ${esc(v.name)}" title="Renommer, modifier ou supprimer" onclick="rgFermer();openViewModal('${c}','${v.id}')">${ICON_GEAR}</button></div>`).join('') + `<button class="sec-btn tsp-w" onclick="rgFermer();openViewModal('${c}')">${ICON_PLUS} Nouvelle vue</button>`;
+  const va = k => `rgOuvrir('dp','${k}')`, vis = DP_VISUELS.find(x => x[0] === view.type) || DP_VISUELS[0], nb = isTable ? orderedCols(c).length : (view.cardProps || []).length, na = automs().filter(r => r.enabled).length, g = grps.find(([k]) => k === view.groupBy);
+  return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1]) + rgLigne(va('props'), TS_ICO.props, mots, nb) + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', dpFiltres(view).length || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', dpTris(view).length || '')
+    + (grps.length ? rgLigne(va('groupe'), TS_ICO.groupe, 'Grouper', g ? g[1] : '') : '') + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', view.name)
+    + '<hr>' + rgLigne(`rgFermer();openPropModal('${c}')`, '<path d="M12 5v14M5 12h14"/>', 'Nouvelle colonne', '', 1) + rgLigne('rgFermer();openAutoms()', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', 'Automatisations', na ? na + ' active' + (na > 1 ? 's' : '') : '', 1)
+    + (perso ? rgLigne(`rgFermer();openTableModal('${c}')`, '<path d="M4 20h4L19 9l-4-4L4 16z"/>', 'Renommer la table', '', 1) + rgLigne(`rgFermer();deleteTable('${c}')`, '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', 'Supprimer la table', '', 1) : '');
 }
 function dpSetType(t) { const v = curView(); v.type = t; if (t === 'kanban' && !v.groupBy) v.groupBy = defaultGroupBy(dataTab); save(); renderDataPanel(); }
-window.dpSetType = dpSetType;
+function dpPickField(anchor, quoi) {
+  const c = dataTab;
+  openStyledMenu(anchor, [{ label: quoi === 'sorts' ? 'Trier par' : 'Filtrer par', items: ruleFields(c).map(([k, l]) => ({ value: k, label: l })) }], '', key => {
+    if (!key) return; const v = curView(); (v[quoi] = v[quoi] || []).push(quoi === 'sorts' ? { key, dir: 'asc' } : { key, op: opsFor(kindOf(c, key))[0][0], value: '' });
+    save(); renderDataPanel();
+  });
+}
+Object.assign(window, { dpSetType, dpPickField });
 // univers table : toutes les colonnes (y compris masquées), dans l'ordre mémorisé, sauf l'ID
 function dpTableUniverse(c) {
   const byKey = Object.fromEntries(allCols(c).map(col => [col.key, col.label]));
   return orderedColKeysAll(c).filter(k => k !== 'id').map(k => [k, byKey[k]]);
 }
-// Propriétés : poignée (réordonner via moveCol) + œil (masquer) + corbeille (propriétés personnalisées)
-function dpSecProps(c, view) {
-  const isTable = view.type === 'table';
-  const customIds = new Set(schemaOf(c).map(p => p.id));
-  const hidden = colHiddenOf(c), chosen = view.cardProps || [];
+// Propriétés : poignée (réordonner via moveCol), case (montrer), engrenage et corbeille (propriétés personnalisées)
+function dpSecProps(c, view, isTable) {
+  const customIds = new Set(schemaOf(c).map(p => p.id)), hidden = colHiddenOf(c), chosen = view.cardProps || [];
   const pairs = isTable ? dpTableUniverse(c) : ruleFields(c).filter(([k]) => !['title', 'name', 'icon', 'color'].includes(k));
-  const rows = pairs.map(([k, l]) => {
-    const on = isTable ? !hidden.includes(k) : chosen.includes(k);
-    const toggle = isTable ? `dpToggleCol('${k}')` : `toggleViewProp('${k}')`;
-    const del = customIds.has(k) ? `<button class="ndb-prop-del" onclick="dpDeleteProp('${k}')" title="Supprimer cette propriété">${ICON_TRASH}</button>` : '';
-    return `<div class="ndb-prop" draggable="true" data-key="${k}">
-      <span class="ndb-prop-grip" title="Glisser pour réordonner">${NDB_ICON_GRIP}</span>
-      <span class="ndb-prop-l">${esc(l)}</span>${del}
-      <button class="ndb-prop-eye ${on ? 'on' : ''}" onclick="${toggle}" title="${on ? 'Masquer' : 'Afficher'}">${on ? ICON_EYE : ICON_EYE_OFF}</button>
-    </div>`;
-  }).join('');
-  const hint = isTable ? 'Glisse les poignées pour réordonner les colonnes.' : `Glisse pour réordonner. Propriétés affichées sur ${view.type === 'list' ? 'chaque ligne' : 'chaque carte'}.`;
-  return `<div class="ndb-prop-list">${rows}</div><div class="ndb-sec-hint">${hint}</div>`;
+  const ligne = ([k, l], fixe) => `<div class="rg-p dp-p" ${fixe ? '' : 'draggable="true"'} data-key="${k}"><span class="dp-g" title="${fixe ? '' : 'Glisser pour réordonner'}">${fixe ? '' : NDB_ICON_GRIP}</span><label class="tsp-c"><input type="checkbox" ${(isTable ? !hidden.includes(k) : chosen.includes(k)) ? 'checked' : ''} onchange="${isTable ? 'dpToggleCol' : 'toggleViewProp'}('${k}')"><span>${esc(l)}</span></label>${customIds.has(k) ? `<button class="et-b" aria-label="Modifier ${esc(l)}" title="Modifier" onclick="rgFermer();openPropModal('${c}','${k}')">${ICON_GEAR}</button><button class="et-b" aria-label="Supprimer ${esc(l)}" title="Supprimer cette propriété" onclick="rgFermer();dpDeleteProp('${k}')">${ICON_TRASH}</button>` : ''}</div>`;
+  return rgQ + pairs.map(p => ligne(p)).join('') + (isTable ? ligne(['id', 'Identifiant technique'], true) : '');
 }
 function dpToggleCol(key) { const h = colHiddenOf(dataTab); h.includes(key) ? showCol(dataTab, key) : hideCol(dataTab, key); }
 window.dpToggleCol = dpToggleCol;
@@ -38601,91 +38572,22 @@ function dpOrderedCardProps(c, view) {
 }
 function wireDPPropDrag(c) {
   let key = null;
-  $$('#dataBody .ndb-prop[draggable="true"]').forEach(row => {
+  $$('#rgPop .dp-p[draggable="true"]').forEach(row => {
     row.addEventListener('dragstart', e => { key = row.dataset.key; row.classList.add('pd-dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key); });
-    row.addEventListener('dragend', () => { row.classList.remove('pd-dragging'); key = null; $$('#dataBody .ndb-prop').forEach(x => x.classList.remove('pd-over')); });
+    row.addEventListener('dragend', () => { row.classList.remove('pd-dragging'); key = null; $$('#rgPop .dp-p').forEach(x => x.classList.remove('pd-over')); });
     row.addEventListener('dragover', e => { e.preventDefault(); if (key && key !== row.dataset.key) row.classList.add('pd-over'); });
     row.addEventListener('dragleave', () => row.classList.remove('pd-over'));
     row.addEventListener('drop', e => { e.preventDefault(); row.classList.remove('pd-over'); if (key) moveCol(c, key, row.dataset.key); });
   });
-}
-// Filtrer / Trier : pilules compactes (avec le point orange), comme dans les notes
-function dpSecFilter(c, view) {
-  const filters = view.filters || [];
-  const pills = filters.map((f, i) => {
-    if (dpEdit && dpEdit.which === 'filter' && dpEdit.i === i) {
-      return `<span class="ndb-pill editing">
-        <select onchange="updFilter(${i},'op',this.value)">${opsFor(kindOf(c, f.key)).map(([o, l]) => `<option value="${o}" ${o === f.op ? 'selected' : ''}>${l}</option>`).join('')}</select>
-        ${filterValueInput(c, f, i)}
-        <button class="ndb-pill-done" onclick="dpCloseEdit()" title="OK">✓</button>
-        <button class="ndb-pill-x" onclick="delFilter(${i})" title="Retirer">✕</button>
-      </span>`;
-    }
-    return `<span class="ndb-pill" onclick="dpEditPill('filter',${i})"><span class="ndb-pill-dot"></span>${esc(dpFilterPillText(c, f))}<button class="ndb-pill-x" onclick="event.stopPropagation();delFilter(${i})" title="Retirer">✕</button></span>`;
-  }).join('');
-  return `<div class="ndb-pillbar">${pills}<button class="ndb-addpill" onclick="dpPickFilterField(this)">＋ Filtrer</button></div>`;
-}
-function dpSecSort(c, view) {
-  const sorts = view.sorts || [];
-  const pills = sorts.map((s, i) => {
-    const fld = ruleFields(c).find(([k]) => k === s.key); const label = fld ? fld[1] : (s.key || '—');
-    if (dpEdit && dpEdit.which === 'sort' && dpEdit.i === i) {
-      return `<span class="ndb-pill editing">${esc(label)}
-        <select onchange="updSort(${i},'dir',this.value)"><option value="asc" ${s.dir === 'asc' ? 'selected' : ''}>Croissant</option><option value="desc" ${s.dir === 'desc' ? 'selected' : ''}>Décroissant</option></select>
-        <button class="ndb-pill-done" onclick="dpCloseEdit()" title="OK">✓</button>
-        <button class="ndb-pill-x" onclick="delSort(${i})" title="Retirer">✕</button>
-      </span>`;
-    }
-    return `<span class="ndb-pill" onclick="dpEditPill('sort',${i})"><span class="ndb-pill-dot"></span>${esc(label)} ${s.dir === 'desc' ? '↓' : '↑'}<button class="ndb-pill-x" onclick="event.stopPropagation();delSort(${i})" title="Retirer">✕</button></span>`;
-  }).join('');
-  return `<div class="ndb-pillbar">${pills}<button class="ndb-addpill" onclick="dpPickSortField(this)">＋ Trier</button></div>`;
-}
-function dpFilterPillText(c, f) {
-  const fld = ruleFields(c).find(([k]) => k === f.key); const label = fld ? fld[1] : (f.key || '—');
-  const opLabel = (opsFor(kindOf(c, f.key)).find(([o]) => o === f.op) || [])[1] || '';
-  if (['empty', 'notempty', 'is_true', 'is_false'].includes(f.op)) return `${label} · ${opLabel}`;
-  if (f.op === 'inperiod') return `${label} · ${relLabel(f.value)}`;
-  let v = f.value; const kind = kindOf(c, f.key);
-  if (kind === 'proj') { const p = projById(v); v = p ? p.name : ''; }
-  else if (kind === 'cat') { const x = state.categories.find(y => y.id === v); v = x ? x.name : ''; }
-  else if (kind === 'prio') v = { low: 'Basse', med: 'Moyenne', high: 'Haute' }[v] || v;
-  else if (kind === 'select') { const p = schemaOf(c).find(x => x.id === f.key); const o = (p && p.options || []).find(o => o.id === v); v = o ? o.label : ''; }
-  else if (kind === 'date') v = v ? fmtDateShort(v) : '';
-  return v ? `${label} · ${v}` : label;
-}
-function dpEditPill(which, i) { dpEdit = { which, i }; renderDataPanel(); }
-function dpCloseEdit() { dpEdit = null; renderDataPanel(); }
-window.dpEditPill = dpEditPill; window.dpCloseEdit = dpCloseEdit;
-function dpPickFilterField(anchor) {
-  const c = dataTab;
-  openStyledMenu(anchor, [{ label: 'Filtrer par', items: ruleFields(c).map(([k, l]) => ({ value: k, label: l })) }], '', key => {
-    if (!key) return; const v = curView(); (v.filters = v.filters || []).push({ key, op: opsFor(kindOf(c, key))[0][0], value: '' });
-    dpEdit = { which: 'filter', i: v.filters.length - 1 }; save(); renderDataPanel();
-  });
-}
-function dpPickSortField(anchor) {
-  const c = dataTab;
-  openStyledMenu(anchor, [{ label: 'Trier par', items: ruleFields(c).map(([k, l]) => ({ value: k, label: l })) }], '', key => {
-    if (!key) return; const v = curView(); (v.sorts = v.sorts || []).push({ key, dir: 'asc' });
-    dpEdit = { which: 'sort', i: v.sorts.length - 1 }; save(); renderDataPanel();
-  });
-}
-window.dpPickFilterField = dpPickFilterField; window.dpPickSortField = dpPickSortField;
-function dpSecGroup(c, view) {
-  const choices = groupByChoices(c);
-  if (!choices.length) return `<div class="ndb-sec-hint">Ajoute une propriété (sélection, date, relation, agenda, projet…) pour pouvoir grouper.</div>`;
-  const cur = view.groupBy || '';
-  const opt = (k, l) => `<label class="ndb-radio"><input type="radio" name="dpgrp" ${cur === k ? 'checked' : ''} onchange="dpSetGroupBy('${k}')"> ${esc(l)}</label>`;
-  const rows = opt('', 'Aucun') + choices.map(([k, l]) => opt(k, l)).join('');
-  return `<div class="ndb-radio-list">${rows}</div><div class="ndb-sec-hint">Regroupe les lignes/cartes (tableau, liste, galerie et kanban).</div>`;
 }
 function dpSetGroupBy(k) { const v = curView(); v.groupBy = k; save(); renderDataPanel(); }
 window.dpSetGroupBy = dpSetGroupBy;
 
 function renderDataPanel() {
   if (!collArr(dataTab) || (!isBuiltinTable(dataTab) && !(state.customTables||[]).some(t => t.id === dataTab))) dataTab = 'tasks';
-  renderDataTabs();
   const c = dataTab;
+  // l'identifiant technique est masqué au départ, une seule fois par table (recochable dans « Colonnes affichées »)
+  const vuId = state.idMasque || (state.idMasque = {}); if (!vuId[c]) { vuId[c] = 1; hideColSilent(c, 'id'); }
   const allRows = collArr(c);
   // les tris et filtres de la vue s'appliquent à tous les types d'affichage
   const rows = applyViewRules(c, allRows, currentView(c));
@@ -38693,7 +38595,8 @@ function renderDataPanel() {
   // colonnes visibles, dans l'ordre choisi
   const cols = orderedCols(c);
   const W = (state.colWidths && state.colWidths[c]) || {};
-  const defW = k => k === 'id' ? 70 : 140;
+  const defW = k => ({ id: 70, done: 64, icon: 64, fav: 64, color: 80, title: 280, name: 260, note: 200 })[k] || 140;
+  const larg = cols.reduce((n, col) => n + (W[col.key] || defW(col.key)), 100);   // sans ce minimum, le navigateur écrase les titres
   const colgroup = `<colgroup>${cols.map(col => `<col data-key="${col.key}" style="width:${W[col.key] || defW(col.key)}px">`).join('')}</colgroup>`
     + `<col style="width:46px"><col style="width:46px">`;
 
@@ -38710,7 +38613,7 @@ function renderDataPanel() {
     + `<th class="col-addcol"><button class="addcol-btn" onclick="openPropModal('${c}')" title="Ajouter une colonne">＋</button></th>`
     + `<th></th>`;
 
-  const rowHtml = r => `<tr>${cols.map(col => col.cell(r)).join('')}` +
+  const rowHtml = r => `<tr data-rid="${r.id}">${cols.map(col => col.cell(r)).join('')}` +
     `<td style="text-align:center;white-space:nowrap">` +
       `<button class="row-open" onclick="duplicateRecord('${c}','${r.id}')" title="Dupliquer">${ICON_DUP}</button>` +
       `<button class="row-open" onclick="openPage('${c}','${r.id}')" title="Ouvrir en page">${ICON_OPEN}</button></td>` +
@@ -38722,30 +38625,14 @@ function renderDataPanel() {
     ? grp.map(g => groupBandRow(g, cols.length + 2) + g.items.map(rowHtml).join('')).join('')
     : rows.map(rowHtml).join('');
 
-  // colonnes masquées (intégrées comme personnalisées) : chips cliquables pour les réafficher
-  const hiddenKeys = colHiddenOf(c);
-  const byKeyAll = Object.fromEntries(allCols(c).map(col => [col.key, col]));
-  const hiddenList = hiddenKeys.map(k => byKeyAll[k]).filter(Boolean);
-  const hiddenHtml = hiddenList.length ? `<div class="hidden-cols"><span class="lbl">Colonnes masquées :</span>${hiddenList.map(col => `<button class="hidden-chip" onclick="showCol('${c}','${col.key}')" title="Réafficher">${ICON_EYE_OFF} ${esc(col.label)}</button>`).join('')}</div>` : '';
-
-  const tableTools = isBuiltinTable(c) ? '' :
-    `<button class="table-tool" onclick="openTableModal('${c}')" title="Renommer la table">✎ Renommer</button>
-     <button class="table-tool danger" onclick="deleteTable('${c}')" title="Supprimer la table">${ICON_TRASH} Supprimer la table</button>`;
-
-  // barre des vues
   const view = currentView(c);
-  const viewBar = `<div class="view-bar">
-    ${viewsOf(c).map(v => `<button class="view-chip ${v.id===view.id?'active':''}" onclick="setView('${c}','${v.id}')">${(v.icon && ICON_LIB[v.icon]) ? iconSvg(v.icon, 14) : (VIEW_ICO[v.type]||VIEW_ICO.table)} ${esc(v.name)}</button>`).join('')}
-    <button class="view-chip add" onclick="openViewModal('${c}')" title="Ajouter une vue">${ICON_PLUS} vue</button>
-    <button class="view-chip cog" onclick="openViewModal('${c}','${view.id}')" title="Modifier cette vue">${ICON_GEAR}</button>
-  </div>`;
 
   // contenu selon le type de vue
   let content;
   if (!rows.length) {
     content = allRows.length
       ? `<div class="data-empty">Aucune ligne ne correspond au filtre.<br>Modifie ou retire le filtre pour revoir les ${allRows.length} lignes.</div>`
-      : `<div class="data-empty">Aucun ${labels[c] || 'enregistrement'} pour l'instant. Clique sur ＋ en haut à droite pour commencer.</div>`;
+      : `<div class="data-empty">Aucun ${labels[c] || 'enregistrement'} pour l'instant. Clique sur « Ajouter » pour commencer.</div>`;
   } else if (view.type === 'kanban') {
     content = renderKanban(c, rows, { ...view, cardProps: dpOrderedCardProps(c, view) });
   } else if (view.type === 'list') {
@@ -38753,30 +38640,19 @@ function renderDataPanel() {
   } else if (view.type === 'cards') {
     content = renderCardsView(c, rows, dpOrderedCardProps(c, view), view.groupBy);
   } else {
-    content = `<div class="table-wrap"><table class="data-table">${colgroup}
+    content = `<div class="table-wrap"><table class="data-table" style="min-width:${larg}px">${colgroup}
       <thead><tr>${headHtml}</tr></thead>
       <tbody>${bodyHtml}</tbody>
     </table></div>`;
   }
 
-  const nSort = (view.sorts || []).filter(s => s.key).length;
-  const nFilt = (view.filters || []).filter(f => f.key).length;
-  const hidden = allRows.length - rows.length;
-
-  const nSet = nSort + nFilt;
-  $('dataBody').innerHTML = `
-    ${viewBar}
-    <div class="data-toolbar">
-      ${tableTools}
-      <button class="data-add-mini" onclick="addData('${c}')" title="Ajouter une ligne">＋</button>
-      <button class="ndb-set ${sfOpen?'on':''} ${nSet?'act':''}" title="Réglages de la vue (disposition, propriétés, filtres, tri, groupe)" onclick="dpToggleSettings()">${NDB_ICON_SETTINGS}${nSet?`<span class="ndb-badge">${nSet}</span>`:''}</button>
-    </div>
-    ${renderDPSettings(c, view)}
-    ${content}`;
+  $('dataTete').innerHTML = dpTeteHtml(c, view);
+  $('dataBody').innerHTML = content;
+  rgDessine();
 
   if (view.type === 'table') { wireColResize(c); wireColDrag(c); }
   if (view.type === 'kanban') wireKanbanDrag(c, view);
-  if (sfOpen) { const hasG = groupByChoices(c).length > 0; const secNow = (sfOpen === 'group' && !hasG) ? 'props' : sfOpen; if (secNow === 'props') wireDPPropDrag(c); }
+
 }
 
 /* ---------- Vue LISTE (cases à cocher) ---------- */
@@ -38992,8 +38868,8 @@ function wireColResize(c) {
       const key = h.dataset.col;
       const colEl = document.querySelector(`#dataBody col[data-key="${key}"]`);
       if (!colEl) return;
-      const startX = e.clientX, startW = parseInt(colEl.style.width) || 140;
-      const move = mv => { colEl.style.width = Math.max(50, startW + (mv.clientX - startX)) + 'px'; };
+      const startX = e.clientX, startW = parseInt(colEl.style.width) || 140, tab = colEl.closest('table'), min0 = parseInt(tab.style.minWidth) || 0;
+      const move = mv => { const l = Math.max(50, startW + (mv.clientX - startX)); colEl.style.width = l + 'px'; if (min0) tab.style.minWidth = min0 + l - startW + 'px'; };
       const up = () => {
         document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up);
         if (!state.colWidths) state.colWidths = {};
@@ -39246,14 +39122,9 @@ $('fab').onclick = () => {
   if (state.view === 'mail') { gmailNewMail(); return; }         // mail : écrire un nouveau message
   openModal((state.view === 'tasks' || state.view === 'projects') ? 'task' : 'event');
 };
-$('dataBtn').onclick = openDataPanel;
-$('automBtn').onclick = openAutoms;
 $('automAddBtn').onclick = automAdd;
-$('dataTabs').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.action === 'addtable') { openTableModal(); return; }
-  if (b.dataset.tab) { dataTab = b.dataset.tab; renderDataPanel(); }
-};
+// une date qu'on vient de remplir n'est plus grisée comme une case vide
+$('dataBody').addEventListener('change', e => { if (/^(date|time)$/.test(e.target.type)) e.target.setAttribute('value', e.target.value); });
 $('saveTableBtn').onclick = saveTable;
 $('viewType').onchange = syncViewFields;
 $('viewGroupBy').onchange = () => { viewGroupDraft = $('viewGroupBy').value; };
@@ -39277,6 +39148,7 @@ $('drawerBackdrop').onclick = closeDrawer;
 $('toolbarLogo').onclick = openSettings;   // téléphone : le logo ouvre les Réglages
 $('settingsAddCat').onclick = () => openCatModal();
 $('settingsDataBtn').onclick = () => { $('settingsOverlay').classList.remove('show'); openDataPanel(); };
+$('settingsAutomBtn').onclick = () => { $('settingsOverlay').classList.remove('show'); openAutoms(); };
 // délégation : les boutons de la barre sont régénérés à chaque changement de page
 $('tabbar').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) goTab(b.dataset.tab); });
 
