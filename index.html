@@ -2102,19 +2102,85 @@
   .hd-cell.today { box-shadow: 0 0 0 2px var(--accent-soft); }
   .hd-cell[onclick] { cursor: pointer; }
   .hd-cell[onclick]:active { transform: scale(.85); }
-  .ptable-wrap { margin-top: 18px; overflow-x: auto; }
-  .ptable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .ptable th { text-align: left; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--text-faint); padding: 8px 10px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
+  .ptable-wrap { margin-top: 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; }
+  .ptable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+  .ptable th { text-align: left; font-size: 12px; font-weight: 500; color: var(--text-soft); padding: 11px 10px; white-space: nowrap; }
   .ptable th[onclick] { cursor: pointer; }
   .ptable th[onclick]:hover { color: var(--text); }
-  .ptable th.on { color: var(--accent); }
-  .ptable td { padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
+  .ptable th.on { color: var(--text); font-weight: 600; }
+  .ptable td { padding: 0 10px; height: 38px; border-top: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
+  .ptable .ptr-p td { height: 48px; }
   .ptable tbody tr { cursor: pointer; }
+  .ptr-e td { background: linear-gradient(var(--pt), var(--pt)) var(--surface); }
   .ptable tbody tr:hover td { background: var(--surface-2); }
-  .pt-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-  .pt-name.sub { font-weight: 400; color: var(--text-soft); }
-  .ptr-task td { background: var(--bg); }
-  .ptr-task:hover td { background: var(--surface-2); }
+  .ptable th:first-child, .pt-1 { padding-left: 12px !important; }
+  .ptable th:last-child, .ptable td:last-child { padding-right: 16px; }
+  .pt-name { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; max-width: 460px; }
+  .pt-name.sub { font-weight: 400; } .pt-name .task-check { flex: none; }
+  .pt-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .pt-n small { font-size: 12px; color: var(--text-soft); }
+  .pt-pj { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; min-height: 28px; padding: 3px 13px; border: 0; border-radius: 999px; font: 600 13.5px var(--font-sans); white-space: nowrap; }
+  button.pt-pj { cursor: pointer; }
+  .pt-v { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-soft); }
+  button.pt-v { cursor: pointer; } button.pt-v:hover { background: var(--surface-2); color: var(--text); } .pt-v svg { transition: transform .15s; } .pt-v[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .pt-v:focus-visible, .fb-b:focus-visible, .tsk-t:focus-visible, .tsp button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  tr.parti, .tsk-l.parti, .fb-l.parti { opacity: 0; transition: opacity .2s .04s; }
+  .pt-barre { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 12px; } .pt-niv { order: 2; margin-left: auto; display: flex; gap: 6px; }
+  /* bulle des tâches faites */
+  .fb-b, .fb-0 { display: inline-flex; align-items: center; gap: 4px; font: 400 12.5px var(--font-sans); color: var(--text-soft); white-space: nowrap; }
+  .fb-b { flex: none; min-height: 26px; padding: 2px 10px 2px 7px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); cursor: pointer; }
+  .fb-b:hover { color: var(--text); background: var(--surface-2); } .fb-b b { font-weight: 600; color: var(--text); } .fb-b svg { width: 14px; height: 14px; } .fb-0 { flex: none; padding-left: 10px; }
+  .fb-pop { position: fixed; z-index: 65; box-sizing: border-box; width: min(340px, calc(100vw - 24px)); max-height: min(420px, 60vh); overflow-y: auto; padding: 6px 12px 10px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow); font-size: 13.5px; }
+  .fb-h { position: sticky; top: -6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; background: var(--surface); color: var(--text-soft); } .fb-h > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fb-h b { color: var(--text); font-weight: 600; }
+  .fb-g { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--text-soft); }
+  .fb-l { display: flex; align-items: center; gap: 10px; min-height: 36px; border-top: 1px solid var(--border); } .fb-l .task-check { flex: none; }
+  .fb-t { flex: 1; min-width: 0; padding: 7px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .fb-t:hover { text-decoration: underline; } .fb-t small { display: block; font-size: 12px; color: var(--text-soft); }
+  .fb-d { flex: none; font-size: 12px; color: var(--text-soft); }
+  /* Mes tâches : cadre blanc, colonne de réglages à droite */
+  .tsk-tete .tsk-vue { max-width: 260px; } @media (min-width: 641px) { .tsk-tete .space-sum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } } .tsk-vue span { overflow: hidden; text-overflow: ellipsis; }
+  .tsk-tete + .quick-add { margin: 0 0 12px; }
+  .tsk-c { min-width: 0; } .tsk-c > .inbox-block, .tsk-c > .overdue-bar { margin-top: 14px; }
+  .tsk-cadre { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 6px 10px; } .tsk-cadre.plein { padding: 12px 14px; }
+  .tsk-def { overflow-x: auto; } .tsk-cadre .tbl-table thead th { text-transform: none; letter-spacing: 0; color: var(--text-soft); padding-top: 8px; }
+  .tsk-cadre .grp-band .grp-head-label { text-transform: none; letter-spacing: 0; font-size: 13px; } .tsk-cadre .grp-pill, .tsk-cadre .kb-cell { white-space: nowrap; }
+  @media (min-width: 641px) { .tsk-cadre .tbl-title { min-width: 210px; } .tsk-cadre .tbl-title-in { flex-wrap: nowrap; } }
+  .tsk-cadre .grp-band-row + .tbl-row, .tsk-cadre tbody > .tbl-row:first-child { border-top: 0; }
+  .tsk-l { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 38px; padding: 3px 0; border-top: 1px solid var(--border); font-size: 13.5px; } .tsk-l .task-check { flex: none; }
+  .tsk-jl > .tsk-l:first-child, .tsk-ph + .tsk-l { border-top: 0; }
+  .tsk-t { flex: 1 1 150px; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .tsk-t:hover { color: var(--accent); }
+  .tsk-l.fait .tsk-t { text-decoration: line-through; color: var(--text-faint); }
+  .tsk-i { box-sizing: border-box; max-width: 100%; display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 6px; font-size: 12.5px; } .tsk-i:empty { display: none; } .tsk-i .tbl-cell-inner { display: block; max-width: min(200px, 100%); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tsk-cadre .tbl-cell > .tbl-cell-inner { display: inline-block; vertical-align: middle; text-overflow: ellipsis; }
+  .tsk-pg .tsk-i { flex: 1 1 100%; justify-content: flex-start; padding: 0 0 5px 54px; } .tsk-d { flex: none; font-size: 12.5px; color: var(--text-soft); } .tsk-d.late, .pt-dates.late { color: #b4544f; }
+  .tsk-rep { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--text-soft); }
+  .tsk-j { display: grid; grid-template-columns: 82px minmax(0, 1fr); } .tsk-jd { padding: 9px 0; font-size: 13px; line-height: 1.35; } .tsk-jd b { font-weight: 600; } .tsk-jd span { display: block; font-size: 12px; color: var(--text-soft); } .tsk-j.late .tsk-jd b { color: #b4544f; }
+  .tsk-jl { position: relative; padding: 0 0 14px 16px; border-left: 2px solid var(--border-strong); } .tsk-j:last-of-type .tsk-jl { padding-bottom: 4px; }
+  .tsk-jl::before { content: ''; position: absolute; left: -8px; top: 12px; width: 10px; height: 10px; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--surface); } .tsk-j.auj .tsk-jl::before { background: var(--accent); border-color: var(--accent); }
+  .tsk-0 { padding: 9px 0; font-size: 13px; color: var(--text-soft); }
+  .tsk-pg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; align-items: start; }
+  .tsk-ph { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .tsk-pn { margin-left: auto; flex: none; font-size: 12.5px; color: var(--text-soft); }
+  .tsp { position: fixed; z-index: 64; box-sizing: border-box; width: min(320px, calc(100vw - 24px)); overflow-y: auto; padding: 6px 10px 10px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow); font-size: 13.5px; }
+  html[data-theme="dark"] .tsp { color-scheme: dark; }
+  .tsp hr { margin: 6px 0; border: 0; border-top: 1px solid var(--border); }
+  .tsp-h { position: sticky; top: -6px; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 40px; padding-left: 4px; background: var(--surface); } .tsp-h b { flex: 1; font-weight: 600; } .tsp-h .et-b:first-child { margin-left: -4px; }
+  .tsp-r { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 5px 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 400 13.5px var(--font-sans); text-align: left; cursor: pointer; } .tsp-r:hover { background: var(--surface-2); }
+  .tsp-r svg { flex: none; color: var(--text-soft); } .tsp-r span { flex: 1 0 auto; } .tsp-r i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; color: var(--text-soft); } .tsp-r[aria-pressed="true"] { font-weight: 600; } .tsp-r[aria-pressed="true"] svg { color: var(--text); }
+  .tsp-v { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .tsp-v button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 66px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text); font: 400 12.5px var(--font-sans); cursor: pointer; } .tsp-v button:hover { background: var(--surface-2); } .tsp-v button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .tsp .tsp-c { display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; padding: 0 8px; border-radius: 8px; font: 400 13.5px var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--text); cursor: pointer; } .tsp .tsp-c:hover { background: var(--surface-2); } .tsp .tsp-c input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .tsp-g { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; margin-top: 8px; padding: 0 8px; font-size: 12px; color: var(--text-soft); } .tsp-g button { padding: 4px 0; border: 0; background: none; color: var(--text); font: 500 12px var(--font-sans); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .tsp-seg { display: flex; gap: 6px; margin-bottom: 6px; } .tsp-seg button { flex: 1; min-height: 32px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text); font: 400 13px var(--font-sans); cursor: pointer; } .tsp-seg button.on { background: var(--surface-2); border-color: var(--border-strong); font-weight: 600; }
+  .tsp-l { display: flex; gap: 6px; } .tsp .tsp-q, .tsp-l input { flex: 1; width: 100%; min-width: 0; box-sizing: border-box; min-height: 34px; margin: 0; padding: 5px 10px; font-size: 13.5px; } .tsp-n { padding: 6px 8px; color: var(--text-soft); }
+  .tsp-w { width: 100%; margin-top: 8px; white-space: normal; } .tsp-e { margin-top: 5px; font-size: 12.5px; color: #b4544f; }
+  .tsp-m { display: flex; align-items: center; margin-top: 2px; border-radius: 8px; } .tsp-m.on { background: var(--surface-2); } .tsp-m > button:first-child { flex: 1; min-width: 0; min-height: 34px; padding: 4px 8px; border: 0; background: none; color: var(--text); font: 400 13.5px var(--font-sans); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+  .tsp-f { margin-top: 6px; } .tsp-f .flt-row, .tsp-f .flt-add-row, .tsp-f .flt-empty-hint { padding-left: 0; padding-right: 0; } .tsp-f .flt-prop-sel, .tsp-f .flt-cond-sel, .tsp-f .flt-val-input { max-width: none; flex: 1 1 100%; } .tsp-f .flt-row-del { margin-left: auto; }
+  html[data-theme="dark"] .tsk-d.late, html[data-theme="dark"] .pt-dates.late, html[data-theme="dark"] .tsk-j.late .tsk-jd b, html[data-theme="dark"] .tsp-e { color: #e58f88; }
+  @media (max-width: 640px) {
+    .tsk-mot { display: none; }
+    .tsk-tete .space-title { flex: 1 0 calc(100% - 120px); white-space: nowrap; } .sec-head.tsk-tete .space-sum { flex: 1 1 0; order: 11; font-size: 12.5px; } .tsk-l .tsk-i { flex: 1 1 100%; justify-content: flex-start; padding: 0 0 5px 54px; } .tsk-tete .tsk-vue { order: 10; max-width: 190px; }
+    .tsk-c > .tsk-cadre:not(.plein) { background: none; border: 0; padding: 0; } .tsk-def { overflow: visible; }
+    .tsp .tsp-c, .tsp-r, .tsp-seg button, .tsp-m > button:first-child { min-height: 42px; } .tsk-j { grid-template-columns: 66px minmax(0, 1fr); }
+    .pt-niv { order: 0; margin: 0 0 10px; width: 100%; overflow-x: auto; scrollbar-width: none; } .pt-barre .sec-tabs { width: calc(100% + 24px); }
+    .ptable .pt-1, .ptable th:first-child { position: sticky; left: 0; z-index: 1; background-color: var(--surface); } .pt-name { max-width: 58vw; } .fb-b { min-height: 32px; }
+  }
   .pt-prog .pbar { display: inline-block; width: 90px; vertical-align: middle; }
   .pt-pct { font-size: 12px; color: var(--text-soft); margin-left: 8px; }
   .pt-num { text-align: center; color: var(--text-soft); }
@@ -18937,6 +19003,9 @@ function groupTasks(list, mode, all) {
     // pilule de la couleur du projet en tête de groupe
     state.projects.forEach(p => push(p.name, todoTop.filter(t => t.projectId === p.id), false, p.color, false, p.id));
     push('Sans projet', todoTop.filter(t => !t.projectId || !projById(t.projectId)), false, null, false, '');
+  } else if (mode === 'step') {
+    state.projects.forEach(p => etListe(p).forEach(x => { const l = todoTop.filter(t => t.projectId === p.id && t.stepId === x.id); if (l.length) push(p.name + ' · ' + x.name, l, false, p.color, false, p.id + '|' + x.id); }));
+    push('Sans étape', todoTop.filter(t => !(t.projectId && etDans(projById(t.projectId), t))), false, null, false, '');
   } else if (mode === 'prio') {
     ['high', 'med', 'low', 'none'].forEach(p =>
       push(PRIO_LABEL[p], todoTop.filter(t => (t.prio || 'med') === p), false, prioPastel(p), false, p));
@@ -19003,6 +19072,10 @@ window.tblOpenProj = tblOpenProj; window.tblOpenCat = tblOpenCat; window.tblOpen
 /* Onglets de « Mes tâches » : un onglet = une valeur de cfg.filter ('active' et 'all' = « Toutes ») */
 function tsInTab(t, f) {
   const today = ymd(new Date());
+  if (f === 'choix') {
+    const m = tasksSpaceCfg().montrer || [];
+    return t.done ? m.includes('done') : m.includes(tsMoment(t)) || subtasksOf(t.id).some(x => !x.done && x.due && m.includes(tsMoment(x)));
+  }
   if (f === 'done') return t.done;
   if (f === 'all') return true;
   if (t.done) return false;
@@ -19013,15 +19086,11 @@ function tsInTab(t, f) {
 function setTasksTab(k) {
   const cfg = tasksSpaceCfg();
   if (cfg.filter === 'active' || cfg.filter === 'all') cfg.toutes = cfg.filter;   // « Toutes » garde le réglage avec ou sans les terminées
+  cfg.vueId = '';
   setTasksSpace('filter:' + (k === 'toutes' ? cfg.toutes || 'active' : k));
 }
 window.setTasksTab = setTasksTab;
-function tasksTabsHtml(cfg) {
-  const tops = topLevelTasks(state.tasks).filter(t => fltMatch('tasks', t)), n = f => tops.filter(t => tsInTab(t, f)).length;
-  return secTabsHtml([['today', "Aujourd'hui", n('today')], ['upcoming', 'À venir', n('upcoming')], ['semaine', 'Préparer ma semaine', 0], ['nodate', 'Sans date', n('nodate')], ['toutes', 'Toutes', n('active')], ['done', 'Faites', 0]],
-    ['active', 'all'].includes(cfg.filter) ? 'toutes' : cfg.filter, 'setTasksTab');
-}
-/* ---- Préparer ma semaine (onglet de « Mes tâches », préfixe pw) ----
+/* ---- Préparer ma semaine (vue de « Mes tâches », préfixe pw) ----
    « À ranger » = tâches en retard + tâches sans date. Ordinateur : encarts par jour (glisser, ou cliquer puis
    « Mettre ici »). Téléphone : sept boutons de jour par tâche. Les jours passés ne reçoivent rien. */
 let pwOff = null, pwSel = null, pwDrag = null, pwTout = false;
@@ -20662,43 +20731,35 @@ function renderTasksSpace() {
   list = list.filter(t => tsInTab(t, cfg.filter));
   // filtres par propriété (ET entre propriétés, OU entre valeurs d'une même propriété)
   list = list.filter(t => fltMatch('tasks', t));
-  // tri de base : par échéance, les sans-date à la fin
-  list.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.title || '').localeCompare(b.title || '', undefined, {sensitivity:'base'}));
+  const cmp = tsCompare(cfg);
+  list.sort(cmp);
 
   const groups = groupTasks(list, cfg.groupBy);
-  const nFilters = fltCount(fltEnsureTree(cfg));
-  const pc = !isMobile();   // ordinateur : l'ajout rapide tient sur la ligne du titre
-  let html = `<div class="space wide${pc ? ' haut' : ''}">
-    <div class="space-head sec-head">
-      <span class="space-title">Mes tâches</span>
-      <span class="space-sum${pc ? ' colle' : ''}">${tasksSummary()}</span>
-      ${pc ? quickAddHtml('qaTasks', true) : ''}
-      <button class="ndb-set ${tsSec ? 'on' : ''} ${nFilters ? 'act' : ''}" title="Réglages : disposition, propriétés, filtres, groupe, vues" aria-label="Réglages de l'affichage" onclick="tsToggleSettings(event)">${NDB_ICON_SETTINGS}${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
-    </div>
-    ${renderTsSettings()}
-    ${pc ? '' : quickAddHtml('qaTasks', true)}
-    ${tasksTabsHtml(cfg)}
-    ${['done', 'nodate', 'upcoming', 'semaine'].includes(cfg.filter) || (cfg.layout !== 'kanban' && cfg.layout !== 'matrix' && cfg.groupBy === 'due') ? '' : overdueBarHtml()}
-    ${['done', 'today', 'upcoming', 'semaine'].includes(cfg.filter) ? '' : inboxBlockHtml()}
-    ${nFilters ? fltQuickChipsHtml('tasks') : ''}`;
+  const pc = !isMobile(), montre = tsMontre(cfg), semaine = cfg.filter === 'semaine';
+  const parDate = cfg.layout === 'fil' || (!['kanban', 'matrix', 'projets'].includes(cfg.layout) && cfg.groupBy === 'due');
+  // la boîte de réception et le report des retards passent sous les tâches : la liste reste collée au titre
+  const dessous = semaine ? '' : (parDate || !montre.includes('late') ? '' : overdueBarHtml()) + (montre.includes('nodate') ? inboxBlockHtml() : '');
+  let html = `<div class="space wide${pc ? ' haut' : ''}">${tsTeteHtml(cfg, semaine)}`;
+  requestAnimationFrame(tsDessine);   // la petite fenêtre « Affichage », si elle est ouverte
+  const poser = (corps, cadre) => { canvas.innerHTML = html + `<div class="tsk-c"><div class="${cadre || ''}">${corps}</div>${dessous}</div></div>`; };
 
   if (cfg.filter === 'semaine') {
     canvas.innerHTML = html + pwHtml() + '</div>';
-    const on = canvas.querySelector('.sec-tab.on'); if (on && isMobile()) on.parentElement.scrollLeft = on.offsetLeft - 12;
     return;
   }
 
   // ---- disposition « Matrice » (Eisenhower) : 4 cadrans par priorité, glisser change la priorité ----
   if (cfg.layout === 'matrix') {
-    canvas.innerHTML = html + ezGridHtml(list) + '</div>';
+    poser(ezGridHtml(list));
     return;
   }
 
   if (!groups.length) {
-    html += `<div class="space-empty">${({ today: "Rien à faire aujourd'hui.", upcoming: 'Rien de prévu pour la suite.', nodate: 'Toutes tes tâches ont une date.', done: 'Aucune tâche terminée pour le moment.' })[cfg.filter] || "Rien ici pour l'instant.<br>Écris ta première tâche dans la barre ci-dessus."}</div></div>`;
-    canvas.innerHTML = html;
+    poser(`<div class="space-empty">${fltCount(fltEnsureTree(cfg)) ? 'Aucune tâche ne correspond à tes filtres.' : ({ choix: 'Rien à montrer avec ces choix.', today: "Rien à faire aujourd'hui.", upcoming: 'Rien de prévu pour la suite.', nodate: 'Toutes tes tâches ont une date.', done: 'Aucune tâche terminée pour le moment.' })[cfg.filter] || "Rien ici pour l'instant.<br>Ajoute une tâche avec le bouton « Ajouter »."}</div>`, 'tsk-cadre');
     return;
   }
+  if (cfg.layout === 'fil') { poser(tsFilHtml(list, cfg, cmp), 'tsk-cadre plein'); return; }
+  if (cfg.layout === 'projets') { poser(tsProjetsHtml(list, cfg, cmp)); return; }
 
   // ---- vue kanban : une colonne par groupe, cartes déplaçables entre colonnes ----
   if (cfg.layout === 'kanban') {
@@ -20706,7 +20767,7 @@ function renderTasksSpace() {
     const hiddenKeys = kbHiddenKeys();
     const cols = allCols.filter(g => !hiddenKeys.includes(g.key));
     const pinnedCols = allCols.filter(g => hiddenKeys.includes(g.key));
-    html += '<div class="kanban">' + cols.map(g => {
+    poser('<div class="kanban">' + cols.map(g => {
       const titre = g.pill
         ? `<span class="grp-pill" style="background:${g.pill};color:${inkOn(g.pill)}"><span class="pill-dot" style="background:${dotOf(g.pill)}"></span>${esc(g.label)}</span>`
         : esc(g.label);
@@ -20717,13 +20778,14 @@ function renderTasksSpace() {
         const pr = subtasksOf(t.id).length ? subProgress(t.id) : null;
         return `<div class="kb-card ${t.done ? 'is-done' : ''}" draggable="true" ondragstart="kbDragStart(event,'${t.id}')">
           <div class="kb-title" onclick="openPage('tasks','${t.id}')">${repIco(t)}${esc(t.title)}</div>
-          ${tagRowHtml(t)}
+          ${cfg.cardProps.tags === false ? '' : tagRowHtml(t)}
           <div class="kb-meta">
             ${(cfg.cardProps.prio && cfg.groupBy !== 'prio') ? `<span class="prio-dot" style="background:${prioCol(t.prio)}" title="Priorité ${(PRIO_LABEL[t.prio] || 'moyenne').toLowerCase()}"></span>` : ''}
             ${(cfg.cardProps.project && p && cfg.groupBy !== 'project') ? `<span class="proj-pill" style="background:${p.color};color:${inkOn(p.color)}"><span class="pill-dot" style="background:${dotOf(p.color)}"></span>${esc(p.name)}</span>` : ''}
             ${(cfg.cardProps.cat && c && cfg.groupBy !== 'cat') ? `<span class="cat-pill" style="background:${catColor(c)};color:${inkOn(catColor(c))}" title="${esc(catPath(c))}"><span class="pill-dot" style="background:${dotOf(catColor(c))}"></span>${esc(c.name)}</span>` : ''}
             ${(cfg.cardProps.due && t.due) ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : ''}
             ${(cfg.cardProps.sub && pr) ? `<span class="sub-prog" title="${pr.done} sous-tâche${pr.done !== 1 ? 's' : ''} sur ${pr.total} terminée${pr.done !== 1 ? 's' : ''}">${pr.done}/${pr.total}</span>` : ''}
+            ${tsPlus(cfg.cardProps, cfg.groupBy).filter(k => k !== 'tags').map(k => tsValeur(t, k)).join('')}
             ${kbCustomCellsHtml(t, cfg)}
           </div>
         </div>`;
@@ -20732,8 +20794,7 @@ function renderTasksSpace() {
       const kbTint = g.pill ? `--kb-tint:${tblTint(g.pill, .1)};` : '';
       return `<div class="kb-col" style="${kbTint}width:${kbw}px;min-width:${kbw}px" ondragover="kbDragOver(event,this)" ondragleave="this.classList.remove('kb-over')" ondrop="kbDrop(event,'${g.key}',this)">
         <div class="kb-head ${g.late ? 'late' : ''}"><span class="kb-head-l">${titre} <span class="grp-n">· ${g.items.length}</span></span><button class="kb-hide" onclick="kbHideGroup('${g.key}',event)" title="Masquer / épingler ce groupe">${ICON_EYE_OFF}</button></div><div class="kb-cards">${cartes}</div><div class="kb-resize" onmousedown="kbColResizeStart(event,'${g.key}')" ondblclick="kbColResizeReset(event,'${g.key}')" title="Glisser pour redimensionner · double-clic pour réinitialiser"></div></div>`;
-    }).join('') + kbPinnedRailHtml(pinnedCols) + '</div></div>';
-    canvas.innerHTML = html;
+    }).join('') + kbPinnedRailHtml(pinnedCols) + '</div>', 'tsk-cadre plein');
     return;
   }
 
@@ -20750,6 +20811,7 @@ function renderTasksSpace() {
   const showSub  = !!lp.sub;
   const customCols = schemaOf('tasks').filter(p => lp['p:' + p.id] && (fullCols || cfg.groupBy !== 'p:' + p.id));
   const doneCollapsed = !!state.tasksDoneCollapsed;
+  const plus = tsPlus(lp, fullCols ? '' : cfg.groupBy);   // colonnes facultatives (statut, étape, étiquettes…)
 
   const theadHtml = `<thead><tr>
     <th class="tbl-th-drag"></th>
@@ -20759,6 +20821,7 @@ function renderTasksSpace() {
     ${showCat ? '<th>Agenda</th>' : ''}
     ${showDue ? '<th>Échéance</th>' : ''}
     ${showPrio ? '<th>Priorité</th>' : ''}
+    ${plus.map(k => `<th>${TS_PLUS[k]}</th>`).join('')}
     ${customCols.map(p => `<th>${esc(p.name)}</th>`).join('')}
   </tr></thead>`;
 
@@ -20796,17 +20859,18 @@ function renderTasksSpace() {
       : '';
     return `<tr class="tbl-row ${t.done ? 'is-done' : ''} ${t.cancelled ? 'cancelled' : ''} ${sub ? 'sub' : ''}" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${gkey}',this)">
       <td class="tbl-th-drag">${sub ? '' : `<span class="row-drag" draggable="true" ondragstart="listRowDragStart(event,'${t.id}',this)" ondragend="listRowDragEnd(this)" title="Glisser vers un autre groupe">${ICON_GRIP}</span>`}</td>
-      <td class="tbl-th-check"><div class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" onclick="toggleTask('${t.id}',event)" title="${t.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${t.cancelled ? '✕' : ''}</div></td>
-      <td class="tbl-title" onclick="openPage('tasks','${t.id}')"><span class="tbl-title-in">${chev}${iconOf(t, 'tasks')} ${repIco(t)}${esc(t.title)}${cancelTag(t)}${(showSub && retards) ? `<span class="sub-late" title="${retards} sous-tâche${retards > 1 ? 's' : ''} en retard">${retards} en retard</span>` : ''}${(showSub && pr) ? `<span class="sub-prog" title="${pr.done} sous-tâche${pr.done !== 1 ? 's' : ''} sur ${pr.total} terminée${pr.done !== 1 ? 's' : ''}">${pr.done}/${pr.total}</span>` : ''}</span></td>
+      <td class="tbl-th-check">${caseHtml(t)}</td>
+      <td class="tbl-title" onclick="openPage('tasks','${t.id}')"><span class="tbl-title-in">${chev}${iconOf(t, 'tasks')} ${repIco(t)}${esc(t.title)}${cancelTag(t)}${(showSub && retards) ? `<span class="sub-late" title="${retards} sous-tâche${retards > 1 ? 's' : ''} en retard">${retards} en retard</span>` : ''}${(showSub && pr) ? bulleHtml('t:' + t.id, pr.done, pr.total) : ''}</span></td>
       ${showProj ? projCell(t) : ''}
       ${showCat ? catCell(t) : ''}
       ${showDue ? `<td><input type="date" class="tbl-date ${late ? 'late' : ''}" value="${t.due || ''}" onclick="event.stopPropagation()" onchange="tblSetDue('${t.id}',event)"></td>` : ''}
       ${showPrio ? prioCell(t) : ''}
+      ${plus.map(k => k === 'start' ? `<td><input type="date" class="tbl-date" aria-label="Début" value="${t.start || ''}" onclick="event.stopPropagation()" onchange="tsDebut('${t.id}',this.value)"></td>` : `<td class="tbl-custom" onclick="openPage('tasks','${t.id}')">${tsValeur(t, k) || '<span class="tbl-empty"></span>'}</td>`).join('')}
       ${customCols.map(p => tblCustomCell(t, p)).join('')}
     </tr>`;
   };
 
-  const nCols = 3 + (showProj ? 1 : 0) + (showCat ? 1 : 0) + (showDue ? 1 : 0) + (showPrio ? 1 : 0) + customCols.length;
+  const nCols = 3 + plus.length + (showProj ? 1 : 0) + (showCat ? 1 : 0) + (showDue ? 1 : 0) + (showPrio ? 1 : 0) + customCols.length;
 
   /* Une SEULE table pour toute la liste : les colonnes s'alignent d'un groupe à
      l'autre. Avant, une table par groupe dimensionnait ses colonnes indépendamment
@@ -20829,15 +20893,14 @@ function renderTasksSpace() {
       if (showSub && !subCollapsed(t.id)) {
         // les sous-tâches suivent leur parent, filtrées comme le reste de la vue
         let enf = subtasksOf(t.id);
-        if (cfg.filter === 'done') enf = enf.filter(x => x.done);
-        else if (cfg.filter !== 'all') enf = enf.filter(x => !x.done);
-        rows += enf.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(x => ligne(x, true, g.key)).join('');
+        if (!montre.includes('done')) enf = enf.filter(x => !x.done);
+        else if (montre.length === 1) enf = enf.filter(x => x.done);
+        rows += enf.sort(cmp).map(x => ligne(x, true, g.key)).join('');
       }
     });
   });
 
-  html += `<table class="tbl-table ${fullCols ? '' : 'epure'}">${theadHtml}<tbody>${rows}</tbody></table>`;
-  canvas.innerHTML = html + '</div>';
+  poser(`<div class="tsk-def"><table class="tbl-table ${fullCols || plus.length || customCols.length ? '' : 'epure'}">${theadHtml}<tbody>${rows}</tbody></table></div>`, 'tsk-cadre');
 }
 
 /* Une seule entrée pour les onglets de l'espace : « group:due », « filter:all »… */
@@ -20902,28 +20965,205 @@ function setTasksSpace(spec) {
   save(); render();
 }
 window.setTasksSpace = setTasksSpace;
-/* ---- Réglages « Mes tâches » : même UX que les bases de données (bouton unique + panneau sectionné) ---- */
-let tsSec = null, tsLast = 'group';   // section active du panneau, et dernière ouverte
-function tsToggleSettings(e) { if (e) e.stopPropagation(); tsSec = tsSec ? null : (tsLast || 'group'); renderTasksSpace(); }
-function tsSetSection(sec, e) { if (e) e.stopPropagation(); tsLast = sec; tsSec = sec; renderTasksSpace(); }
-function tsSetGroup(v) { tasksSpaceCfg().groupBy = v; save(); renderTasksSpace(); }
-window.tsToggleSettings = tsToggleSettings; window.tsSetSection = tsSetSection; window.tsSetGroup = tsSetGroup;
-function renderTsSettings() {
-  if (!tsSec) return '';
-  const cfg = tasksSpaceCfg();
-  const secs = [['layout', 'Disposition'], ['props', 'Propriétés'], ['filter', 'Filtrer'], ['group', 'Grouper'], ['views', 'Vues']];
-  const tabs = secs.map(([k, l]) => `<button class="ndb-seg ${tsSec === k ? 'on' : ''}" onclick="tsSetSection('${k}',event)">${l}</button>`).join('');
-  let body = '';
-  if (tsSec === 'layout') {
-    const b = (v, l, on) => `<button class="ndb-lay ${on ? 'on' : ''}" onclick="setTasksSpace('layout:${v}')">${l}</button>`;
-    body = `<div class="ndb-lay-row">${b('list', 'Liste', cfg.layout === 'list' || !cfg.layout)}${b('table', 'Tableau', cfg.layout === 'table')}${b('kanban', 'Kanban', cfg.layout === 'kanban')}${b('matrix', 'Matrice', cfg.layout === 'matrix')}</div><div class="ndb-sec-hint">Affichage de tes tâches. « Tableau » = vue à plat avec toutes les colonnes. « Matrice » range par priorité (Eisenhower) : glisse une tâche d'un cadran à l'autre pour changer sa priorité.</div>`;
-  } else if (tsSec === 'props') body = kbPropsMenuHtml();
-  else if (tsSec === 'filter') body = fltMenuHtml('tasks');
-  else if (tsSec === 'group') {
-    body = `<div class="ndb-radio-list">${kbGroupChoices().map(c => `<label class="ndb-radio"><input type="radio" name="tsgrp" ${cfg.groupBy === c.value ? 'checked' : ''} onclick="tsSetGroup('${c.value}')"> ${esc(c.label)}</label>`).join('')}</div><div class="ndb-sec-hint">Regroupe les tâches (colonnes du kanban, sections de la liste).</div>`;
-  } else if (tsSec === 'views') body = svMenuHtml('tasks');
-  return `<div class="note-db ndb-panelwrap"><div class="ndb-settings" onclick="event.stopPropagation()"><div class="ndb-seg-row">${tabs}</div><div class="ndb-sec-body">${body}</div></div></div>`;
+/* ============================================================
+   MES TÂCHES (2026-12-30, préfixe ts) : une ligne de titre (vue, Affichage, Ajouter), les tâches dans un
+   cadre blanc. « Affichage » ouvre une petite fenêtre à sous-menus (tsPan), par-dessus la page.
+   cfg.filter = vue de base ; 'choix' = cases cochées à la main dans cfg.montrer. cfg.vueId = vue enregistrée.
+   ============================================================ */
+const TS_MOMENTS = [['late', 'En retard'], ['today', "Aujourd'hui"], ['week', 'Cette semaine'], ['later', 'Plus tard'], ['nodate', 'Sans date'], ['done', 'Faites']];
+const TS_BASES = { active: ['late', 'today', 'week', 'later', 'nodate'], all: ['late', 'today', 'week', 'later', 'nodate', 'done'], today: ['late', 'today'], upcoming: ['week', 'later'], nodate: ['nodate'], done: ['done'] };
+const TS_VUES = [['active', 'Tout ce qui est à faire'], ['today', "Aujourd'hui"], ['upcoming', 'À venir'], ['semaine', 'Préparer ma semaine'], ['nodate', 'Sans date'], ['done', 'Faites'], ['all', 'Toutes, même faites']];
+const TS_PLUS = { statut: 'Statut', step: 'Étape', tags: 'Étiquettes', start: 'Début', heure: 'Heure', parent: 'Tâche principale', rep: 'Répétition', note: 'Note', fin: 'Faite le' };
+function tsMoment(t) {
+  if (t.done) return 'done'; if (!t.due) return 'nodate';
+  const today = ymd(new Date());
+  return t.due < today ? 'late' : t.due === today ? 'today' : t.due <= ymd(addDays(startOfWeek(new Date()), 6)) ? 'week' : 'later';
 }
+const tsMontre = cfg => cfg.filter === 'choix' ? cfg.montrer || [] : TS_BASES[cfg.filter] || TS_BASES.active;
+function tsCocher(k) {
+  const cfg = tasksSpaceCfg(), m = tsMontre(cfg), l = TS_MOMENTS.map(x => x[0]).filter(x => x === k ? !m.includes(x) : m.includes(x));
+  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === l.join());
+  cfg.filter = base || 'choix'; if (!base) cfg.montrer = l;
+  save(); renderTasksSpace();
+}
+// colonnes facultatives choisies, dans l'ordre de TS_PLUS (celle du regroupement est déjà dans le titre du groupe)
+const tsPlus = (props, groupBy) => Object.keys(TS_PLUS).filter(k => props[k] && k !== groupBy);
+function tsValeur(t, k) {
+  const pill = (l, c) => `<span class="grp-pill" style="background:${c};color:${inkOn(c)}">${l}</span>`, txt = v => v ? `<span class="kb-cell">${esc(v)}</span>` : '';
+  if (k === 'statut') return t.cancelled ? pill('Ne sera pas fait', '#eae8e4') : t.done ? pill('Terminée', '#d3e8cf') : tsMoment(t) === 'late' ? pill('En retard', '#f2d3d0') : pill('À faire', '#eae8e4');
+  if (k === 'step') return txt(t.projectId ? (etDans(projById(t.projectId), t) || {}).name : '');
+  if (k === 'tags') return tagRowHtml(t);
+  if (k === 'start') return t.start ? txt('dès le ' + fmtDateShort(t.start)) : '';
+  if (k === 'heure') return txt(t.dueTime ? t.dueTime + (t.dueEnd ? ' à ' + t.dueEnd : '') : '');
+  if (k === 'parent') return txt(isSubtask(t) ? (state.tasks.find(x => x.id === t.parentId) || {}).title : '');
+  if (k === 'rep') return isSeries(t) ? `<span class="kb-cell">${repIco(t)} Se répète</span>` : '';
+  if (k === 'note') { const n = String(t.note || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); return txt(n.length > 60 ? n.slice(0, 60) + '…' : n); }
+  if (k === 'fin') return t.done && t.doneAt ? txt(fmtDateShort(ymd(new Date(t.doneAt)))) : '';
+  return '';
+}
+function tsDebut(id, v) { const t = state.tasks.find(x => x.id === id); if (!t) return; t.start = v || ''; save(); render(); }
+
+/* tri : une valeur vide passe toujours à la fin, dans les deux sens */
+const tsTris = () => [['due', 'Date'], ['prio', 'Priorité'], ['title', 'Nom'], ['project', 'Projet'], ['step', 'Étape'], ['cat', 'Agenda'], ['tags', 'Étiquettes'], ['statut', 'Statut'], ['start', 'Date de début'], ['fin', 'Faite le']].concat(schemaOf('tasks').filter(p => !['formula', 'rollup', 'relation'].includes(p.type)).map(p => ['p:' + p.id, p.name]));
+function tsCle(t, k) {
+  if (k === 'due') return t.due ? t.due + (t.dueTime || '99') : '';
+  if (k === 'prio') return { high: '1', med: '2', low: '3', none: '4' }[t.prio || 'med'];
+  if (k === 'project') return (projById(t.projectId) || {}).name || '';
+  if (k === 'step') { const p = projById(t.projectId), i = p ? etListe(p).findIndex(s => s.id === t.stepId) : -1; return i < 0 ? '' : p.name + String(i).padStart(3, '0'); }
+  if (k === 'cat') { const c = catById(t.catId); return c ? catPath(c) : ''; }
+  if (k === 'tags') return tagsOf(t).map(id => (tagAll().find(x => x.id === id) || {}).name || '').join(' ');
+  if (k === 'statut') return t.done ? '3' : tsMoment(t) === 'late' ? '1' : '2';
+  if (k === 'fin') return String(t.doneAt || '');
+  if (k.startsWith('p:')) {
+    const p = schemaOf('tasks').find(x => x.id === k.slice(2)), v = p && (t.props || {})[p.id]; if (!p || v == null || v === '') return '';
+    if (p.type === 'select') { const i = (p.options || []).findIndex(o => o.id === v); return i < 0 ? '' : String(i).padStart(3, '0'); }
+    return typeof v === 'number' ? v : p.type === 'number' && !isNaN(parseFloat(v)) ? parseFloat(v) : kbCellText(t, p);
+  }
+  return t[k] || '';
+}
+function tsCompare(cfg) {
+  const k = cfg.tri || 'due', sens = cfg.triDesc ? -1 : 1, txt = (x, y) => String(x).localeCompare(String(y), 'fr', { sensitivity: 'base', numeric: true });
+  return (a, b) => {
+    const x = tsCle(a, k), y = tsCle(b, k), vx = x === '', vy = y === '';
+    if (vx !== vy) return vx ? 1 : -1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : txt(x, y)) * sens || (a.due || '9999').localeCompare(b.due || '9999') || txt(a.title || '', b.title || '');
+  };
+}
+
+/* vues : celles de base, puis celles qu'elle a enregistrées */
+const tsVue = () => { const cfg = tasksSpaceCfg(); return cfg.savedViews.find(v => v.id === cfg.vueId) || null; };
+function tsVueChangee(v) { const d = svFieldsToSave('tasks'); return Object.keys(v.data).some(k => k !== 'montrer' && JSON.stringify(v.data[k]) !== JSON.stringify(d[k])) || (d.filter === 'choix' && JSON.stringify(v.data.montrer) !== JSON.stringify(d.montrer)); }
+function tsVueNom(cfg) {
+  const v = tsVue(); if (v) return v.name + (tsVueChangee(v) ? ' (modifiée)' : '');
+  return cfg.filter === 'choix' ? 'Mon choix' : (TS_VUES.find(x => x[0] === cfg.filter) || TS_VUES[0])[1];
+}
+function tsMenuVues(btn) {
+  const cfg = tasksSpaceCfg(), tops = topLevelTasks(state.tasks).filter(t => fltMatch('tasks', t));
+  const gr = [{ items: TS_VUES.map(([k, l]) => { const n = ['semaine', 'done', 'all'].includes(k) ? 0 : tops.filter(t => tsInTab(t, k)).length; return { value: 'b:' + k, label: l + (n ? ' (' + n + ')' : '') }; }) }];
+  if (cfg.savedViews.length) gr.push({ label: 'Mes vues', items: cfg.savedViews.map(v => ({ value: 'v:' + v.id, label: v.name })) });
+  openStyledMenu(btn, gr, cfg.vueId ? 'v:' + cfg.vueId : 'b:' + cfg.filter, x => {
+    if (x.startsWith('v:')) { cfg.vueId = x.slice(2); svApply('tasks', cfg.vueId); return; }
+    if (cfg.vueId) cfg.filterTree = null;   // on quitte une vue enregistrée : ses filtres partent avec elle
+    cfg.vueId = ''; cfg.filter = x.slice(2); save(); render();
+  });
+}
+let tsNomErr = '';
+function tsVueSauver() {
+  const cfg = tasksSpaceCfg(), i = $('tsVueNom'), name = i ? i.value.trim() : '';
+  if (!name) { tsNomErr = 'Donne un nom à ta vue.'; tsDessine(); $('tsVueNom').focus(); return; }
+  tsNomErr = '';
+  const v = { id: fltUid(), name, data: JSON.parse(JSON.stringify(svFieldsToSave('tasks'))) };
+  cfg.savedViews.push(v); cfg.vueId = v.id; save(); renderTasksSpace(); showToast(`Vue « ${name} » enregistrée`);
+}
+function tsVueMaj() { const v = tsVue(); if (!v) return; v.data = JSON.parse(JSON.stringify(svFieldsToSave('tasks'))); save(); renderTasksSpace(); showToast(`Vue « ${v.name} » mise à jour`); }
+function tsVueOter(id) {
+  const cfg = tasksSpaceCfg(), i = cfg.savedViews.findIndex(v => v.id === id); if (i < 0) return;
+  const [v] = cfg.savedViews.splice(i, 1), cur = cfg.vueId; if (cur === id) cfg.vueId = '';
+  save(); renderTasksSpace(); showToast(`Vue « ${v.name} » supprimée`, () => { const c = tasksSpaceCfg(); c.savedViews.splice(i, 0, v); c.vueId = cur; save(); render(); });
+}
+
+/* ligne de titre */
+let tsAjout = false, tsPan = null;   // tsPan : null, 'menu', ou le sous-menu ouvert
+function tsPanneau(k) { tsPan = k === undefined ? (tsPan ? null : 'menu') : k; tsNomErr = ''; tsDessine(true); }
+function tsAjouter(on) { tsAjout = on === undefined ? !tsAjout : on; renderTasksSpace(); const i = $('qaTasks'); if (i) i.focus(); }
+const TS_CHEV = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+function tsTeteHtml(cfg, semaine) {
+  const n = fltCount(fltEnsureTree(cfg));
+  return `<div class="space-head sec-head tsk-tete">
+      <span class="space-title">Mes tâches</span>
+      <span class="space-sum">${tasksSummary()}</span>
+      <button class="sec-btn tsk-vue" aria-haspopup="menu" title="Choisir une vue" onclick="event.stopPropagation();tsMenuVues(this)"><span>${esc(tsVueNom(cfg))}</span>${TS_CHEV}</button>
+      ${semaine ? '' : `<button id="tsAff" class="sec-btn ${tsPan ? 'on' : ''}" aria-haspopup="dialog" aria-expanded="${!!tsPan}" title="Visuel, tri, filtres, propriétés et vues" onclick="tsPanneau()">${NDB_ICON_SETTINGS}<span class="tsk-mot">Affichage</span>${n ? `<span class="ndb-badge">${n}</span>` : ''}</button>`}
+      <button class="sec-btn fort" aria-expanded="${tsAjout}" aria-label="Ajouter une tâche" onclick="tsAjouter()">${ICON_PLUS}<span class="tsk-mot">Ajouter</span></button>
+    </div>${tsAjout ? quickAddHtml('qaTasks', true) : ''}`;
+}
+const TS_VISUELS = [['list', 'Liste', '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'], ['fil', 'Fil des jours', '<path d="M6 3v18M11 7h9M11 16h9"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/>'], ['projets', 'Par projet', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'], ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 5v14"/>'], ['kanban', 'Kanban', '<rect x="4" y="4" width="4.500" height="16" rx="1.500"/><rect x="10" y="4" width="4.500" height="11" rx="1.500"/><rect x="16" y="4" width="4.500" height="7" rx="1.500"/>'], ['matrix', 'Matrice', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>']];
+const TS_ICO = { montrer: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', props: '<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>', filtre: '<path d="M4 7h16M7 12h10M10 17h4"/>', tri: '<path d="M8 5v14M4.5 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500"/>', groupe: '<rect x="4" y="4" width="16" height="6" rx="1.500"/><rect x="4" y="14" width="16" height="6" rx="1.500"/>', vues: '<path d="M7 4h10v16l-5-4-5 4z"/>' };
+const tsProps = () => [['due', 'Échéance'], ['prio', 'Priorité'], ['project', 'Projet'], ['cat', 'Agenda'], ['sub', 'Sous-tâches']].concat(Object.entries(TS_PLUS), schemaOf('tasks').map(p => ['p:' + p.id, p.name]));
+const tsPropVue = k => { const cp = spaceProps(); return k === 'tags' && tasksSpaceCfg().layout === 'kanban' ? cp.tags !== false : !!cp[k]; };
+function tsPropsTout(on) { const cp = spaceProps(); tsProps().forEach(([k]) => { cp[k] = on; }); save(); renderTasksSpace(); }
+function tsPropCherche(v) { const q = v.trim().toLowerCase(); $$('#tsPop .tsp-c').forEach(e => { e.style.display = !q || e.innerText.toLowerCase().includes(q) ? '' : 'none'; }); }
+function tsPanHtml(cfg) {
+  const lay = cfg.layout || 'list', m = tsMontre(cfg), nf = fltCount(fltEnsureTree(cfg)), vue = tsVue(), svg = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const coche = (on, l, js) => `<label class="tsp-c"><input type="checkbox" ${on ? 'checked' : ''} onchange="${js}"><span>${esc(l)}</span></label>`;
+  const choix = (l, cur, k) => l.map(([v, n]) => `<button class="tsp-r" aria-pressed="${v === cur}" onclick="tsRegler('${k}','${v}')"><span>${esc(n)}</span>${v === cur ? svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>') : ''}</button>`).join('');
+  const tete = (t, sous) => `<div class="tsp-h">${sous ? `<button class="et-b" aria-label="Retour" title="Retour" onclick="tsPanneau('menu')">${svg('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>` : ''}<b>${t}</b><button class="et-b" aria-label="Fermer" title="Fermer" onclick="tsPanneau(null)">✕</button></div>`;
+  const tris = tsTris(), grps = kbGroupChoices().map(c => [c.value, c.label]), nom = (l, k) => (l.find(x => x[0] === k) || l[0])[1];
+  const base = Object.keys(TS_BASES).find(b => TS_BASES[b].join() === m.join()), noGrp = ['fil', 'projets', 'matrix'].includes(lay);
+  if (tsPan === 'visuel') return tete('Visuel', 1) + `<div class="tsp-v">${TS_VISUELS.map(([v, l, d]) => `<button class="${lay === v ? 'on' : ''}" aria-pressed="${lay === v}" onclick="setTasksSpace('layout:${v}')">${svg(d)}<span>${l}</span></button>`).join('')}</div>`;
+  if (tsPan === 'montrer') return tete('Montrer', 1) + TS_MOMENTS.map(([k, l]) => coche(m.includes(k), l, `tsCocher('${k}')`)).join('');
+  if (tsPan === 'tri') return tete('Trier', 1) + `<div class="tsp-seg"><button aria-pressed="${!cfg.triDesc}" class="${cfg.triDesc ? '' : 'on'}" onclick="tsRegler('triDesc',false)">Croissant</button><button aria-pressed="${!!cfg.triDesc}" class="${cfg.triDesc ? 'on' : ''}" onclick="tsRegler('triDesc',true)">Décroissant</button></div>` + choix(tris, cfg.tri || 'due', 'tri');
+  if (tsPan === 'groupe') return tete('Grouper', 1) + choix(grps, cfg.groupBy, 'groupBy');
+  if (tsPan === 'props') {
+    const l = tsProps(), gr = (t, on, lien) => { const x = l.filter(([k]) => tsPropVue(k) === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="tsPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => coche(on, n, `tsProp('${k}')`)).join('')}` : ''; };
+    return tete('Propriétés affichées', 1) + `<input type="text" class="tsp-q" placeholder="Rechercher une propriété" aria-label="Rechercher une propriété" oninput="tsPropCherche(this.value)">` + gr('Affichées', true, 'Tout masquer') + gr('Masquées', false, 'Tout afficher');
+  }
+  if (tsPan === 'filtre') return tete('Filtrer', 1) + fltQuickChipsHtml('tasks') + `<div class="tsp-f">${fltGroupHtml('tasks', fltEnsureTree(cfg), '', true)}</div>`;
+  if (tsPan === 'vues') return tete('Mes vues', 1)
+    + (cfg.savedViews.map(v => `<div class="tsp-m ${v.id === cfg.vueId ? 'on' : ''}"><button onclick="tasksSpaceCfg().vueId='${v.id}';svApply('tasks','${v.id}')">${esc(v.name)}</button><button class="et-b" aria-label="Supprimer la vue ${esc(v.name)}" title="Supprimer cette vue" onclick="tsVueOter('${v.id}')">✕</button></div>`).join('') || '<div class="tsp-n">Aucune vue enregistrée pour l\'instant.</div>')
+    + (vue && tsVueChangee(vue) ? `<button class="sec-btn tsp-w" onclick="tsVueMaj()">Mettre à jour « ${esc(vue.name)} »</button>` : '')
+    + `<div class="tsp-g"><span>Garder les réglages actuels</span></div><div class="tsp-l"><input id="tsVueNom" type="text" maxlength="40" placeholder="Nom de la vue" aria-label="Nom de la vue" onkeydown="if(event.key==='Enter'){event.preventDefault();tsVueSauver()}"><button class="sec-btn" onclick="tsVueSauver()">Garder</button></div>${tsNomErr ? `<div class="tsp-e" role="alert">${tsNomErr}</div>` : ''}`;
+  const li = (k, d, l, val) => `<button class="tsp-r" onclick="tsPanneau('${k}')">${svg(d)}<span>${l}</span><i>${esc(String(val))}</i>${svg('<path d="M9 6l6 6-6 6"/>')}</button>`;
+  return tete('Affichage') + li('visuel', TS_VISUELS.find(x => x[0] === lay)[2], 'Visuel', nom(TS_VISUELS, lay)) + li('montrer', TS_ICO.montrer, 'Montrer', base === 'active' ? 'À faire' : base === 'all' ? 'Tout' : m.length + ' sur ' + TS_MOMENTS.length)
+    + (lay === 'matrix' ? '' : li('props', TS_ICO.props, 'Propriétés affichées', tsProps().filter(([k]) => tsPropVue(k)).length)) + li('filtre', TS_ICO.filtre, 'Filtrer', nf || '')
+    + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', nom(grps, cfg.groupBy)))
+    + '<hr>' + li('vues', TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '');
+}
+// dessine ou retire la fenêtre ; neuf = on vient de changer de menu
+function tsDessine(neuf) {
+  let e = $('tsPop'); const b = $('tsAff');
+  if (state.view !== 'tasks' || !b) tsPan = null;
+  if (b) { b.classList.toggle('on', !!tsPan); b.setAttribute('aria-expanded', !!tsPan); }
+  if (!tsPan) { if (e) { const f = e.contains(document.activeElement); e.remove(); if (f && b) b.focus({ preventScroll: true }); } return; }
+  if (!e) { e = document.createElement('div'); e.id = 'tsPop'; e.className = 'tsp'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', "Réglages de l'affichage"); document.body.appendChild(e); }
+  const foc = () => [...e.querySelectorAll('button, input, select')], i = foc().indexOf(document.activeElement), y = e.scrollTop;
+  e.innerHTML = tsPanHtml(tasksSpaceCfg());
+  e.scrollTop = neuf === true ? 0 : y;
+  const r = b.getBoundingClientRect(), l = foc();
+  e.style.left = Math.max(12, Math.min(r.right - e.offsetWidth, innerWidth - e.offsetWidth - 12)) + 'px';
+  e.style.top = Math.max(12, r.bottom + 6) + 'px';
+  e.style.maxHeight = Math.max(240, innerHeight - r.bottom - (isMobile() ? 84 : 20)) + 'px';
+  const x = neuf === true ? l[0] : i >= 0 ? l[Math.min(i, l.length - 1)] : null; if (x) x.focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', e => { if (tsPan && !e.target.closest('#tsPop, #tsAff, #styledMenu, #dtpPop, #appToast')) tsPanneau(null); });
+document.addEventListener('keydown', e => { if (tsPan && e.key === 'Escape' && $('styledMenu').classList.contains('hidden') && dtpIsHidden()) { e.stopPropagation(); tsPanneau(tsPan === 'menu' ? null : 'menu'); } }, true);
+function tsRegler(k, v) { tasksSpaceCfg()[k] = v; save(); renderTasksSpace(); }
+function tsProp(k) { const cp = spaceProps(); cp[k] = k === 'tags' && tasksSpaceCfg().layout === 'kanban' ? cp.tags === false : !cp[k]; save(); renderTasksSpace(); }
+
+/* une tâche en ligne, avec ses sous-tâches dépliables (fil des jours, cartes par projet) */
+function tsLigneHtml(t, cfg, cmp, o, depth = 0) {
+  const lp = cfg.listProps, p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), avec = tsMontre(cfg).includes('done');
+  const enf = lp.sub ? subtasksOf(t.id) : [], vus = enf.filter(x => avec || !x.done), plie = subCollapsed(t.id), nom = esc(t.title || 'Sans titre'), late = tsMoment(t) === 'late';
+  const infos = (lp.project && p && o !== 'projet' && !depth ? `<span class="tbl-cell-inner" style="${etqStyle(etqProj(p))}">${esc(p.name)}</span>` : '')
+    + (lp.cat && c && !depth ? `<span class="tbl-cell-inner" style="${etqStyle(etqCat(c))}">${esc(c.name)}</span>` : '')
+    + (lp.prio ? `<span class="prio-pill" style="background:${tblTint(prioCol(t.prio || 'med'), .2)};color:${dotOf(prioCol(t.prio || 'med'))}">${PRIO_LABEL[t.prio || 'med']}</span>` : '')
+    + tsPlus(lp, '').filter(k => !(depth && k === 'parent')).map(k => tsValeur(t, k)).join('') + kbCustomCellsHtml(t, { cardProps: lp, groupBy: '' });
+  return `<div class="tsk-l ${t.done ? 'fait' : ''}" style="${depth ? `padding-left:${depth * 24}px` : ''}">
+    ${vus.length ? `<button class="pt-v" aria-expanded="${!plie}" aria-label="${plie ? 'Déplier' : 'Replier'} ${nom}" onclick="toggleSubtasks('${t.id}',event)">${ICON_CHEV}</button>` : '<span class="pt-v"></span>'}${caseHtml(t)}
+    <button class="tsk-t" onclick="openPage('tasks','${t.id}')">${iconOf(t, 'tasks')}${repIco(t)}<span>${nom}${cancelTag(t)}</span></button>
+    <span class="tsk-i">${enf.length ? bulleHtml('t:' + t.id, enf.filter(x => x.done).length, enf.length) : ''}${infos}
+    ${lp.due && t.due && (o !== 'jour' || depth) ? `<span class="tsk-d ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : lp.due && o === 'jour' && t.dueTime ? `<span class="tsk-d">${esc(t.dueTime)}</span>` : ''}</span>
+  </div>` + (vus.length && !plie ? vus.sort(cmp).map(x => tsLigneHtml(x, cfg, cmp, o, depth + 1)).join('') : '');
+}
+const tsFaitesHtml = (l, cfg, cmp) => !l.length ? '' : `<button class="et-fb" aria-expanded="${!state.tasksDoneCollapsed}" onclick="toggleTasksDone()"><span class="sub-chev ${state.tasksDoneCollapsed ? '' : 'open'}">${ICON_CHEV}</span>Terminées <b>${l.length}</b></button>${state.tasksDoneCollapsed ? '' : l.map(t => tsLigneHtml(t, cfg, cmp)).join('')}`;
+function tsFilHtml(list, cfg, cmp) {
+  const today = ymd(new Date()), tops = topLevelTasks(list), l = tops.filter(t => !t.done), jours = {};
+  l.forEach(t => (jours[t.due || ''] = jours[t.due || ''] || []).push(t));
+  if (tsMontre(cfg).includes('today') && !jours[today]) jours[today] = [];
+  const cles = Object.keys(jours).sort((a, b) => (a || '9999').localeCompare(b || '9999')), demain = ymd(addDays(new Date(), 1)), retards = l.filter(t => t.due && t.due < today).length;
+  return (retards ? `<div class="tsk-rep"><span>${retards} en retard</span><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button></div>` : '')
+    + cles.map(k => `<div class="tsk-j ${k === today ? 'auj' : k && k < today ? 'late' : ''}"><div class="tsk-jd"><b>${k ? fmtDateShort(k) : 'Sans date'}</b>${k ? `<span>${k === today ? "aujourd'hui" : k === demain ? 'demain' : DOW_LONG[parseYmd(k).getDay()].toLowerCase()}</span>` : ''}</div><div class="tsk-jl">${jours[k].map(t => tsLigneHtml(t, cfg, cmp, 'jour')).join('') || '<div class="tsk-0">Rien de prévu</div>'}</div></div>`).join('')
+    + tsFaitesHtml(tops.filter(t => t.done), cfg, cmp);
+}
+function tsProjetsHtml(list, cfg, cmp) {
+  const tops = topLevelTasks(list);
+  const carte = (p, l) => {
+    const af = l.filter(t => !t.done), f = l.filter(t => t.done), tout = p ? fbTaches(p) : [];
+    return `<section class="tsk-cadre plein"><div class="tsk-ph">${p ? `<button class="pt-pj" style="${etqStyle(etqProj(p))}" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)}<span class="pt-n">${esc(p.name)}</span></button>` : '<span class="pt-pj" style="background:var(--surface-2)">Sans projet</span>'}<span class="tsk-pn">${af.length} à faire</span>${p ? bulleHtml('p:' + p.id, tout.filter(t => t.done).length, tout.length) : ''}</div>${af.map(t => tsLigneHtml(t, cfg, cmp, 'projet')).join('')}${tsFaitesHtml(f, cfg, cmp)}</section>`;
+  };
+  return `<div class="tsk-pg">${state.projects.map(p => [p, tops.filter(t => t.projectId === p.id)]).concat([[null, tops.filter(t => !t.projectId || !projById(t.projectId))]]).filter(x => x[1].length).map(x => carte(...x)).join('')}</div>`;
+}
+Object.assign(window, { tsCocher, tsDebut, tsMenuVues, tsVueSauver, tsVueMaj, tsVueOter, tsPanneau, tsAjouter, tsRegler, tsProp, tsPropsTout, tsPropCherche, tasksSpaceCfg, renderTasksSpace, svApply });
 // replie/déplie le groupe « Terminées » de l'espace Mes tâches (valable pour les 3 regroupements)
 function toggleTasksDone() { state.tasksDoneCollapsed = !state.tasksDoneCollapsed; save(); renderTasksSpace(); }
 window.toggleTasksDone = toggleTasksDone;
@@ -20964,6 +21204,7 @@ function applyGroupDrop(t, key) {
       if (!key) t.tags = [];
       else if (!cur.includes(key) && cur.length < TAG_MAX) t.tags = cur.concat(key);
     }
+    else if (mode === 'step') { if (key) [t.projectId, t.stepId] = key.split('|'); else delete t.stepId; }
     else if (mode === 'project') t.projectId = key;
     else if (mode === 'prio') t.prio = key;
     else if (mode === 'cat') t.catId = key;
@@ -21015,6 +21256,7 @@ function kbGroupChoices() {
   const items = [
     { value: 'due', label: 'Échéance' },
     { value: 'project', label: 'Projet' },
+    { value: 'step', label: 'Étape du projet' },
     { value: 'prio', label: 'Priorité' },
     { value: 'cat', label: 'Agenda' },
     { value: 'status', label: 'Statut (à faire / terminée)' },
@@ -21037,14 +21279,6 @@ function kbToggleProps(e) { e.stopPropagation(); kbPropsOpen = !kbPropsOpen; tas
 function kbToggleProp(k, e) { e.stopPropagation(); const cp = spaceProps(); cp[k] = !cp[k]; save(); renderTasksSpace(); }
 // un clic ailleurs referme les menus (propriétés / filtres)
 document.addEventListener('click', () => { if ((kbPropsOpen || taskFilterOpen || svOpenTasks) && state.view === 'tasks') { kbPropsOpen = false; taskFilterOpen = false; svOpenTasks = false; renderTasksSpace(); } });
-function kbPropsMenuHtml() {
-  const cp = spaceProps();
-  const kanban = tasksSpaceCfg().layout === 'kanban';
-  const row = (k, label) => `<div class="kbp-row" onclick="kbToggleProp('${k}',event)"><span class="kbp-check ${cp[k] ? 'on' : ''}"></span><span>${esc(label)}</span></div>`;
-  let rows = row('prio', 'Priorité') + row('project', 'Projet') + row('cat', 'Agenda') + row('due', 'Échéance') + row('sub', 'Sous-tâches');
-  schemaOf('tasks').forEach(p => { rows += row('p:' + p.id, p.name); });
-  return `<div class="kb-props" onclick="event.stopPropagation()"><div class="ntoc-cap">${kanban ? 'Propriétés des cartes' : 'Colonnes du tableau'}</div>${rows}</div>`;
-}
 // texte d'une propriété personnalisée pour une carte (jamais bloquant)
 function kbCellText(t, p) {
   try {
@@ -21207,8 +21441,9 @@ function fltAddCond(kind, pathStr, e) {
   if (e) e.stopPropagation();
   const root = fltEnsureTree(fltCfg(kind));
   const group = pathStr === '' ? root : fltNodeAt(root, fltPathArr(pathStr));
-  const field = fltFields(kind)[0];
-  group.items.push({ id: fltUid(), prop: field.key, cond: fltConds(field.type)[0].v, value: '' });
+  // tâches : on part du titre, dont le filtre vide laisse tout passer
+  const field = fltFields(kind).find(f => kind === 'tasks' && f.key === 'title') || fltFields(kind)[0];
+  group.items.push({ id: fltUid(), prop: field.key, cond: field.type === 'text' ? 'contains' : fltConds(field.type)[0].v, value: '' });
   fltRerender(kind);
 }
 function fltAddGroup(kind, pathStr, e) {
@@ -21409,7 +21644,7 @@ function svToggle(kind, e) {
 }
 function svFieldsToSave(kind) {
   const cfg = fltCfg(kind);
-  if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter };
+  if (kind === 'tasks') return { filterTree: cfg.filterTree, groupBy: cfg.groupBy, layout: cfg.layout, filter: cfg.filter, montrer: cfg.montrer || [], tri: cfg.tri || 'due', triDesc: !!cfg.triDesc, listProps: cfg.listProps, cardProps: cfg.cardProps };
   return { filterTree: cfg.filterTree, sort: cfg.sort, sortDir: cfg.sortDir, mode: cfg.mode, properties: Object.assign({}, cfg.properties) };
 }
 function svSave(kind, e) {
@@ -21603,66 +21838,119 @@ function projSummary(all) {
 
 /* Vue « Tableau » : une ligne par projet, en-têtes cliquables pour trier.
    Le statut reste déduit (dates + avancement), fidèle au choix du reste de l'app. */
+/* Tableau imbriqué (2026-12-30, préfixe pt) : projet > étape > tâche > sous-tâche. Une tâche cochée quitte
+   la liste et rejoint la bulle « faites » de sa ligne (fbOuvrir). state.ptOuv = ce qui est déplié. */
+const ptOuv = (id, defaut) => { const v = (state.ptOuv || {})[id]; return v !== undefined ? !!v : !!defaut; };
+function ptPlier(id, val, ev) { if (ev) ev.stopPropagation(); (state.ptOuv || (state.ptOuv = {}))[id] = val; save(); render(); }
+// 0 = projets seulement, 1 = projets et étapes, 2 = tout
+function ptNiveau(n) {
+  const o = state.ptOuv = {};
+  state.projects.forEach(p => { o[p.id] = n > 0; etListe(p).forEach(x => { o[x.id] = n > 1; }); });
+  state.tasks.forEach(t => { if (n > 1 && t.projectId && hasSubtasks(t.id)) o[t.id] = true; });
+  save(); render();
+}
+window.ptPlier = ptPlier; window.ptNiveau = ptNiveau;
 function projTableHtml(list) {
-  const cfg = projSpaceCfg();
-  const cp = cfg.properties;
+  const cfg = projSpaceCfg(), cp = cfg.properties, today = ymd(new Date());
   const th = (key, label) => `<th class="${cfg.sort === key ? 'on' : ''}" onclick="setProjSort('${key}')" title="Trier par ${label.toLowerCase()}">${label}</th>`;
-  const today = ymd(new Date());
-  const chevTd = (ouvert, action, titre) =>
-    `<span class="sub-chev ${ouvert ? 'open' : ''}" onclick="${action}" title="${titre}">${ICON_CHEV}</span>`;
   const customCols = schemaOf('projects').filter(sp => cp['p:' + sp.id]);
+  const vide = '<td></td>', byDate = (a, b) => (taskFrom(a) || '9999').localeCompare(taskFrom(b) || '9999');
+  const chev = (id, on, nom) => `<button class="pt-v" aria-expanded="${on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(nom)}" onclick="ptPlier('${id}',${!on},event)">${ICON_CHEV}</button>`;
+  const trou = '<span class="pt-v"></span>';
+  const etat = (label, color) => cp.statut ? `<td><span class="grp-pill" style="background:${color};color:${inkOn(color)}">${esc(label)}</span></td>` : '';
+  const avance = (pct, color) => `<td class="pt-prog"><span class="pbar"><div style="width:${pct}%;background:${color}"></div></span><span class="pt-pct">${pct} %</span></td>`;
+  const retard = n => cp.late ? `<td class="pt-num${n ? ' late' : ''}">${n || ''}</td>` : '';
+  const suite = t => cp.next ? `<td class="pt-next">${t ? esc(t.title) + ' · ' + esc(formatDue(t.due)) : ''}</td>` : '';
+  const prochaine = l => l.filter(t => !t.done && t.due && t.due >= today).sort((a, b) => a.due.localeCompare(b.due))[0];
+  const enRetard = l => l.filter(t => !t.done && t.due && t.due < today).length;
+  const perso = () => customCols.map(() => vide).join('');
 
-  // une tâche (et récursivement ses sous-tâches), en ligne de tableau indentée
-  function ligneTacheRow(t, depth) {
-    const enfants = subtasksOf(t.id);
-    const plie = subCollapsed(t.id);
-    const ouvre = `openPage('tasks','${t.id}')`;
-    const late = !t.done && t.due && t.due < today;
-    const statutLabel = t.done ? 'Terminée' : late ? 'En retard' : 'À faire';
-    const statutColor = t.done ? '#d3e8cf' : late ? '#f2d3d0' : '#eae8e4';
-    const pr = hasSubtasks(t.id) ? subProgress(t.id) : null;
-    const next = enfants.filter(k => !k.done && k.due && k.due >= today).sort((a, b) => a.due.localeCompare(b.due))[0];
-    const dates = taskDated(t)
-      ? esc(fmtDateShort(taskFrom(t))) + (taskIsBar(t) ? ' → ' + esc(fmtDateShort(taskTo(t))) : '')
-      : 'sans date';
-    let h = `<tr class="ptr-task" onclick="${ouvre}">
-      <td style="padding-left:${10 + depth * 18}px"><span class="pt-name sub">${enfants.length ? chevTd(!plie, `toggleSubtasks('${t.id}',event)`, plie ? 'Afficher les sous-tâches' : 'Masquer les sous-tâches') : '<span class="sub-chev-gap"></span>'}${iconOf(t, 'tasks')} ${esc(t.title)}</span></td>
-      ${cp.statut ? `<td><span class="grp-pill" style="background:${statutColor};color:${inkOn(statutColor)}">${statutLabel}</span></td>` : ''}
-      ${cp.progress ? `<td class="pt-prog">${pr ? `<span class="pbar"><div style="width:${pr.pct}%;background:var(--accent)"></div></span><span class="pt-pct">${pr.pct} %</span>` : '·'}</td><td class="pt-num">${pr ? pr.done + '/' + pr.total : '·'}</td>` : ''}
-      ${cp.late ? `<td class="pt-num">·</td>` : ''}
-      ${cp.next ? `<td class="pt-next">${next ? esc(next.title) + ' · ' + esc(formatDue(next.due)) : '·'}</td>` : ''}
-      ${cp.dates ? `<td class="pt-dates">${dates}</td>` : ''}
-      ${customCols.map(() => '<td class="pt-num">·</td>').join('')}
-    </tr>`;
-    if (!plie) h += enfants
-      .sort((a, b) => (taskFrom(a) || '9999').localeCompare(taskFrom(b) || '9999'))
-      .map(x => ligneTacheRow(x, depth + 1)).join('');
-    return h;
+  // tâches à faire d'une liste ; une sous-tâche à faire reste visible même si sa tâche est cochée
+  const taches = (l, depth) => l.slice().sort(byDate).map(t => t.done ? taches(subtasksOf(t.id), depth) : ligne(t, depth)).join('');
+  function ligne(t, depth) {
+    const enf = subtasksOf(t.id), reste = enf.some(x => !x.done), on = reste && ptOuv(t.id), late = t.due && t.due < today;
+    const par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null;
+    const dates = taskDated(t) ? (taskIsBar(t) ? fmtDateShort(taskFrom(t)) + ' au ' + fmtDateShort(taskTo(t)) : fmtDateShort(taskFrom(t))) : '';
+    return `<tr class="ptr-t" onclick="openPage('tasks','${t.id}')">
+      <td class="pt-1"><span class="pt-name sub" style="padding-left:${depth * 24}px">${reste ? chev(t.id, on, t.title || 'Sans titre') : trou}${caseHtml(t)}${iconOf(t, 'tasks')}${repIco(t)}<span class="pt-n">${esc(t.title || 'Sans titre')}${par && par.done ? ` <small>dans ${esc(par.title)}</small>` : ''}</span></span></td>
+      <td>${enf.length ? bulleHtml('t:' + t.id, enf.filter(x => x.done).length, enf.length) : ''}</td>
+      ${late ? etat('En retard', '#f2d3d0') : etat('À faire', '#eae8e4')}
+      ${cp.progress ? (enf.length ? avance(subProgress(t.id).pct, 'var(--accent)') : vide) : ''}${retard(0)}${suite(prochaine(enf))}
+      ${cp.dates ? `<td class="pt-dates ${late ? 'late' : ''}">${esc(dates)}</td>` : ''}${perso()}
+    </tr>` + (on ? taches(enf, depth + 1) : '');
   }
-
+  function etape(p, s) {
+    const l = etTaches(p, s.id), c = etCompte(p, s), reste = l.some(t => !t.done), on = reste && ptOuv(s.id, etEnCours(p) === s), pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    const [lab, col] = etFaite(p, s) ? ['Terminée', '#d3e8cf'] : etFin(s) && etFin(s) < today ? ['En retard', '#f2d3d0'] : c.done || (etDeb(s) && etDeb(s) <= today) ? ['En cours', '#d9e4f5'] : ['À faire', '#eae8e4'];
+    return `<tr class="ptr-e" style="--pt:${tblTint(p.color || '#eae8e4', .13)}" onclick="${reste ? `ptPlier('${s.id}',${!on},event)` : `etOuvrir('${p.id}','${s.id}')`}">
+      <td class="pt-1"><span class="pt-name" style="padding-left:24px">${reste ? chev(s.id, on, s.name) : trou}${etIco(p, s) || `<span class="pill-dot" style="background:${dotOf(p.color || '#eae8e4')}"></span>`}<span class="pt-n">${esc(s.name)}</span></span></td>
+      <td>${bulleHtml('e:' + p.id + ':' + s.id, l.filter(t => t.done).length, l.length)}</td>
+      ${etat(lab, col)}${cp.progress ? avance(pct, dotOf(p.color || '#eae8e4')) : ''}${retard(enRetard(l))}${suite(prochaine(l))}
+      ${cp.dates ? `<td class="pt-dates">${esc(etDates(s))}</td>` : ''}${perso()}
+    </tr>` + (on ? taches(etRacines(p, s.id), 2) : '');
+  }
   const rows = list.map(p => {
-    const st = projStats(p);
-    const [, stLabel, stColor] = projStatuts().find(([k]) => k === projStatut(p));
-    const taches = topLevelTasks(state.tasks.filter(t => t.projectId === p.id))
-      .sort((a, b) => (taskFrom(a) || '9999').localeCompare(taskFrom(b) || '9999'));
-    const plie = projCollapsed(p.id);
-    let h = `<tr onclick="openPage('projects','${p.id}')">
-      <td><span class="pt-name">${taches.length ? chevTd(!plie, `toggleProjRow('${p.id}',event)`, plie ? 'Afficher les tâches' : 'Masquer les tâches') : '<span class="sub-chev-gap"></span>'}<span class="pill-dot" style="background:${dotOf(p.color)};width:9px;height:9px;border-radius:50%;flex:none"></span>${iconOf(p, 'projects')} ${esc(p.name)}</span></td>
-      ${cp.statut ? `<td><span class="grp-pill" style="background:${stColor};color:${inkOn(stColor)}">${esc(stLabel)}</span></td>` : ''}
-      ${cp.progress ? `<td class="pt-prog"><span class="pbar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></span><span class="pt-pct">${st.pct} %</span></td><td class="pt-num">${st.done}/${st.total}</td>` : ''}
-      ${cp.late ? `<td class="pt-num${st.late ? ' late' : ''}">${st.late || '·'}</td>` : ''}
-      ${cp.next ? `<td class="pt-next">${st.next ? esc(st.next.title) + ' · ' + esc(formatDue(st.next.due)) : '·'}</td>` : ''}
-      ${cp.dates ? `<td class="pt-dates">${esc(projDatesText(p))}</td>` : ''}
-      ${customCols.map(sp => tblCustomCell(p, sp)).join('')}
-    </tr>`;
-    if (!plie) h += taches.map(t => ligneTacheRow(t, 1)).join('');
-    return h;
+    const st = projStats(p), [, stLabel, stColor] = projStatuts().find(([k]) => k === projStatut(p));
+    const steps = etListe(p), l = fbTaches(p), reste = steps.length || l.some(t => !t.done), on = reste && ptOuv(p.id);
+    return `<tr class="ptr-p" onclick="openPage('projects','${p.id}')">
+      <td class="pt-1"><span class="pt-name">${reste ? chev(p.id, on, p.name) : trou}<span class="pt-pj" style="${etqStyle(etqProj(p))}">${iconOf(p, 'projects', 14)}<span class="pt-n">${esc(p.name)}</span></span></span></td>
+      <td>${bulleHtml('p:' + p.id, l.filter(t => t.done).length, l.length)}</td>
+      ${etat(stLabel, stColor)}${cp.progress ? avance(st.pct, dotOf(p.color || '#eae8e4')) : ''}${retard(st.late)}${suite(st.next)}
+      ${cp.dates ? `<td class="pt-dates">${esc(projDatesText(p))}</td>` : ''}${customCols.map(sp => tblCustomCell(p, sp)).join('')}
+    </tr>` + (on ? steps.map(s => etape(p, s)).join('') + taches(etRacines(p, ''), 1) : '');
   }).join('');
   return `<div class="ptable-wrap"><table class="ptable">
-    <thead><tr>${th('nom', 'Projet')}${cp.statut ? th('statut', 'Statut') : ''}${cp.progress ? th('avancement', 'Avancement') + '<th>Tâches</th>' : ''}${cp.late ? '<th>En retard</th>' : ''}${cp.next ? '<th>Prochaine tâche</th>' : ''}${cp.dates ? th('echeance', 'Échéance') : ''}${customCols.map(sp => `<th>${esc(sp.name)}</th>`).join('')}</tr></thead>
+    <thead><tr>${th('nom', 'Nom')}<th>Faites</th>${cp.statut ? th('statut', 'Statut') : ''}${cp.progress ? th('avancement', 'Avancement') : ''}${cp.late ? '<th>En retard</th>' : ''}${cp.next ? '<th>Prochaine tâche</th>' : ''}${cp.dates ? th('echeance', 'Dates') : ''}${customCols.map(sp => `<th>${esc(sp.name)}</th>`).join('')}</tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
+
+/* ---- Case à cocher et bulle « faites », partagées par le tableau des projets et Mes tâches (préfixe fb) ---- */
+const caseHtml = t => `<span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" role="checkbox" tabindex="0" aria-checked="${!!t.done}" aria-label="${esc(t.title || 'Sans titre')}" title="${t.cancelled ? 'Réactiver' : 'Cocher / décocher'}" onclick="cocheLigne('${t.id}',this,event)" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();this.click()}">${t.cancelled ? '✕' : ''}</span>`;
+function cocheLigne(id, el, ev) {
+  if (ev) ev.stopPropagation();
+  const t = state.tasks.find(x => x.id === id), row = el.closest('tr, .tsk-l, .fb-l'); if (!t || !row || row.classList.contains('parti')) return;
+  const snap = taskSnapshot(t), val = !t.done, nom = t.title || 'Sans titre';
+  row.classList.add('parti'); el.classList.toggle('done', val);
+  setTimeout(() => {
+    setTaskDone(t, val); save(); render(); fbDessine();
+    showToast(val ? `« ${nom} » : terminée` : `« ${nom} » : à refaire`, () => { restoreTaskSnap(id, snap); fbDessine(); });
+  }, 240);
+}
+window.cocheLigne = cocheLigne;
+const bulleHtml = (cle, n, total) => !total ? '' : !n ? `<span class="fb-0">0 sur ${total}</span>`
+  : `<button class="fb-b" aria-haspopup="dialog" title="Voir les tâches faites" aria-label="${n} faite${n > 1 ? 's' : ''} sur ${total}, voir" onclick="fbOuvrir('${cle}',this,event)">${ftSvg(FT_ICO.ok)}<b>${n}</b> sur ${total}</button>`;
+// toutes les tâches d'un projet, sous-tâches comprises
+const fbTaches = p => [''].concat(etListe(p).map(s => s.id)).flatMap(sid => etTaches(p, sid));
+let fbCle = null, fbAncre = null;
+// clé : p:projet, e:projet:étape, t:tâche (ses sous-tâches)
+function fbContenu(cle) {
+  const [k, a, b] = cle.split(':'), recent = l => l.filter(t => t.done).sort((x, y) => String(y.doneAt || '').localeCompare(String(x.doneAt || '')));
+  if (k === 't') { const t = state.tasks.find(x => x.id === a); return t && { titre: t.title, gr: [{ l: recent(subtasksOf(a)) }] }; }
+  const p = projById(a); if (!p) return null;
+  if (k === 'e') { const s = etListe(p).find(x => x.id === b); return s && { titre: s.name, gr: [{ l: recent(etTaches(p, b)) }] }; }
+  const st = etListe(p);
+  return { titre: p.name, gr: st.length ? st.map(s => ({ nom: s.name, l: recent(etTaches(p, s.id)) })).concat({ nom: 'Sans étape', l: recent(etTaches(p, '')) }).filter(g => g.l.length) : [{ l: recent(etTaches(p, '')) }] };
+}
+function fbOuvrir(cle, btn, ev) { if (ev) ev.stopPropagation(); if (fbCle === cle) { fbFermer(); return; } fbCle = cle; fbAncre = btn.getBoundingClientRect(); fbDessine(); const x = $('fbPop').querySelector('button'); if (x) x.focus({ preventScroll: true }); }
+function fbFermer() { fbCle = null; const e = $('fbPop'); if (e) e.remove(); }
+function fbDessine() {
+  if (!fbCle) return;
+  const c = fbContenu(fbCle), n = c ? c.gr.reduce((x, g) => x + g.l.length, 0) : 0; if (!n) { fbFermer(); return; }
+  let e = $('fbPop'); if (!e) { e = document.createElement('div'); e.id = 'fbPop'; e.className = 'fb-pop'; e.setAttribute('role', 'dialog'); document.body.appendChild(e); }
+  e.setAttribute('aria-label', 'Tâches faites, ' + c.titre);
+  const y = e.scrollTop;
+  e.innerHTML = `<div class="fb-h"><span><b>${n} faite${n > 1 ? 's' : ''}</b> · ${esc(c.titre)}</span><button class="et-b" onclick="fbFermer()" aria-label="Fermer">✕</button></div>`
+    + c.gr.map(g => (g.nom ? `<div class="fb-g">${esc(g.nom)}</div>` : '') + g.l.map(t => { const par = t.parentId && fbCle[0] !== 't' ? state.tasks.find(x => x.id === t.parentId) : null;
+      return `<div class="fb-l">${caseHtml(t)}<button class="fb-t" onclick="fbFermer();openPage('tasks','${t.id}')">${esc(t.title || 'Sans titre')}${t.cancelled || par ? `<small>${esc([t.cancelled ? 'ne sera pas fait' : '', par ? 'dans ' + par.title : ''].filter(Boolean).join(' · '))}</small>` : ''}</button><span class="fb-d">${t.doneAt ? esc(fmtDateShort(ymd(new Date(t.doneAt)))) : ''}</span></div>`; }).join('')).join('');
+  e.scrollTop = y;
+  const r = fbAncre, w = e.offsetWidth, h = e.offsetHeight;
+  e.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
+  e.style.top = (r.bottom + 6 + h > innerHeight - 12 ? Math.max(12, r.top - h - 6) : r.bottom + 6) + 'px';
+}
+document.addEventListener('pointerdown', e => { if (fbCle && !e.target.closest('#fbPop, .fb-b, #appToast')) fbFermer(); });
+document.addEventListener('keydown', e => { if (fbCle && e.key === 'Escape') { e.stopPropagation(); fbFermer(); } }, true);
+window.fbOuvrir = fbOuvrir; window.fbFermer = fbFermer;
 
 var prRadar = false;   // ordinateur : liste « à surveiller » dépliée ou non
 function renderProjectsSpace() {
@@ -21679,11 +21967,13 @@ function renderProjectsSpace() {
   // ordinateur : tout tient sur la ligne du titre ; téléphone : bande d'alerte et barre à part, comme avant
   const pc = !isMobile(), tl = cfg.mode === 'timeline', aVoir = projectRadar().length;
   const tlOutils = !tl ? '' : `${filtered.some(tlPasse) ? `<button class="sec-btn" aria-pressed="${!cfg.tlTous}" onclick="tlPasses()" title="${cfg.tlTous ? 'Masquer' : 'Montrer'} les projets passés">${cfg.tlTous ? ICON_EYE : ICON_EYE_OFF} ${pc ? 'Passés' : (cfg.tlTous ? 'Masquer' : 'Montrer') + ' les projets passés'}</button>` : ''}${pc && Math.abs(tlPan) > 0.5 ? `<button class="sec-btn on" onclick="resetTlPan()">Recentrer</button>` : ''}`;
+  const ptNiveaux = `<div class="pt-niv"><button class="sec-btn" onclick="ptNiveau(2)">Tout ouvrir</button><button class="sec-btn" onclick="ptNiveau(1)">Projets et étapes</button><button class="sec-btn" onclick="ptNiveau(0)">Projets seulement</button></div>`;
   let html = `<div class="space wide${pc ? ' haut' : ''}">
     <div class="space-head sec-head">
       <span class="space-title">Projets</span>
       <span class="space-sum${pc ? ' colle' : ''}">${projSummary(all)}</span>
       ${pc ? `${aVoir ? `<button class="sec-alerte" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()">${aVoir} à surveiller <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}<span class="sec-pousse"></span>${tlOutils}` : ''}
+      <button class="sec-btn ${cfg.mode === 'table' ? 'on' : ''}" aria-pressed="${cfg.mode === 'table'}" onclick="setProjSpace('${cfg.mode === 'table' ? 'cards' : 'table'}')" title="Projets, étapes et tâches dans un tableau">Tableau</button>
       <button class="sec-btn ${cfg.mode === 'timeline' ? 'on' : ''}" aria-pressed="${cfg.mode === 'timeline'}" onclick="setProjSpace('${cfg.mode === 'timeline' ? cfg.avant || 'cards' : 'timeline'}')" title="Tous les projets dans le temps${pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}">Chronologie</button>
       <button class="sec-btn" onclick="openTplManager('project')" title="Modèles de projet">${ICON_TPL} Modèles</button>
       <button class="sec-btn fort" onclick="openProjModal()">${ICON_PLUS} Nouveau projet</button>
@@ -21693,7 +21983,7 @@ function renderProjectsSpace() {
     ${pc && !prRadar ? '' : radarBandHtml()}
     ${cfg.mode === 'timeline'
       ? (pc ? '' : `<div class="space-bar tl-barre">${tlOutils}</div>`)
-      : all.length ? secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') : ''}
+      : all.length ? (cfg.mode === 'table' ? `<div class="pt-barre">${ptNiveaux}` : '') + secTabsHtml([['encours', lbl('encours')], ['avenir', lbl('avenir')], ['sansdate', lbl('sansdate')], ['fini', lbl('fini')], ['tous', 'Tous']].map(([k, l]) => [k, l, parOnglet(k).length]), onglet, 'setProjTab') + (cfg.mode === 'table' ? '</div>' : '') : ''}
     ${nFilters ? fltQuickChipsHtml('projects') : ''}`;
 
   if (!all.length) {
@@ -37095,7 +37385,7 @@ const ICON_LIB = {
   cadeau:    '<rect x="3.5" y="9" width="17" height="12" rx="1.5"/><path d="M3.5 13h17M12 9v12"/><path d="M12 9S10.5 4 8 4a2.2 2.2 0 0 0 0 5M12 9s1.5-5 4-5a2.2 2.2 0 0 1 0 5"/>',
   gateau:    '<path d="M4 20.500v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7z"/><path d="M4 15c1.300 1.500 2.700 1.500 4 0 1.300 1.500 2.700 1.500 4 0 1.300 1.500 2.700 1.500 4 0 1.300 1.500 2.700 1.500 4 0"/><path d="M12 11.500V8.300"/><path d="M12 2.800c1.500 1.500 1.500 2.900 0 3.200-1.500-.3-1.500-1.700 0-3.200z"/>',
   avion:     '<path d="M10.5 2.5a1.5 1.5 0 0 1 3 0V9l7.5 4.5v2.2L13.5 13v4.5l2.5 2v1.8L12 20l-4 1.3V19.5l2.5-2V13L3 15.7v-2.2L10.5 9z"/>',
-  voiture:   '<path d="M4.500 17H3v-3.500a2 2 0 0 1 1.700-2l2-.3 2-3.300A2 2 0 0 1 10.400 7h3.800a2 2 0 0 1 1.600.8l2.500 3.400 1 .2A2 2 0 0 1 21 13.400V17h-1.500"/><path d="M9.300 17h5.400M6.700 11.200h11.600"/><circle cx="7" cy="17" r="2.300"/><circle cx="17" cy="17" r="2.300"/>',
+  voiture:   '<path d="M4.5 17H3v-3.500a2 2 0 0 1 1.700-2l2-.3 2-3.300A2 2 0 0 1 10.400 7h3.800a2 2 0 0 1 1.600.8l2.500 3.400 1 .2A2 2 0 0 1 21 13.400V17h-1.500"/><path d="M9.300 17h5.400M6.700 11.200h11.600"/><circle cx="7" cy="17" r="2.300"/><circle cx="17" cy="17" r="2.300"/>',
   velo:      '<circle cx="6" cy="16" r="3.700"/><circle cx="18" cy="16" r="3.700"/><path d="M6 16l3.500-6h6L12 16zM9.500 10l2.500 6M15.500 10L18 16"/><path d="M7.800 7h3M9.500 10L8.800 7M15.500 10l-1-3.500H17"/>',
   valise:    '<rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5"/><path d="M9 11v6M15 11v6"/>',
   carte:     '<path d="M9 4.5L3.5 6.5v14L9 18.5l6 2 5.5-2v-14l-5.5 2z"/><path d="M9 4.5v14M15 6.5v14"/>',
@@ -39871,7 +40161,7 @@ document.addEventListener('keydown', e => {
     case '/': {
       e.preventDefault();
       let qa = $('qaTasks') || $('qaHome');
-      if (!qa) { openSpace('tasks'); qa = $('qaTasks'); }
+      if (!qa) { if (state.view !== 'tasks') openSpace('tasks'); tsAjouter(true); qa = $('qaTasks'); }
       if (qa) qa.focus();
       break;
     }
