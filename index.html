@@ -3801,20 +3801,42 @@
   .ic-add { font-size: var(--t-texte); opacity: .38; }
   .ic-pick:hover .ic-add { opacity: .75; }
 
-  /* ---- menu clic droit ---- */
+  /* ---- le menu d'actions (clic droit, trois points, doigt appuyé) ---- */
   .ctx-menu {
-    position: fixed; z-index: 90; min-width: 168px; padding: 5px;
-    background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: var(--radius-md); box-shadow: var(--shadow);
-    display: flex; flex-direction: column; gap: 1px;
+    position: fixed; z-index: 90; width: 252px; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); outline: none;
   }
-  .ctx-menu button {
-    text-align: left; font-size: var(--t-corps); padding: 8px 11px; border-radius: var(--radius-sm);
-    color: var(--text); transition: background var(--dur) var(--ease);
+  .ctx-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 5px 10px; border: 0; border-radius: 7px; background: none; text-align: left; font-size: var(--t-corps); color: var(--text); cursor: pointer; }
+  .ctx-menu button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ctx-menu button > svg { flex: none; color: var(--text-soft); }
+  .ctx-menu button > i { flex: none; width: 12px; height: 12px; margin: 0 2.500px; border-radius: 50%; } .ctx-menu button > i.vide { border: 1.5px solid var(--border-strong); }
+  .ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--surface-2); }
+  .ctx-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ctx-menu .danger, .ctx-menu .danger > svg { color: #b4433d; } .ctx-menu .danger:hover { background: rgba(192,79,72,.12); }
+  [data-theme="dark"] .ctx-menu .danger, [data-theme="dark"] .ctx-menu .danger > svg { color: #ee8f88; }
+  .ctx-menu hr { border: 0; border-top: 1px solid var(--border); margin: 5px 8px; }
+  #ctxMenu:focus, #ctxMenu:focus-visible { outline: none; }
+  .ctx-t { display: none; }
+  .ctx-fond { position: fixed; inset: 0; z-index: 89; background: rgba(0,0,0,.4); }
+  .tsk-l.ctx-vise, .n3-row.ctx-vise, .prow.ctx-vise, .crm-l.ctx-vise, .tbl-row.ctx-vise, .hw-task.ctx-vise { background: var(--surface-2); }
+  .ctx-appui, .ctx-appui * { user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none; }
+  /* les trois points au bout d'une ligne : au survol, ou au clavier */
+  .ctx-b { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 7px; background: none; color: var(--text-soft); cursor: pointer; opacity: 0; }
+  :is(.tsk-l, .n3-row, .prow, .pj-card, .crm-l, .tbl-row, .kb-card, .ptr-p, .ptr-t):hover .ctx-b, .ctx-vise .ctx-b, .ctx-b:focus-visible { opacity: 1; }
+  .ctx-b:hover { background: var(--border); color: var(--text); }
+  .n3-row, .pj-card, .tbl-title { position: relative; } @media (min-width: 641px) { .ptr-p > .pt-1, .ptr-t > .pt-1 { position: relative; } }
+  :is(.n3-row, .pj-card, .tbl-title, .kb-card, .pt-1) .ctx-b { position: absolute; right: 8px; top: 8px; background: var(--surface-2); }
+  :is(.n3-row, .tbl-title, .pt-1) .ctx-b { top: 50%; margin-top: -15px; } .kb-card .ctx-b { right: 5px; top: 5px; width: 28px; height: 28px; }
+  :is(.n3-row, .pj-card, .tbl-title, .kb-card, .pt-1) .ctx-b:hover { background: var(--border); }
+  @media (hover: none), (max-width: 640px) { .ctx-b { display: none; } }
+  @media (max-width: 640px) {
+    .ctx-menu { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 86dvh; border: 0; border-radius: 20px 20px 0 0; padding: 0 12px calc(14px + env(safe-area-inset-bottom)); overscroll-behavior: contain; animation: feuilleMonte .24s cubic-bezier(.2,.8,.3,1); }
+    .ctx-menu.glisse { animation: none; }
+    .ctx-t { display: block; position: sticky; top: 0; z-index: 1; margin: 0 -12px; padding: 24px 22px 10px; background: var(--surface); font-size: var(--t-texte); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .ctx-t::before { content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: var(--border-strong); }
+    .ctx-menu button { min-height: 46px; font-size: var(--t-texte); }
   }
-  .ctx-menu button:hover { background: var(--surface-2); }
-  .ctx-menu button.danger { color: #c0564f; }
-  .ctx-menu button.danger:hover { background: oklch(92% 0.045 27); }
+  @media (prefers-reduced-motion: reduce) { .ctx-menu { animation: none !important; } }
   .icon-btn.danger:hover { color: #c0564f; }
 
   /* ---- boutons et panneau Trier / Filtrer ---- */
@@ -5799,7 +5821,7 @@
     .modal-foot button, .overlay .btn-ghost, .overlay .btn-primary, .qa-sheet-more, .ask button { min-height: 44px; }
     .ft-tabs button, .sec-tab, .space-tab, .ko-tabs button, .folder-tabs button, .htabs button, .htrend-tabs button, .ko-sous button { min-height: 44px; }
     .ft-plus button, .type-toggle button { min-height: 44px; }
-    .sm-item, .ctx-menu button { min-height: 44px; }
+    .sm-item { min-height: 44px; }
     .dtp-day { height: 40px; }
     .tb-logo, .sync-badge, .search-btn, .mail-top-btn { position: relative; }
     .tb-logo::after, .sync-badge::after, .search-btn::after { content: ''; position: absolute; inset: -4px; }
@@ -6915,13 +6937,9 @@
   </div>
 </div>
 
-<!-- ============ MENU CLIC DROIT (calendrier & barre latérale) ============ -->
-<div class="ctx-menu hidden" id="ctxMenu">
-  <button data-act="open">Ouvrir</button>
-  <button data-act="cancel" id="ctxCancelBtn" class="hidden">Ne sera pas fait</button>
-  <button data-act="dup">Dupliquer</button>
-  <button data-act="del" class="danger">Supprimer</button>
-</div>
+<!-- ============ MENU D'ACTIONS (clic droit, trois points, doigt appuyé) ============ -->
+<div class="ctx-fond hidden" id="ctxFond"></div>
+<div class="ctx-menu hidden" id="ctxMenu" role="menu" tabindex="-1"></div>
 
 <!-- astronomy.browser.js inlined (MIT, Don Cross) : moteur d'ephemerides pour le Human Design du jour -->
 <script>
@@ -21423,7 +21441,7 @@ function renderTasksSpace() {
     return `<tr class="tbl-row ${t.done ? 'is-done' : ''} ${t.cancelled ? 'cancelled' : ''} ${sub ? 'sub' : ''}" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${gkey}',this)">
       <td class="tbl-th-drag">${sub ? '' : `<span class="row-drag" draggable="true" ondragstart="listRowDragStart(event,'${t.id}',this)" ondragend="listRowDragEnd(this)" title="Glisser vers un autre groupe">${ICON_GRIP}</span>`}</td>
       <td class="tbl-th-check">${caseHtml(t)}</td>
-      <td class="tbl-title" onclick="openPage('tasks','${t.id}')"><span class="tbl-title-in">${chev}${iconOf(t, 'tasks')} ${repIco(t)}${esc(t.title)}${cancelTag(t)}${(showSub && retards) ? `<span class="sub-late" title="${retards} sous-tâche${retards > 1 ? 's' : ''} en retard">${retards} en retard</span>` : ''}${(showSub && pr) ? bulleHtml('t:' + t.id, pr.done, pr.total) : ''}</span></td>
+      <td class="tbl-title" onclick="openPage('tasks','${t.id}')"><span class="tbl-title-in">${chev}${iconOf(t, 'tasks')} ${repIco(t)}${esc(t.title)}${cancelTag(t)}${(showSub && retards) ? `<span class="sub-late" title="${retards} sous-tâche${retards > 1 ? 's' : ''} en retard">${retards} en retard</span>` : ''}${(showSub && pr) ? bulleHtml('t:' + t.id, pr.done, pr.total) : ''}</span>${ctxPts(t.title)}</td>
       ${showProj ? projCell(t) : ''}
       ${showCat ? catCell(t) : ''}
       ${showDue ? `<td><input type="date" data-tache="${t.id}" class="tbl-date ${late ? 'late' : ''}" value="${t.due || ''}" onclick="event.stopPropagation()" onchange="tblSetDue('${t.id}',event)"></td>` : ''}
@@ -21776,7 +21794,7 @@ function tsLigneHtml(t, cfg, cmp, o, depth = 0) {
     ${vus.length ? `<button class="pt-v" aria-expanded="${!plie}" aria-label="${plie ? 'Déplier' : 'Replier'} ${nom}" onclick="toggleSubtasks('${t.id}',event)">${ICON_CHEV}</button>` : '<span class="pt-v vide"></span>'}${caseHtml(t)}
     <button class="tsk-t" onclick="openPage('tasks','${t.id}')">${iconOf(t, 'tasks')}${repIco(t)}<span>${nom}${cancelTag(t)}</span></button>
     <span class="tsk-i">${enf.length ? bulleHtml('t:' + t.id, enf.filter(x => x.done).length, enf.length) : ''}${infos}
-    ${lp.due && t.due && (o !== 'jour' || depth) ? `<button class="tsk-d ${late ? 'late' : ''}" title="Changer la date" onclick="dtpTache('${t.id}',this,event)">${esc(taskDueText(t))}</button>` : lp.due && o === 'jour' && t.dueTime ? `<button class="tsk-d" title="Changer la date" onclick="dtpTache('${t.id}',this,event)">${esc(t.dueTime)}</button>` : t.done ? '' : `<button class="et-b tsk-m" title="${t.due ? 'Changer la date' : 'Choisir une date'}" aria-label="${t.due ? 'Changer' : 'Choisir'} la date de ${nom}" onclick="dtpTache('${t.id}',this,event)">${rgSvg(TS_ICO.montrer)}</button>`}${o === 'jour' && !depth && !t.done && !t.dueTime ? `<button class="et-b tsk-m ${t.soir ? 'on' : ''}" aria-pressed="${!!t.soir}" title="${t.soir ? 'Remettre dans la journée' : 'Mettre le soir'}" aria-label="${nom} : le soir" onclick="tsMettreSoir('${t.id}',event)">${rgSvg(TS_LUNE)}</button>` : ''}</span>
+    ${lp.due && t.due && (o !== 'jour' || depth) ? `<button class="tsk-d ${late ? 'late' : ''}" title="Changer la date" onclick="dtpTache('${t.id}',this,event)">${esc(taskDueText(t))}</button>` : lp.due && o === 'jour' && t.dueTime ? `<button class="tsk-d" title="Changer la date" onclick="dtpTache('${t.id}',this,event)">${esc(t.dueTime)}</button>` : t.done ? '' : `<button class="et-b tsk-m" title="${t.due ? 'Changer la date' : 'Choisir une date'}" aria-label="${t.due ? 'Changer' : 'Choisir'} la date de ${nom}" onclick="dtpTache('${t.id}',this,event)">${rgSvg(TS_ICO.montrer)}</button>`}${o === 'jour' && !depth && !t.done && !t.dueTime ? `<button class="et-b tsk-m ${t.soir ? 'on' : ''}" aria-pressed="${!!t.soir}" title="${t.soir ? 'Remettre dans la journée' : 'Mettre le soir'}" aria-label="${nom} : le soir" onclick="tsMettreSoir('${t.id}',event)">${rgSvg(TS_LUNE)}</button>` : ''}</span>${ctxPts(t.title)}
   </div>` + (vus.length && !plie ? vus.sort(cmp).map(x => tsLigneHtml(x, cfg, cmp, o, depth + 1)).join('') : '');
 }
 const tsFaitesHtml = (l, cfg, cmp) => !l.length ? '' : `<button class="et-fb" aria-expanded="${!state.tasksDoneCollapsed}" onclick="toggleTasksDone()"><span class="sub-chev ${state.tasksDoneCollapsed ? '' : 'open'}">${ICON_CHEV}</span>Terminées <b>${l.length}</b></button>${state.tasksDoneCollapsed ? '' : l.map(t => tsLigneHtml(t, cfg, cmp)).join('')}`;
@@ -21857,7 +21875,7 @@ function kpCarte(t, cp, g) {
     + (cp.due && t.due ? `<span class="t-due ${late ? 'late' : ''}">${esc(taskDueText(t))}</span>` : '')
     + tsPlus(cp, g).filter(k => k !== 'tags').map(k => tsValeur(t, k)).join('') + kbCustomCellsHtml(t, { cardProps: cp, groupBy: g });
   return `<div class="kb-card ${t.done ? 'is-done' : ''}" draggable="true" ondragstart="kbDragStart(event,'${t.id}')" ondragend="kbDragId=null;kpSur()">
-    <div class="kp-l">${caseHtml(t)}<div class="kp-t" role="button" tabindex="0" onclick="openPage('tasks','${t.id}')" onkeydown="if(event.key==='Enter')this.click()">${iconOf(t, 'tasks')}${repIco(t)}${esc(t.title || 'Sans titre')}${cancelTag(t)}</div></div>
+    <div class="kp-l">${caseHtml(t)}<div class="kp-t" role="button" tabindex="0" onclick="openPage('tasks','${t.id}')" onkeydown="if(event.key==='Enter')this.click()">${iconOf(t, 'tasks')}${repIco(t)}${esc(t.title || 'Sans titre')}${cancelTag(t)}</div></div>${ctxPts(t.title)}
     ${cp.tags === false ? '' : tagRowHtml(t)}${infos ? `<div class="kb-meta">${infos}</div>` : ''}</div>`;
 }
 function kpListe(l, cle, max, cp, g) {
@@ -22733,7 +22751,7 @@ function projTableHtml(list) {
     const par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null;
     const dates = taskDated(t) ? (taskIsBar(t) ? fmtDateShort(taskFrom(t)) + ' au ' + fmtDateShort(taskTo(t)) : fmtDateShort(taskFrom(t))) : '';
     return `<tr class="ptr-t" onclick="openPage('tasks','${t.id}')">
-      <td class="pt-1"><span class="pt-name sub" style="--d:${depth};--s:${s}">${reste ? chev(t.id, on, t.title || 'Sans titre') : trou}${caseHtml(t)}${iconOf(t, 'tasks')}${repIco(t)}<span class="pt-n">${esc(t.title || 'Sans titre')}${par && par.done ? ` <small>dans ${esc(par.title)}</small>` : ''}</span></span></td>
+      <td class="pt-1"><span class="pt-name sub" style="--d:${depth};--s:${s}">${reste ? chev(t.id, on, t.title || 'Sans titre') : trou}${caseHtml(t)}${iconOf(t, 'tasks')}${repIco(t)}<span class="pt-n">${esc(t.title || 'Sans titre')}${par && par.done ? ` <small>dans ${esc(par.title)}</small>` : ''}</span></span>${ctxPts(t.title)}</td>
       <td>${enf.length ? bulleHtml('t:' + t.id, enf.filter(x => x.done).length, enf.length) : ''}</td>
       ${late ? etat('En retard', '#f2d3d0') : etat('À faire', '#eae8e4')}
       ${cp.progress ? (enf.length ? avance(subProgress(t.id).pct, 'var(--accent)') : vide) : ''}${retard(0)}${suite(prochaine(enf))}
@@ -22754,7 +22772,7 @@ function projTableHtml(list) {
     const st = projStats(p), [, stLabel, stColor] = projStatuts().find(([k]) => k === projStatut(p));
     const steps = etListe(p), l = fbTaches(p), reste = steps.length || l.some(t => !t.done), on = reste && ptOuv(p.id);
     return `<tr class="ptr-p" onclick="openPage('projects','${p.id}')">
-      <td class="pt-1"><span class="pt-name">${reste ? chev(p.id, on, p.name) : trou}<span class="pt-pj" style="${etqStyle(etqProj(p))}">${iconOf(p, 'projects', 14)}<span class="pt-n">${esc(p.name)}</span></span></span></td>
+      <td class="pt-1"><span class="pt-name">${reste ? chev(p.id, on, p.name) : trou}<span class="pt-pj" style="${etqStyle(etqProj(p))}">${iconOf(p, 'projects', 14)}<span class="pt-n">${esc(p.name)}</span></span></span>${ctxPts(p.name)}</td>
       <td>${bulleHtml('p:' + p.id, l.filter(t => t.done).length, l.length)}</td>
       ${etat(stLabel, stColor)}${cp.progress ? avance(st.pct, dotOf(p.color || '#eae8e4')) : ''}${retard(st.late)}${suite(st.next)}
       ${cp.dates ? `<td class="pt-dates">${esc(projDatesText(p))}</td>` : ''}${customCols.map(sp => tblCustomCell(p, sp)).join('')}
@@ -22906,7 +22924,7 @@ function projCardsHtml(list, grouper) {
     const infos = [cp.progress ? (st.total ? `${st.done} tâche${st.done > 1 ? 's' : ''} sur ${st.total}` : 'aucune tâche') : '', cp.dates ? projDatesText(p) : ''].filter(Boolean).join(' · ');
     const ink = p.textColor || inkOn(p.color || '#eae8e4');
     return `<div class="pj-card${fini ? ' fini' : ''}" onclick="openPage('projects','${p.id}')">
-      <span class="etq pj-nom" style="${etqStyle(etqProj(p))}">${icoRec(p, 16, ink, { surFond: true })}<span class="etq-t">${esc(p.name)}</span></span>
+      <span class="etq pj-nom" style="${etqStyle(etqProj(p))}">${icoRec(p, 16, ink, { surFond: true })}<span class="etq-t">${esc(p.name)}</span></span>${ctxPts(p.name)}
       ${cp.progress ? `<div class="pj-bar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>` : ''}
       ${infos ? `<div class="pj-info">${esc(infos)}</div>` : ''}
       ${phase ? `<div class="pj-info" title="Phase en cours">${esc(phase.title)} · ${subProgress(phase.id).done}/${subProgress(phase.id).total}</div>` : ''}
@@ -22931,7 +22949,7 @@ function projListHtml(list, grouper) {
       ${cp.late && st.late ? `<span class="t-due late">${st.late} en retard</span>` : ''}
       ${custom}
       ${cp.progress ? `<span class="pbar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></span><span class="p-meta">${st.done}/${st.total} · ${st.pct} %</span>` : ''}
-      ${cp.dates ? `<span class="p-meta">${esc(projDatesText(p))}</span>` : ''}
+      ${cp.dates ? `<span class="p-meta">${esc(projDatesText(p))}</span>` : ''}${ctxPts(p.name)}
     </div>`;
   }).join('')).join('');
 }
@@ -24234,7 +24252,7 @@ function crmLineHtml(r, meta, urgent) {
     <span class="crm-l-av" style="background:${c};color:${inkOn(c)}">${esc(initials(r.title))}</span>
     <div class="crm-l-m"><div class="crm-l-n">${esc(r.title || 'Sans nom')}</div>${sub ? `<div class="crm-l-s ${urgent ? 'urgent' : ''}">${esc(sub)}</div>` : ''}</div>
     <div class="crm-l-e">${meta ? '' : tagsOf(r).map(id => tagChipHtml(id)).join('')}${etq(rel)}${etq(st)}</div>
-    <div class="crm-l-a">${pr('email') ? `<button type="button" onclick="crmMail('${r.id}',event)" title="Écrire un mail" aria-label="Écrire à ${esc(r.title || '')}">${ICO_MAIL}</button>` : ''}${tel ? `<a href="tel:${tel}" onclick="event.stopPropagation()" title="Appeler ${esc(pr('phone'))}" aria-label="Appeler ${esc(r.title || '')}">${ICO_TEL}</a>` : ''}</div>
+    <div class="crm-l-a">${pr('email') ? `<button type="button" onclick="crmMail('${r.id}',event)" title="Écrire un mail" aria-label="Écrire à ${esc(r.title || '')}">${ICO_MAIL}</button>` : ''}${tel ? `<a href="tel:${tel}" onclick="event.stopPropagation()" title="Appeler ${esc(pr('phone'))}" aria-label="Appeler ${esc(r.title || '')}">${ICO_TEL}</a>` : ''}</div>${ctxPts(r.title)}
   </div>`;
 }
 /* Qui relancer et quels anniversaires arrivent (sert au résumé et aux deux premières rubriques) */
@@ -26362,7 +26380,7 @@ function n3RowHtml(n) {
       <div class="n3-row-main">
         <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${titre}</span></div>
         <div class="n3-row-date">${f ? `<span class="etq" style="background:${fc};color:${inkOn(fc)}">${f.icon && ICON_LIB[f.icon] ? iconSvg(f.icon, 12, f.iconColor ? dotOf(f.iconColor) : inkOn(fc), true) : ''}<span class="etq-t">${esc(f.name || 'Dossier')}</span></span>` : ''}${esc(noteDateLabel(n))}</div>
-      </div>
+      </div>${ctxPts(sansNom ? debut.slice(0, 60) : nom)}
     </div>`;
 }
 function renderNotesList() {
@@ -33666,13 +33684,6 @@ function wireItemDrag() {
       e.dataTransfer.setData('text/plain', dragItem.id); // requis par Firefox
     });
     el.addEventListener('dragend', () => { el.classList.remove('dragging'); dragItem = null; });
-    // clic droit : ouvrir / dupliquer / supprimer sans passer par la base de données
-    el.addEventListener('contextmenu', e => {
-      const coll = KIND_COLL[el.dataset.dragKind];
-      if (!coll) return;
-      e.preventDefault(); e.stopPropagation();
-      openCtxMenu(e.clientX, e.clientY, coll, el.dataset.dragId);
-    });
   });
 }
 const evDurationMin = ev => {
@@ -38447,25 +38458,135 @@ function deleteCurrentPage() {
   deleteRecord(pageCtx.coll, pageCtx.id);
 }
 
-/* ---------- Menu clic droit sur un élément du calendrier ---------- */
-let ctxTarget = null;
-function openCtxMenu(x, y, coll, id) {
-  ctxTarget = { coll, id };
-  const m = $('ctxMenu');
-  // option « Ne sera pas fait » : seulement pour les tâches (libellé selon l'état)
-  const cbtn = $('ctxCancelBtn');
-  if (coll === 'tasks') {
-    const t = state.tasks.find(x => x.id === id);
-    cbtn.classList.remove('hidden');
-    cbtn.textContent = (t && t.cancelled) ? 'Réactiver la tâche' : 'Ne sera pas fait';
-  } else cbtn.classList.add('hidden');
-  m.classList.remove('hidden');
-  // on garde le menu dans l'écran
-  const r = m.getBoundingClientRect();
-  m.style.left = Math.min(x, window.innerWidth - r.width - 8) + 'px';
-  m.style.top = Math.min(y, window.innerHeight - r.height - 8) + 'px';
+/* ---------- Le menu d'actions, le même partout (2026-12-31) ----------
+   Clic droit ou trois points sur ordinateur, doigt appuyé sur tactile. Un seul écouteur pour toute l'app :
+   ctxRef() lit ce qu'il y a sous le pointeur dans les attributs déjà posés (data-drag-id, onclick="openPage(…)").
+   Une nouvelle liste a donc le menu sans rien faire ; ajouter sa classe à CTX_LIGNES si le clic d'ouverture
+   n'est que sur le titre, et ctxPts(nom) pour les trois points. Tout ce qui est ici existe aussi dans la fiche. */
+const CTX_LIGNES = '.tsk-l, .kb-card, .ez-card, .inbox-item, .wk-t, .hw-task, .tbl-row, .n3-row, .fb-l, .pm, .pj-card, .prow';
+const CTX_JS = /(openPage|openEdit|openNote|notesPick)\('([\w-]+)'(?:,\s*'([\w-]+)')?/;
+let ctxTarget = null, ctxAvant = null;
+function ctxLire(el) {
+  if (el.dataset && el.dataset.dragId && KIND_COLL[el.dataset.dragKind]) return { coll: KIND_COLL[el.dataset.dragKind], id: el.dataset.dragId };
+  const m = CTX_JS.exec((el.getAttribute && el.getAttribute('onclick')) || ''); if (!m) return null;
+  if (m[1] === 'openNote' || m[1] === 'notesPick') return { coll: 'notes', id: m[2] };
+  return m[3] ? { coll: m[1] === 'openEdit' ? KIND_COLL[m[2]] : m[2], id: m[3] } : null;
 }
-function closeCtxMenu() { $('ctxMenu').classList.add('hidden'); ctxTarget = null; }
+const ctxRec = x => x && x.coll && !['cats', 'habits', 'health'].includes(x.coll) ? collArr(x.coll).find(y => y.id === x.id) : null;
+function ctxRef(el) {
+  if (!el || !el.closest || el.closest('.overlay, .styled-menu, #ctxMenu, input:not([type=checkbox], [type=date], [type=time]), textarea, select, [contenteditable="true"], a[href]')) return null;
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    let x = ctxLire(n);
+    if (!x && n.matches(CTX_LIGNES)) for (const e of n.querySelectorAll('[onclick]')) if ((x = ctxLire(e))) break;
+    if (ctxRec(x)) return { ...x, el: n.closest(CTX_LIGNES) || n };
+  }
+  return null;
+}
+const ctxSvg = (d, w = 38) => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_LIB[d] || `<g transform="scale(.046875)" stroke-width="${w}">${d}</g>`}</svg>`;
+const CTX_ICO = {
+  ouvrir: '<path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.480M336 64h112v112M224 288L440 72"/>',
+  ok: '<path d="M416 128L192 384l-96-96"/>', demain: '<path d="M268 112l144 144-144 144M392 256H100"/>', date: 'calendrier', agenda: '<circle cx="256" cy="256" r="192"/>', prio: 'drapeau',
+  dup: 'copie', non: '<circle cx="256" cy="256" r="200"/><path d="M114.580 114.580l282.840 282.840"/>', sup: 'corbeille', fav: 'etoile', dos: 'dossier', plus: '<path d="M256 112v288M400 256H112"/>',
+  masquer: '<path d="M64 64l384 384M104 180c-28 24-48 52-56 76 30 80 112 144 208 144 32 0 62-7 89-19M198 121c18-6 38-9 58-9 96 0 178 64 208 144-10 26-29 52-54 74M214 214a60 60 0 0084 84"/>',
+  voir: 'oeil', coul: 'palette', part: 'partage', relance: 'cloche', suite: '<path d="M184 112l144 144-144 144"/>', retour: '<path d="M328 112L184 256l144 144"/>',
+};
+const ctxPts = nom => `<button type="button" class="ctx-b" draggable="false" aria-haspopup="menu" aria-label="Actions : ${esc(nom || 'Sans titre')}" title="Actions" onclick="ctxPoints(this,event)">${ftSvg(FT_ICO.dots)}</button>`;
+function ctxPoints(b, ev) {
+  ev.stopPropagation();
+  const x = ctxRef(b), r = b.getBoundingClientRect();
+  if (x) openCtxMenu(r.right - 252, r.bottom + 4, x.coll, x.id, x.el);
+}
+window.ctxPoints = ctxPoints;
+// groupes séparés par un trait ; [action, icône, texte, ouvre une liste]. Ce qui ne s'applique pas n'apparaît pas.
+function ctxGroupes(coll, o) {
+  const dup = ['dup', 'dup', 'Dupliquer'], ouvrir = ['ouvrir', 'ouvrir', 'Ouvrir'], fin = [['sup', 'sup', 'Supprimer…']];
+  if (coll === 'tasks') return [
+    [ouvrir, ...(o.cancelled ? [] : [['ok', 'ok', o.done ? 'Remettre à faire' : 'Terminer']]), ...(o.done ? [] : [['demain', 'demain', 'Reporter à demain'], ['date', 'date', o.due ? 'Changer la date…' : 'Choisir une date…']])],
+    [['agenda', 'agenda', 'Agenda', 1], ['prio', 'prio', 'Priorité', 1], dup, ...(o.done && !o.cancelled ? [] : [['non', 'non', o.cancelled ? 'Réactiver la tâche' : 'Ne sera pas fait']])], fin];
+  if (coll === 'events') return [[ouvrir, ['date', 'date', 'Changer la date…']], [['agenda', 'agenda', 'Agenda', 1], dup], fin];
+  if (coll === 'notes') return [[ouvrir, ['fav', 'fav', o.fav ? 'Retirer des favoris' : 'Mettre en favori']], [['dos', 'dos', 'Ranger dans', 1], dup, ['masquer', o.hidden ? 'voir' : 'masquer', o.hidden ? 'Réafficher' : 'Masquer']], fin];
+  if (coll === 'projects') return [[ouvrir, ['plus', 'plus', 'Ajouter une tâche…']], [['coul', 'coul', 'Changer la couleur…'], dup, ['part', 'part', 'Partager…']], fin];
+  if (isPeopleColl(coll)) return [[ouvrir, ...(o.crmNoRelance || !fcProp('followup') ? [] : [['relance', 'relance', crmFollowUpIn(o) === null ? 'Programmer une relance…' : 'Changer la relance…']])], [dup], fin];
+  return [[ouvrir], [dup], fin];
+}
+// les listes dans le menu : [valeur, texte, couleur, retrait]
+function ctxListe(quoi, o) {
+  if (quoi === 'agenda') return { cur: o.catId || '', l: [['', 'Aucun agenda', ''], ...state.categories.map(c => [c.id, catPath(c), dotOf(catColor(c))])] };
+  if (quoi === 'prio') return { cur: o.prio || 'med', l: ['high', 'med', 'low', 'none'].map(p => [p, PRIO_LABEL[p], prioCol(p)]) };
+  return { cur: o.folderId || '', l: [['', 'Sans dossier', ''], ...orderedFolders().map(x => [x.f.id, x.f.name || 'Dossier', dotOf(x.f.color || '#eae8e4'), x.depth])] };
+}
+function ctxDessine(quoi) {
+  const { coll, id } = ctxTarget, o = ctxRec(ctxTarget); if (!o) return closeCtxMenu();
+  const b = (act, ico, txt, suite) => `<button type="button" role="menuitem" data-act="${act}" ${suite ? 'data-suite="1" aria-haspopup="menu"' : ''} class="${act === 'sup' ? 'danger' : ''}">${ctxSvg(CTX_ICO[ico])}<span>${txt}</span>${suite ? ctxSvg(CTX_ICO.suite) : ''}</button>`;
+  let h;
+  if (quoi) {
+    const { cur, l } = ctxListe(quoi, o);
+    h = b('retour', 'retour', 'Retour') + '<hr>' + l.map(([v, t, c, d]) => `<button type="button" role="menuitemradio" aria-checked="${v === cur}" data-act="${quoi}" data-v="${esc(v)}" ${d ? `style="padding-left:${10 + d * 16}px"` : ''}><i class="${c ? '' : 'vide'}" style="${c ? 'background:' + c : ''}"></i><span>${esc(t)}</span>${v === cur ? ctxSvg(CTX_ICO.ok) : ''}</button>`).join('');
+  } else h = ctxGroupes(coll, o).map(g => g.map(x => b(...x)).join('')).join('<hr>');
+  $('ctxMenu').innerHTML = `<div class="ctx-t">${esc(o.title || o.name || (coll === 'notes' && notePreview(o.body).slice(0, 60)) || 'Sans titre')}</div>` + h;
+  $('ctxMenu').scrollTop = 0;
+}
+function ctxPlace() {   // on garde le menu dans l'écran
+  const m = $('ctxMenu'), r = m.getBoundingClientRect(); if (isMobile()) return;
+  m.style.left = Math.max(8, Math.min(ctxTarget.x, innerWidth - r.width - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(ctxTarget.y, innerHeight - r.height - 8)) + 'px';
+}
+function openCtxMenu(x, y, coll, id, el) {
+  closeCtxMenu(); closeStyledMenu();
+  ctxTarget = { coll, id, x, y, el }; ctxAvant = document.activeElement;
+  const m = $('ctxMenu'); m.classList.remove('glisse'); m.style.transform = '';
+  ctxDessine(); m.classList.remove('hidden');
+  $('ctxFond').classList.toggle('hidden', !isMobile());
+  if (el) el.classList.add('ctx-vise');
+  ctxPlace(); m.focus({ preventScroll: true });
+}
+// note ouverte à côté de la liste : sa fenêtre garde ses propres copies du dossier et du favori, on les accorde
+function ctxNote(id, fait) {
+  const ici = editingNote === id && isNoteDocked(); if (ici) noteFlush();
+  const n = state.notes.find(x => x.id === id); if (!n) return;
+  fait(n);
+  if (ici) { noteDraftFolder = n.folderId || ''; noteDraftFav = !!n.fav; updateNoteFieldButtons(); }
+}
+// petite fenêtre de date posée là où était le menu
+function ctxDate(val, x, y, cb) {
+  const i = document.createElement('input'); i.type = 'date'; i.value = val || '';
+  i.addEventListener('change', () => cb(i.value)); dtpOpen(i, ctxAncre(x, y));
+}
+const ctxAncre = (x, y) => { const r = isMobile() ? { left: 16, top: innerHeight * .25 } : { left: x, top: y }; return { getBoundingClientRect: () => ({ ...r, bottom: r.top, right: r.left, width: 0, height: 0 }) }; };
+async function ctxFaire(act, v, { coll, id, x, y }) {
+  const o = ctxRec({ coll, id }), m = histMarque(); if (!o) return;
+  const nom = `« ${String(o.title || o.name || 'Sans titre').slice(0, 50)} »`, fini = t => { save(); render(); histMessage(m, t); };
+  if (act === 'ouvrir') { if (coll === 'notes' && state.view === 'notes') notesPick(id); else openPage(coll, id); }
+  else if (act === 'ok') { setTaskDone(o, !o.done); fini(o.done ? 'Tâche terminée' : 'Tâche remise à faire'); }
+  else if (act === 'demain') { o.due = ymd(addDays(new Date(), 1)); if (o.inbox) delete o.inbox; fini(`${nom} reportée à demain`); }
+  else if (act === 'date' && coll === 'tasks') dtpTache(id, ctxAncre(x, y));
+  else if (act === 'date') ctxDate(o.date, x, y, d => {
+    if (!d || d === o.date) return;
+    const k = histMarque(), avant = o.date, duree = Math.round((parseYmd(evEnd(o)) - parseYmd(evStart(o))) / 86400000);
+    o.date = d; o.endDate = ymd(addDays(parseYmd(d), duree)); save(); render();
+    histMessage(k, `${nom} : ${pwJour(parseYmd(d))}`); shiftLinkedTasksOnEventMove(o, avant, o.start, k);
+  });
+  else if (act === 'agenda') { o.catId = v || null; applyAutomations(coll, o); fini(v ? `${nom} : ${(catById(v) || {}).name || ''}` : `${nom} : aucun agenda`); }
+  else if (act === 'prio') { o.prio = v; applyAutomations('tasks', o); fini(`${nom} : priorité ${PRIO_LABEL[v].toLowerCase()}`); }
+  else if (act === 'non') { setTaskCancelled(o, !o.cancelled); histMessage(m, o.cancelled ? `${nom} ne sera pas faite` : `${nom} réactivée`); }
+  else if (act === 'fav') { ctxNote(id, n => { n.fav = !n.fav; }); fini((ctxRec({ coll, id }) || {}).fav ? 'Ajoutée aux favoris' : 'Retirée des favoris'); }
+  else if (act === 'dos') { ctxNote(id, () => noteSendTo(id, v ? { type: 'folder', id: v } : { type: 'root' })); histMessage(m, v ? `Rangée dans « ${(folderById(v) || {}).name || 'Dossier'} »` : 'Sortie de son dossier'); }
+  else if (act === 'masquer') { ctxNote(id, n => { n.hidden = !n.hidden; }); fini((ctxRec({ coll, id }) || {}).hidden ? 'Note masquée. Elle est dans « Masquées »' : 'Note réaffichée'); }
+  else if (act === 'dup') { if (coll === 'notes' && editingNote === id && isNoteDocked()) noteFlush(); duplicateRecord(coll, id, false); histMessage(m, 'Copie ajoutée'); }
+  else if (act === 'plus') { openModal('task'); $('fProj').value = id; syncDotSelects(); }
+  else if (act === 'coul') {
+    const i = document.createElement('input'); i.value = /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : DEFAULT_ACCENT;
+    i.addEventListener('change', () => { const p = ctxRec({ coll, id }), k = histMarque(); if (!p) return; p.color = i.value; rememberColor(i.value); save(); render(); histMessage(k, `Couleur de ${nom} changée`); });
+    ouvrirNuancier(i);
+  }
+  else if (act === 'part') openShareDialog('project', id);
+  else if (act === 'relance') ctxDate(fcVal(o, 'followup'), x, y, d => { const k = histMarque(); updProp(coll, id, fcProp('followup'), d); histMessage(k, d ? `${nom} : relance ${pwJour(parseYmd(d))}` : `${nom} : relance enlevée`); });
+  else if (act === 'sup') { if (coll === 'notes') deleteNote(id); else deleteRecord(coll, id); }
+}
+function closeCtxMenu() {
+  $('ctxMenu').classList.add('hidden'); $('ctxFond').classList.add('hidden');
+  $$('.ctx-vise').forEach(x => x.classList.remove('ctx-vise')); ctxTarget = null;
+}
 
 // briques d'inputs (champs intégrés)
 // agendas pouvant accueillir une liste : 1er niveau uniquement, et jamais elle-même
@@ -41770,18 +41891,82 @@ $('pageModeBtn').onclick = togglePageMode;
 $('pageDupBtn').onclick = duplicateCurrentPage;
 $('pageDelBtn').onclick = deleteCurrentPage;
 
-// menu clic droit : actions + fermeture
+// menu d'actions : choisir, fermer, clavier
 $('ctxMenu').onclick = e => {
+  e.stopPropagation();
   const b = e.target.closest('button'); if (!b || !ctxTarget) return;
-  const { coll, id } = ctxTarget;
-  closeCtxMenu();
-  if (b.dataset.act === 'open') openPage(coll, id);
-  else if (b.dataset.act === 'dup') duplicateRecord(coll, id, false);
-  else if (b.dataset.act === 'del') deleteRecord(coll, id);
-  else if (b.dataset.act === 'cancel') { const t = state.tasks.find(x => x.id === id); if (t) setTaskCancelled(t, !t.cancelled); }
+  const act = b.dataset.act;
+  if (b.dataset.suite || act === 'retour') {
+    ctxDessine(act === 'retour' ? '' : act); $('ctxMenu').classList.add('glisse'); ctxPlace();
+    if (!e.detail) $('ctxMenu').querySelector('button').focus(); else $('ctxMenu').focus({ preventScroll: true });
+    return;
+  }
+  const cible = ctxTarget; closeCtxMenu(); ctxFaire(act, b.dataset.v, cible);
 };
-document.addEventListener('mousedown', e => { if (!e.target.closest('#ctxMenu')) closeCtxMenu(); });
-document.addEventListener('scroll', closeCtxMenu, true);
+$('ctxFond').onclick = closeCtxMenu;
+document.addEventListener('mousedown', e => { if (ctxTarget && !e.target.closest('#ctxMenu, #ctxFond')) closeCtxMenu(); });
+document.addEventListener('scroll', e => { if (ctxTarget && !isMobile() && e.target !== $('ctxMenu')) closeCtxMenu(); }, true);
+window.addEventListener('resize', () => { if (ctxTarget) closeCtxMenu(); });
+document.addEventListener('keydown', e => {
+  if (!ctxTarget) return;
+  const l = [...$('ctxMenu').querySelectorAll('button')], i = l.indexOf(document.activeElement), k = e.key;
+  if (k === 'Escape' || k === 'Tab') { closeCtxMenu(); if (ctxAvant && ctxAvant.isConnected) ctxAvant.focus({ preventScroll: true }); }
+  else if (k === 'ArrowDown' || k === 'ArrowUp') l[(i < 0 ? (k === 'ArrowDown' ? 0 : l.length - 1) : i + (k === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus();
+  else if (k === 'ArrowRight' && i >= 0 && l[i].dataset.suite) l[i].click();
+  else if (k === 'ArrowLeft' && l[0].dataset.act === 'retour') l[0].click();
+  else { if (k !== 'Enter' && k !== ' ') { e.stopPropagation(); if (!e.ctrlKey && !e.metaKey) e.preventDefault(); } else e.stopPropagation(); return; }
+  e.preventDefault(); e.stopPropagation();
+}, true);
+/* Ouverture : clic droit, ou doigt appuyé une demi-seconde sans bouger (glisser, faire défiler ou cocher restent pareils). */
+let ctxDoigt = null, ctxTactile = false, ctxAvale = 0;
+document.addEventListener('contextmenu', e => {
+  const x = ctxRef(e.target); if (!x) return;
+  e.preventDefault();
+  if (ctxTactile) return;   // sur tactile, c'est l'appui ci-dessous qui ouvre
+  openCtxMenu(e.clientX, e.clientY, x.coll, x.id, x.el);
+});
+function ctxLache() {
+  if (!ctxDoigt) return;
+  const d = ctxDoigt; clearTimeout(d.t); ctxDoigt = null;
+  if (d.ouvert) ctxAvale = Date.now() + 350;   // le clic qui suit l'appui n'ouvre ni ne coche rien
+  setTimeout(() => d.el.classList.remove('ctx-appui'), 350);
+}
+document.addEventListener('pointerdown', e => {
+  ctxTactile = e.pointerType === 'touch'; ctxLache();
+  if (!ctxTactile || !e.isPrimary || ctxTarget || !e.target.closest || e.target.closest('.tl, .n3-grip, .row-drag')) return;
+  const x = ctxRef(e.target); if (!x) return;
+  const d = ctxDoigt = { x: e.clientX, y: e.clientY, el: x.el, ouvert: false };
+  x.el.classList.add('ctx-appui');
+  d.t = setTimeout(() => {
+    if (ctxDoigt !== d) return;
+    if (!x.el.isConnected || document.querySelector('.overlay.show:not(.dockhost)')) return ctxLache();
+    d.ouvert = true; swipeState = null; calNavState = null;
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (_) {}
+    openCtxMenu(d.x, d.y, x.coll, x.id, x.el);
+  }, 460);
+}, true);
+const ctxBouge = e => {
+  const d = ctxDoigt; if (!d || !(e.clientX || e.clientY) || Math.hypot(e.clientX - d.x, e.clientY - d.y) < 12) return;
+  if (d.ouvert && e.type !== 'pointermove') closeCtxMenu();   // on déplace l'élément pour de bon : le menu s'efface
+  if (!d.ouvert) ctxLache();
+};
+document.addEventListener('pointermove', ctxBouge, true);
+document.addEventListener('dragover', ctxBouge, true);
+document.addEventListener('dragend', ctxLache, true);
+document.addEventListener('pointerup', ctxLache, true);
+document.addEventListener('pointercancel', e => { if (ctxDoigt && !ctxDoigt.ouvert) ctxLache(); }, true);
+document.addEventListener('touchend', ctxLache, true);
+document.addEventListener('touchmove', e => { if (ctxDoigt && ctxDoigt.ouvert && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
+['mousedown', 'click'].forEach(t => window.addEventListener(t, e => {   // sur window : passe avant le calendrier de date
+  if (Date.now() > ctxAvale) return;
+  if (t === 'click') ctxAvale = 0;
+  e.preventDefault(); e.stopPropagation();
+}, true));
+// téléphone : tirer le menu vers le bas par son titre pour le fermer
+let ctxTire = null;
+$('ctxMenu').addEventListener('pointerdown', e => { if (isMobile() && e.target.closest('.ctx-t')) { ctxTire = { y: e.clientY, d: 0 }; try { $('ctxMenu').setPointerCapture(e.pointerId); } catch (_) {} } });
+$('ctxMenu').addEventListener('pointermove', e => { if (!ctxTire) return; ctxTire.d = Math.max(0, e.clientY - ctxTire.y); $('ctxMenu').classList.add('glisse'); $('ctxMenu').style.transform = `translateY(${ctxTire.d}px)`; });
+['pointerup', 'pointercancel'].forEach(t => $('ctxMenu').addEventListener(t, () => { if (!ctxTire) return; const d = ctxTire.d; ctxTire = null; if (d > 70) closeCtxMenu(); else $('ctxMenu').style.transform = ''; }));
 $('fAllDay').onchange = () => setType(draft.type);   // masque/affiche les heures
 
 // récurrence : la fréquence pilote les sous-champs, la date de départ pilote les jours cochés
