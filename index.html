@@ -1107,7 +1107,6 @@
   .nmob-rows .n3-row:last-child { border-bottom: 0; }
   .nmob-rows .n3-grip { display: none; }
   .nmob-rows .n3-row-title { font-size: var(--t-texte); }
-  .nmob-rows .n3-row-snip { font-size: var(--t-call); }
   /* accueil Notes mobile : dossiers en lignes compactes (plutôt qu'en tuiles) */
   .nmob-frows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
   .nmob-frow { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
@@ -1125,7 +1124,6 @@
   .n3-row-ico { flex: none; display: inline-flex; align-items: center; }
   .n3-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .n3-row-title { flex: 1; min-width: 0; font-size: var(--t-corps); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .n3-row-snip { font-size: var(--t-note); color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .n3-row-date { font-size: var(--t-note); color: var(--text-faint); margin-top: 3px; }
   .n3-empty { color: var(--text-faint); font-style: italic; }
 
@@ -5257,6 +5255,7 @@
   .dj-g .day-aside-inner:has(> .dl-pan), .dj-f .dl-pan { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
   .dj .dl-pan > .dl-sec, .dj .dl-pan > .dl-health-btn { padding: 13px 14px; border: 0; border-radius: 0; background: none; } .dj .dl-pan > * + * { border-top: 1px solid var(--border) !important; }
   .dl-pan .dl-intention:not(:focus) { border-color: transparent; background: var(--surface-2); } .dl-pan .dl-int-b, .dl-pan .dl-pull { border-color: transparent; background: none; }
+  .dj .dl-pan > .dw { margin: 0; padding: 13px 14px; border: 0; border-radius: 0; background: none; }
   .dl-pan > .dl-review-btn { margin: 0; border: 0; border-radius: 0; background: none; padding: 13px 14px; }
   .dj .dl-sec { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .dj .dl-sec-t { text-transform: none; letter-spacing: 0; font-size: var(--t-corps); color: var(--text); }
@@ -5470,7 +5469,7 @@
   .n3-search .sec-search, .nmob-q .sec-search { min-height: 36px; }
   .nmob-q { margin: 0 0 14px; }
   .n3-list-head { top: 0; }
-  .n3-row-snip { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; }
+  .n3-debut { font-weight: 400; color: var(--text-soft); }
   .n3-row-date { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
   .n3-row-date .etq { padding: 1px 8px; font-size: var(--t-note); gap: 5px; max-width: 150px; }
   .n3-rec { margin: auto; width: min(520px, 100%); padding: 24px; }
@@ -5768,6 +5767,76 @@
   .tick, .tk-tick, .evg-check { position: relative; z-index: 4; }
   .tick::before, .tk-tick::before, .evg-check::before { content: ''; position: absolute; inset: -6px -5px; }
   @media print { .task-check, .habit-check, .evc-check, .evg-check, .note-todo li::before, input[type="checkbox"], .tick, .tk-tick { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  /* ===== CONFORT AU TÉLÉPHONE (2026-12-31, demande de Clémence) =====
+     1. Les fenêtres montent du bas, se tirent vers le bas pour fermer, vers le haut pour agrandir (script « Feuilles »).
+     2. Tout ce qui se touche vise 44 points : le dessin garde sa taille, c'est la zone qui grandit.
+     --clavier : hauteur du clavier du téléphone, posée par le script. Rien de tout cela sur ordinateur. */
+  @media (max-width: 640px) {
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) { padding: 0 0 var(--clavier, 0px); align-items: flex-end; justify-content: center; background: rgba(0,0,0,.4); pointer-events: auto; }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div {
+      width: 100% !important; max-width: none !important; margin: 0 !important; border: 0; border-radius: 20px 20px 0 0 !important;
+      max-height: calc(92dvh - var(--clavier, 0px)) !important; padding-bottom: env(safe-area-inset-bottom);
+      pointer-events: auto; overscroll-behavior: contain; animation: feuilleMonte .26s cubic-bezier(.2,.8,.3,1);
+    }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > .page-panel, #pageOverlay.ft:not(.side) > .page-panel { min-height: min(74dvh, calc(92dvh - var(--clavier, 0px))) !important; }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div.plein { height: calc(96dvh - var(--clavier, 0px)) !important; max-height: calc(96dvh - var(--clavier, 0px)) !important; }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div.main { animation: none; transition: none !important; }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div.retour { animation: none; transition: transform .22s cubic-bezier(.2,.8,.3,1); }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div > :is(.modal-head, .page-head, .data-head, .hcx-head, .compose-head, .mail-panel-head), #mailOverlay .mail-panel-head { position: relative; padding-top: 24px; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > .modal > .modal-head { position: sticky; top: 0; z-index: 5; background: var(--surface); }
+    .overlay:not(#searchOverlay, #noteOverlay.doc, #noteOverlay.dockhost) > div > :is(.modal-head, .page-head, .data-head, .hcx-head, .compose-head, .mail-panel-head)::before, #mailOverlay .mail-panel-head::before, .qa-sheet::before {
+      content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: var(--border-strong);
+    }
+    .qa-overlay { padding-bottom: var(--clavier, 0px); }
+    .qa-sheet { position: relative; padding-top: 24px; }
+    .qa-sheet.main { animation: none; } .qa-sheet.retour { animation: none; transition: transform .22s cubic-bezier(.2,.8,.3,1); }
+    .qa-sheet-head { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+    /* --- zones à toucher --- */
+    .overlay .modal-head .icon-btn, .overlay .page-head .icon-btn, .overlay .data-head .icon-btn, .overlay .mail-panel-close, .qa-sheet-x { width: 44px; height: 44px; flex: none; }
+    #noteOverlay .modal-head .icon-btn { width: 40px; height: 44px; }
+    .overlay .mail-panel-close { border-color: transparent; }
+    .modal-foot button, .overlay .btn-ghost, .overlay .btn-primary, .qa-sheet-more, .ask button { min-height: 44px; }
+    .ft-tabs button, .sec-tab, .space-tab, .ko-tabs button, .folder-tabs button, .htabs button, .htrend-tabs button, .ko-sous button { min-height: 44px; }
+    .ft-plus button, .type-toggle button { min-height: 44px; }
+    .sm-item, .ctx-menu button { min-height: 44px; }
+    .dtp-day { height: 40px; }
+    .tb-logo, .sync-badge, .search-btn, .mail-top-btn { position: relative; }
+    .tb-logo::after, .sync-badge::after, .search-btn::after { content: ''; position: absolute; inset: -4px; }
+    .mail-top-btn::after { content: ''; position: absolute; inset: -5px; }
+    .toolbar > .icon-btn { min-width: 44px; min-height: 44px; }
+    .view-switch { gap: 10px; } .view-switch button { min-width: 44px; min-height: 44px; }
+    .today-btn, .overdue-btn, .space-head-btn, .nmob-pill, .sec-btn, .ndb-set, .qa-more, .hm-ren, .ho-chip, .toast-undo { min-height: 44px; }
+    .mini-arrow { min-width: 44px; min-height: 44px; }
+    .task-check::before, .habit-check::before { inset: -13px; }
+    .tbl-date, .tbl-cell { min-height: 44px; }
+    .tbl-table.liste tr.tbl-row { padding-top: 8px; padding-bottom: 4px; row-gap: 0; }
+    .liste .tbl-row .tbl-th-check { top: 9px; }
+    .tbl-table.liste tr.tbl-row .tbl-title { min-height: 24px; }
+    .ft .ft-main .prop-val input:not([type="checkbox"]):not([type="color"]), .ft .ft-main .prop-val select, .nv-row input:not([type="checkbox"]):not([type="color"]), .nv-row select { min-height: 44px; }
+    .ft .ft-main .prop-val input[type="color"] { height: 40px; }
+    .etq-btn { min-height: 44px; align-items: center; }
+    .ft .prop-row.ft-row { padding: 4px 0 7px; }
+    .crm-l-a a, .crm-l-a button { width: 44px; height: 44px; }
+    .pm-t { min-height: 44px; } .pm-h .tl-oeil { width: 44px; height: 44px; }
+    .sec-seg button { min-width: 44px; height: 44px; }
+    .et-b { width: 44px; height: 44px; margin: -7px 0; }
+    .ag-item, .evc-item { min-height: 44px; }
+    .sec-search, .n3-search .sec-search, .nmob-q .sec-search { min-height: 44px; }
+    .nmob-frow-act button { width: 44px; height: 44px; padding: 0; margin: -8px 0; align-items: center; justify-content: center; }
+    .compose-panel button[title] { min-width: 40px; min-height: 44px; }
+    .overlay .color-picker .dot { position: relative; } .overlay .color-picker .dot::after { content: ''; position: absolute; inset: -4px; }
+    .overlay .lk-ct { min-height: 44px; }
+    #prevBtn, #nextBtn { width: 44px; height: 44px; } #dayBlockPick { min-height: 44px; }
+    .overlay .modal-body input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]), .overlay .modal-body select, .overlay .modal-body .styled-select, .overlay .view-icon-btn, .overlay .ptpl-addtask, .compose-panel input { min-height: 44px; }
+    .overlay label:has(> input[type="checkbox"]) { min-height: 44px; }
+    #noteOverlay:not(.doc) .modal-head { flex-wrap: wrap; justify-content: flex-end; }
+    #noteOverlay:not(.doc) .note-title-input { order: 9; flex: 1 0 100%; min-height: 44px; }
+  }
+  @keyframes feuilleMonte { from { transform: translateY(100%); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .overlay > div, .qa-sheet { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -19800,6 +19869,7 @@ function openQuickAdd() {
     ov.addEventListener('click', e => { if (e.target === ov) closeQuickAdd(); });
     ov.addEventListener('keydown', e => { if (e.key === 'Escape') closeQuickAdd(); });
     document.body.appendChild(ov);
+    feuilleSuivre(ov);
   }
   ov.classList.add('show');
   const inp = document.getElementById('qaFab');
@@ -26280,7 +26350,9 @@ function renderNotesSide() {
 function n3RowHtml(n) {
   const sel = (editingNote && n.id === editingNote) ? ' sel' : '';
   const col = dotOf(n.color || '#eae8e4');
-  const snip = esc(notePreview(n.body).slice(0, 140));
+  const nom = (n.title || '').trim(), debut = notePreview(n.body).trim(), sansNom = !nom || nom === 'Sans titre';
+  // sans titre : les premiers mots de la note en tiennent lieu
+  const titre = sansNom ? (debut ? '<span class="n3-debut">' + esc(debut.slice(0, 80)) + '</span>' : 'Sans titre') : esc(nom);
   const f = n.folderId && n.folderId !== notesFilter ? folderById(n.folderId) : null, fc = f && (f.color || '#eae8e4');
   const thumb = n.cover ? `<div class="n3-thumb"><img src="${n.cover}" alt="" loading="lazy"></div>` : '';
   const ico = (n.icon && ICON_LIB[n.icon]) ? iconOf(n, 'notes', 15) : `<span class="n3-dot" style="background:${col}"></span>`;
@@ -26288,8 +26360,7 @@ function n3RowHtml(n) {
       <span class="n3-grip" title="Glisser pour réordonner">⠿</span>
       ${thumb}
       <div class="n3-row-main">
-        <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${esc(n.title || 'Sans titre')}</span></div>
-        <div class="n3-row-snip">${snip || '<span class="n3-empty">Note vide</span>'}</div>
+        <div class="n3-row-top"><span class="n3-row-ico">${ico}</span><span class="n3-row-title">${n.fav ? '<span class="note-star">★</span> ' : ''}${titre}</span></div>
         <div class="n3-row-date">${f ? `<span class="etq" style="background:${fc};color:${inkOn(fc)}">${f.icon && ICON_LIB[f.icon] ? iconSvg(f.icon, 12, f.iconColor ? dotOf(f.iconColor) : inkOn(fc), true) : ''}<span class="etq-t">${esc(f.name || 'Dossier')}</span></span>` : ''}${esc(noteDateLabel(n))}</div>
       </div>
     </div>`;
@@ -40573,6 +40644,89 @@ $('propAgg').onchange = () => { rollupDraft.agg = $('propAgg').value; };
 $('savePropBtn').onclick = savePropDef;
 $('deletePropBtn').onclick = deletePropDef;
 const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
+
+/* ---- Feuilles (téléphone) : tirer une fenêtre par son en-tête ----
+   Vers le bas : elle se ferme par SA croix (enregistrements et retours en arrière restent les mêmes).
+   Vers le haut : elle prend presque tout l'écran. Un petit geste : elle revient en place.
+   Un formulaire commencé demande avant d'être abandonné, que l'on tire, touche à côté ou touche la croix. */
+const FEUILLE_FORMS = ['itemOverlay', 'catOverlay', 'folderOverlay', 'projOverlay', 'habitOverlay', 'objOverlay', 'viewOverlay', 'tableOverlay', 'propOverlay', 'composeOverlay', 'quickAddOverlay'];
+const FEUILLE_TETES = '.modal-head, .page-head, .data-head, .hcx-head, .compose-head, .mail-panel-head, .qa-sheet-head';
+const FEUILLE_LIBRE = 'button, a, input, select, textarea, label, [contenteditable], [onclick]';
+let feuille = null, feuilleOk = false, feuilleDepart = new WeakMap();
+const feuilleChamps = ov => [...ov.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=search]):not([type=range]), textarea, [contenteditable="true"]')];
+const feuilleVal = c => c.isContentEditable ? c.textContent : c.value;
+const feuilleEcrite = ov => FEUILLE_FORMS.includes(ov.id) && feuilleChamps(ov).some(c => feuilleVal(c) !== (feuilleDepart.has(c) ? feuilleDepart.get(c) : (c.defaultValue || '')));
+const feuilleCroix = ov => ov.querySelector('[data-close], .qa-sheet-x');
+// à l'ouverture : on retient les champs tels qu'ils sont, et la fenêtre repart à sa taille normale
+function feuilleOuverte(ov) {
+  const p = ov.firstElementChild; if (p) { p.classList.remove('plein', 'main', 'retour'); p.style.transform = ''; }
+  if (FEUILLE_FORMS.includes(ov.id)) feuilleChamps(ov).forEach(c => feuilleDepart.set(c, feuilleVal(c)));
+}
+const feuilleVeille = new MutationObserver(l => {
+  const vus = new Set();
+  l.forEach(m => { const ov = m.target; if (!vus.has(ov) && ov.classList.contains('show') && !/\bshow\b/.test(m.oldValue || '')) { vus.add(ov); feuilleOuverte(ov); } });
+});
+const feuilleSuivre = ov => feuilleVeille.observe(ov, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+$$('.overlay').forEach(feuilleSuivre);
+async function feuilleFermer(ov, glisse) {
+  const p = ov.firstElementChild, remettre = () => { p.classList.remove('main'); p.classList.add('retour'); p.style.transform = ''; };
+  if (document.activeElement && ov.contains(document.activeElement)) document.activeElement.blur();   // ce qui est en cours d'écriture s'enregistre
+  if (feuilleEcrite(ov)) {
+    remettre();
+    if (!(await askOpen('Garder ce que tu as écrit ?\nSi tu fermes maintenant, ce ne sera pas enregistré.', { oui: 'Abandonner', non: 'Continuer à écrire', danger: true }))) return;
+  } else if (glisse && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    p.classList.remove('main'); p.classList.add('retour'); p.style.transform = 'translateY(105%)';
+    await new Promise(f => setTimeout(f, 200));
+  }
+  if (!ov.classList.contains('show')) return;
+  const x = feuilleCroix(ov); feuilleOk = true;
+  try { if (x) x.click(); else closeModals(); } finally { feuilleOk = false; }
+  p.classList.remove('retour', 'main'); p.style.transform = '';
+}
+document.addEventListener('pointerdown', e => {
+  if (!isMobile() || feuille || e.button || !e.target.closest) return;
+  const tete = e.target.closest(FEUILLE_TETES), ov = tete && tete.closest('.overlay.show, .qa-overlay.show');
+  if (!ov || ov.id === 'searchOverlay' || (ov.id === 'noteOverlay' && (ov.classList.contains('doc') || ov.classList.contains('dockhost')))) return;
+  const libre = e.target.closest(FEUILLE_LIBRE); if (libre && tete.contains(libre)) return;
+  feuille = { ov, p: ov.firstElementChild, y0: e.clientY, t0: e.timeStamp, dy: 0, id: e.pointerId };
+  try { tete.setPointerCapture(e.pointerId); } catch (_) {}
+});
+document.addEventListener('pointermove', e => {
+  const f = feuille; if (!f || e.pointerId !== f.id) return;
+  f.dy = e.clientY - f.y0; if (Math.abs(f.dy) < 4) return;
+  f.p.classList.remove('retour'); f.p.classList.add('main');
+  f.p.style.transform = `translateY(${f.dy > 0 ? f.dy : 0}px)`;
+});
+function feuilleLachee(e) {
+  const f = feuille; if (!f || e.pointerId !== f.id) return; feuille = null;
+  const v = f.dy / Math.max(1, e.timeStamp - f.t0), p = f.p, grand = p.classList.contains('plein');
+  if (e.type !== 'pointercancel') {
+    if (f.dy > 130 || (f.dy > 30 && v > .6)) {
+      if (!(grand && f.dy < 260 && v < 1.2)) { feuilleFermer(f.ov, true); return; }
+      p.classList.remove('plein');
+    } else if (f.dy < -40 && !f.ov.classList.contains('qa-overlay')) p.classList.add('plein');
+  }
+  p.classList.remove('main'); p.classList.add('retour'); p.style.transform = '';
+}
+document.addEventListener('pointerup', feuilleLachee);
+document.addEventListener('pointercancel', feuilleLachee);
+// la croix et le toucher à côté passent par la même question quand un formulaire est commencé
+const feuilleGarde = (e, ov) => { if (feuilleOk || !isMobile() || !ov || !feuilleEcrite(ov)) return; e.preventDefault(); e.stopPropagation(); feuilleFermer(ov); };
+document.addEventListener('click', e => {
+  const x = e.target.closest && e.target.closest('.icon-btn[data-close], .mail-panel-close[data-close], .qa-sheet-x');
+  if (x) feuilleGarde(e, x.closest('.overlay.show, .qa-overlay.show'));
+  else if (e.target.classList && e.target.classList.contains('qa-overlay')) feuilleGarde(e, e.target);
+}, true);
+document.addEventListener('mousedown', e => { if (e.target.classList && e.target.classList.contains('overlay')) feuilleGarde(e, e.target); }, true);
+// le clavier du téléphone recouvre le bas de l'écran : la fenêtre se pose au-dessus
+if (window.visualViewport) {
+  const poser = () => {
+    const v = window.visualViewport, h = isMobile() && Math.abs(v.scale - 1) < .02 ? Math.round(window.innerHeight - v.height - v.offsetTop) : 0;
+    document.documentElement.style.setProperty('--clavier', (h > 80 ? h : 0) + 'px');
+    const a = document.activeElement; if (h > 80 && a && a.closest && a.closest('.overlay.show')) a.scrollIntoView({ block: 'nearest' });
+  };
+  window.visualViewport.addEventListener('resize', poser); window.visualViewport.addEventListener('scroll', poser);
+}
 function closeDrawer() { $('app').classList.remove('drawer-open'); }
 $('sidebarToggle').onclick = () => {
   if (isMobile()) { $('app').classList.toggle('drawer-open'); return; }   // mobile : tiroir coulissant
