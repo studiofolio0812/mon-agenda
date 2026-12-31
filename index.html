@@ -2469,8 +2469,8 @@
   .health-today.is-express { max-width: 760px; }
   .hday-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 12px; }
   .hday-single { margin-top: 12px; }
-  .hday-col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .hday-col .hsec { margin-top: 0; }
+  /* un seul cadre par colonne, une fine ligne entre les parties */
+  .hday-col, .hday-single, .htrend-stack { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
   @media (max-width: 900px) { .hday-grid { grid-template-columns: 1fr; } }
   .health-today label { text-transform: none; letter-spacing: 0; }
   .health-today .health-check { color: var(--text-soft); font-weight: 400; margin: 0; }
@@ -2482,10 +2482,10 @@
   .hday { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .hday-date { font-size: var(--t-t2b); font-weight: 700; color: var(--text); }
   .hday-cycle { display: block; font-size: var(--t-note); color: var(--text-soft); margin-top: 2px; }
-  .hexpress { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-call); color: var(--text-soft); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; cursor: pointer; white-space: nowrap; margin: 0; text-transform: none; letter-spacing: 0; }
+  .hexpress { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-call); color: var(--text-soft); padding: 5px 0; cursor: pointer; white-space: nowrap; margin: 0; text-transform: none; letter-spacing: 0; }
   .hexpress-sub { color: var(--text-faint); }
-  .hday-tools { display: flex; align-items: center; gap: 12px; margin: 8px 0 2px; }
-  .hsec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px 16px; margin-top: 14px; }
+  .hday-tools { display: flex; align-items: center; gap: 12px; margin: 8px 0 2px; } .hday-tools input { width: auto; border-color: transparent; background: var(--surface-2); }
+  .hsec { padding: 15px 16px; } .hsec + .hsec { border-top: 1px solid var(--border); }
   .hsec-head { display: flex; align-items: center; gap: 9px; }
   .hsec-title { font-size: var(--t-texte); font-weight: 600; color: var(--text); }
   .hsec-hint { font-size: var(--t-note); color: var(--text-soft); line-height: 1.5; margin: 7px 0 0; }
@@ -2511,7 +2511,7 @@
   .hquad-line .pill-dot { display: inline-block; width: 10px; height: 10px; margin: 0 2px 0 3px; }
   .hsig-fams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 620px) { .hsig-fams { grid-template-columns: 1fr; } }
-  .hsig-fam { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .hsig-fam { border-radius: var(--radius-sm); padding: 10px 12px; }
   .hsig-fam-up { background: color-mix(in srgb, var(--cs-haut) 14%, var(--surface)); }
   .hsig-fam-down { background: color-mix(in srgb, var(--cs-bas) 16%, var(--surface)); }
   .hsig-fam-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--t-note); font-weight: 600; letter-spacing: .03em; margin-bottom: 8px; }
@@ -2526,7 +2526,7 @@
   :root[data-theme="dark"] .hsig-mixed { background: #2e2238; border-color: #4a3a56; color: #d9c2e6; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hsig-mixed { background: #2e2238; border-color: #4a3a56; color: #d9c2e6; } }
   .hctx-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hctx { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: var(--t-call); color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); }
+  .hctx { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; background: var(--surface-2); border-radius: 999px; padding: 6px 12px; font-size: var(--t-call); color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); }
   .hctx:hover { border-color: var(--accent); }
   .hctx.on { border-color: transparent; background: var(--accent-soft); color: var(--text); font-weight: 600; }
   .hctx-emo { font-size: var(--t-corps); }
@@ -2537,8 +2537,8 @@
   .hsave-btn:hover { opacity: .9; }
   .hsec-soon { font-size: var(--t-call); color: var(--text-soft); padding: 20px; text-align: center; }
   /* ---- Santé : onglet « Tendances » (sous-onglets, un thème à la fois) ---- */
-  .htrend-stack { display: flex; flex-direction: column; gap: 14px; }
-  .htrend-stack .health-card { margin: 0; }
+  .htrend-stack .health-card { margin: 0; border: 0; border-radius: 0; background: none; } .htrend-stack .health-card + .health-card { border-top: 1px solid var(--border); }
+  .htrend-stack + .hrpt-actions, .health-notes { margin-top: 16px; }
   /* penchant des signaux : barre empilée activation / mixte / ralentissement */
   .hlean-bar { display: flex; width: 100%; height: 30px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px; background: var(--surface-2, rgba(0,0,0,.04)); }
   .hlean-seg { display: flex; align-items: center; justify-content: center; font-size: var(--t-note); font-weight: 600; color: var(--text); min-width: 0; }
@@ -2586,8 +2586,8 @@
   .hplan-nophone { font-size: var(--t-note); color: var(--text-faint); }
   .hplan-person-x { border: none; background: none; color: var(--text-faint); cursor: pointer; font-size: var(--t-t2b); line-height: 1; padding: 2px 4px; }
   .hplan-person-x:hover { color: var(--text); }
-  .hplan-person-fixed { background: #f3faf5; border-radius: 10px; padding: 10px 12px; border: 1px solid #d7ecdd; margin-bottom: 6px; }
-  :root[data-theme="dark"] .hplan-person-fixed { background: #1e2b22; border-color: #314a39; }
+  .hplan-person-fixed { background: #f3faf5; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
+  :root[data-theme="dark"] .hplan-person-fixed { background: #1e2b22; }
   .hplan-av-help { background: #5fb37a !important; color: #fff !important; font-size: var(--t-note) !important; font-weight: 600; }
   .hplan-addsel { margin-top: 10px; font: inherit; padding: 7px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-soft); }
   .hplan-rdv-date { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-call); color: var(--text); margin-bottom: 4px; text-transform: none; letter-spacing: 0; }
@@ -5172,18 +5172,18 @@
   /* Semaine en haut de l'accueil et de la grille du jour (préfixe wk) */
   .wk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
   .wk-bar .sec-tabs, .wk-bar .pw-nav { margin: 0; }
-  .wk-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .wk-d { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 88px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 var(--t-note)/1.35 var(--font-sans); text-align: left; cursor: pointer; }
+  .wk-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 4px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 16px; }
+  .wk-d { display: flex; flex-direction: column; align-items: stretch; min-width: 0; min-height: 80px; padding: 9px 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); font: 400 var(--t-note)/1.35 var(--font-sans); text-align: left; cursor: pointer; }
   .wk-d:hover { border-color: var(--border-strong); }
   #canvas:has([data-drag-id].dragging) .wk-d:not(.past) { border-style: dashed; border-color: var(--border-strong); }
   #canvas:has([data-drag-id].dragging) .wk-d.past { opacity: .5; }
   .wk-d > * { pointer-events: none; }
   #canvas .wk-d.drop-hover, .wk-bar .sec-btn.drop-hover { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
   .hw-task.dragging, .hw-tl-row.dragging, .ev-checklist .dragging { opacity: .5; }
-  .wk-d.on { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .wk-d.on { background: var(--surface-2); }
   .wk-d:focus-visible, .wk-by button:focus-visible, .dj-seg button:focus-visible, .dj-libre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .wk-d b { font-size: var(--t-t2b); font-weight: 700; }
-  .wk-d.today { background: var(--surface-2); }
+  .wk-d.today b { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }   /* aujourd'hui : souligné ; jour choisi : fond gris */
   .wk-d span, .wk-d small { color: var(--text-soft); font-size: var(--t-note); }
   .wk-d small { margin-top: 2px; } .wk-d b + small { margin-top: 5px; }
   .hw-tasks-h { padding: 12px 4px 4px; font-size: var(--t-call); font-weight: 600; color: var(--text-soft); }
@@ -5249,11 +5249,15 @@
   .dj-g .tg-allday { top: 0; background: var(--surface); }
   .dj-g .time-grid.is-compact .tg-allday { box-shadow: none; }
   .dj-outils { display: flex; align-items: center; gap: 8px; }
-  .dj-cpt { padding: 7px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); cursor: pointer; }
+  .dj-cpt { padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; background: none; color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); cursor: pointer; }
   .dj-cpt:hover { color: var(--text); }
   .dj-cpt.on { background: var(--accent-soft); color: var(--text); border-color: var(--border-strong); }
   .dj-cpt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .dj-g .ev-block, .dj-g .task-block { border-radius: 9px; }
+  .dj-g .day-aside-inner:has(> .dl-pan), .dj-f .dl-pan { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .dj .dl-pan > .dl-sec, .dj .dl-pan > .dl-health-btn { padding: 13px 14px; border: 0; border-radius: 0; background: none; } .dj .dl-pan > * + * { border-top: 1px solid var(--border) !important; }
+  .dl-pan .dl-intention:not(:focus) { border-color: transparent; background: var(--surface-2); } .dl-pan .dl-int-b, .dl-pan .dl-pull { border-color: transparent; background: none; }
+  .dl-pan > .dl-review-btn { margin: 0; border: 0; border-radius: 0; background: none; padding: 13px 14px; }
   .dj .dl-sec { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .dj .dl-sec-t { text-transform: none; letter-spacing: 0; font-size: var(--t-corps); color: var(--text); }
   .dj .dl-hint, .dj .dl-empty { font-size: var(--t-note); color: var(--text-soft); margin-top: 0; }
@@ -5270,7 +5274,7 @@
   .dj .dl-fin-b svg { transition: transform .12s; } .dj .dl-fin-b[aria-expanded="true"] svg { transform: rotate(90deg); }
   .dj .dl-fin-b + .dl-tasks { margin-top: 8px; }
   .dj-tiles + .dl-sec { margin-top: 10px; }
-  .dj .dl-health-btn { margin: 0; padding: 12px; border-radius: 12px; }
+  .dj .dl-health-btn { margin: 0; }
   .dj .dl-unplace.drop-hover { outline: 2px dashed var(--accent); }
   .dj .dw { padding: 12px; border-radius: 12px; box-shadow: none; }
   .dj .dw-title { text-transform: none; letter-spacing: 0; font-size: var(--t-corps); }
@@ -18990,7 +18994,7 @@ function renderTimeGrid(nDays) {
       ${wkStripHtml(djSem(), ymd(cursor), 'goToDay')}
       <div class="day-split dj-g" style="--day-left:${wL}px">
         <aside class="day-aside day-left">
-          <div class="day-aside-inner">${gauche}</div>
+          <div class="day-aside-inner"><div class="dl-pan">${gauche}</div></div>
           <div class="day-grip day-grip-r" data-grip="left" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
         </aside>
         <div class="day-main">${gridHtml}</div>
@@ -19148,7 +19152,7 @@ function renderDayFil() {
       <div class="dj-fil">${djFilHtml(d)}</div>
       <aside class="day-aside">
         <div class="day-grip" data-grip="aside" title="Ajuster la largeur — double-clic pour réinitialiser"></div>
-        <div class="day-aside-inner">${gauche}<div class="dj-h">Mes widgets</div>${dayAsideHtml()}${finies}</div>
+        <div class="day-aside-inner"><div class="dl-pan">${gauche}</div><div class="dj-h">Mes widgets</div>${dayAsideHtml()}${finies}</div>
       </aside>
     </div>
   </div>`;
