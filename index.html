@@ -125,7 +125,15 @@
   .side-title button { font-size: 18px; color: var(--accent); line-height: 1; padding: 0 4px; }
 
   /* ---------- Mini calendrier de la barre latérale ---------- */
-  .mini-cal { padding-bottom: 6px; }
+  /* au pied de la barre : les onglets défilent au-dessus, il ne les pousse jamais */
+  .mini-cal { flex: none; border-top: 1px solid var(--border); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .mini-fold { flex: 1; min-width: 0; min-height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 6px; margin-left: -6px; border-radius: 6px; color: var(--text); text-align: left; }
+  .mini-fold:hover { background: var(--surface); }
+  .mini-chev { flex-shrink: 0; color: var(--text-faint); transition: transform var(--dur) var(--ease); }
+  .mini-cal.open .mini-chev { transform: rotate(180deg); }
+  .mini-cal:not(.open) .mini-head { margin-bottom: 0; }
+  .mini-cal:not(.open) .mini-nav, .mini-cal:not(.open) .mini-grid { display: none; }
+  .mini-cal:not(.open) .mini-chev { margin-left: auto; }
   .mini-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 8px; }
   .mini-title { font-size: 13.5px; font-weight: 600; text-transform: capitalize; }
   .mini-nav { display: flex; gap: 2px; }
@@ -145,7 +153,8 @@
   .mini-day.sel { box-shadow: inset 0 0 0 1.5px var(--accent); }
 
   /* ---------- Navigation latérale : onglets repliables (style SidebarItem) ---------- */
-  .side-nav { padding: 0 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .side-nav { flex: 1 0 0; min-height: 150px; overflow-y: auto; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .side-nav > * { flex-shrink: 0; }
   .nav-item {
     display: flex; align-items: center; gap: 9px; width: 100%;
     padding: 8px 10px; border-radius: var(--radius-sm);
@@ -5683,18 +5692,6 @@
       <button class="icon-btn" id="settingsBtn" title="Réglages"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
 
-    <!-- mini calendrier (façon Google Agenda) -->
-    <div class="side-section mini-cal">
-      <div class="mini-head">
-        <span class="mini-title" id="miniTitle"></span>
-        <div class="mini-nav">
-          <button class="mini-arrow" id="miniPrev" title="Mois précédent"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="mini-arrow" id="miniNext" title="Mois suivant"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-        </div>
-      </div>
-      <div class="mini-grid" id="miniGrid"></div>
-    </div>
-
     <div class="side-section">
       <button class="btn-primary" id="addBtn">＋ Nouveau</button>
     </div>
@@ -5813,6 +5810,21 @@
         <span class="nav-label">Bilan</span>
       </button>
     </nav>
+
+    <!-- mini calendrier, au pied de la barre, repliable -->
+    <div class="side-section mini-cal" id="miniCal">
+      <div class="mini-head">
+        <button type="button" class="mini-fold" id="miniFold" aria-controls="miniGrid" aria-expanded="false">
+          <span class="mini-title" id="miniTitle"></span>
+          <svg class="mini-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+        </button>
+        <div class="mini-nav">
+          <button class="mini-arrow" id="miniPrev" title="Mois précédent"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="mini-arrow" id="miniNext" title="Mois suivant"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </div>
   </aside>
   <!-- fond sombre quand le tiroir de la barre latérale est ouvert (mobile) -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -22936,6 +22948,16 @@ function formatDue(due) {
 
 /* ---------- Mini calendrier ---------- */
 let miniCursor = new Date();
+// ouvert ou replié : retenu sur chaque appareil, pas synchronisé
+const MINI_KEY = 'mon-agenda-minical';
+let miniOpen = false;
+try { miniOpen = localStorage.getItem(MINI_KEY) === '1'; } catch (e) {}
+function toggleMiniCal() {
+  miniOpen = !miniOpen;
+  try { localStorage.setItem(MINI_KEY, miniOpen ? '1' : '0'); } catch (e) {}
+  miniCursor = new Date(cursor);      // on rouvre toujours sur le mois affiché
+  renderMiniCal();
+}
 function isoWeek(d) {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
   const dayNum = t.getUTCDay() || 7;
@@ -22944,6 +22966,9 @@ function isoWeek(d) {
   return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
 }
 function renderMiniCal() {
+  $('miniCal').classList.toggle('open', miniOpen);
+  $('miniFold').setAttribute('aria-expanded', miniOpen);
+  $('miniFold').title = miniOpen ? 'Replier le calendrier' : 'Ouvrir le calendrier';
   $('miniTitle').textContent = `${MONTHS[miniCursor.getMonth()]} ${miniCursor.getFullYear()}`;
   const first = new Date(miniCursor.getFullYear(), miniCursor.getMonth(), 1);
   const gridStart = startOfWeek(first);
@@ -39723,6 +39748,7 @@ $('prioPicker').onclick = e => { const b = e.target.closest('button'); if (b) se
 $('saveBtn').onclick = saveItem;
 $('deleteBtn').onclick = deleteItem;
 
+$('miniFold').onclick = toggleMiniCal;
 $('miniPrev').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), miniCursor.getMonth() - 1, 1); renderMiniCal(); };
 $('miniNext').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), miniCursor.getMonth() + 1, 1); renderMiniCal(); };
 
