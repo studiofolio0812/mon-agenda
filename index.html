@@ -514,9 +514,7 @@
   /* fenêtre dossier : aperçu + onglets Couleur/Icône */
   .folder-preview { display: grid; place-items: center; padding: 8px 0 6px; }
   .folder-name-input { display: block; width: 70%; margin: 0 auto 4px; text-align: center; font-size: var(--t-texte); }
-  .folder-tabs { display: flex; gap: 18px; justify-content: center; border-bottom: 1px solid var(--border); margin: 10px 0 14px; }
-  .folder-tabs button { background: none; border: none; padding: 6px 2px; font-size: var(--t-call); color: var(--text-soft); border-bottom: 2px solid transparent; cursor: pointer; }
-  .folder-tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+  .folder-tabs { margin: 10px 0 14px; } .folder-tabs button { flex: 1; min-height: 34px; font-size: var(--t-call); }
   .folder-icon-grid { max-height: 180px; overflow-y: auto; }
   .folder-icon-grid button { color: var(--text-soft); }
   .folder-icon-grid button.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
@@ -1042,6 +1040,12 @@
   .canvas:has(.notes3) { padding: 0; overflow: hidden; }
   .notes3 { display: flex; height: 100%; min-height: 0; background: var(--bg); }
   .n3-side { width: 236px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px 8px 24px; display: flex; flex-direction: column; gap: 1px; }
+  /* colonnes de Notes : on tire le trait pour changer la largeur, un bouton cache les dossiers */
+  .n3-tr { flex: none; width: 11px; margin: 0 -4px 0 -7px; position: relative; z-index: 3; cursor: col-resize; touch-action: none; }
+  .n3-tr:hover::after, .n3-tr:focus-visible::after, .n3-tr.tire::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--text-soft); } .n3-tr:focus-visible { outline: none; }
+  .notes3.sans-dos .n3-side, .notes3.sans-dos .n3-tr[data-t="a"] { display: none; }
+  .n3-dos { flex: none; width: 30px; height: 30px; margin: -4px 0 -4px -6px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: none; color: var(--text-soft); cursor: pointer; } .n3-dos:hover { background: var(--surface-2); color: var(--text); } .n3-dos:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .n3-larg { margin-top: auto; } .n3-larg button { margin-top: 14px; }
   .n3-smart-group { display: flex; flex-direction: column; gap: 1px; margin-bottom: 4px; }
   .n3-smart { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; font: inherit; font-size: var(--t-call); color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
   .n3-smart:hover { background: var(--surface-2); }
@@ -2272,7 +2276,7 @@
     .pt-v.vide { display: none; } .tsk-l > button.pt-v, .pt-name.sub > button.pt-v { order: 2; min-width: 32px; min-height: 32px; } .tsk-cadre.plein { padding: 10px 12px; }
     .tsk-c > .tsk-cadre.liste { padding: 4px 12px; } .tsk-c > .tsk-cadre.tableau { padding: 0; overflow: hidden; }
     .tsp .tsp-c, .tsp-r, .tsp-seg button, .tsp-m > button:first-child { min-height: 42px; }
-    .pt-niv { order: 0; margin: 0 0 10px; width: 100%; overflow-x: auto; scrollbar-width: none; } .pt-barre .sec-tabs { width: calc(100% + 24px); }
+    .pt-niv { order: 0; margin: 0 0 10px; width: 100%; overflow-x: auto; scrollbar-width: none; }
     .ptable .pt-1, .ptable th:first-child { position: sticky; left: 0; z-index: 1; background-color: var(--surface); } .pt-name { max-width: 62vw; padding-left: calc(var(--s, 0) * 16px); }
     .ptable th:first-child, .pt-1 { padding-left: 8px !important; } .pt-name > button.pt-v { margin-left: -4px; } .pt-name.sub > button.pt-v { margin-left: 0; } .ptr-e .pt-1 { background: linear-gradient(var(--pt), var(--pt)) var(--surface) !important; }
     .fb-b, .fb-0 { gap: 0; } .fb-b { min-height: 32px; padding: 2px 9px; } .fb-0 { padding-left: 9px; } .fb-b svg, .fb-l1 { display: none; } .fb-l2 { display: inline; }
@@ -2470,10 +2474,8 @@
   .health-today label { text-transform: none; letter-spacing: 0; }
   .health-today .health-check { color: var(--text-soft); font-weight: 400; margin: 0; }
   .health-today input[type="checkbox"] { width: 15px; height: 15px; flex: 0 0 auto; }
-  .htabs { display: flex; gap: 8px; }
-  .htabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 104px; min-height: 48px; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); font: 500 var(--t-corps)/1.25 var(--font-sans); cursor: pointer; }
-  .htabs em { font: italic 400 12.5px/1.25 var(--font-sans); color: var(--text-soft); }
-  .htabs button:hover { background: var(--surface-2); } .htabs button.on { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; } .htabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .htabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 104px; min-height: 46px; padding: 4px 12px; }
+  .htabs em { font: 400 var(--t-note)/1.25 var(--font-sans); color: var(--text-soft); }
   @media (max-width: 640px) { .htabs { flex: 1 0 100%; } .htabs button { flex: 1 1 0; min-width: 0; padding: 5px 4px; } }
 
   .hday { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -2534,11 +2536,6 @@
   .hsave-btn:hover { opacity: .9; }
   .hsec-soon { font-size: var(--t-call); color: var(--text-soft); padding: 20px; text-align: center; }
   /* ---- Santé : onglet « Tendances » (sous-onglets, un thème à la fois) ---- */
-  .htrend-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
-  .htrend-tab { font: inherit; font-size: var(--t-call); font-weight: 600; color: var(--text-soft); background: var(--surface-2, rgba(0,0,0,.04)); border: 1px solid var(--border); border-radius: 999px; padding: 6px 15px; cursor: pointer; transition: all .12s; }
-  .htrend-tab:hover { color: var(--text); }
-  .htrend-tab.on { background: var(--text); color: var(--surface); border-color: var(--text); }
-  :root[data-theme="dark"] .htrend-tab.on { background: var(--accent, #c9b9a3); color: #1b1712; border-color: var(--accent, #c9b9a3); }
   .htrend-stack { display: flex; flex-direction: column; gap: 14px; }
   .htrend-stack .health-card { margin: 0; }
   /* penchant des signaux : barre empilée activation / mixte / ralentissement */
@@ -2842,10 +2839,18 @@
   @media (max-width: 640px) { .hm-punch { width: 100%; } .hm-in { font-size: var(--t-t3); } }
 
   /* ---- Espace Coréen ---- */
-  .ko-tabs { display: flex; gap: 6px; margin: 16px 0 4px; flex-wrap: wrap; }
-  .ko-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); border-radius: var(--radius-md); padding: 8px 14px; font-size: var(--t-corps); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .ko-tab:hover { border-color: var(--accent); color: var(--accent); }
-  .ko-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  /* barre d'onglets : la même partout (fiches et Réglages : .ft-tabs) */
+  .ko-tabs, .sec-tabs, .folder-tabs, .htabs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+  .ko-tabs button, .sec-tab, .folder-tabs button, .htabs button { border: 0; border-radius: 8px; background: none; color: var(--text-soft); font: 500 var(--t-corps)/1.25 var(--font-sans); white-space: nowrap; cursor: pointer; }
+  .ko-tabs button:hover, .sec-tab:hover, .folder-tabs button:hover, .htabs button:hover { color: var(--text); }
+  .ko-tabs button.on, .sec-tab.on, .folder-tabs button.on, .htabs button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px oklch(22% 0.015 260 / .12); }
+  .ko-tabs button:focus-visible, .folder-tabs button:focus-visible, .htabs button:focus-visible, .ko-sous button:focus-visible, .htrend-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ko-tabs { margin: 16px 0 0; } .ko-tabs button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 8px; } .ko-tabs .kico { opacity: .85; }
+  /* choix à l'intérieur d'un onglet */
+  .ko-sous, .htrend-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  .ko-sous button, .htrend-tab { min-height: 32px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--text-soft); font: 400 var(--t-call) var(--font-sans); cursor: pointer; }
+  .ko-sous button:hover, .htrend-tab:hover { color: var(--text); } .ko-sous button.on, .htrend-tab.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+  @media (max-width: 640px) { .ko-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .ko-tabs .kico { display: none; } .ko-tabs button, .ko-sous button, .htrend-tab { min-height: 40px; } }
   .ko-langsw { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; align-self: center; }
   .ko-lang { border: none; background: none; color: var(--text-soft); border-radius: 999px; padding: 6px 14px; font-size: var(--t-corps); cursor: pointer; font-weight: 500; }
   .ko-lang:hover { color: var(--accent); }
@@ -3196,11 +3201,6 @@
   .ko-prog-line { display: flex; align-items: center; gap: 12px; margin-top: 16px; max-width: 760px; }
   .ko-prog-pct { font-size: var(--t-call); color: var(--text-soft); white-space: nowrap; }
   .kico { vertical-align: -0.15em; flex: none; }
-  .ko-tab { display: inline-flex; align-items: center; gap: 7px; }
-  .ko-tab .kico { opacity: .85; }
-  .ko-tabs-sep { width: 1px; align-self: stretch; background: var(--border); margin: 3px 4px; }
-  .ko-tab.legacy { opacity: .72; font-size: var(--t-call); }
-  .ko-tab.legacy .kico { opacity: .6; }
   /* leçon : hero + étapes numérotées */
   .ko-lec-hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 40px); align-items: start; border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 4px; }
   .ko-lec-kicker { font-size: var(--t-note); text-transform: uppercase; letter-spacing: .05em; color: var(--text-faint); margin-bottom: 6px; }
@@ -5158,10 +5158,8 @@
   .sec-head .qa-row { padding-top: 5px; padding-bottom: 5px; }
   .sec-head .qa-preview.show { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: var(--shadow); }
   .sec-btn svg { flex: none; }
-  .sec-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 0 0 14px; }
-  .sec-tab { padding: 6px 12px; border: 0; border-radius: 8px; background: none; font: 400 var(--t-corps) var(--font-sans); color: var(--text-soft); cursor: pointer; white-space: nowrap; }
-  .sec-tab:hover { background: var(--surface-2); }
-  .sec-tab.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+  .sec-tabs { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 0 14px; }
+  .sec-tab { min-height: 32px; padding: 0 14px; }
   .sec-tab i { font-style: normal; font-weight: 400; color: var(--text-faint); margin-left: 3px; }
   .sec-btn:focus-visible, .sec-tab:focus-visible, .qa-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sec-search { display: flex; align-items: center; gap: 9px; margin: 0; flex: 1; min-width: 0; min-height: 38px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-faint); }
@@ -5481,9 +5479,8 @@
     .sec-head .space-title { flex: 1; }
     .sec-head .space-sum { order: 9; flex: 1 0 100%; }
     .sec-head .space-sum:empty { display: none; }
-    .sec-tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 12px; padding: 0 12px; scrollbar-width: none; }
-    .sec-tabs::-webkit-scrollbar { display: none; }
-    .sec-tab { flex: none; }
+    .sec-tabs { width: 100%; }
+    .sec-tab { flex: 1 1 0; padding: 0 6px; }
     .ht-rec, .tbl-row .sub-chev-gap { display: none; }
   }
 
@@ -26273,7 +26270,7 @@ function renderNotesSide() {
   const tops = foldersInParent('').filter(x => (notesFilter === '__hidden__') ? true : !x.hidden).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   side.innerHTML = `<div class="n3-smart-group">${n3SmartHtml()}</div>
     <div class="n3-fold-head"><span>Dossiers</span><button class="n3-add-fold" onclick="openFolderModal()" title="Nouveau dossier">${ICON_PLUS}</button></div>
-    <div class="n3-tree" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'',this)">${tops.length ? tops.map(f => n3FolderNode(f, 0)).join('') : '<div class="n3-side-empty">Aucun dossier.<br>Clique sur ＋ pour en créer.</div>'}</div>`;
+    <div class="n3-tree" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'',this)">${tops.length ? tops.map(f => n3FolderNode(f, 0)).join('') : '<div class="n3-side-empty">Aucun dossier.<br>Clique sur ＋ pour en créer.</div>'}</div>${(state.notesCols || {}).a || (state.notesCols || {}).b ? `<div class="n3-larg">${videLien("Largeurs d'origine", 'ncOrigine()')}</div>` : ''}`;
 }
 function n3RowHtml(n) {
   const sel = (editingNote && n.id === editingNote) ? ' sel' : '';
@@ -26294,10 +26291,10 @@ function n3RowHtml(n) {
 }
 function renderNotesList() {
   const box = document.getElementById('n3List'); if (!box) return;
-  const list = notesFilteredList();
+  const list = notesFilteredList(), sansDos = !!(state.notesCols || {}).cache;
   // la recherche n'est construite qu'une fois : elle garde le curseur pendant la frappe
   if (!document.getElementById('n3Body')) box.innerHTML = `<div class="n3-search">${notesSearchHtml()}</div><div id="n3Body"></div>`;
-  document.getElementById('n3Body').innerHTML = `<div class="n3-list-head"><span class="n3-list-title">${notesQuery.trim() ? 'Résultats' : esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span>${!notesQuery.trim() && folderById(notesFilter) ? `<button type="button" class="n3-new n3-mod" onclick="openFolderModal('${notesFilter}')" title="Modifier le dossier" aria-label="Modifier le dossier">${ICON_GEAR}</button>` : ''}<button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Note</button></div>
+  document.getElementById('n3Body').innerHTML = `<div class="n3-list-head"><button type="button" class="n3-dos" aria-expanded="${!sansDos}" aria-label="${sansDos ? 'Montrer' : 'Cacher'} les dossiers" title="${sansDos ? 'Montrer' : 'Cacher'} les dossiers" onclick="ncDossiers()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.500 5v14"/></svg></button><span class="n3-list-title">${notesQuery.trim() ? 'Résultats' : esc(notesFilterLabel())}</span><span class="n3-list-count">${list.length}</span>${!notesQuery.trim() && folderById(notesFilter) ? `<button type="button" class="n3-new n3-mod" onclick="openFolderModal('${notesFilter}')" title="Modifier le dossier" aria-label="Modifier le dossier">${ICON_GEAR}</button>` : ''}<button class="n3-new" onclick="notesNewNote()" title="Nouvelle note">${ICON_PLUS} Note</button></div>
     <div class="n3-rows">${list.length ? list.map(n3RowHtml).join('') : '<div class="n3-rows-empty">' + (notesQuery.trim() ? 'Aucune note ne correspond.' : 'Aucune note ici.') + '</div>'}</div>`;
 }
 function notesPick(id) { if (isNoteDocked()) noteFlush(); openNote(id); }
@@ -26323,11 +26320,39 @@ function nmobSearchSync() {
   home.hidden = !!q;
   res.innerHTML = q ? (list.length ? `<div class="n3-rows nmob-rows">${list.map(n3RowHtml).join('')}</div>` : '<div class="space-empty">Aucune note ne correspond.</div>') : '';
 }
+/* Colonnes de Notes (préfixe nc) : state.notesCols = { a: largeur des dossiers, b: largeur de la liste, cache: dossiers cachés } */
+const NC_LIM = { a: [170, 420, 34], b: [220, 560, 44] };   // mini, maxi, part maximale de la page en %
+const ncStyle = t => { const v = (state.notesCols || {})[t]; return v ? ` style="width:min(${v}px, ${NC_LIM[t][2]}%)"` : ''; };
+const ncCol = t => $(t === 'a' ? 'n3Side' : 'n3List');
+function ncPoser(t, v) {
+  const [min, max, part] = NC_LIM[t], c = ncCol(t), n = Math.round(Math.max(min, Math.min(max, c.parentNode.clientWidth * part / 100, v)));
+  (state.notesCols || (state.notesCols = {}))[t] = n;
+  c.style.width = `min(${n}px, ${part}%)`; dockSync();   // la note ouverte suit sa colonne
+}
+function ncTirer(e) {
+  if (e.button) return; e.preventDefault();
+  const g = e.currentTarget, t = g.dataset.t, x = e.clientX, l0 = ncCol(t).getBoundingClientRect().width; let bouge = false;
+  g.setPointerCapture(e.pointerId); g.classList.add('tire');
+  g.onpointermove = v => { if (!bouge && Math.abs(v.clientX - x) < 3) return; bouge = true; ncPoser(t, l0 + v.clientX - x); };
+  g.onpointerup = g.onpointercancel = () => { g.onpointermove = g.onpointerup = g.onpointercancel = null; g.classList.remove('tire'); if (bouge) { save(); renderNotesSide(); } };
+}
+function ncClavier(e) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); e.stopPropagation();
+  const t = e.currentTarget.dataset.t; ncPoser(t, ncCol(t).getBoundingClientRect().width + (e.key === 'ArrowLeft' ? -16 : 16)); save(); renderNotesSide();
+}
+function ncDossiers() {
+  const c = state.notesCols || (state.notesCols = {}); c.cache = !c.cache; save();
+  canvas.querySelector('.notes3').classList.toggle('sans-dos', c.cache); renderNotesList(); dockSync();
+  const b = canvas.querySelector('.n3-dos'); if (b) b.focus({ preventScroll: true });
+}
+function ncOrigine() { const c = state.notesCols || {}; delete c.a; delete c.b; save(); ['a', 'b'].forEach(t => { ncCol(t).style.width = ''; }); renderNotesSide(); dockSync(); }
+Object.assign(window, { ncTirer, ncClavier, ncDossiers, ncOrigine });
 function renderNotesSpace() {
   if (isMobile()) return renderNotesSpaceMobile();
-  canvas.innerHTML = `<div class="notes3">
-      <aside class="n3-side" id="n3Side"></aside>
-      <div class="n3-list" id="n3List"></div>
+  const nc = state.notesCols || {}, tr = (t, l) => `<div class="n3-tr" data-t="${t}" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur ${l}" title="Tirer pour changer la largeur" onpointerdown="ncTirer(event)" onkeydown="ncClavier(event)"></div>`;
+  canvas.innerHTML = `<div class="notes3 ${nc.cache ? 'sans-dos' : ''}">
+      <aside class="n3-side" id="n3Side"${ncStyle('a')}></aside>${tr('a', 'des dossiers')}
+      <div class="n3-list" id="n3List"${ncStyle('b')}></div>${tr('b', 'de la liste')}
       <div class="n3-editor" id="n3Editor">${notesSel !== null ? '' : notesRecentHtml()}</div>
     </div>`;
   renderNotesSide();
@@ -29361,7 +29386,7 @@ function koStreak() {
 }
 
 let koSession = null; // session de révision en cours (non sauvegardée)
-function koSetTab(t) { const k = koData(); k.tab = t; k.openLesson = null; save(); render(); }
+function koSetTab(t) { const k = koData(); k.tab = t === 'entrainer' ? k.entr || 'cartes' : t; k.openLesson = null; save(); render(); }
 window.koSetTab = koSetTab;
 function koSetCat(c) { const k = koData(); k.cat = c; koSession = null; save(); render(); }
 window.koSetCat = koSetCat;
@@ -30085,9 +30110,14 @@ const KO_EXOS = [
 ];
 
 /* ---- Rendu de l'espace ---- */
-function koTabBtn(id, label, ico, legacy) {
-  const k = koData();
-  return `<button class="ko-tab ${k.tab === id ? 'on' : ''} ${legacy ? 'legacy' : ''}" onclick="koSetTab('${id}')">${kico(ico, 15)}<span>${label}</span></button>`;
+/* Onglets de Langues : [clé, libellé, dessin, sous-onglets]. k.tab garde la clé de la page ouverte (celle du sous-onglet s'il y en a). */
+const KO_ONGLETS = [['cours', 'Cours', 'cours', [['cours', 'Leçons'], ['hangeul', 'Hangeul']]], ['vocab', 'Vocabulaire', 'vocab'], ['phrases', 'Mes phrases', 'cartes'],
+  ['entrainer', "S'entraîner", 'train', [['cartes', 'Cartes'], ['train', 'Train'], ['prononciation', 'Prononciation']]], ['traduction', 'Traduction', 'trad'], ['progression', 'Progrès', 'progress']];
+function koOngletsHtml(hasHangeul) {
+  const k = koData(), dans = o => o[3] ? o[3].some(x => x[0] === k.tab) : o[0] === k.tab, cur = KO_ONGLETS.find(dans) || KO_ONGLETS[0];
+  const sous = (cur[3] || []).filter(x => x[0] !== 'hangeul' || hasHangeul), btn = (id, label, on, ico) => `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" onclick="koSetTab('${id}')">${ico ? kico(ico, 15) : ''}<span>${label}</span></button>`;
+  return `<div class="ko-tabs" role="group" aria-label="Parties du cours">${KO_ONGLETS.map(o => btn(o[0], o[1], o === cur, o[2])).join('')}</div>`
+    + (sous.length > 1 ? `<div class="ko-sous" role="group" aria-label="${cur[1]}">${sous.map(([id, l]) => btn(id, l, k.tab === id)).join('')}</div>` : '');
 }
 function koReviserHtml() {
   const k = koData();
@@ -31368,11 +31398,12 @@ function renderKoreanSpace() {
   const valides = ['cours', 'hangeul', 'vocab', 'phrases', 'prononciation', 'traduction', 'cartes', 'train', 'progression'];
   let tab = valides.includes(k.tab) ? k.tab : 'cours';
   if (tab === 'hangeul' && !hasHangeul) tab = 'cours'; // l'onglet alphabet n'existe que pour le coréen
+  if (['cartes', 'train', 'prononciation'].includes(tab)) k.entr = tab;   // dernier exercice, rouvert par « S'entraîner »
   if (k.tab !== tab) k.tab = tab;                       // garde la surbrillance d'onglet cohérente
   const titre = koMeta('titre') || ('Mon cours ' + koDeCible());
   const sw = LANGUES.map(l => `<button class="ko-lang ${l.id === lang ? 'on' : ''}" onclick="koSetLang('${l.id}')">${esc(l.titre)}</button>`).join('');
   const head = `<div class="space-head"><span class="space-title">${esc(def.natif)} <span class="space-title-sub">${esc(titre)}</span></span><span style="flex:1"></span><div class="ko-langsw">${sw}</div></div>`;
-  const tabs = `<div class="ko-tabs">${koTabBtn('cours', 'Cours', 'cours')}${hasHangeul ? koTabBtn('hangeul', 'Hangeul', 'hangeul') : ''}${koTabBtn('vocab', 'Vocabulaire', 'vocab')}${koTabBtn('phrases', 'Mes phrases', 'cartes')}${koTabBtn('prononciation', 'Prononciation', 'train')}${koTabBtn('traduction', 'Traduction', 'trad')}${koTabBtn('cartes', 'Cartes', 'cartes')}${koTabBtn('train', 'Train', 'train')}${koTabBtn('progression', 'Progrès', 'progress')}</div>`;
+  const tabs = koOngletsHtml(hasHangeul);
   // le cours de cette langue n'est pas (encore) chargé : état unique (chargement ou erreur), avec le sélecteur de langue toujours visible
   if (COURS === null) {
     if (!COURS_LOADING && !COURS_ERR) loadCours(lang);
