@@ -3337,8 +3337,8 @@
   .ko-home-done { font-size: var(--t-call); color: var(--text-soft); display: flex; align-items: center; gap: 6px; }
   .hw-muted { font-size: var(--t-call); color: var(--text-faint); }
   /* ---- Espace Objectifs ---- */
-  .obj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
-  .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 16px 14px; box-shadow: var(--shadow-sm); }
+  .obj-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1080px; margin-top: 16px; }
+  .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px 14px; container-type: inline-size; }
   .obj-card.done { opacity: .6; }
   .obj-card-top { display: flex; align-items: flex-start; gap: 14px; }
   .obj-ring { position: relative; flex: 0 0 auto; width: 52px; height: 52px; display: grid; place-items: center; }
@@ -3365,34 +3365,44 @@
   .obj-chip-x:hover { color: #d0574f; }
   .obj-add { background: transparent; border: 1px dashed var(--border-strong); border-radius: 999px; padding: 3px 11px; font-size: var(--t-note); color: var(--text-soft); cursor: pointer; font-family: var(--font-sans); }
   .obj-add:hover { border-color: var(--accent); color: var(--accent); }
-  .ob-h { display: flex; align-items: center; gap: 8px; } .ob-tt { flex: 1; min-width: 0; margin: 0 4px; }
+  .ob-h { display: flex; align-items: center; gap: 8px; } .ob-tt { flex: 1; min-width: 0; }
   .ob-pt { flex: none; width: 11px; height: 11px; border-radius: 4px; }
   .ob-t { display: block; width: 100%; padding: 2px 0; border: 0; background: none; text-align: left; font: 600 var(--t-t2b)/1.35 var(--font-sans); color: var(--text); cursor: pointer; overflow-wrap: anywhere; }
   .obj-card.done .ob-t { text-decoration: line-through; }
   .ob-s, .ob-note { font-size: var(--t-call); line-height: 1.5; color: var(--text-soft); overflow-wrap: anywhere; } .ob-s .late { color: #c0504a; font-weight: 500; } .ob-note { margin-top: 10px; white-space: pre-wrap; }
-  .ob-rs { margin-top: 10px; }
-  .ob-r { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--border); font-size: var(--t-corps); }
-  .ob-n { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ob-n small { display: block; margin-top: 5px; font-size: var(--t-call); line-height: 1.4; color: var(--text-soft); font-variant-numeric: tabular-nums; } .ob-n small b { font-weight: 600; color: var(--text); } .ob-n .etq { border: 0; cursor: pointer; max-width: 100%; }
   .ob-l { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ob-l:hover { text-decoration: underline; }
   .ob-c { padding: 4px 6px; font: 400 var(--t-call) var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-soft); white-space: nowrap; } .ob-c b { font-weight: 600; color: var(--text); }
   .ob-cb { border: 1px solid var(--border); border-radius: 7px; background: var(--surface); cursor: pointer; } .ob-cb:hover { border-color: var(--border-strong); background: var(--surface-2); }
   .ob-v { box-sizing: border-box; width: 74px; height: 30px; padding: 2px 6px; }
   .ob-x { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-soft); font-size: var(--t-t3); cursor: pointer; } .ob-x:hover { background: var(--surface-2); color: var(--text); }
-  .ob-a { flex: none; width: 30px; height: 30px; } .ob-a svg { display: block; }
   .ob-plus { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px 0 0; border: 0; background: none; color: var(--text-soft); font: 400 var(--t-corps) var(--font-sans); cursor: pointer; } .ob-plus:hover { color: var(--text); }
-  .ob-r:last-of-type + .ob-plus { width: 100%; border-top: 1px solid var(--border); }
   .ob-d { border-top: 1px solid var(--border); }
   .ob-dh { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text); font: 400 var(--t-corps) var(--font-sans); text-align: left; cursor: pointer; } .ob-dh > span:first-of-type { flex: 1; } .ob-dh svg { flex: none; color: var(--text-soft); }
   .ob-dn { font-size: var(--t-call); color: var(--text-soft); font-variant-numeric: tabular-nums; } .ob-dh > svg:last-child { transition: transform .15s; } .ob-dh[aria-expanded="true"] > svg:last-child { transform: rotate(90deg); }
-  .ob-d .op { margin: 0; padding: 0 0 8px; border-top: 0; }
-  .ob-d .op-r { flex-wrap: wrap; gap: 6px 12px; padding: 9px 0; }
-  .op-l { flex: 1 0 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 0 2px 30px; font-size: var(--t-call); color: var(--text-soft); font-variant-numeric: tabular-nums; }
-  .op-l .etq { min-width: 0; border: 0; cursor: pointer; font-size: var(--t-call); } .op-l > span { flex: none; } .op-l b { font-weight: 600; color: var(--text); }
+  .cj-c { display: grid; gap: 26px 56px; margin: 22px 0 18px; } .cj-c > div { min-width: 0; } @container (min-width: 640px) { .cj-c { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+  .cj-h { display: flex; align-items: center; gap: 6px; min-height: 32px; margin-bottom: 4px; padding: 0; border: 0; background: none; color: var(--text-soft); font: 600 var(--t-call)/1.4 var(--font-sans); } button.cj-h { cursor: pointer; } .cj-h svg { transition: transform .15s; } .cj-h[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .cj-r { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; padding: 3px 0; font-size: var(--t-corps); }
+  .cj-r::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border-strong); } .cj-r.fa::before { background: var(--cj); }
+  .cj-r:first-child::before { top: 23px; } .cj-r:last-child::before { bottom: auto; height: 23px; } .cj-r:first-child:last-child::before { display: none; }
+  .cj-r.ac:not(:first-child)::before { background: linear-gradient(var(--cj) 23px, var(--border-strong) 23px); }
+  .cj-o { position: relative; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--cji); cursor: pointer; } .cj-o::before { content: ''; position: absolute; inset: -11px; } .cj-o svg { width: 14px; height: 14px; }
+  .cj-o:hover { border-color: var(--cj); } .fa .cj-o { background: var(--cj); border-color: var(--cj); } .ac .cj-o { border-color: var(--cj); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cj) 24%, var(--surface)); }
+  .cj-n { min-height: 40px; padding: 6px 0; border: 0; background: none; color: var(--text); font: 400 var(--t-corps)/1.4 var(--font-sans); text-align: left; overflow-wrap: anywhere; cursor: pointer; } .fa .cj-n { color: var(--text-soft); } .ac .cj-n { font-weight: 700; font-size: var(--t-t3); }
+  .cj-r:has(.cj-d) .cj-o, .cj-r:has(.cj-d) .et-q { align-self: start; margin-top: 9px; } .cj-r .op-dat { width: auto; }
+  .cj-d { grid-column: 2 / 4; padding: 0 0 12px; min-width: 0; } .cj-dl { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: var(--t-call); color: var(--text-soft); font-variant-numeric: tabular-nums; } .cj-dl > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cj-dl b { font-weight: 600; color: var(--text); } .cj-d .op-tk { margin-left: 0; }
+  .cj-p { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .cj-p:hover { text-decoration: underline; }
+  .cj-b { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--text) 9%, var(--surface)); overflow: hidden; } .cj-b i { display: block; height: 100%; border-radius: 9px; } .cj-d .cj-b { margin: 4px 0; }
+  .cj-s { padding: 6px 0 12px; font-size: var(--t-corps); } .cj-s > div:first-child { display: flex; align-items: center; gap: 4px; min-height: 38px; } .cj-sn { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cj-sn .etq { border: 0; cursor: pointer; max-width: 100%; } .cj-s .ob-x { margin-right: -6px; }
+  /* ordinateur : l'étiquette en long sur sa ligne, le compte et la barre dessous (demande du 2027-01-01) */
+  @container (min-width: 640px) { .cj-s { padding: 4px 0 16px; } .cj-s > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; } .cj-sn { grid-area: 1 / 1 / 2 / 3; } .cj-s .ob-x { grid-area: 2 / 2; } .cj-s .ob-c:not(.ob-cb) { grid-area: 2 / 1; padding: 0; } .cj-s .ob-cb { grid-area: 2 / 1; justify-self: start; }
+    .cj-sn .etq, .cj-sn .ob-l { display: flex; width: 100%; box-sizing: border-box; padding: 7px 12px; border-radius: 8px; font-size: var(--t-corps); } .cj-sn .ob-l { background: var(--hf, var(--surface-2)); color: var(--hi, inherit); } .cj-s .cj-b { margin-top: 4px; } }
+  .cj-h:focus-visible, .cj-o:focus-visible, .cj-n:focus-visible, .cj-p:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; } .cj-o:focus-visible { border-radius: 50%; }
+  @media (max-width: 640px) { .obj-card { padding: 18px 16px 10px; } }
   .ob-q { padding: 0 0 12px; } .ob-q label { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 4px 12px; align-items: start; margin: 0 0 8px; font-size: var(--t-call); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-soft); } .ob-q label > span { padding-top: 8px; }
   .ob-q textarea { width: 100%; box-sizing: border-box; min-height: 36px; padding: 7px 10px; resize: none; overflow: hidden; font: 400 var(--t-corps)/1.45 var(--font-sans); } .ob-q input { width: auto; justify-self: start; margin: 0; }
   .ob-f { padding: 12px; margin: 8px 0; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); } .ob-f label { display: block; margin: 0; min-width: 0; font-size: var(--t-call); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-soft); } .ob-f input { box-sizing: border-box; width: 100%; margin-top: 4px; }
   .ob-f4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; } .ob-err { min-height: 18px; margin-top: 6px; font-size: var(--t-call); color: #c0504a; } .ob-fb { display: flex; justify-content: flex-end; gap: 8px; }
-  @media (max-width: 760px) { .ob-q label { grid-template-columns: minmax(0, 1fr); } .ob-q label > span { padding-top: 0; } .ob-r { gap: 12px; } .ob-cb, .ob-x { min-height: 36px; } .ob-x { width: 34px; } .ob-f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .ob-q label { grid-template-columns: minmax(0, 1fr); } .ob-q label > span { padding-top: 0; } .ob-cb, .ob-x { min-height: 36px; } .ob-x { width: 34px; } .ob-f4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .obj-empty { text-align: center; color: var(--text-soft); padding: 48px 20px; max-width: 460px; margin: 0 auto; }
   .obj-empty-ico { color: var(--border-strong); margin-bottom: 8px; }
   .obj-empty p { margin: 6px 0; font-size: var(--t-corps); }
@@ -27747,21 +27757,50 @@ function opRelier(pid, sid, btn) {
   });
 }
 Object.assign(window, { opNouveau, opAjout, opCoche, opDate, opMenu, opTache, opFinTaches, opRelier });
-// une ligne de palier, la même dans l'objectif et dans la fiche du projet
-function opLigne(o, s, dansProjet) {
-  const l = opLien(s), fait = opFait(s), ech = opEch(s), sous = dansProjet ? [o.title, l && l.nom || 'tout le projet'].filter(Boolean).join(' · ') : '', compte = l && l.total && !fait ? `<span class="et-n" title="Tâches faites">${l.done}/${l.total}</span>` : '';
-  return `<div class="op-r ${fait ? 'done' : ''}"><button class="op-c" role="checkbox" aria-checked="${fait}" aria-label="${esc(s.title)}" onclick="opCoche('${o.id}','${s.id}')">${fait ? ftSvg(FT_ICO.ok) : ''}</button><span class="op-t">${esc(s.title)}${sous ? `<small>${esc(sous)}</small>` : ''}</span>${opDat === s.id ? `<input type="date" class="op-dat" aria-label="Date du palier" value="${esc(s.due || '')}" onchange="opDate('${o.id}','${s.id}',this.value)">` : ech ? `<span class="et-q ${!fait && ech < ymd(new Date()) ? 'late' : ''}">${esc(fmtDateShort(ech))}</span>` : ''}${dansProjet ? compte : ''}<button class="et-b" data-op="${s.id}" aria-label="Options du palier ${esc(s.title)}" onclick="opMenu('${o.id}','${s.id}',this)">${ftSvg(FT_ICO.dots)}</button>${!dansProjet && l ? `<div class="op-l"><button class="etq" style="${etqStyle(etqProj(l.p))}" onclick="openPage('projects','${l.p.id}')" title="Ouvrir le projet"><span class="etq-t">${esc(l.p.name)}${l.nom ? ' · ' + esc(l.nom) : ''}</span></button>${l.total && !fait ? `<span><b>${l.done}</b> sur ${l.total} tâche${l.total > 1 ? 's' : ''}</span>` : ''}</div>` : ''}</div>`
-    + (opTk === s.id && l ? `<div class="op-tk"><p>Tâches qui comptent pour ce palier</p>${topLevelTasks(state.tasks.filter(t => t.projectId === l.p.id)).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)).map(t => `<label><input type="checkbox" value="${t.id}" ${(s.taskIds || []).includes(t.id) ? 'checked' : ''} onchange="opTache('${o.id}','${s.id}','${t.id}',this.checked)"><span>${esc(t.title || 'Sans titre')}${t.done ? ' (faite)' : ''}</span></label>`).join('')}<button class="btn-ghost" onclick="opFinTaches()">Terminé</button></div>` : '');
+const opTachesHtml = (o, s, l) => `<div class="op-tk"><p>Tâches qui comptent pour ce palier</p>${topLevelTasks(state.tasks.filter(t => t.projectId === l.p.id)).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)).map(t => `<label><input type="checkbox" value="${t.id}" ${(s.taskIds || []).includes(t.id) ? 'checked' : ''} onchange="opTache('${o.id}','${s.id}','${t.id}',this.checked)"><span>${esc(t.title || 'Sans titre')}${t.done ? ' (faite)' : ''}</span></label>`).join('')}<button class="btn-ghost" onclick="opFinTaches()">Terminé</button></div>`;
+// une ligne de palier dans la fiche du projet
+function opLigne(o, s) {
+  const l = opLien(s), fait = opFait(s), ech = opEch(s), sous = [o.title, l && l.nom || 'tout le projet'].filter(Boolean).join(' · '), compte = l && l.total && !fait ? `<span class="et-n" title="Tâches faites">${l.done}/${l.total}</span>` : '';
+  return `<div class="op-r ${fait ? 'done' : ''}"><button class="op-c" role="checkbox" aria-checked="${fait}" aria-label="${esc(s.title)}" onclick="opCoche('${o.id}','${s.id}')">${fait ? ftSvg(FT_ICO.ok) : ''}</button><span class="op-t">${esc(s.title)}${sous ? `<small>${esc(sous)}</small>` : ''}</span>${opDat === s.id ? `<input type="date" class="op-dat" aria-label="Date du palier" value="${esc(s.due || '')}" onchange="opDate('${o.id}','${s.id}',this.value)">` : ech ? `<span class="et-q ${!fait && ech < ymd(new Date()) ? 'late' : ''}">${esc(fmtDateShort(ech))}</span>` : ''}${compte}<button class="et-b" data-op="${s.id}" aria-label="Options du palier ${esc(s.title)}" onclick="opMenu('${o.id}','${s.id}',this)">${ftSvg(FT_ICO.dots)}</button></div>`
+    + (opTk === s.id && l ? opTachesHtml(o, s, l) : '');
 }
 // en tête de l'onglet Tâches d'un projet
 function opProjHtml(p) {
   const l = opDuProjet(p.id); if (!l.length) return '';
-  return `<div class="op op-pj"><div class="op-pj-t">${ftSvg(FT_ICO.flag)}Paliers</div>${l.map(x => opLigne(x.o, x.s, true)).join('')}</div>`;
+  return `<div class="op op-pj"><div class="op-pj-t">${ftSvg(FT_ICO.flag)}Paliers</div>${l.map(x => opLigne(x.o, x.s)).join('')}</div>`;
 }
-function opHtml(o) {
-  return `<div class="op">${opListe(o).map(s => opLigne(o, s)).join('')}
-    ${opNew === o.id ? `<input class="et-add" id="opNewIn" placeholder="Nom du palier, puis Entrée" aria-label="Nom du palier" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();opAjout('${o.id}')}">` : `<button class="ob-plus" onclick="opNouveau('${o.id}')">${ICON_PLUS} Ajouter un palier</button>`}</div>`;
+// ---- le chemin (préfixe cj, maquette A du 2027-01-01) : paliers sur une ligne, puis ce qui fait avancer ----
+let cjOuv = {};   // palier déplié par objectif ; par défaut, le prochain à atteindre
+const cjDate = s => fmtDateShort(s) + (s.slice(0, 4) === ymd(new Date()).slice(0, 4) ? '' : ' ' + s.slice(0, 4));
+const cjProchain = o => (opListe(o).find(s => !opFait(s)) || {}).id || '';
+const cjBarre = (pct, col) => `<div class="cj-b" role="img" aria-label="${pct} %"><i style="width:${Math.min(100, pct)}%;background:${col}"></i></div>`;
+function cjOuvrir(oid, id) { const o = objById(oid); if (!o) return; const a = oid in cjOuv ? cjOuv[oid] : cjProchain(o); cjOuv[oid] = a === id ? '' : id; opDat = null; opTk = null; render(); const b = canvas.querySelector(`[data-cj="${id}"]`); if (b) b.focus({ preventScroll: true }); }
+function cjPalier(o, s, col, prochain, ouvert) {
+  const l = opLien(s), fait = opFait(s), ech = opEch(s), propre = l && (l.et || l.ts), ici = s.id === prochain, retard = !fait && ech && ech < ymd(new Date());
+  const nom = l ? [l.ts && l.ts.length > 1 ? '' : l.nom, l.p.name || 'Sans titre'].filter(Boolean).join(' · ') : '';
+  const lien = l ? `<button class="cj-p" onclick="openPage('projects','${l.p.id}')" title="Ouvrir le projet">${esc(nom)}</button>` : '';
+  const detail = () => `<div class="cj-d">${propre && !fait ? cjBarre(l.total ? Math.round(l.done / l.total * 100) : 0, col) : ''}<div class="cj-dl"><span>${fait ? 'Palier atteint' + (l ? ' avec ' + lien : '') : propre ? (l.total ? `<b>${l.done}</b> sur ${l.total} tâche${l.total > 1 ? 's' : ''}` : 'Aucune tâche') + ' · ' + lien : l ? 'Avance avec ' + lien : 'Relié à aucun projet'}</span><button class="et-b" data-op="${s.id}" aria-label="Options du palier ${esc(s.title)}" onclick="opMenu('${o.id}','${s.id}',this)">${ftSvg(FT_ICO.dots)}</button></div>${opTk === s.id && l ? opTachesHtml(o, s, l) : ''}</div>`;
+  return `<div class="cj-r${fait ? ' fa' : ''}${ici ? ' ac' : ''}"><button class="cj-o" role="checkbox" aria-checked="${fait}" aria-label="${esc(s.title)}" title="${fait ? 'Marquer à atteindre' : 'Marquer atteint'}" onclick="opCoche('${o.id}','${s.id}')">${fait ? ftSvg(FT_ICO.ok) : ''}</button><button class="cj-n" data-cj="${s.id}" aria-expanded="${ouvert}" onclick="cjOuvrir('${o.id}','${s.id}')">${esc(s.title)}</button>${opDat === s.id ? `<input type="date" class="op-dat" aria-label="Date du palier" value="${esc(s.due || '')}" onchange="opDate('${o.id}','${s.id}',this.value)">` : ech ? `<span class="et-q${retard ? ' late' : ''}">${esc(cjDate(ech))}</span>` : ''}${ouvert ? detail() : ''}</div>`;
 }
+function cjPaliers(o, col) {
+  const l = opListe(o), cle = 'ob:pf:' + o.id, on = !plie(cle) || opNew === o.id, p = cjProchain(o), a = o.id in cjOuv ? cjOuv[o.id] : p;
+  return `<div><button class="cj-h" aria-expanded="${on}" onclick="opNew=null;plier('${cle}',${on})">Paliers${ICON_CHEV}</button>${on ? `<div class="cj-l" style="--cj:${col};--cji:${encreSur(col)}">${l.map(s => cjPalier(o, s, col, p, s.id === a)).join('')}</div>
+    ${opNew === o.id ? `<input class="et-add" id="opNewIn" placeholder="Nom du palier, puis Entrée" aria-label="Nom du palier" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();opAjout('${o.id}')}">` : `<button class="ob-plus" onclick="opNouveau('${o.id}')">${ICON_PLUS} Ajouter un palier</button>`}` : ''}</div>`;
+}
+function cjLienMenu(oid, k, id, btn) {
+  const it = (value, label) => ({ value, label, action: true });
+  openStyledMenu(btn, [{ items: [it('voir', k === 'p' ? 'Ouvrir le projet' : 'Voir mes habitudes')] }, { items: [it('delier', 'Délier de cet objectif')] }], null, v => {
+    if (v === 'voir') { if (k === 'p') openPage('projects', id); else openSpace('habits'); return; }
+    const o = objById(oid), c = k === 'p' ? 'projectIds' : 'habitIds', i = ((o || {})[c] || []).indexOf(id); if (i < 0) return;
+    (k === 'p' ? objRemoveProject : objRemoveHabit)(oid, id);
+    showToast(k === 'p' ? 'Projet délié' : 'Habitude déliée', () => { const q = objById(oid); if (q && !(q[c] || []).includes(id)) { (q[c] || (q[c] = [])).splice(i, 0, id); opDraw(); } });
+  });
+}
+function cjMenu(id, btn) {
+  const o = objById(id); if (!o) return; const it = (value, label) => ({ value, label, action: true });
+  openStyledMenu(btn, [{ items: [it('mod', 'Modifier'), it('fait', o.done ? 'Marquer à poursuivre' : 'Marquer atteint')] }], null, v => { if (v === 'mod') openObjectiveModal(id); else toggleObjectiveDone(id); });
+}
+Object.assign(window, { cjOuvrir, cjLienMenu, cjMenu });
 // ---- rendu ----
 let obForm = null, obVal = null;   // résultat en cours de modification { oid, id } / valeur en cours de saisie (id)
 const obNum = v => { const t = String(v == null ? '' : v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'); return t !== '' && isFinite(t) ? +t : null; };
@@ -27820,7 +27859,6 @@ const obFormHtml = r => `<form class="ob-f" onsubmit="event.preventDefault();obE
     <div class="ob-err" aria-live="polite"></div>
     <div class="ob-fb"><button type="button" class="btn-ghost" onclick="obAnnuler()">Annuler</button><button class="btn-primary">Enregistrer</button></div></form>`;
 const obSaisie = n => n == null ? '' : String(n).replace('.', ',');
-const obAnneau = (pct, col) => `<span class="ob-a" title="${pct} %">${progressRing(pct, col, 30, 4)}</span>`;
 const OB_POINTS = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><g transform="scale(.046875)" stroke-width="38"><circle cx="256" cy="256" r="32"/><circle cx="416" cy="256" r="32"/><circle cx="96" cy="256" r="32"/></g></svg>';
 function obLignes(o, col) {
   const nums = obListe(o).map(r => {
@@ -27828,16 +27866,16 @@ function obLignes(o, col) {
     const u = r.unit ? ' ' + esc(r.unit) : '', but = `sur ${obFmt(r.target)}${u}`;
     // un but plus petit que le départ se lit « 400 vers 0 € », pas « 400 sur 0 € »
     const vers = r.target < (r.start || 0) ? `vers ${obFmt(r.target)}${u}` : but;
-    return `<div class="ob-r">${obAnneau(obPct(r), col)}<span class="ob-n">${esc(r.title)}</span>${obVal === r.id
+    return `<div class="cj-s"><div><span class="cj-sn">${esc(r.title)}</span>${obVal === r.id
       ? `<span class="ob-c"><input class="ob-v" inputmode="decimal" value="${obSaisie(r.value)}" aria-label="Valeur du jour : ${esc(r.title)}" onkeydown="if(event.key==='Enter'){event.preventDefault();obValeur('${o.id}','${r.id}',this.value)}else if(event.key==='Escape'){event.stopPropagation();obAnnuler()}" onblur="obValeur('${o.id}','${r.id}',this.value,true)"> ${vers}</span>`
-      : `<button class="ob-c ob-cb" onclick="obNoter('${r.id}')" title="Noter la valeur du jour"><b>${obFmt(r.value)}</b> ${vers}</button>`}<button class="ob-x" onclick="obMenu('${o.id}','${r.id}',this)" aria-label="Options : ${esc(r.title)}">${OB_POINTS}</button></div>`;
+      : `<button class="ob-c ob-cb" onclick="obNoter('${r.id}')" title="Noter la valeur du jour"><b>${obFmt(r.value)}</b> ${vers}</button>`}<button class="ob-x" onclick="obMenu('${o.id}','${r.id}',this)" aria-label="Options : ${esc(r.title)}">${OB_POINTS}</button></div>${cjBarre(obPct(r), col)}</div>`;
   });
-  const lie = (nom, genre, compte, pct, x, qui) => `<div class="ob-r">${obAnneau(pct, col)}<span class="ob-n">${nom}<small>${compte} · ${genre}</small></span><button class="ob-x ob-del" onclick="${x}" title="Délier" aria-label="Délier ${esc(qui)}">×</button></div>`;
+  const lie = (nom, compte, pct, k, id, qui) => `<div class="cj-s"><div><span class="cj-sn">${nom}</span><span class="ob-c">${compte}</span><button class="ob-x" onclick="cjLienMenu('${o.id}','${k}','${id}',this)" aria-label="Options : ${esc(qui)}">${OB_POINTS}</button></div>${cjBarre(pct, col)}</div>`;
   const habs = (o.habitIds || []).map(id => (state.habits || []).find(h => h.id === id)).filter(Boolean).map(h => { const c = objHabitCompte(h);
-    return lie(`<button class="ob-l" onclick="openSpace('habits')" title="Série de ${habitStreak(h)} j">${esc(h.name || 'Sans titre')}</button>`, `habitude, ${habitIsWeekly(h) ? '4 dernières semaines' : '30 derniers jours'}`, c.total ? `<b>${c.done}</b> sur ${c.total}` : 'rien de prévu', objHabitAdherence(h) || 0, `objRemoveHabit('${o.id}','${h.id}',event)`, h.name || ''); });
+    return lie(`<button class="ob-l" style="${h.color ? `--hf:${h.color};--hi:${inkOn(h.color)}` : ''}" onclick="openSpace('habits')" title="Série de ${habitStreak(h)} j">${esc(h.name || 'Sans titre')}</button>`, c.total ? `<b>${c.done}</b> sur ${c.total} en ${habitIsWeekly(h) ? '4 semaines' : '30 jours'}` : 'rien de prévu', objHabitAdherence(h) || 0, 'h', h.id, h.name || ''); });
   const projs = (o.projectIds || []).map(projById).filter(Boolean).map(p => { const st = projStats(p);
-    return lie(`<button class="etq" style="${etqStyle(etqProj(p))}" onclick="openPage('projects','${p.id}')" title="Ouvrir le projet"><span class="etq-t">${esc(p.name || 'Sans titre')}</span></button>`, 'projet', st.total ? `<b>${st.done}</b> sur ${st.total} tâche${st.total > 1 ? 's' : ''}` : 'aucune tâche', projProgress(p.id).pct, `objRemoveProject('${o.id}','${p.id}',event)`, p.name || ''); });
-  return nums.concat(habs, projs).join('') + (obForm && obForm.oid === o.id && !obForm.id ? obFormHtml(null) : `<button class="ob-plus" onclick="obAjouter('${o.id}',this)">${ICON_PLUS} Ajouter un résultat</button>`);
+    return lie(`<button class="etq" style="${etqStyle(etqProj(p))}" onclick="openPage('projects','${p.id}')" title="Ouvrir le projet"><span class="etq-t">${esc(p.name || 'Sans titre')}</span></button>`, st.total ? `<b>${st.done}</b> sur ${st.total} tâche${st.total > 1 ? 's' : ''}` : 'aucune tâche', projProgress(p.id).pct, 'p', p.id, p.name || ''); });
+  return nums.concat(projs, habs).join('') + (obForm && obForm.oid === o.id && !obForm.id ? obFormHtml(null) : `<button class="ob-plus" onclick="obAjouter('${o.id}',this)">${ICON_PLUS} Ajouter un chiffre, un projet…</button>`);
 }
 // bloc replié par défaut : la clé dans state.plis veut donc dire « ouvert »
 function obBloc(cle, ico, titre, compte, corps, force) {
@@ -27853,14 +27891,11 @@ window.obHaut = obHaut;
 function objCardHtml(o) {
   const col = tlTeinte(o), pr = objProgress(o), pal = opListe(o), faits = pal.filter(opFait).length;
   const retard = o.due && o.due < ymd(new Date()) && !o.done;
-  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(fmtDateShort(o.due))}</span>` : '', o.target ? esc(o.target) : ''].filter(Boolean).join(' · ');
+  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(cjDate(o.due))}</span>` : '', pal.length ? `${faits} palier${faits > 1 ? 's' : ''} sur ${pal.length}` : '', pr.pct != null ? pr.pct + ' %' : ''].filter(Boolean).join(' · ');
   return `<div class="obj-card ${o.done ? 'done' : ''}">
-    <div class="ob-h">${pr.pct != null ? `<div class="obj-ring" title="Avancement">${progressRing(pr.pct, col, 52, 5)}<span class="obj-ring-val">${pr.pct}%</span></div>` : `<span class="ob-pt" style="background:${col}"></span>`}<div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}</div>
-      <button class="obj-act" onclick="toggleObjectiveDone('${o.id}',event)" title="${o.done ? 'Marquer à poursuivre' : 'Marquer atteint'}">${o.done ? '↩' : '✓'}</button>
-      <button class="obj-act" onclick="openObjectiveModal('${o.id}')" title="Modifier">✎</button></div>
+    <div class="ob-h"><div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}${o.target ? `<div class="ob-s">${esc(o.target)}</div>` : ''}</div><button class="ob-x" onclick="cjMenu('${o.id}',this)" aria-label="Options : ${esc(o.title || 'Sans titre')}">${OB_POINTS}</button></div>
     ${o.note ? `<div class="ob-note">${esc(o.note)}</div>` : ''}
-    <div class="ob-rs">${obLignes(o, col)}</div>
-    ${obBloc('ob:p:' + o.id, FT_ICO.flag, 'Paliers', `<span class="ob-dn">${pal.length ? faits + ' sur ' + pal.length : 'aucun'}</span>`, () => opHtml(o), opNew === o.id)}
+    <div class="cj-c">${cjPaliers(o, col)}<div><div class="cj-h">Ce qui me fait avancer</div>${obLignes(o, col)}</div></div>
     ${obBloc('ob:q:' + o.id, FT_ICO.text, 'Bien définir mon objectif', `<span class="ob-dn" data-obq="${o.id}">${obFaites(o)} sur 5</span>`, () => obQuestions(o))}
   </div>`;
 }
