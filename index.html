@@ -132,7 +132,7 @@
 
   .side-section { padding: 8px 16px 16px; }
   /* petits titres : écriture normale, seule la première lettre des jours et des types prend une majuscule */
-  .dtp-dow::first-letter, .ag-dow::first-letter, .dow-name::first-letter, .hs-dow::first-letter, .ds-dow::first-letter, .lk-type::first-letter, .gs-type::first-letter { text-transform: uppercase; }
+  .dtp-dow::first-letter, .ag-dow::first-letter, .dow-name::first-letter, .hs-dow::first-letter, .ds-dow::first-letter, .lk-type::first-letter { text-transform: uppercase; }
   .side-title { font-size: var(--t-note); font-weight: 500; color: var(--text-faint); margin: 10px 4px; display: flex; justify-content: space-between; align-items: center; }
   .side-title button { font-size: var(--t-t2b); color: var(--accent); line-height: 1; padding: 0 4px; }
 
@@ -496,6 +496,9 @@
   .sm-item:hover { background: var(--surface-2); }
   .sm-item.on { background: var(--accent-soft); color: var(--accent); }
   .sm-item.sm-action { color: var(--accent); }
+  /* ce qui efface est rouge, dans tous les menus */
+  :root { --rouge: #b4433d; } html[data-theme="dark"] { --rouge: #ee8f88; }
+  .sm-item.sm-danger, .sm-item.sm-danger svg, button[onclick*="deleteTable("] { color: var(--rouge); } .sm-item.sm-danger:hover, .sm-item.sm-danger.kb { background: rgba(192,79,72,.12); }
   .sm-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; }
   .sm-lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sm-sub { display: block; font-size: var(--t-note); color: var(--text-faint); }
@@ -1830,7 +1833,7 @@
   .modal-foot .btn-primary { flex: 1; }
   .btn-ghost { padding: 10px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
   .btn-ghost:hover { background: var(--surface-2); }
-  .btn-danger { color: #e74c3c; }
+  .btn-danger { color: var(--rouge); }
   .row-2 { display: flex; gap: 10px; }
   .row-2 > div { flex: 1; }
   /* messages de l'app : au-dessus de tout, sans fermer la fenêtre du dessous (d'où « .ask » et pas « .overlay ») */
@@ -3532,7 +3535,7 @@
     background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--t-call); color: var(--text-soft); }
   .rep-badge .rep-txt { flex: 1; min-width: 140px; color: var(--text); }
   .rep-badge button { font-size: var(--t-note); padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); color: var(--text); background: var(--surface); }
-  .rep-badge button.danger { color: #c0564f; }
+  .rep-badge button.danger { color: var(--rouge); }
 
   .settings-grid label { margin-top: 16px; }
   /* Réglages : quatre onglets, toujours sur une seule ligne */
@@ -3801,6 +3804,18 @@
   .ic-add { font-size: var(--t-texte); opacity: .38; }
   .ic-pick:hover .ic-add { opacity: .75; }
 
+  /* ---- au doigt : ce qu'on touche s'assombrit un instant, partout pareil ---- */
+  html { -webkit-tap-highlight-color: transparent; }
+  @media (hover: none), (max-width: 640px) {
+    :is(button, summary, [role="button"], [onclick], .sm-item, .sl-item):active:not(:disabled, .day-col):not(:has(:is(button, summary, a, input, label, [role="button"], [onclick]):active)) { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--text) 10%, transparent); }
+  }
+  /* ---- raccourcis clavier ---- */
+  .rac-m { max-width: 620px; } .rac-g { columns: 2; column-gap: 32px; }
+  .rac-g section { break-inside: avoid; padding-bottom: 14px; } .rac-g h3 { margin: 0 0 4px; font-size: var(--t-corps); font-weight: 600; }
+  .rac-g p { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin: 0; color: var(--text-soft); font-size: var(--t-call); }
+  .rac-g kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--text); font: 500 var(--t-call)/1.5 var(--font-sans); text-align: center; white-space: nowrap; }
+  .rac-g span { flex: none; display: inline-flex; gap: 4px; }
+  @media (max-width: 640px) { .rac-g { columns: 1; } #racBtn, #racLabel { display: none; } }
   /* ---- le menu d'actions (clic droit, trois points, doigt appuyé) ---- */
   .ctx-menu {
     position: fixed; z-index: 90; width: 252px; max-height: calc(100vh - 16px); overflow-y: auto; padding: 5px;
@@ -3812,8 +3827,8 @@
   .ctx-menu button > i { flex: none; width: 12px; height: 12px; margin: 0 2.500px; border-radius: 50%; } .ctx-menu button > i.vide { border: 1.5px solid var(--border-strong); }
   .ctx-menu button:hover, .ctx-menu button:focus-visible { background: var(--surface-2); }
   .ctx-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .ctx-menu .danger, .ctx-menu .danger > svg { color: #b4433d; } .ctx-menu .danger:hover { background: rgba(192,79,72,.12); }
-  [data-theme="dark"] .ctx-menu .danger, [data-theme="dark"] .ctx-menu .danger > svg { color: #ee8f88; }
+  .ctx-menu .danger, .ctx-menu .danger > svg { color: var(--rouge); } .ctx-menu .danger:hover { background: rgba(192,79,72,.12); }
+  .ctx-menu kbd { flex: none; color: var(--text-faint); font: 500 var(--t-call)/1 var(--font-sans); } @media (hover: none), (max-width: 640px) { .ctx-menu kbd { display: none; } }
   .ctx-menu hr { border: 0; border-top: 1px solid var(--border); margin: 5px 8px; }
   #ctxMenu:focus, #ctxMenu:focus-visible { outline: none; }
   .ctx-t { display: none; }
@@ -4515,7 +4530,7 @@
   .mail-plain { padding: 16px; font-size: var(--t-call); line-height: 1.5; white-space: pre-wrap; }
   .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
   .btn.ghost:hover { background: var(--bg-soft); }
-  .btn.danger { background: #d98a8a; color: white; border: 1px solid #d98a8a; }
+  .btn.danger { background: #b93f38; color: white; border: 1px solid #b93f38; }
   .btn.danger:hover { filter: brightness(0.95); }
   /* Overlay lecture d'un mail (fenêtre contextuelle) */
   #mailOverlay .mail-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,0.25); width: min(880px, 94vw); height: min(88vh, 900px); margin: auto; display: flex; flex-direction: column; overflow: hidden; }
@@ -4527,7 +4542,7 @@
   /* boutons icône (corbeille rouge, dossier) dans l'en-tête de l'overlay */
   .mail-icon-btn { background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); flex: 0 0 auto; }
   .mail-icon-btn:hover { background: var(--bg-soft); }
-  .mail-icon-btn.danger { color: #d0574f; }
+  .mail-icon-btn.danger { color: var(--rouge); }
   .mail-icon-btn.danger:hover { background: rgba(208,87,79,0.1); }
   .mail-panel-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
   .mail-panel-body .mail-read-body { flex: 1; min-height: 0; height: auto; }
@@ -4768,19 +4783,39 @@
   .hrpt-actions { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px; flex-wrap: wrap; }
   .hrpt-actions-hint { font-size: var(--t-note); color: var(--text-faint); }
   /* ---- Recherche globale (palette Ctrl/Cmd+K) ---- */
-  #searchOverlay { align-items: flex-start; }
-  #searchOverlay .gs-panel { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,0.28); width: min(620px, 94vw); margin: 10vh auto 0; display: flex; flex-direction: column; overflow: hidden; max-height: 70vh; }
-  .gs-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
-  .gs-head input { flex: 1; border: none; background: transparent; color: var(--text); font-size: var(--t-texte); font-family: var(--font-sans); }
-  .gs-head input:focus { outline: none; }
-  .gs-esc { font-size: var(--t-note); color: var(--text-soft); border: 1px solid var(--border); border-radius: 5px; padding: 2px 6px; cursor: pointer; font-family: var(--font-sans); }
-  .gs-results { overflow-y: auto; padding: 6px; }
-  .gs-hint, .gs-empty { padding: 18px 14px; font-size: var(--t-call); color: var(--text-soft); line-height: 1.5; }
-  .gs-row { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); cursor: pointer; }
-  .gs-row.sel { background: var(--accent-soft, var(--bg-soft)); }
-  .gs-type { flex: 0 0 auto; font-size: var(--t-note); color: var(--text-faint); background: var(--bg-soft); border-radius: 999px; padding: 2px 8px; }
-  .gs-title { flex: 1; font-size: var(--t-corps); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gs-sub { flex: 0 0 auto; font-size: var(--t-note); color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40%; }
+  #searchOverlay { align-items: flex-start; z-index: 120; }   /* au-dessus d'une note ou d'une fiche posée sur le côté */
+  #searchOverlay .gs-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.28); width: min(640px, 94vw); margin: 9vh auto 0; display: flex; flex-direction: column; overflow: hidden; height: min(620px, 76vh); }
+  .gs-head { flex: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px; color: var(--text-soft); } .gs-head > svg { flex: none; }
+  .gs-head input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; background: transparent; color: var(--text); font: var(--t-texte) var(--font-sans); } .gs-head input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+  .gs-head input::-webkit-search-cancel-button { display: none; }
+  .gs-esc { flex: none; padding: 2px 7px; border: 1px solid var(--border); border-radius: 5px; background: none; color: var(--text-soft); font: var(--t-note) var(--font-sans); cursor: pointer; } .gs-ann { display: none; }
+  #gsVider { flex: none; width: 30px; height: 30px; }
+  .gs-puces { flex: none; display: flex; gap: 6px; padding: 0 14px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border); } .gs-puces::-webkit-scrollbar { display: none; }
+  .gs-puces button { flex: none; min-height: 30px; padding: 0 11px; border: 0; border-radius: 99px; background: var(--surface-2); color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); white-space: nowrap; cursor: pointer; }
+  .gs-puces button:hover { color: var(--text); } .gs-puces button[aria-pressed="true"] { background: var(--text); color: var(--surface); } .gs-puces i { font-style: normal; font-variant-numeric: tabular-nums; opacity: .75; } .gs-puces .zero:not([aria-pressed="true"]) { color: var(--text-faint); }
+  .gs-puces button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .gs-results { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 12px; }
+  .gs-hint, .gs-empty { padding: 18px 10px; font-size: var(--t-corps); color: var(--text-soft); line-height: 1.5; } .gs-empty .btn-ghost { display: flex; margin-top: 12px; }
+  .gs-tete { display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 8px; padding: 0 10px; font-size: var(--t-call); font-weight: 600; color: var(--text-soft); }
+  .gs-tete button { min-height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); cursor: pointer; } .gs-tete button:hover { color: var(--text); background: var(--surface-2); }
+  .gs-row { display: flex; align-items: flex-start; gap: 11px; padding: 8px 10px; border-radius: 8px; cursor: pointer; } .gs-row > svg { flex: none; margin-top: 0; color: var(--text-soft); }
+  .gs-row.sel { background: var(--surface-2); }
+  .gs-tx { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  .gs-title { flex: 1 1 0; min-width: 0; font-size: var(--t-corps); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gs-sub { flex: 0 1 auto; max-width: 55%; font-size: var(--t-call); color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gs-ext { flex: 1 0 100%; margin-top: 2px; font-size: var(--t-call); line-height: 1.4; color: var(--text-soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .gs-row.fini .gs-title { color: var(--text-soft); } .gs-row.plus .gs-title { padding-left: 28px; color: var(--text-soft); font-weight: 500; }
+  .gs-row mark { background: none; color: inherit; font-weight: 700; }
+  .gs-row .gs-ext mark { color: var(--text); }
+  .gs-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 640px) {
+    #searchOverlay { padding: 0; }
+    #searchOverlay .gs-panel { width: 100%; height: calc(100dvh - var(--clavier, 0px)); margin: 0; border: 0; border-radius: 0; padding-top: env(safe-area-inset-top); }
+    .gs-head { min-height: 60px; padding: 8px 6px 8px 16px; } .gs-head input { min-height: 44px; } #gsVider { width: 40px; height: 44px; }
+    .gs-head .gs-esc { display: none; } .gs-ann { display: block; flex: none; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text); font: 500 var(--t-corps) var(--font-sans); }
+    .gs-puces { padding: 0 16px 12px; } .gs-puces button { min-height: 38px; padding: 0 14px; position: relative; } .gs-puces button::before { content: ''; position: absolute; inset: -3px 0; }
+    .gs-tete button { min-height: 44px; padding: 0 10px; margin-right: -4px; } .gs-row { min-height: 48px; padding: 12px 10px; } .gs-row.sel { background: none; } .gs-tx { display: block; } .gs-title, .gs-sub { display: block; max-width: none; } .gs-sub { margin-top: 2px; }
+  }
 
   /* ============================================================
      MODE WIDGET (?widget=1) — vue agenda compacte pour un widget
@@ -5873,7 +5908,7 @@
     </div>
 
     <div class="side-section">
-      <button class="btn-primary" id="addBtn">＋ Nouveau</button>
+      <button class="btn-primary" id="addBtn" aria-haspopup="menu" aria-expanded="false">＋ Nouveau</button>
     </div>
 
     <nav class="side-nav">
@@ -6057,7 +6092,7 @@
   </main>
 
   <!-- Bouton d'ajout flottant (téléphone uniquement) -->
-  <button class="fab" id="fab" title="Ajouter" aria-label="Ajouter">
+  <button class="fab" id="fab" title="Ajouter" aria-label="Ajouter" aria-haspopup="menu" aria-expanded="false">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
@@ -6076,10 +6111,14 @@
   <div class="gs-panel">
     <div class="gs-head">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="41"><path d="M221.09 64a157.09 157.09 0 10157.09 157.09A157.1 157.1 0 00221.09 64z"/><path d="M338.29 338.29L448 448"/></g></svg>
-      <input id="globalSearch" type="text" placeholder="Rechercher un événement, une tâche, un projet, une note, un contact…" autocomplete="off" spellcheck="false">
-      <kbd class="gs-esc" onclick="closeModals()">Échap</kbd>
+      <input id="globalSearch" type="search" enterkeyhint="search" placeholder="Rechercher" aria-label="Rechercher partout" role="combobox" aria-expanded="true" aria-controls="searchResults" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="icon-btn hidden" id="gsVider" aria-label="Vider le champ" title="Vider">✕</button>
+      <button type="button" class="gs-esc" onclick="closeModals()" aria-label="Fermer la recherche">Échap</button>
+      <button type="button" class="gs-ann" onclick="closeModals()">Annuler</button>
     </div>
-    <div id="searchResults" class="gs-results"></div>
+    <div class="gs-puces" id="gsPuces" role="group" aria-label="Chercher dans"></div>
+    <div class="gs-lu" id="gsEtat" role="status"></div>
+    <div id="searchResults" class="gs-results" role="listbox" aria-label="Résultats"></div>
   </div>
 </div>
 
@@ -6673,6 +6712,14 @@
   </div>
 </div>
 
+<!-- ============ RACCOURCIS CLAVIER ============ -->
+<div class="overlay" id="racOverlay">
+  <div class="modal rac-m" role="dialog" aria-modal="true" aria-labelledby="racTitre">
+    <div class="modal-head"><h2 id="racTitre">Raccourcis clavier</h2><button class="icon-btn" data-close aria-label="Fermer">✕</button></div>
+    <div class="modal-body rac-g" id="racBody"></div>
+  </div>
+</div>
+
 <!-- ============ CORBEILLE ============ -->
 <div class="overlay" id="trashOverlay">
   <div class="modal tr-m" role="dialog" aria-modal="true" aria-labelledby="trashTitre">
@@ -6912,6 +6959,9 @@
 
       <label style="margin-top:20px;">Application</label>
       <div id="installBox"></div>
+
+      <label style="margin-top:20px;" id="racLabel">Clavier <span class="hint-inline">ou la touche « ? » n'importe où dans l'app</span></label>
+      <button class="btn-ghost" id="racBtn" style="width:100%;" onclick="racOuvrir()">Voir les raccourcis clavier…</button>
 
       <label style="margin-top:20px;">Base de données <span class="hint-inline">toutes tes données en tableaux, et les règles automatiques</span></label>
       <div class="row-2">
@@ -18356,7 +18406,7 @@ function renderMonthMobile() {
     <div class="mm-day">
       <div class="mm-day-head">
         <span class="mm-day-title">${titre.charAt(0).toUpperCase() + titre.slice(1)}</span>
-        <button class="mm-add" onclick="openModal('event')" title="Ajouter ce jour-là">
+        <button class="mm-add" onclick="nouvOuvrir(this)" title="Ajouter ce jour-là" aria-haspopup="menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
@@ -21938,7 +21988,7 @@ function kpCouleur(cle, btn) {
     ouvrirNuancier(i);
   };
   if (!c) return choisir();
-  openStyledMenu(btn, [{ items: [{ value: 'choix', label: 'Changer la couleur' }, { value: 'auto', label: 'Revenir à la couleur automatique' }] }], '', v => { if (v === 'choix') choisir(); else { delete state.kpCouleurs[cle]; save(); render(); } });
+  openStyledMenu(btn, [{ items: [{ value: 'choix', label: 'Changer la couleur…' }, { value: 'auto', label: 'Revenir à la couleur automatique' }] }], '', v => { if (v === 'choix') choisir(); else { delete state.kpCouleurs[cle]; save(); render(); } });
 }
 function kpColHtml(o) {
   const c = (state.kpCouleurs || {})[o.couleur] || o.auto, w = kbColWidth(tasksSpaceCfg(), o.cle);
@@ -22567,7 +22617,7 @@ function prPanHtml() {
     + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') + colLigne('projects') : '')
     + (tl ? rgLigne('tlPasses()', PR_ICO.passe, 'Projets passés', cfg.tlTous ? 'montrés' : 'masqués', 1) : '')
     + '<hr>' + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '')
-    + rgLigne(va('statuts'), PR_ICO.statut, 'Noms et couleurs des statuts') + rgLigne("rgFermer();openTplManager('project')", PR_ICO.modele, 'Modèles de projet', '', 1);
+    + rgLigne(va('statuts'), PR_ICO.statut, 'Noms et couleurs des statuts') + rgLigne("rgFermer();openTplManager('project')", PR_ICO.modele, 'Modèles de projet…', '', 1);
 }
 Object.assign(window, { prMenuVues, prVueOuvrir, prVueSauver, prVueMaj, prVueOter, prRegler, prProp, prPropsTout, tlPasses });
 // éditeur d'apparence des statuts projet (intitulé + couleur). La valeur reste calculée.
@@ -23501,7 +23551,7 @@ window.deleteHabit = deleteHabit;
 let habitDetailId = null, habitDetailMonth = null;
 function openHabitDetail(id) {
   const h = (state.habits || []).find(x => x.id === id); if (!h) return;
-  habitDetailId = id;
+  habitDetailId = id; gsVu('habits', id);
   const now = new Date();
   habitDetailMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   renderHabitDetail();
@@ -23626,7 +23676,7 @@ function openStyledMenu(anchor, groups, current, onPick, opts) {
   const body = groups.map(g =>
     `<div class="sm-grp-wrap">` +
     (g.label ? `<div class="sm-group">${esc(g.label)}</div>` : '') +
-    g.items.map(it => `<div class="sm-item ${it.value === current ? 'on' : ''} ${it.action ? 'sm-action' : ''}" data-v="${esc(it.value)}" data-lbl="${esc(((it.label || '') + ' ' + (it.sub || '')).toLowerCase())}">
+    g.items.map(it => `<div class="sm-item ${it.value === current ? 'on' : ''} ${it.action ? 'sm-action' : ''} ${/^Supprimer/.test(it.label || '') ? 'sm-danger' : ''}" data-v="${esc(it.value)}" data-lbl="${esc(((it.label || '') + ' ' + (it.sub || '')).toLowerCase())}">
       ${it.etq !== undefined ? '' : it.icon || (it.dot !== undefined ? `<span class="sm-dot" style="background:${it.dot || 'transparent'};${it.dot ? '' : 'border:1.5px solid var(--border-strong)'}"></span>` : '<span class="sm-dot" style="background:transparent"></span>')}
       <span class="sm-lbl ${it.sous ? 'sous' : ''}">${it.etq !== undefined ? `<span class="etq ${it.etq ? '' : 'vide'}" style="${it.etq}"><span class="etq-t">${esc(it.label)}</span></span>` : esc(it.label)}${it.sub ? `<span class="sm-sub">${esc(it.sub)}</span>` : ''}</span>${it.value === current ? '<span class="sm-check">✓</span>' : ''}
     </div>`).join('') + `</div>`).join('');
@@ -27658,7 +27708,7 @@ function opDate(oid, id, v) { const s = opTrouve(oid, id); if (!s || (v && v < '
 function opMenu(oid, id, btn) {
   const o = objById(oid), l = opListe(o), i = l.findIndex(x => x.id === id), s = l[i]; if (!s) return;
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('date', s.due ? 'Changer la date' : 'Ajouter une date'), it('proj', opLien(s) ? 'Changer de projet' : 'Relier à un projet'), ...(opLien(s) ? [it('part', 'Choisir une étape ou des tâches'), it('delier', 'Délier du projet')] : []), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', 'Supprimer le palier')] }], null, async v => {
+  openStyledMenu(btn, [{ items: [it('nom', 'Renommer…'), it('date', s.due ? 'Changer la date' : 'Ajouter une date'), it('proj', opLien(s) ? 'Changer de projet…' : 'Relier à un projet…'), ...(opLien(s) ? [it('part', 'Choisir une étape ou des tâches…'), it('delier', 'Délier du projet')] : []), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', 'Supprimer le palier')] }], null, async v => {
     if (v === 'nom') { const n = await askPrompt('Nom du palier', s.title, 'Renommer'); if (n && n.trim()) { s.title = n.trim(); opDraw(); } }
     else if (v === 'date') { opDat = id; opVoir(); const d = opDans('.op-dat'); if (d) d.focus(); }
     else if (v === 'part') setTimeout(() => opPart(oid, id, btn), 0);
@@ -31658,7 +31708,7 @@ function openNote(id, presetFolder) {
   clearTimeout(noteSaveTimer);
   noteTplEdit = null;                       // ouverture d'une VRAIE note : jamais en mode modèle
   $('noteTplBanner').classList.add('hidden');
-  editingNote = id || null;
+  editingNote = id || null; gsVu('notes', id);
   const n = id ? state.notes.find(x => x.id === id) : null;
   $('deleteNoteBtn').classList.toggle('hidden', !id);
   $('noteTitle').value = n ? (n.title || '') : '';
@@ -35920,6 +35970,7 @@ const ICON_SIDE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 const ICON_MODAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>';
 
 function openPage(coll, id) {
+  if (coll !== 'notes' && coll !== 'health') gsVu(coll, id);
   // si on ouvre depuis le panneau base de données, on y revient en fermant la page
   if ($('dataOverlay').classList.contains('show')) reopenData = true;
   // une note s'ouvre dans son vrai éditeur (corps riche), pas dans la page générique
@@ -36102,7 +36153,7 @@ function ftAdd(key) {
 function ftMenu(btn) {
   const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône" : 'Ajouter une icône')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
+  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'del') deleteCurrentPage();
     else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
@@ -36189,7 +36240,7 @@ function renderPage() {
     ico.classList.toggle('hidden', !dispo);
     if (dispo) {
       ico.innerHTML = rec.icon ? iconOf(rec, coll) : ICON_PLUS;
-      ico.title = rec.icon ? "Changer l'icône" : 'Ajouter une icône';
+      ico.title = rec.icon ? "Changer l'icône…" : 'Ajouter une icône…';
       ico.onclick = () => openIconPicker(coll, id);
     }
   }
@@ -36434,7 +36485,7 @@ function etRanger(id, btn) {
 function etMenu(pid, sid, btn) {
   const p = projById(pid), l = etListe(p), i = l.findIndex(x => x.id === sid), s = l[i]; if (!s) return;
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [it('nom', 'Renommer'), it('ico', s.icon ? "Changer l'icône" : 'Choisir une icône'), it('dates', etDates(s) ? 'Changer les dates' : 'Ajouter des dates'), it('pal', 'Relier à un palier'), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', "Supprimer l'étape")] }], null, async v => {
+  openStyledMenu(btn, [{ items: [it('nom', 'Renommer…'), it('ico', s.icon ? "Changer l'icône…" : 'Choisir une icône…'), it('dates', etDates(s) ? 'Changer les dates' : 'Ajouter des dates'), it('pal', 'Relier à un palier…'), ...(i ? [it('haut', 'Monter')] : []), ...(i < l.length - 1 ? [it('bas', 'Descendre')] : [])] }, { items: [it('del', "Supprimer l'étape")] }], null, async v => {
     if (v === 'nom') { const n = await askPrompt("Nom de l'étape", s.name, 'Renommer'); if (n && n.trim()) { s.name = n.trim(); etDraw(); } }
     else if (v === 'ico') setTimeout(() => openIconPicker('etape', sid), 0);
     else if (v === 'dates') { etDat = sid; renderPage(); }
@@ -38515,7 +38566,28 @@ function ctxListe(quoi, o) {
   if (quoi === 'prio') return { cur: o.prio || 'med', l: ['high', 'med', 'low', 'none'].map(p => [p, PRIO_LABEL[p], prioCol(p)]) };
   return { cur: o.folderId || '', l: [['', 'Sans dossier', ''], ...orderedFolders().map(x => [x.f.id, x.f.name || 'Dossier', dotOf(x.f.color || '#eae8e4'), x.depth])] };
 }
+/* « ＋ Nouveau » (préfixe nouv) : le même menu, sans élément visé (coll 'nouveau'). Il propose toujours le choix.
+   [action, icône, texte, touche]. Mail : seulement dans Mail. Ajout rapide : téléphone, où il n'est nulle part ailleurs. */
+const nouvGroupes = () => [
+  ...(state.view === 'mail' ? [[['mail', 'E-mail']]] : []),
+  [['task', 'Tâche', 'N'], ['event', 'Événement', 'E'], ['note', 'Note']],
+  [['projet', 'Projet'], ['contact', 'Contact'], ['habitude', 'Habitude']],
+  ...(isMobile() ? [[['vite', 'Ajout rapide']]] : []),
+];
+const NOUV_ICO = { mail: 'mail', task: 'tasks', event: 'cal', note: 'notes', projet: 'projects', contact: 'crm', habitude: 'habits' };
+const NOUV_FAIT = { mail: () => gmailNewMail(), task: () => openModal('task'), event: () => openModal('event'), note: () => openNote(), projet: () => openProjModal(), contact: () => createCrmContact(), habitude: () => openHabitModal(), vite: () => openQuickAdd() };
+function nouvOuvrir(b) {
+  if (ctxTarget && ctxTarget.coll === 'nouveau') return closeCtxMenu();
+  const r = b.getBoundingClientRect();
+  openCtxMenu(r.left, r.bottom + 6, 'nouveau', '');
+  b.setAttribute('aria-expanded', 'true');
+}
+window.nouvOuvrir = nouvOuvrir;
 function ctxDessine(quoi) {
+  if (ctxTarget.coll === 'nouveau') {
+    $('ctxMenu').innerHTML = '<div class="ctx-t">Ajouter</div>' + nouvGroupes().map(g => g.map(([a, t, k]) => `<button type="button" role="menuitem" data-act="${a}">${NOUV_ICO[a] ? tbSvg(NOUV_ICO[a], 17) : ctxSvg('<path d="M315 32L64 288h176l-43 192 251-256H272z"/>')}<span>${t}</span>${k ? `<kbd aria-hidden="true">${k}</kbd>` : ''}</button>`).join('')).join('<hr>');
+    $('ctxMenu').scrollTop = 0; return;
+  }
   const { coll, id } = ctxTarget, o = ctxRec(ctxTarget); if (!o) return closeCtxMenu();
   const b = (act, ico, txt, suite) => `<button type="button" role="menuitem" data-act="${act}" ${suite ? 'data-suite="1" aria-haspopup="menu"' : ''} class="${act === 'sup' ? 'danger' : ''}">${ctxSvg(CTX_ICO[ico])}<span>${txt}</span>${suite ? ctxSvg(CTX_ICO.suite) : ''}</button>`;
   let h;
@@ -38586,6 +38658,7 @@ async function ctxFaire(act, v, { coll, id, x, y }) {
 function closeCtxMenu() {
   $('ctxMenu').classList.add('hidden'); $('ctxFond').classList.add('hidden');
   $$('.ctx-vise').forEach(x => x.classList.remove('ctx-vise')); ctxTarget = null;
+  $$('#addBtn, #fab, .mm-add').forEach(x => x.setAttribute('aria-expanded', 'false'));
 }
 
 // briques d'inputs (champs intégrés)
@@ -40156,8 +40229,8 @@ function dpPanHtml() {
   return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1]) + rgLigne(va('props'), TS_ICO.props, mots, nb) + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', dpFiltres(view).length || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', dpTris(view).length || '')
     + (grps.length ? rgLigne(va('groupe'), TS_ICO.groupe, 'Grouper', g ? g[1] : '') : '') + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', view.name)
     + (isTable && !isMobile() && Object.keys((state.colWidths || {})[c] || {}).length ? rgLigne(`dpLargeurs('${c}')`, COL_ICO, "Largeurs d'origine", '', 1) : '')
-    + '<hr>' + rgLigne(`rgFermer();openPropModal('${c}')`, '<path d="M12 5v14M5 12h14"/>', 'Nouvelle colonne', '', 1) + rgLigne('rgFermer();openAutoms()', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', 'Automatisations', na ? na + ' active' + (na > 1 ? 's' : '') : '', 1)
-    + (perso ? rgLigne(`rgFermer();openTableModal('${c}')`, '<path d="M4 20h4L19 9l-4-4L4 16z"/>', 'Renommer la table', '', 1) + rgLigne(`rgFermer();deleteTable('${c}')`, '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', 'Supprimer la table', '', 1) : '');
+    + '<hr>' + rgLigne(`rgFermer();openPropModal('${c}')`, '<path d="M12 5v14M5 12h14"/>', 'Nouvelle colonne…', '', 1) + rgLigne('rgFermer();openAutoms()', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', 'Automatisations', na ? na + ' active' + (na > 1 ? 's' : '') : '', 1)
+    + (perso ? rgLigne(`rgFermer();openTableModal('${c}')`, '<path d="M4 20h4L19 9l-4-4L4 16z"/>', 'Renommer la table…', '', 1) + rgLigne(`rgFermer();deleteTable('${c}')`, '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', 'Supprimer la table…', '', 1) : '');
 }
 function dpSetType(t) { const v = curView(); v.type = t; if (t === 'kanban' && !v.groupBy) v.groupBy = defaultGroupBy(dataTab); save(); renderDataPanel(); }
 function dpPickField(anchor, quoi) {
@@ -40739,15 +40812,9 @@ window.deleteTable = deleteTable;
 /* ============================================================
    ÉVÉNEMENTS / WIRING
    ============================================================ */
-$('addBtn').onclick = () => openModal('event');
-// bouton flottant (mobile) : ajoute une tâche dans l'espace Tâches/Projets, un événement ailleurs
-$('fab').onclick = () => {
-  closeDrawer();
-  if (state.view === 'habits') { openHabitModal(); return; }   // espace Habitudes : nouvelle habitude
-  if (state.view === 'home') { openQuickAdd(); return; }        // accueil : saisie rapide « Ajouter vite »
-  if (state.view === 'mail') { gmailNewMail(); return; }         // mail : écrire un nouveau message
-  openModal((state.view === 'tasks' || state.view === 'projects') ? 'task' : 'event');
-};
+// ＋ Nouveau (barre latérale) et bouton flottant (téléphone) : on choisit toujours ce qu'on ajoute
+$('addBtn').onclick = () => nouvOuvrir($('addBtn'));
+$('fab').onclick = () => { closeDrawer(); nouvOuvrir($('fab')); };
 $('automAddBtn').onclick = automAdd;
 // une date qu'on vient de remplir n'est plus grisée comme une case vide
 $('dataBody').addEventListener('change', e => { if (/^(date|time)$/.test(e.target.type)) e.target.setAttribute('value', e.target.value); });
@@ -41875,7 +41942,7 @@ $('prioColorReset').onclick = () => { state.prioColors = { ...PRIO_COLOR }; save
 $('exportBtn').onclick = exportData;
 $('importBtn').onclick = () => $('importFile').click();
 $('importFile').onchange = e => { if (e.target.files[0]) importData(e.target.files[0]); };
-$('resetBtn').onclick = async () => { if (await askConfirm('Effacer toutes les données et repartir de zéro ?\nTâches, événements, projets, notes : tout sera effacé, définitivement.', 'Tout effacer')) { state = defaultState(); save(); closeModals(); render(); } };
+$('resetBtn').onclick = async () => { if (await askConfirm('Effacer toutes les données et repartir de zéro ?\nTâches, événements, projets, notes : tout sera effacé, définitivement.', 'Tout effacer')) { gsRecents = { q: [], o: [] }; gsRetenir(); state = defaultState(); save(); closeModals(); render(); } };
 
 // titre éditable
 $('appTitle').addEventListener('blur', () => { state.title = $('appTitle').textContent.trim() || 'Mon Agenda'; save(); render(); });
@@ -41901,10 +41968,12 @@ $('ctxMenu').onclick = e => {
     if (!e.detail) $('ctxMenu').querySelector('button').focus(); else $('ctxMenu').focus({ preventScroll: true });
     return;
   }
-  const cible = ctxTarget; closeCtxMenu(); ctxFaire(act, b.dataset.v, cible);
+  const cible = ctxTarget; closeCtxMenu();
+  if (cible.coll === 'nouveau') { closeDrawer(); NOUV_FAIT[act](); return; }
+  ctxFaire(act, b.dataset.v, cible);
 };
 $('ctxFond').onclick = closeCtxMenu;
-document.addEventListener('mousedown', e => { if (ctxTarget && !e.target.closest('#ctxMenu, #ctxFond')) closeCtxMenu(); });
+document.addEventListener('mousedown', e => { if (ctxTarget && !e.target.closest('#ctxMenu, #ctxFond' + (ctxTarget.coll === 'nouveau' ? ', #addBtn, #fab, .mm-add' : ''))) closeCtxMenu(); });
 document.addEventListener('scroll', e => { if (ctxTarget && !isMobile() && e.target !== $('ctxMenu')) closeCtxMenu(); }, true);
 window.addEventListener('resize', () => { if (ctxTarget) closeCtxMenu(); });
 document.addEventListener('keydown', e => {
@@ -41993,8 +42062,10 @@ $('globalSearch').addEventListener('input', e => renderSearchResults(e.target.va
 $('globalSearch').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); searchMove(1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); searchMove(-1); }
-  else if (e.key === 'Enter') { e.preventDefault(); searchOpen(searchSel); }
+  // au téléphone, « Rechercher » range le clavier pour montrer les résultats
+  else if (e.key === 'Enter') { e.preventDefault(); if (isMobile()) { gsCherche(e.target.value); e.target.blur(); } else searchOpen(searchSel); }
 });
+$('gsVider').onclick = () => { $('globalSearch').value = ''; renderSearchResults(''); $('globalSearch').focus(); };
 
 /* ---------- Raccourcis clavier (ordinateur) ----------
    Touches simples, ignorées quand on tape dans un champ ou qu'une fenêtre est ouverte,
@@ -42016,9 +42087,24 @@ document.addEventListener('keydown', e => {
       if (qa) qa.focus();
       break;
     }
-    case '?': showToast("Raccourcis : n = tâche · e = événement · t = aujourd'hui · / = saisie rapide · Ctrl+Z = annuler"); break;
+    case '?': racOuvrir(); break;
   }
 });
+// la liste des raccourcis : tout nouveau raccourci s'ajoute ici
+const RACCOURCIS = [
+  ['Ajouter', [['Une tâche', 'N'], ['Un événement', 'E'], ['Saisie rapide', '/']]],
+  ['Se déplacer', [["Revenir à aujourd'hui", 'T'], ['Rechercher partout', 'Ctrl K'], ['Période du suivi santé', '← →'], ['Fermer une fenêtre', 'Échap'], ['Voir cette liste', '?']]],
+  ['Revenir en arrière', [['Annuler', 'Ctrl Z'], ['Rétablir', 'Ctrl Maj Z']]],
+  ["Menu d'un élément", [['Ouvrir le menu', 'Clic_droit'], ['Choisir', '↑ ↓'], ['Valider', 'Entrée']]],
+  ['Dans une note', [['Ajouter un bloc', '/'], ['Ajouter un emoji', ':'], ['Gras', 'Ctrl B'], ['Italique', 'Ctrl I'], ['Souligné', 'Ctrl U'], ["Case suivante d'un tableau", 'Tab']]],
+];
+function racOuvrir() {
+  closeModals();
+  const mac = /Mac/.test(navigator.platform);
+  $('racBody').innerHTML = RACCOURCIS.map(([t, l]) => `<section><h3>${t}</h3>${l.map(([n, k]) => `<p>${n}<span>${k.split(' ').map(x => `<kbd>${(mac && x === 'Ctrl' ? '⌘' : x).replace('_', ' ')}</kbd>`).join('')}</span></p>`).join('')}</section>`).join('');
+  $('racOverlay').classList.add('show');
+}
+window.racOuvrir = racOuvrir;
 
 
 /* ============================================================
@@ -43774,68 +43860,167 @@ window.renderMailSpace = renderMailSpace;
 window.gmailAutoLoad = gmailAutoLoad;
 
 /* ============================================================
-   RECHERCHE GLOBALE (Ctrl/Cmd+K ou l'icône loupe) — retrouve n'importe quoi
+   RECHERCHE GLOBALE (Ctrl/Cmd+K ou l'icône loupe, préfixe gs) : retrouve n'importe quoi
+   Tous les mots tapés doivent s'y trouver, dans le titre ou le contenu, sans tenir compte des accents.
+   Les récents restent sur cet appareil (GS_KEY), ils ne partent pas dans la synchronisation.
    ============================================================ */
-let searchResultsCache = [];
-let searchSel = 0;
+const GS_GENRES = [['tasks', 'Tâches', 'tasks'], ['events', 'Événements', 'cal'], ['notes', 'Notes', 'notes'], ['projects', 'Projets', 'projects'], ['gens', 'Contacts', 'crm'], ['autres', 'Autres', 'more']];
+const GS_KEY = 'mon-agenda-recherche';
+let searchResultsCache = [], searchSel = 0, gsFiltre = 'tout';
+let gsRecents = (() => { try { return { q: [], o: [], ...JSON.parse(localStorage.getItem(GS_KEY)) }; } catch (e) { return { q: [], o: [] }; } })();
+const gsRetenir = () => { try { localStorage.setItem(GS_KEY, JSON.stringify(gsRecents)); } catch (e) {} };
+function gsVu(c, i) {   // un élément vient d'être ouvert
+  if (!i || (gsRecents.o[0] && gsRecents.o[0].i === i)) return;
+  gsRecents.o = [{ c, i }, ...gsRecents.o.filter(x => x.i !== i)].slice(0, 20); gsRetenir();
+}
+function gsCherche(q) {   // une recherche a servi
+  q = q.trim(); if (q.length < 2) return;
+  gsRecents.q = [q, ...gsRecents.q.filter(x => gsNorm(x) !== gsNorm(q))].slice(0, 5); gsRetenir();
+}
+function gsOublier(quoi) { gsRecents[quoi] = []; gsRetenir(); renderSearchResults(''); $('globalSearch').focus(); }
+window.gsOublier = gsOublier;
+
+const gsNorm = s => stripAccents(String(s || '').normalize('NFC')).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’ʼ]/g, "'");
+// texte d'une note ou d'une description, gardé en mémoire tant qu'il ne change pas
+const gsMemo = new Map();
+function gsTexte(cle, src) {
+  src = String(src || ''); let m = gsMemo.get(cle);
+  if (!m || m.src !== src) {
+    const t = src.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().normalize('NFC');
+    gsMemo.set(cle, m = { src, t, n: gsNorm(t) });
+  }
+  return m;
+}
+const gsColl = c => c === 'objectives' ? objArr() : collArr(c);
+const gsGenre = c => GS_GENRES.some(g => g[0] === c) ? c : isPeopleColl(c) ? 'gens' : 'autres';
+const gsTitre = (c, o) => (o.title || o.name || (c === 'notes' && gsTexte(o.id, o.body).t.slice(0, 60)) || 'Sans titre').normalize('NFC');
+function gsContenu(c, o) {
+  if (c === 'notes') return o.body;
+  const p = ['tasks', 'events', 'projects', 'cats', 'habits', 'objectives'].includes(c) ? [] : schemaOf(c).filter(x => ['text', 'email', 'phone', 'url'].includes(x.type)).map(x => (o.props || {})[x.id]);
+  return [typeof o.note === 'string' ? o.note : '', o.body, ...p].filter(x => typeof x === 'string' && x).join(' \n');
+}
+const gsCollections = () => ['tasks', 'events', 'notes', 'projects', 'cats', 'habits', 'objectives', ...(state.customTables || []).map(t => t.id)];
+function globalSearchData(q) {
+  const nq = gsNorm(q).trim(), mots = nq.split(/\s+/).filter(Boolean); if (!mots.length) return [];
+  const auj = ymd(new Date()), res = [], series = new Map();
+  gsCollections().forEach(c => gsColl(c).forEach(o => {
+    const titre = gsTitre(c, o), nt = gsNorm(titre), dansTitre = mots.every(m => nt.includes(m));
+    if (!dansTitre) { if (nq.length < 2) return; const n = gsTexte(o.id, gsContenu(c, o)).n; if (!mots.every(m => nt.includes(m) || n.includes(m))) return; }
+    const r = { c, id: o.id, o, titre, g: gsGenre(c), date: c === 'tasks' ? o.due || '' : c === 'events' ? o.date || '' : '', fini: !!(o.done || o.cancelled), corps: !dansTitre,
+      pts: nt.startsWith(nq) ? 0 : (' ' + nt).includes(' ' + nq) ? 1 : dansTitre ? 2 : mots.some(m => nt.includes(m)) ? 3 : 4 };
+    // une série n'occupe qu'une ligne : la prochaine fois, sinon la dernière
+    if (o.seriesId) {
+      const k = c + o.seriesId + nt, v = series.get(k);
+      if (v) { v.fois++; const a = !v.fini && v.date >= auj, b = !r.fini && r.date >= auj; if (b && (!a || r.date < v.date) || !a && !b && r.date > v.date) Object.assign(v, r); return; }
+      r.fois = 1; series.set(k, r);
+    }
+    res.push(r);
+  }));
+  const loin = r => r.date ? (r.date >= auj ? 0 : 1e5) + Math.abs(parseYmd(r.date) - parseYmd(auj)) / 864e5 : 5e4;
+  return res.sort((a, b) => (a.pts + a.fini * 1.5) - (b.pts + b.fini * 1.5) || loin(a) - loin(b) || (b.o.updated || 0) - (a.o.updated || 0));
+}
+// le mot cherché mis en valeur, accents compris
+function gsMarque(t, mots) {
+  let n = ''; const ou = []; let i = 0;
+  for (const ch of t) { const x = gsNorm(ch); for (let k = 0; k < x.length; k++) ou.push(i); n += x; i += ch.length; }
+  ou.push(t.length); const oui = new Uint8Array(t.length);
+  mots.forEach(m => { for (let p = n.indexOf(m); p >= 0; p = n.indexOf(m, p + m.length)) oui.fill(1, ou[p], Math.max(ou[p + m.length], ou[p] + 1)); });
+  let h = '', a = 0;
+  while (a < t.length) { let b = a; while (b < t.length && oui[b] === oui[a]) b++; h += oui[a] ? `<mark>${esc(t.slice(a, b))}</mark>` : esc(t.slice(a, b)); a = b; }
+  return h;
+}
+function gsExtrait(r, mots) {
+  const m = gsTexte(r.id, gsContenu(r.c, r.o)), nt = gsNorm(r.titre), p = m.n.indexOf(mots.find(x => !nt.includes(x) && m.n.includes(x)) || mots[0]); if (p < 0) return '';
+  const vrai = p - (m.t.slice(0, p).match(/[œæ]/gi) || []).length; let d = Math.max(0, vrai - 32);
+  if (d) { const e = m.t.indexOf(' ', d); if (e > 0 && e < vrai) d = e + 1; }
+  return (d ? '…' : '') + gsMarque(m.t.slice(d, d + 150), mots) + (d + 150 < m.t.length ? '…' : '');
+}
+const gsDate = d => { const t = friendlyDate(d) + (d.slice(0, 4) !== String(new Date().getFullYear()) && /\d/.test(friendlyDate(d)) ? ' ' + d.slice(0, 4) : ''); return t[0].toUpperCase() + t.slice(1); };
+function gsInfos(r) {
+  const { c, o } = r, l = [];
+  if (c === 'events') l.push(o.date ? gsDate(o.date) : '', o.allDay ? '' : o.start || '', (catById(o.catId) || {}).name);
+  else if (c === 'tasks') l.push(o.cancelled ? 'Ne sera pas faite' : o.done ? 'Terminée' : o.due ? gsDate(o.due) : 'Sans date', (projById(o.projectId) || {}).name || (catById(o.catId) || {}).name);
+  else if (c === 'notes') l.push(o.hidden ? 'Masquée' : '', o.folderId && folderById(o.folderId) ? folderById(o.folderId).name : '', noteDateLabel(o));
+  else if (c === 'projects') { const n = state.tasks.filter(t => t.projectId === o.id && !t.done && !t.cancelled).length; l.push(n ? `${n} tâche${n > 1 ? 's' : ''} à faire` : ''); }
+  else if (c === 'cats') l.push('Agenda', o.parentId ? catPath(o) : '');
+  else if (c === 'habits') l.push('Habitude');
+  else if (c === 'objectives') l.push('Objectif');
+  else l.push(isPeopleColl(c) ? '' : ((state.customTables || []).find(t => t.id === c) || {}).name, personSub(c, o));
+  if (r.fois > 1) l.push(`${r.fois} fois`);
+  return l.filter(Boolean).join(' · ');
+}
+const GS_ICO = { cats: 'cal', habits: 'habits', objectives: 'objectives' };
+function gsLigne(r, mots) {
+  const i = searchResultsCache.push(r) - 1, ico = r.q ? 'timeclock' : r.plus ? '' : GS_ICO[r.c] || GS_GENRES.find(g => g[0] === r.g)[2], sub = r.c ? gsInfos(r) : '';
+  return `<div class="gs-row ${r.fini ? 'fini' : ''} ${r.plus ? 'plus' : ''}" role="option" id="gs-${i}" data-i="${i}" aria-selected="false" onmouseenter="searchHover(${i})" onclick="searchOpen(${i})">
+    ${ico ? tbSvg(ico, 17) : ''}<span class="gs-tx"><span class="gs-title">${r.c ? gsMarque(r.titre, mots) : esc(r.titre)}</span>${sub ? `<span class="gs-sub">${esc(sub)}</span>` : ''}${r.corps ? `<span class="gs-ext">${gsExtrait(r, mots)}</span>` : ''}</span></div>`;
+}
+const gsTete = (t, fin) => `<div class="gs-tete" role="presentation"><span>${t}</span>${fin || ''}</div>`;
+function gsPuces(rs) {
+  const n = g => rs ? (g === 'tout' ? rs.length : rs.filter(r => r.g === g).length) : '';
+  $('gsPuces').innerHTML = [['tout', 'Tout'], ...GS_GENRES].map(([g, t]) => `<button type="button" aria-pressed="${g === gsFiltre}" class="${rs && !n(g) ? 'zero' : ''}" onclick="gsChoisir('${g}')">${t}${rs ? ` <i>${n(g)}</i>` : ''}</button>`).join('');
+}
+function gsChoisir(g) { gsFiltre = g; renderSearchResults($('globalSearch').value); if (!isMobile()) $('globalSearch').focus(); }
+window.gsChoisir = gsChoisir;
 function openGlobalSearch() {
   closeCtxMenu();
-  const ov = document.getElementById('searchOverlay'); if (!ov) return;
-  ov.classList.add('show');
-  const inp = document.getElementById('globalSearch');
-  inp.value = ''; searchSel = 0;
-  renderSearchResults('');
+  const inp = $('globalSearch');
+  gsFiltre = 'tout'; inp.value = ''; renderSearchResults('');
+  $('searchOverlay').classList.add('show'); $('gsPuces').scrollLeft = 0;
   setTimeout(() => inp.focus(), 30);
 }
 window.openGlobalSearch = openGlobalSearch;
-function globalSearchData(q) {
-  q = (q || '').trim().toLowerCase();
-  if (!q) return [];
-  const res = [];
-  const add = (kind, type, id, title, sub, tableId) => res.push({ kind, type, id, title: title || 'Sans titre', sub: sub || '', tableId });
-  (state.events || []).forEach(e => { if ((e.title || '').toLowerCase().includes(q)) add('events', 'Événement', e.id, e.title, e.date ? fmtDateShort(e.date) : ''); });
-  (state.tasks || []).forEach(t => { if ((t.title || '').toLowerCase().includes(q)) add('tasks', 'Tâche', t.id, t.title, t.done ? 'terminée' : (t.due ? fmtDateShort(t.due) : '')); });
-  (state.projects || []).forEach(p => { if ((p.name || '').toLowerCase().includes(q)) add('projects', 'Projet', p.id, p.name, ''); });
-  (state.notes || []).forEach(n => { const hay = ((n.title || '') + ' ' + texteExtrait(n.body || '', 300)).toLowerCase(); if (hay.includes(q)) add('note', 'Note', n.id, n.title, folderLabelOf(n.folderId)); });
-  (state.categories || []).forEach(c => { if ((c.name || '').toLowerCase().includes(q)) add('cats', 'Agenda', c.id, catPath(c), ''); });
-  (state.habits || []).forEach(h => { if ((h.name || '').toLowerCase().includes(q)) add('habit', 'Habitude', h.id, h.name, ''); });
-  (state.customTables || []).forEach(t => { ((state.customRecords || {})[t.id] || []).forEach(r => { if ((r.title || '').toLowerCase().includes(q)) add('record', t.name, r.id, r.title, personSub(t.id, r), t.id); }); });
-  return res.slice(0, 50);
-}
 function renderSearchResults(q) {
-  const box = document.getElementById('searchResults'); if (!box) return;
-  const rs = globalSearchData(q);
-  searchResultsCache = rs; searchSel = 0;
-  if (!(q || '').trim()) { box.innerHTML = `<div class="gs-hint">Tape pour chercher dans tes événements, tâches, projets, notes, agendas, habitudes et contacts.</div>`; return; }
-  if (!rs.length) { box.innerHTML = `<div class="gs-empty">Aucun résultat pour « ${esc(q)} ».</div>`; return; }
-  box.innerHTML = rs.map((r, i) =>
-    `<div class="gs-row ${i === searchSel ? 'sel' : ''}" data-i="${i}" onmouseenter="searchHover(${i})" onclick="searchOpen(${i})">
-      <span class="gs-type">${esc(r.type)}</span>
-      <span class="gs-title">${esc(r.title)}</span>
-      ${r.sub ? `<span class="gs-sub">${esc(r.sub)}</span>` : ''}
-    </div>`).join('');
+  const box = $('searchResults'), ici = r => gsFiltre === 'tout' || r.g === gsFiltre;
+  searchResultsCache = []; searchSel = 0; box.scrollTop = 0;
+  $('gsVider').classList.toggle('hidden', !q);
+  if (!q.trim()) {
+    gsPuces(null); $('gsEtat').textContent = '';
+    const o = gsRecents.o.map(x => { const v = gsColl(gsCollections().includes(x.c) ? x.c : 'tasks').find(y => y.id === x.i); return v && { c: x.c, id: x.i, o: v, titre: gsTitre(x.c, v), g: gsGenre(x.c), fini: !!(v.done || v.cancelled) }; }).filter(r => r && ici(r)).slice(0, 8);
+    const eff = (k, t) => `<button type="button" onclick="gsOublier('${k}')" aria-label="${t}">Effacer</button>`;
+    box.innerHTML = (gsRecents.q.length && gsFiltre === 'tout' ? gsTete('Recherches récentes', eff('q', 'Effacer les recherches récentes')) + gsRecents.q.map(t => gsLigne({ q: 1, titre: t }, [])).join('') : '')
+      + (o.length ? gsTete('Ouverts récemment', eff('o', 'Effacer la liste des éléments ouverts')) + o.map(r => gsLigne(r, [])).join('') : '')
+      || '<div class="gs-hint">Cherche un mot dans tes tâches, événements, notes, projets et contacts. Les accents ne comptent pas.</div>';
+    searchSel = -1; searchSyncSel(); return;
+  }
+  const mots = gsNorm(q).split(/\s+/).filter(Boolean), rs = globalSearchData(q), vus = rs.filter(ici);
+  gsPuces(rs); $('gsEtat').textContent = vus.length ? `${vus.length} résultat${vus.length > 1 ? 's' : ''}` : 'Aucun résultat';
+  if (!vus.length) {
+    const nom = (GS_GENRES.find(g => g[0] === gsFiltre) || [])[1];
+    box.innerHTML = `<div class="gs-empty">Aucun résultat${nom ? ` dans ${nom}` : ''} pour « ${esc(q.trim())} ».${rs.length ? ' <button type="button" class="btn-ghost" onclick="gsChoisir(\'tout\')">Chercher partout</button>' : ''}</div>`;
+  } else if (gsFiltre === 'tout') {
+    // le groupe qui a le meilleur résultat passe devant
+    box.innerHTML = GS_GENRES.map(g => [g, vus.filter(r => r.g === g[0])]).filter(x => x[1].length).sort((a, b) => a[1][0].pts - b[1][0].pts).map(([g, l]) => {
+      const court = l.length > 5 ? l.slice(0, 4) : l;
+      return gsTete(g[1]) + court.map(r => gsLigne(r, mots)).join('') + (l.length > court.length ? gsLigne({ plus: g[0], titre: `Voir les ${l.length} résultats` }, mots) : '');
+    }).join('');
+  } else box.innerHTML = vus.slice(0, 100).map(r => gsLigne(r, mots)).join('') + (vus.length > 100 ? '<div class="gs-hint">Les 100 premiers résultats. Ajoute un mot pour préciser.</div>' : '');
+  searchSyncSel();
 }
 window.renderSearchResults = renderSearchResults;
 function searchHover(i) { searchSel = i; searchSyncSel(); }
 window.searchHover = searchHover;
 function searchSyncSel() {
-  document.querySelectorAll('#searchResults .gs-row').forEach(el => el.classList.toggle('sel', +el.dataset.i === searchSel));
+  document.querySelectorAll('#searchResults .gs-row').forEach(el => { const s = +el.dataset.i === searchSel; el.classList.toggle('sel', s); el.setAttribute('aria-selected', s); });
+  if (searchSel >= 0 && searchResultsCache.length) $('globalSearch').setAttribute('aria-activedescendant', 'gs-' + searchSel); else $('globalSearch').removeAttribute('aria-activedescendant');
 }
 function searchMove(dir) {
-  if (!searchResultsCache.length) return;
-  searchSel = (searchSel + dir + searchResultsCache.length) % searchResultsCache.length;
+  const n = searchResultsCache.length; if (!n) return;
+  searchSel = searchSel < 0 ? (dir > 0 ? 0 : n - 1) : (searchSel + dir + n) % n;
   searchSyncSel();
-  const el = document.querySelector(`#searchResults .gs-row[data-i="${searchSel}"]`);
+  const el = $('gs-' + searchSel);
   if (el) el.scrollIntoView({ block: 'nearest' });
 }
 window.searchMove = searchMove;
 function searchOpen(i) {
-  const r = searchResultsCache[i]; if (!r) return;
-  const ov = document.getElementById('searchOverlay'); if (ov) ov.classList.remove('show');
-  if (r.kind === 'note') openNote(r.id);
-  else if (r.kind === 'habit') openHabitDetail(r.id);
-  else if (r.kind === 'record') openPage(r.tableId, r.id);
-  else openPage(r.kind, r.id);   // events / tasks / projects / cats
+  const r = searchResultsCache[i], inp = $('globalSearch'); if (!r) return;
+  if (r.q) { inp.value = r.titre; renderSearchResults(r.titre); if (!isMobile()) inp.focus(); return; }
+  if (r.plus) return gsChoisir(r.plus);
+  gsCherche(inp.value); $('searchOverlay').classList.remove('show'); inp.blur();
+  if (r.c === 'notes') { if (isNoteDocked() || $('noteOverlay').classList.contains('show')) noteFlush(); openNote(r.id); }   // la note en cours est enregistrée d'abord
+  else if (r.c === 'habits') openHabitDetail(r.id);
+  else if (r.c === 'objectives') openObjectiveModal(r.id);
+  else openPage(r.c, r.id);
 }
 window.searchOpen = searchOpen;
 
