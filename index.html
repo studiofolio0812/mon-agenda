@@ -2026,6 +2026,19 @@
   .tbl-row.grp-over td { background: var(--accent-soft); }
   .grp-band-row.grp-over .grp-band { box-shadow: inset 0 0 0 2px var(--accent); }
   .tbl-table { width: 100%; border-collapse: collapse; margin: 0 0 6px; }
+  /* titres de colonnes de Mes tâches et Projets : cliquer trie, tirer le trait change la largeur */
+  .th-b { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; min-height: 26px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+  .th-b span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .th-b svg { flex: none; opacity: 0; } .th-b:hover { color: var(--text); } .th-b:hover svg { opacity: .45; }
+  .th-b:focus-visible, .th-g:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tsk-cadre .tbl-table thead th.on, .ptable th.on { color: var(--text); font-weight: 600; } th.on .th-b svg { opacity: 1; }
+  .th-l { position: relative; }
+  .th-g { position: absolute; z-index: 2; right: -6px; top: 0; bottom: 0; width: 12px; cursor: col-resize; touch-action: none; }
+  .th-g::after { content: ""; position: absolute; left: 5px; top: 50%; height: 14px; width: 1px; transform: translateY(-50%); background: var(--border-strong); }
+  .th-g:hover::after, .th-g:focus-visible::after, .th-g.tire::after { width: 2px; height: 24px; background: var(--text-soft); }
+  table.fixe { table-layout: fixed; } table.fixe th, table.fixe td { overflow: hidden; } table.fixe .tbl-custom { text-overflow: ellipsis; } table.fixe th.th-l { overflow: visible; }
+  .tsk-cadre table.fixe .tbl-title { min-width: 0; } table.fixe .tbl-date { max-width: 100%; } table.fixe .tbl-cell-inner, table.fixe .grp-pill, table.fixe .prio-pill { max-width: 100%; overflow: hidden; vertical-align: middle; }
+  table.fixe .pt-name, table.fixe .pt-next, table.fixe .pt-dates { max-width: none; } table.fixe .pt-prog .pbar { width: calc(100% - 50px); max-width: 120px; }
+  @media (max-width: 640px) { .th-g { display: none; } }
   .tbl-table thead th { text-align: left; font-size: var(--t-note); font-weight: 500; color: var(--text-faint);
     text-transform: uppercase; letter-spacing: .03em; padding: 3px 8px 6px; white-space: nowrap; }
   .tbl-th-check { width: 30px; }
@@ -2180,10 +2193,7 @@
   .hd-cell[onclick]:active { transform: scale(.85); }
   .ptable-wrap { margin-top: 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; }
   .ptable { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-corps); }
-  .ptable th { text-align: left; font-size: var(--t-note); font-weight: 500; color: var(--text-soft); padding: 11px 10px; white-space: nowrap; }
-  .ptable th[onclick] { cursor: pointer; }
-  .ptable th[onclick]:hover { color: var(--text); }
-  .ptable th.on { color: var(--text); font-weight: 600; }
+  .ptable th { text-align: left; font-size: var(--t-note); font-weight: 500; color: var(--text-soft); padding: 6px 10px; white-space: nowrap; }
   .ptable td { padding: 0 10px; height: 38px; border-top: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
   .ptable .ptr-p td { height: 48px; }
   .ptable tbody tr { cursor: pointer; }
@@ -2216,6 +2226,7 @@
   .tsk-tete + .quick-add { margin: 0 0 12px; }
   .tsk-c { min-width: 0; } .tsk-c > .inbox-block, .tsk-c > .overdue-bar { margin-top: 14px; }
   .tsk-cadre { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 6px 10px; } .tsk-cadre.plein { padding: 12px 14px; }
+  @media (min-width: 641px) { .tbl-table.avec-sous th[data-col="title"] { padding-left: 34px; } }
   .tsk-def { overflow-x: auto; } .tsk-cadre .tbl-table thead th { text-transform: none; letter-spacing: 0; color: var(--text-soft); padding-top: 8px; }
   .tsk-cadre .grp-band .grp-head-label { text-transform: none; letter-spacing: 0; font-size: var(--t-call); } .tsk-cadre .grp-pill, .tsk-cadre .kb-cell { white-space: nowrap; }
   @media (min-width: 641px) { .tsk-cadre .tbl-title { min-width: 210px; } .tsk-cadre .tbl-title-in { flex-wrap: nowrap; } }
@@ -3856,8 +3867,8 @@
   .th-eye { opacity: 0; color: var(--text-faint); display: grid; place-items: center; padding: 0 2px; flex-shrink: 0; }
   table.data-table th:hover .th-eye { opacity: 1; }
   .th-eye:hover { color: var(--text); }
-  .col-resize { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 2; }
-  .col-resize:hover { background: var(--accent); opacity: .35; }
+  #dataBody .th-g { right: 0; } #dataBody .th-g::after { left: auto; right: 0; }   /* tout le trait reste dans sa colonne, sinon la voisine en couvre la moitié */
+  .th-inner .th-b { min-width: 0; } #dataBody th.on { color: var(--text); font-weight: 600; }
   .th-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ---- vue liste ---- */
@@ -5332,7 +5343,6 @@
   .qa-more:hover { background: var(--surface-2); color: var(--text); }
   .space .grp-pill, .space .proj-pill, .space .cat-pill, .space .prio-pill, .space .tbl-cell-inner { border-radius: 6px; }
   .space .tbl-cell-inner { padding: 3px 9px; font-weight: 500; }
-  .tbl-table.epure > thead { display: none; }
   .tbl-table.epure .grp-band:not([style]):not(.late) { background: none; padding-left: 8px; }
   .tbl-table.epure .grp-band .grp-head-label { text-transform: none; letter-spacing: 0; font-size: var(--t-call); }
 
@@ -21296,16 +21306,14 @@ function renderTasksSpace() {
   const doneCollapsed = !!state.tasksDoneCollapsed;
   const plus = tsPlus(lp, fullCols ? '' : cfg.groupBy);   // colonnes facultatives (statut, étape, étiquettes…)
 
-  const theadHtml = `<thead><tr>
+  const triables = tsTris().map(x => x[0]);
+  const cols = [['title', 'Tâche'], showProj && ['project', 'Projet'], showCat && ['cat', 'Agenda'], showDue && ['due', 'Échéance'], showPrio && ['prio', 'Priorité']].filter(Boolean)
+    .concat(plus.map(k => [k, TS_PLUS[k]]), customCols.map(p => ['p:' + p.id, p.name])).map(([k, n]) => [triables.includes(k) ? k : '', n, k]);
+  const fixe = colFixe('tasks');
+  const theadHtml = `${fixe ? colGroupe('tasks', cols.map(c => c[2])) : ''}<thead><tr>
     <th class="tbl-th-drag"></th>
     <th class="tbl-th-check"></th>
-    <th>Tâche</th>
-    ${showProj ? '<th>Projet</th>' : ''}
-    ${showCat ? '<th>Agenda</th>' : ''}
-    ${showDue ? '<th>Échéance</th>' : ''}
-    ${showPrio ? '<th>Priorité</th>' : ''}
-    ${plus.map(k => `<th>${TS_PLUS[k]}</th>`).join('')}
-    ${customCols.map(p => `<th>${esc(p.name)}</th>`).join('')}
+    ${colTetes('tasks', cols)}
   </tr></thead>`;
 
   const projCell = t => {
@@ -21383,7 +21391,7 @@ function renderTasksSpace() {
     });
   });
 
-  poser(`<div class="tsk-def"><table class="tbl-table ${fullCols ? 'tableau' : 'liste'} ${fullCols || plus.length || customCols.length ? '' : 'epure'}">${theadHtml}<tbody>${rows}</tbody></table></div>`, 'tsk-cadre ' + (fullCols ? 'tableau' : 'liste'));
+  poser(`<div class="tsk-def"><table class="tbl-table ${fixe ? 'fixe ' : ''}${showSub ? 'avec-sous ' : ''}${fullCols ? 'tableau' : 'liste'} ${fullCols || plus.length || customCols.length ? '' : 'epure'}">${theadHtml}<tbody>${rows}</tbody></table></div>`, 'tsk-cadre ' + (fullCols ? 'tableau' : 'liste'));
 }
 
 /* Une seule entrée pour les onglets de l'espace : « group:due », « filter:all »… */
@@ -21510,7 +21518,7 @@ function tsValeur(t, k) {
 function tsDebut(id, v) { const t = state.tasks.find(x => x.id === id); if (!t) return; t.start = v || ''; save(); render(); }
 
 /* tri : une valeur vide passe toujours à la fin, dans les deux sens */
-const tsTris = () => [['due', 'Date'], ['prio', 'Priorité'], ['title', 'Nom'], ['project', 'Projet'], ['step', 'Étape'], ['cat', 'Agenda'], ['tags', 'Étiquettes'], ['statut', 'Statut'], ['start', 'Date de début'], ['fin', 'Faite le']].concat(schemaOf('tasks').filter(p => !['formula', 'rollup', 'relation'].includes(p.type)).map(p => ['p:' + p.id, p.name]));
+const tsTris = () => [['due', 'Date'], ['prio', 'Priorité'], ['title', 'Nom'], ['project', 'Projet'], ['step', 'Étape'], ['cat', 'Agenda'], ['tags', 'Étiquettes'], ['statut', 'Statut'], ['start', 'Date de début'], ['heure', 'Heure'], ['parent', 'Tâche principale'], ['rep', 'Répétition'], ['note', 'Note'], ['fin', 'Faite le']].concat(schemaOf('tasks').filter(p => !['formula', 'rollup', 'relation'].includes(p.type)).map(p => ['p:' + p.id, p.name]));
 function tsCle(t, k) {
   if (k === 'due') return t.due ? t.due + (t.dueTime || '99') : '';
   if (k === 'prio') return { high: '1', med: '2', low: '3', none: '4' }[t.prio || 'med'];
@@ -21520,19 +21528,24 @@ function tsCle(t, k) {
   if (k === 'tags') return tagsOf(t).map(id => (tagAll().find(x => x.id === id) || {}).name || '').join(' ');
   if (k === 'statut') return t.done ? '3' : tsMoment(t) === 'late' ? '1' : '2';
   if (k === 'fin') return String(t.doneAt || '');
-  if (k.startsWith('p:')) {
-    const p = schemaOf('tasks').find(x => x.id === k.slice(2)), v = p && (t.props || {})[p.id]; if (!p || v == null || v === '') return '';
-    if (p.type === 'select') { const i = (p.options || []).findIndex(o => o.id === v); return i < 0 ? '' : String(i).padStart(3, '0'); }
-    return typeof v === 'number' ? v : p.type === 'number' && !isNaN(parseFloat(v)) ? parseFloat(v) : kbCellText(t, p);
-  }
-  return t[k] || '';
+  if (k === 'heure') return t.dueTime || '';
+  if (k === 'parent') return isSubtask(t) ? (state.tasks.find(x => x.id === t.parentId) || {}).title || '' : '';
+  if (k === 'rep') return isSeries(t) ? '1' : '';
+  if (k === 'note') return String(t.note || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').trim();
+  return k.startsWith('p:') ? clePerso(t, 'tasks', k) : t[k] || '';
 }
+// valeur de tri d'une propriété ajoutée à la main (tâches et projets)
+function clePerso(o, coll, k) {
+  const p = schemaOf(coll).find(x => x.id === k.slice(2)), v = p && (o.props || {})[p.id]; if (!p || v == null || v === '') return '';
+  if (p.type === 'select') { const i = (p.options || []).findIndex(x => x.id === v); return i < 0 ? '' : String(i).padStart(3, '0'); }
+  return typeof v === 'number' ? v : p.type === 'number' && !isNaN(parseFloat(v)) ? parseFloat(v) : kbCellText(o, p);
+}
+const triTxt = (x, y) => String(x).localeCompare(String(y), 'fr', { sensitivity: 'base', numeric: true });
+const triCles = (x, y, sens) => x === '' || y === '' ? (x === '') - (y === '') : (typeof x === 'number' && typeof y === 'number' ? x - y : triTxt(x, y)) * sens;
 function tsCompare(cfg) {
-  const k = cfg.tri || 'due', sens = cfg.triDesc ? -1 : 1, txt = (x, y) => String(x).localeCompare(String(y), 'fr', { sensitivity: 'base', numeric: true });
+  const k = cfg.tri || 'due', sens = cfg.triDesc ? -1 : 1, txt = triTxt;
   return (a, b) => {
-    const x = tsCle(a, k), y = tsCle(b, k), vx = x === '', vy = y === '';
-    if (vx !== vy) return vx ? 1 : -1;
-    return (typeof x === 'number' && typeof y === 'number' ? x - y : txt(x, y)) * sens || (a.due || '9999').localeCompare(b.due || '9999') || txt(a.title || '', b.title || '');
+    return triCles(tsCle(a, k), tsCle(b, k), sens) || (a.due || '9999').localeCompare(b.due || '9999') || txt(a.title || '', b.title || '');
   };
 }
 
@@ -21615,6 +21628,7 @@ function tsPanHtml(cfg) {
     + (lay === 'matrix' ? '' : li('props', TS_ICO.props, 'Propriétés affichées', tsProps().filter(([k]) => tsPropVue(k)).length)) + li('filtre', TS_ICO.filtre, 'Filtrer', nf || '')
     + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', fil ? nom(grpF, cfg.filGroup || '') : nom(grps, cfg.groupBy)))
     + (fil || tsEstJour(cfg) ? rgLigne(`tsRegler('filRdv',${cfg.filRdv === false})`, TS_ICO.montrer, 'Rendez-vous', cfg.filRdv === false ? 'masqués' : 'montrés', 1) : '')
+    + (['list', 'table'].includes(lay) && !tsEstJour(cfg) ? colLigne('tasks') : '')
     + '<hr>' + li('vues', TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '');
 }
 // place une petite fenêtre de réglages sous son bouton
@@ -22389,13 +22403,18 @@ function projSpaceCfg() {
   if (state.projSpace.mode === 'list') state.projSpace.mode = 'table';
   if (!state.projSpace.sort) state.projSpace.sort = 'statut';
   if (!state.projSpace.sortDir) state.projSpace.sortDir = 'asc';
+  if (!state.projSpace.triJuste) {   // « Avancement, croissant » montrait le plus avancé d'abord : on garde l'ordre qu'elle voyait, sous son vrai nom
+    state.projSpace.triJuste = true;
+    [state.projSpace].concat((state.projSpace.savedViews || []).map(v => v.data || {})).forEach(c => { if (c.sort === 'avancement') c.sortDir = c.sortDir === 'desc' ? 'asc' : 'desc'; });
+  }
   if (!state.projSpace.filters) state.projSpace.filters = [];
   if (!state.projSpace.savedViews) state.projSpace.savedViews = [];
   if (!state.projSpace.properties) state.projSpace.properties = { statut: true, dates: true, progress: true, phase: true, late: true, next: true };
   if (!state.projSpace.cardProps) state.projSpace.cardProps = { due: true, sub: true };
   return state.projSpace;
 }
-const PROJ_SORT_LABEL = { statut: 'Statut', echeance: 'Échéance', avancement: 'Avancement', nom: 'Nom' };
+const PROJ_SORT_LABEL = { statut: 'Statut', echeance: 'Échéance', avancement: 'Avancement', nom: 'Nom', faites: 'Tâches faites', retard: 'Tâches en retard', suite: 'Prochaine tâche' };
+const prTris = () => Object.assign({}, PROJ_SORT_LABEL, Object.fromEntries(schemaOf('projects').filter(p => !['formula', 'rollup', 'relation'].includes(p.type)).map(p => ['p:' + p.id, p.name])));
 /* ---- Fenêtre « Affichage » des Projets : même modèle que Mes tâches ---- */
 const PR_VISUELS = [['cards', 'Cartes', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'],
   ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>'], ['timeline', 'Chronologie', '<path d="M4 6h9M8 12h10M12 18h8"/>'], ['cols', 'Kanban', KP_ICO_COL], ['grille', 'Grille', KP_ICO]];
@@ -22437,7 +22456,7 @@ function prRegler(k, v) { projSpaceCfg()[k] = v; save(); renderProjectsSpace(); 
 function prProp(k) { prCible()[k] = !prPropOn(k); save(); renderProjectsSpace(); }
 function prPropsTout(on) { const cp = prCible(); prPropsDe().forEach(([k]) => { cp[k] = on; }); save(); renderProjectsSpace(); }
 function prPanHtml() {
-  const cfg = projSpaceCfg(), nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(PROJ_SORT_LABEL);
+  const cfg = projSpaceCfg(), nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(prTris());
   if (sec === 'visuel') return rgTete('Visuel', 1) + rgVisuels(PR_VISUELS, cfg.mode, v => `setProjSpace('${v}')`);
   if (sec === 'props') {
     const l = prPropsDe(), gr = (t, on, lien) => { const x = l.filter(([k]) => prPropOn(k) === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="prPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => rgCoche(on, n, `prProp('${k}')`)).join('')}` : ''; };
@@ -22454,8 +22473,8 @@ function prPanHtml() {
   const va = k => `rgOuvrir('pr','${k}')`, vis = PR_VISUELS.find(x => x[0] === cfg.mode) || PR_VISUELS[0];
   return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1])
     + (tl ? '' : rgLigne(va('props'), TS_ICO.props, 'Propriétés affichées', prPropsDe().filter(([k]) => prPropOn(k)).length))
-    + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', nf || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', PROJ_SORT_LABEL[cfg.sort] || '')
-    + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') : '')
+    + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', nf || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', prTris()[cfg.sort] || '')
+    + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') + colLigne('projects') : '')
     + (tl ? rgLigne('tlPasses()', PR_ICO.passe, 'Projets passés', cfg.tlTous ? 'montrés' : 'masqués', 1) : '')
     + '<hr>' + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '')
     + rgLigne(va('statuts'), PR_ICO.statut, 'Noms et couleurs des statuts') + rgLigne("rgFermer();openTplManager('project')", PR_ICO.modele, 'Modèles de projet', '', 1);
@@ -22512,16 +22531,12 @@ function projPhase(p) {
 }
 
 // tri des cartes / lignes selon le choix de l'utilisatrice
-function sortProjects(list, mode) {
-  const l = list.slice();
-  const today = ymd(new Date());
-  if (mode === 'nom')        return l.sort((a, b) => a.name.localeCompare(b.name, undefined, {sensitivity:'base'}));
-  if (mode === 'avancement') return l.sort((a, b) => projStats(b).pct - projStats(a).pct);
-  if (mode === 'echeance')   return l.sort((a, b) => (projEnd(a) || '9999').localeCompare(projEnd(b) || '9999'));
-  // par statut : on suit l'ordre d'urgence de PROJ_STATUTS
-  const rang = s => PROJ_STATUTS.findIndex(([k]) => k === s);
-  return l.sort((a, b) => rang(projStatut(a)) - rang(projStatut(b))
-    || (projEnd(a) || '9999').localeCompare(projEnd(b) || '9999'));
+function sortProjects(list, mode, desc) {
+  // une valeur vide passe toujours à la fin, dans les deux sens ; par statut : l'ordre d'urgence de PROJ_STATUTS
+  const cle = p => mode === 'nom' ? p.name || '' : mode === 'avancement' ? projStats(p).pct : mode === 'echeance' ? projEnd(p) || ''
+    : mode === 'faites' ? fbTaches(p).filter(t => t.done).length || '' : mode === 'retard' ? projStats(p).late || '' : mode === 'suite' ? (projStats(p).next || {}).due || ''
+    : String(mode).startsWith('p:') ? clePerso(p, 'projects', mode) : PROJ_STATUTS.findIndex(([k]) => k === projStatut(p));
+  return list.map(p => [cle(p), projEnd(p) || '', p]).sort((a, b) => triCles(a[0], b[0], desc ? -1 : 1) || triCles(a[1], b[1], 1) || triTxt(a[2].name || '', b[2].name || '')).map(x => x[2]);
 }
 
 /* Tout ce qu'on affiche d'un projet, calculé une fois. */
@@ -22566,9 +22581,66 @@ function ptNiveau(n) {
   save(); render();
 }
 window.ptPlier = ptPlier; window.ptNiveau = ptNiveau;
+/* ---- Titres de colonnes de Mes tâches et Projets (2026-12-31, préfixe col) ----
+   cols = [[clé de tri ou '' si non triable, libellé, clé de largeur]]. cfg.largeurs = { clé: poids en pixels },
+   appliqué en % : le tableau garde toujours la largeur de la page. Rien de rangé = largeurs automatiques. */
+const COL_DEBUT = { tasks: [22, 34], projects: [] };   // poignée et case à cocher : largeur fixe
+const colCfg = kind => kind === 'tasks' ? tasksSpaceCfg() : projSpaceCfg();
+const colTri = kind => { const c = colCfg(kind); return kind === 'tasks' ? [c.tri || 'due', !!c.triDesc] : [c.sort, c.sortDir === 'desc']; };
+const colMin = k => k === 'title' || k === 'nom' ? 150 : k === 'faites' ? 104 : 64;
+const colFleche = bas => `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${bas ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6'}"/></svg>`;
+function colTetes(kind, cols) {
+  const [cur, desc] = colTri(kind);
+  return cols.map(([tri, nom, k], i) => {
+    const on = !!tri && tri === cur, d = i < cols.length - 1;
+    return `<th class="${on ? 'on ' : ''}${d ? 'th-l' : ''}" data-col="${k}"${tri ? ` aria-sort="${on ? (desc ? 'descending' : 'ascending') : 'none'}"` : ''}>${tri ? `<button type="button" class="th-b" data-tri="${tri}" title="Trier par ${esc(nom.toLowerCase())}" onclick="colTrier('${kind}','${tri}')"><span>${esc(nom)}</span>${colFleche(on && desc)}</button>` : esc(nom)}${d ? `<span class="th-g" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur de la colonne ${esc(nom)}" title="Tirer pour changer la largeur" onpointerdown="colTirer(event,'${kind}')" onkeydown="colClavier(event,'${kind}')"></span>` : ''}</th>`;
+  }).join('');
+}
+// 1er clic : croissant ; 2e : décroissant ; 3e : retour au tri habituel (date pour les tâches, statut pour les projets)
+function colTrier(kind, k) {
+  const c = colCfg(kind), [cur, desc] = colTri(kind), hab = kind === 'tasks' ? 'due' : 'statut';
+  const [nk, nd] = cur !== k ? [k, false] : !desc ? [k, true] : [hab, false];
+  if (kind === 'tasks') { c.tri = nk; c.triDesc = nd; } else { c.sort = nk; c.sortDir = nd ? 'desc' : 'asc'; }
+  save(); render();
+  const b = canvas.querySelector(`.th-b[data-tri="${k}"]`); if (b) b.focus({ preventScroll: true });
+}
+function colGroupe(kind, cles) {
+  const W = colCfg(kind).largeurs || {}, l = cles.map(k => W[k] || (colMin(k) > 100 ? 320 : 120)), t = l.reduce((a, b) => a + b, 0);
+  return '<colgroup>' + COL_DEBUT[kind].map(n => `<col style="width:${n}px">`).join('') + l.map(n => `<col style="width:${(n / t * 100).toFixed(3)}%">`).join('') + '</colgroup>';
+}
+const COL_ICO = '<path d="M4 5v14M20 5v14M8 12h8M10.500 9.500L8 12l2.500 2.500M13.500 9.500L16 12l-2.500 2.500"/>';
+const colFixe = kind => !isMobile() && !!colCfg(kind).largeurs;
+// au début d'un réglage, on part des largeurs affichées
+function colMesure(th, kind) {
+  const ths = [...th.parentNode.querySelectorAll('th[data-col]')], c = colCfg(kind), i = ths.indexOf(th);
+  return { cles: ths.map(x => x.dataset.col), base: ths.map(x => x.getBoundingClientRect().width), i, c };
+}
+function colAppliquer(th, kind, m, dx) {
+  const a = m.base[m.i], b = m.base[m.i + 1], ka = m.cles[m.i], kb = m.cles[m.i + 1], t = a + b;
+  const min = Math.min(colMin(ka), a), max = t - Math.min(colMin(kb), b), n = Math.max(min, Math.min(max, a + dx));
+  const W = m.c.largeurs || (m.c.largeurs = {});
+  m.cles.forEach((k, j) => { W[k] = Math.round(j === m.i ? n : j === m.i + 1 ? t - n : m.base[j]); });
+  const tb = th.closest('table'), cg = tb.querySelector('colgroup');
+  if (cg) cg.remove();
+  tb.insertAdjacentHTML('afterbegin', colGroupe(kind, m.cles)); tb.classList.add('fixe');
+}
+function colTirer(e, kind) {
+  if (e.button) return; e.preventDefault(); e.stopPropagation();
+  const g = e.currentTarget, th = g.closest('th'), m = colMesure(th, kind), x = e.clientX; let bouge = false;
+  g.setPointerCapture(e.pointerId); g.classList.add('tire');
+  g.onpointermove = v => { if (!bouge && Math.abs(v.clientX - x) < 3) return; bouge = true; colAppliquer(th, kind, m, v.clientX - x); };
+  g.onpointerup = g.onpointercancel = () => { g.onpointermove = g.onpointerup = g.onpointercancel = null; g.classList.remove('tire'); if (bouge) save(); };
+}
+function colClavier(e, kind) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); e.stopPropagation();
+  const th = e.currentTarget.closest('th'); colAppliquer(th, kind, colMesure(th, kind), e.key === 'ArrowLeft' ? -16 : 16); save();
+}
+function colOrigine(kind) { delete colCfg(kind).largeurs; save(); render(); }
+const colLigne = kind => colFixe(kind) ? rgLigne(`colOrigine('${kind}')`, COL_ICO, "Largeurs d'origine", '', 1) : '';
+Object.assign(window, { colTrier, colTirer, colClavier, colOrigine });
 function projTableHtml(list) {
   const cfg = projSpaceCfg(), cp = cfg.properties, today = ymd(new Date());
-  const th = (key, label) => `<th class="${cfg.sort === key ? 'on' : ''}" onclick="setProjSort('${key}')" title="Trier par ${label.toLowerCase()}">${label}</th>`;
   const customCols = schemaOf('projects').filter(sp => cp['p:' + sp.id]);
   const vide = '<td></td>', byDate = (a, b) => (taskFrom(a) || '9999').localeCompare(taskFrom(b) || '9999');
   const chev = (id, on, nom) => `<button class="pt-v" aria-expanded="${on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(nom)}" onclick="ptPlier('${id}',${!on},event)">${ICON_CHEV}</button>`;
@@ -22616,8 +22688,11 @@ function projTableHtml(list) {
       ${cp.dates ? `<td class="pt-dates">${esc(projDatesText(p))}</td>` : ''}${customCols.map(sp => tblCustomCell(p, sp)).join('')}
     </tr>` + (on ? steps.map(s => etape(p, s)).join('') + taches(etRacines(p, ''), 1) : '');
   }).join('');
-  return `<div class="ptable-wrap"><table class="ptable">
-    <thead><tr>${th('nom', 'Nom')}<th>Faites</th>${cp.statut ? th('statut', 'Statut') : ''}${cp.progress ? th('avancement', 'Avancement') : ''}${cp.late ? '<th>En retard</th>' : ''}${cp.next ? '<th>Prochaine tâche</th>' : ''}${cp.dates ? th('echeance', 'Dates') : ''}${customCols.map(sp => `<th>${esc(sp.name)}</th>`).join('')}</tr></thead>
+  const triables = Object.keys(prTris());
+  const cols = [['nom', 'Nom'], ['faites', 'Faites'], cp.statut && ['statut', 'Statut'], cp.progress && ['avancement', 'Avancement'], cp.late && ['retard', 'En retard'], cp.next && ['suite', 'Prochaine tâche'], cp.dates && ['echeance', 'Dates']].filter(Boolean)
+    .concat(customCols.map(sp => ['p:' + sp.id, sp.name])).map(([k, n]) => [triables.includes(k) ? k : '', n, k]), fixe = colFixe('projects');
+  return `<div class="ptable-wrap"><table class="ptable${fixe ? ' fixe' : ''}">${fixe ? colGroupe('projects', cols.map(c => c[2])) : ''}
+    <thead><tr>${colTetes('projects', cols)}</tr></thead>
     <tbody>${rows}</tbody>
   </table></div>`;
 }
@@ -22710,8 +22785,7 @@ function renderProjectsSpace() {
     canvas.innerHTML = html + `<div class="space-empty">Aucun projet dans « ${esc(prOngletNom(onglet))} ».${videBtn('Voir tous les projets', 'videProjets()')}</div></div>`;
     return;
   }
-  let tries = sortProjects(montres, cfg.sort);
-  if (cfg.sortDir === 'desc') tries = tries.reverse();
+  const tries = sortProjects(montres, cfg.sort, cfg.sortDir === 'desc');
   html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
         : cfg.mode === 'table' ? projTableHtml(tries)
         : prCartes() ? `<div class="tsk-cadre plein">${(cfg.mode === 'cols' ? kpColonnesHtml : kpGrilleHtml)(kpProjets(tries, cfg))}</div>`
@@ -39462,6 +39536,21 @@ function compareVals(a, b, kind) {
   if (kind === 'checkbox') return (a ? 1 : 0) - (b ? 1 : 0);
   return String(a).localeCompare(String(b), 'fr', { numeric: true });
 }
+// ce qu'on compare en triant : ce qui se lit à l'écran (nom de l'agenda, ordre des choix…), jamais un identifiant
+function valeurTri(c, rec, key) {
+  const v = cellValue(c, rec, key), kind = kindOf(c, key), p = schemaOf(c).find(x => x.id === key);
+  if (kind === 'checkbox') return v ? 1 : 0;
+  if (kind === 'prio') return { high: 1, med: 2, low: 3, none: 4 }[v || 'med'];
+  if (p && p.type === 'formula') { const x = computeFormula(c, rec, p); return x === '—' ? '' : x; }
+  if (p && p.type === 'rollup') return v === '—' ? '' : v;
+  if (isEmptyVal(v)) return '';
+  if (kind === 'cat') { const x = catById(v); return x ? catPath(x) : ''; }
+  if (kind === 'proj') return (projById(v) || {}).name || '';
+  if (kind === 'tags') return tagsOf(rec).map(id => (tagAll().find(x => x.id === id) || {}).name || '').join(' ');
+  if (p && p.type === 'select') { const i = (p.options || []).findIndex(o => o.id === v); return i < 0 ? '' : i; }
+  if (p && (p.type === 'multi' || p.type === 'relation')) return kbCellText(rec, p);
+  return v;
+}
 // applique les filtres puis les tris d'une vue
 function applyViewRules(c, rows, view) {
   let out = rows;
@@ -39471,8 +39560,8 @@ function applyViewRules(c, rows, view) {
   if (sorts.length) {
     out = out.slice().sort((r1, r2) => {
       for (const s of sorts) {
-        const d = compareVals(cellValue(c, r1, s.key), cellValue(c, r2, s.key), kindOf(c, s.key));
-        if (d) return s.dir === 'desc' ? -d : d;
+        const a = valeurTri(c, r1, s.key), b = valeurTri(c, r2, s.key), d = compareVals(a, b, typeof a === 'number' && typeof b === 'number' ? 'number' : kindOf(c, s.key));
+        if (d) return s.dir === 'desc' && !isEmptyVal(a) && !isEmptyVal(b) ? -d : d;   // vides en bas dans les deux sens
       }
       return 0;
     });
@@ -39496,8 +39585,19 @@ function fieldOptions(c, sel) {
     ruleFields(c).map(([k, l]) => `<option value="${k}" ${k===sel?'selected':''}>${esc(l)}</option>`).join('');
 }
 function delSort(i) { const v = curView(); v.sorts.splice(i,1); save(); renderDataPanel(); }
-function updSort(i, field, val) { const v = curView(); v.sorts[i][field] = val; save(); renderDataPanel(); }
+function updSort(i, field, val) { const v = curView(); v.sorts[i][field] = val; delete v.sorts[i].clic; save(); renderDataPanel(); }
 window.delSort = delSort; window.updSort = updSort;
+// clic sur un titre : croissant, décroissant, puis ordre habituel. Les tris réglés à la main dans « Trier » restent derrière.
+function dpTrier(c, k) {
+  const v = currentView(c), l = v.sorts || (v.sorts = []), s = l.find(x => x.key);
+  if (s && s.key === k && !s.clic) s.dir = s.dir === 'desc' ? 'asc' : 'desc';
+  else if (s && s.key === k && s.dir !== 'desc') s.dir = 'desc';
+  else { const fini = s && s.key === k; v.sorts = l.filter(x => !x.clic); if (!fini) v.sorts.unshift({ key: k, dir: 'asc', clic: true }); }
+  save(); renderDataPanel();
+  const b = document.querySelector(`#dataBody .th-b[data-tri="${k}"]`); if (b) b.focus({ preventScroll: true });
+}
+function dpLargeurs(c) { if (state.colWidths) delete state.colWidths[c]; save(); renderDataPanel(); }
+window.dpTrier = dpTrier; window.dpLargeurs = dpLargeurs;
 function delFilter(i) { const v = curView(); v.filters.splice(i,1); save(); renderDataPanel(); }
 function updFilter(i, field, val) {
   const v = curView(); const f = v.filters[i];
@@ -39827,6 +39927,7 @@ function dpPanHtml() {
   const va = k => `rgOuvrir('dp','${k}')`, vis = DP_VISUELS.find(x => x[0] === view.type) || DP_VISUELS[0], nb = isTable ? orderedCols(c).length : (view.cardProps || []).length, na = automs().filter(r => r.enabled).length, g = grps.find(([k]) => k === view.groupBy);
   return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1]) + rgLigne(va('props'), TS_ICO.props, mots, nb) + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', dpFiltres(view).length || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', dpTris(view).length || '')
     + (grps.length ? rgLigne(va('groupe'), TS_ICO.groupe, 'Grouper', g ? g[1] : '') : '') + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', view.name)
+    + (isTable && !isMobile() && Object.keys((state.colWidths || {})[c] || {}).length ? rgLigne(`dpLargeurs('${c}')`, COL_ICO, "Largeurs d'origine", '', 1) : '')
     + '<hr>' + rgLigne(`rgFermer();openPropModal('${c}')`, '<path d="M12 5v14M5 12h14"/>', 'Nouvelle colonne', '', 1) + rgLigne('rgFermer();openAutoms()', '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', 'Automatisations', na ? na + ' active' + (na > 1 ? 's' : '') : '', 1)
     + (perso ? rgLigne(`rgFermer();openTableModal('${c}')`, '<path d="M4 20h4L19 9l-4-4L4 16z"/>', 'Renommer la table', '', 1) + rgLigne(`rgFermer();deleteTable('${c}')`, '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', 'Supprimer la table', '', 1) : '');
 }
@@ -39896,14 +39997,15 @@ function renderDataPanel() {
   const colgroup = `<colgroup>${cols.map(col => `<col data-key="${col.key}" style="width:${W[col.key] || defW(col.key)}px">`).join('')}</colgroup>`
     + `<col style="width:46px"><col style="width:46px">`;
 
+  const triables = new Set(ruleFields(c).map(x => x[0])), tri1 = dpTris(currentView(c))[0], on = k => !!tri1 && tri1.key === k;
   const headHtml = cols.map(col => {
     const ico = col.prop ? `<span class="prop-type-ico">${propIco[col.prop.type]||''}</span>` : '';
     const cog = col.prop ? `<button class="th-cog" onclick="openPropModal('${c}','${col.prop.id}')" title="Modifier la colonne">⚙</button>` : '';
-    return `<th draggable="true" data-colkey="${col.key}">
-      <div class="th-inner">${ico}<span class="th-lbl">${esc(col.label)}</span>${cog}
+    return `<th draggable="true" data-colkey="${col.key}"${on(col.key) ? ` class="on" aria-sort="${tri1.dir === 'desc' ? 'descending' : 'ascending'}"` : ''}>
+      <div class="th-inner">${ico}${triables.has(col.key) ? `<button type="button" class="th-b" data-tri="${col.key}" title="Trier par ${esc(col.label.toLowerCase())}" onclick="dpTrier('${c}','${col.key}')"><span class="th-lbl">${esc(col.label)}</span>${colFleche(on(col.key) && tri1.dir === 'desc')}</button>` : `<span class="th-lbl">${esc(col.label)}</span>`}${cog}
         <button class="th-eye" onclick="hideCol('${c}','${col.key}')" title="Masquer cette colonne">${ICON_EYE}</button>
       </div>
-      <span class="col-resize" data-col="${col.key}" title="Ajuster la largeur"></span>
+      <span class="th-g col-resize" data-col="${col.key}" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur de la colonne ${esc(col.label)}" title="Tirer pour changer la largeur"></span>
     </th>`;
   }).join('')
     + `<th class="col-addcol"><button class="addcol-btn" onclick="openPropModal('${c}')" title="Ajouter une colonne">＋</button></th>`
@@ -40158,23 +40260,23 @@ function wireKanbanDrag(c, view) {
 
 /* ---------- Redimensionnement des colonnes (glisser le bord d'un en-tête) ---------- */
 function wireColResize(c) {
-  $$('.col-resize').forEach(h => {
-    h.addEventListener('mousedown', e => {
-      e.preventDefault(); e.stopPropagation();
-      const key = h.dataset.col;
-      const colEl = document.querySelector(`#dataBody col[data-key="${key}"]`);
-      if (!colEl) return;
-      const startX = e.clientX, startW = parseInt(colEl.style.width) || 140, tab = colEl.closest('table'), min0 = parseInt(tab.style.minWidth) || 0;
-      const move = mv => { const l = Math.max(50, startW + (mv.clientX - startX)); colEl.style.width = l + 'px'; if (min0) tab.style.minWidth = min0 + l - startW + 'px'; };
-      const up = () => {
-        document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up);
-        if (!state.colWidths) state.colWidths = {};
-        if (!state.colWidths[c]) state.colWidths[c] = {};
-        state.colWidths[c][key] = parseInt(colEl.style.width);
-        save();
-      };
-      document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
-    });
+  $$('#dataBody .col-resize').forEach(h => {
+    const key = h.dataset.col, colEl = document.querySelector(`#dataBody col[data-key="${key}"]`); if (!colEl) return;
+    const tab = colEl.closest('table'), larg = () => parseInt(colEl.style.width) || 140;
+    const poser = (l, l0, min0) => { l = Math.round(Math.max(50, l)); colEl.style.width = l + 'px'; if (min0) tab.style.minWidth = min0 + l - l0 + 'px'; };
+    const garder = () => { const W = state.colWidths || (state.colWidths = {}); (W[c] || (W[c] = {}))[key] = larg(); save(); };
+    h.onmousedown = e => { e.preventDefault(); e.stopPropagation(); };   // sinon le navigateur croit qu'on déplace la colonne
+    h.onpointerdown = e => {
+      if (e.button) return; e.preventDefault(); e.stopPropagation();
+      const x = e.clientX, l0 = larg(), min0 = parseInt(tab.style.minWidth) || 0;
+      h.setPointerCapture(e.pointerId); h.classList.add('tire');
+      h.onpointermove = v => poser(l0 + v.clientX - x, l0, min0);
+      h.onpointerup = h.onpointercancel = () => { h.onpointermove = h.onpointerup = h.onpointercancel = null; h.classList.remove('tire'); if (larg() !== l0) garder(); };
+    };
+    h.onkeydown = e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); e.stopPropagation();
+      const l0 = larg(); poser(l0 + (e.key === 'ArrowLeft' ? -16 : 16), l0, parseInt(tab.style.minWidth) || 0); garder();
+    };
   });
 }
 
