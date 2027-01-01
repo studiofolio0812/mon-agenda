@@ -1829,9 +1829,6 @@
   body.cote-gl .main { position: relative; left: calc(-1 * var(--cote-d, 0px)); transition: left .28s cubic-bezier(.2,.8,.3,1); }
   body.cote-gl.cote-suit .main { transition: none; }
   body.cote-gl .sidebar { position: relative; z-index: 21; }
-  /* les heures restent à l'écran pendant que les jours glissent */
-  body.cote-gl #canvas > .cal-swipe > .time-grid > :is(.tg-head, .tg-allday, .tg-body) > :first-child { position: relative; left: var(--cote-d, 0px); z-index: 40; background: var(--bg); box-shadow: -24px 0 0 var(--bg); transition: left .28s cubic-bezier(.2,.8,.3,1); }
-  body.cote-gl.cote-suit #canvas .time-grid > * > :first-child { transition: none !important; }
   /* fiches rabattues en onglets */
   #basBar { display: none; }
   #noteOverlay.dockhost:not(.en-cote) #noteBasBtn { display: none; }
@@ -1850,7 +1847,7 @@
   body.cote-part .cote-fl { display: none; }
   .cote-fl::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
   .cote-fl:hover { border-color: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { body.cote-gl .main, body.cote-gl #canvas .time-grid > * > :first-child { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { body.cote-gl .main { transition: none; } }
   @media print { .cote-fl { display: none !important; } body.cote-gl .main { left: 0; } }
   #pageOverlay.cote { display: flex; z-index: 30; left: auto; width: calc(var(--cote-w) - 12px); }
   #pageOverlay.cote.side .page-panel { width: 100% !important; max-width: none; box-shadow: none; animation: none; }
@@ -18612,7 +18609,7 @@ function coteGlisse() {
   b.style.left = Math.round(cache ? s.right + 6 : innerWidth - w - 42) + 'px';
   b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${cache ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'}"/></svg>`;
   // une bande qui a commencé plus tôt garde son nom visible
-  $$('#canvas > .cal-swipe .tg-allday > .ad-bar').forEach(x => { const l = x.querySelector('.ad-lbl'), m = 68 + d - x.offsetLeft; if (l) l.style.paddingLeft = d && m > 0 && x.offsetWidth - m > 40 ? Math.round(m) + 'px' : ''; });
+  $$('#canvas > .cal-swipe .tg-allday > .ad-bar').forEach(x => { const l = x.querySelector('.ad-lbl'), m = d - 4 - x.offsetLeft; if (l) l.style.paddingLeft = d && m > 0 && x.offsetWidth - m > 40 ? Math.round(m) + 'px' : ''; });
   b.title = cache ? 'Voir ce qui est sous le menu' : 'Voir la suite, à droite'; b.setAttribute('aria-label', b.title);
 }
 function coteFleche() { const w = coteL(), f = coteFam(), d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0; coteD[f] = d > w / 2 ? 0 : COTE_FIN; coteGlisse(); }
@@ -37885,7 +37882,7 @@ function ftMenu(btn) {
   openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(cvType(coll, rec) ? [it('conv', 'Convertir en…')] : []), ...(isMobile() ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); } else if (v === 'del') deleteCurrentPage();
-    else if (v === 'conv') setTimeout(() => openStyledMenu(btn, [{ label: 'Convertir en', items: cvChoix(coll, rec).map(k => it(k, CV[k][0])) }], null, k => cvConvertir(coll, id, k)), 0);
+    else if (v === 'conv') setTimeout(() => openStyledMenu(btn, [{ label: 'Convertir en', items: cvChoix(coll, rec).map(k => it(k, CV[k][0])) }], cvType(coll, rec), k => cvConvertir(coll, id, k)), 0);
     else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
   });
 }
@@ -40292,7 +40289,7 @@ const CV = { task: ['Tâche', 'une tâche', 'tasks'], event: ['Événement', 'un
 const CV_COMMUN = ['id', 'conv', 'title', 'name', 'note', 'tags', 'images', 'icon', 'iconColor', 'iconStyle'];
 const CV_NOTE = { tasks: 'taskId', events: 'eventId', projects: 'projectId' };
 const cvType = (coll, o) => coll === 'tasks' ? 'task' : coll === 'projects' ? 'projet' : coll === 'events' ? (isBlockEv(o) ? 'session' : 'event') : '';
-const cvChoix = (coll, o) => cvType(coll, o) ? Object.keys(CV).filter(k => k !== cvType(coll, o)) : [];
+const cvChoix = (coll, o) => cvType(coll, o) ? Object.keys(CV) : [];   // les quatre, celui d'aujourd'hui coché : en retirer un fait croire qu'il manque
 let histConv = '';
 const cvPlus = (h, n) => fmtMin(Math.min(1439, timeToMin(h) + n));
 const cvFin = (d, f) => f && timeToMin(f) > timeToMin(d) ? f : cvPlus(d, 60);
@@ -40419,10 +40416,11 @@ function cvAppliquer(coll, id, vers, serie) {
     save(); render();
   } finally { histConv = ''; }
   if (gardee && but === 'projects') coteGarder(but, nid); else if (ouverte) openPage(but, nid);
-  histMessage(m, `« ${nom} » est maintenant ${CV[vers][1]}${l.length > 1 ? ` (${l.length} fois)` : ''}${dit.length ? ', ' + dit.join(' ') : ''}`);
+  histMessage(m, `« ${nom} » est maintenant ${CV[vers][1]}${l.length > 1 ? ` (${l.length} fois)` : ''}${dit.length ? ', ' + dit.join(' ') : ''}${vers === 'session' && (state.view === 'month' || state.view === 'year') ? '. Tu la verras en Semaine ou en Jour' : ''}`);
 }
 async function cvConvertir(coll, id, vers) {
-  const o = collArr(coll).find(x => x.id === id); if (!o || !CV[vers] || cvType(coll, o) === vers) return;
+  const o = collArr(coll).find(x => x.id === id); if (!o || !CV[vers]) return;
+  if (cvType(coll, o) === vers) return showToast(`C'est déjà ${CV[vers][1]}`);
   if (coll === 'projects') {
     const n = state.tasks.filter(t => t.projectId === id).length, e = etListe(o).length;
     if ((n || e) && !(await askConfirm(`Convertir « ${o.name} » en ${CV[vers][0].toLowerCase()} ?\n${[n ? (vers === 'task' ? (n > 1 ? 'Ses ' + n + ' tâches deviennent des sous-tâches.' : 'Sa tâche devient une sous-tâche.') : (n > 1 ? 'Ses ' + n + ' tâches lui restent reliées.' : 'Sa tâche lui reste reliée.')) : '', e ? 'Ses étapes disparaissent, et reviennent si tu le reconvertis en projet.' : ''].filter(Boolean).join(' ')}`, 'Convertir', false))) return;
@@ -40481,7 +40479,7 @@ function ctxDessine(quoi) {
   const { coll, id } = ctxTarget, o = ctxRec(ctxTarget); if (!o) return closeCtxMenu();
   const b = (act, ico, txt, suite) => `<button type="button" role="menuitem" data-act="${act}" ${suite ? 'data-suite="1" aria-haspopup="menu"' : ''} class="${act === 'sup' ? 'danger' : ''}">${ctxSvg(CTX_ICO[ico])}<span>${txt}</span>${suite ? ctxSvg(CTX_ICO.suite) : ''}</button>`;
   let h;
-  if (quoi === 'conv') h = b('retour', 'retour', 'Retour') + '<hr>' + cvChoix(coll, o).map(k => `<button type="button" role="menuitem" data-act="conv" data-v="${k}">${cvIco(k)}<span>${CV[k][0]}</span></button>`).join('');
+  if (quoi === 'conv') h = b('retour', 'retour', 'Retour') + '<hr>' + cvChoix(coll, o).map(k => `<button type="button" role="menuitemradio" aria-checked="${k === cvType(coll, o)}" data-act="conv" data-v="${k}">${cvIco(k)}<span>${CV[k][0]}</span>${k === cvType(coll, o) ? ctxSvg(CTX_ICO.ok) : ''}</button>`).join('');
   else if (quoi) {
     const { cur, l } = ctxListe(quoi, o);
     h = b('retour', 'retour', 'Retour') + '<hr>' + l.map(([v, t, c, d]) => `<button type="button" role="menuitemradio" aria-checked="${v === cur}" data-act="${quoi}" data-v="${esc(v)}" ${d ? `style="padding-left:${10 + d * 16}px"` : ''}><i class="${c ? '' : 'vide'}" style="${c ? 'background:' + c : ''}"></i><span>${esc(t)}</span>${v === cur ? ctxSvg(CTX_ICO.ok) : ''}</button>`).join('');
