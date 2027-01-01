@@ -1847,6 +1847,7 @@
   .bas-o button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
   .cote-fl { display: none; }
   body.cote-gl .cote-fl { display: grid; place-items: center; position: fixed; z-index: 24; top: 50%; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
+  body.cote-part .cote-fl { display: none; }
   .cote-fl::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
   .cote-fl:hover { border-color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { body.cote-gl .main, body.cote-gl #canvas .time-grid > * > :first-child { transition: none; } }
@@ -18582,10 +18583,30 @@ function coteTaille() {
    coteD = décalage de chaque famille, de 0 (début visible) à la largeur du volet (fin visible) ; null = position de départ. */
 const coteD = { cal: null, sec: null };
 const coteFam = () => isSpaceView(state.view) || state.view === 'agenda' || (state.view === 'day' && state.dayMode !== 'grille') ? 'sec' : 'cal';
-const coteGlOn = () => document.body.classList.contains('cote-gl');
-function coteGlisse(on) {
-  const gl = on && !notes3Active(); document.body.classList.toggle('cote-gl', gl); if (!gl) return;
-  const w = $('cote').offsetWidth, f = coteFam(), d = Math.max(0, Math.min(w, coteD[f] === null ? (f === 'cal' ? w : 0) : coteD[f])), b = $('coteFl');
+const coteGlOn = () => document.body.classList.contains('cote-gl') && !document.body.classList.contains('cote-part');
+// largeur de ce qui couvre la droite : le volet gardé à côté, ou n'importe quelle fiche ouverte en panneau latéral
+const voletL = () => { const o = $('pageOverlay'), c = o.classList; return coteLarge() && c.contains('show') && c.contains('side') ? o.querySelector('.page-panel').offsetWidth : 0; };
+const coteL = () => Math.max(document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0, voletL());
+const COTE_FIN = 1e6;   // « glissé jusqu'au bout », quelle que soit la largeur
+let coteSuitT = 0, cotePartT = 0;
+function coteSuit() { document.body.classList.add('cote-suit'); clearTimeout(coteSuitT); coteSuitT = setTimeout(() => document.body.classList.remove('cote-suit'), 200); }   // suit le geste sans retard
+function coteTire() { if (coteFam() === 'cal') coteD.cal = null; coteSuit(); coteGlisse(); }
+function coteGlisse() {
+  const k = document.body.classList, notes = notes3Active(), w = notes ? 0 : coteL(), pose = v => document.documentElement.style.setProperty('--cote-d', v);
+  if (!w) {   // plus rien à droite : la page revient à sa place, puis tout redevient normal
+    if (notes) { clearTimeout(cotePartT); k.remove('cote-gl', 'cote-part'); }
+    else if (coteGlOn()) {
+      k.add('cote-part'); pose('0px'); $$('#canvas > .cal-swipe .tg-allday > .ad-bar .ad-lbl').forEach(l => { l.style.paddingLeft = ''; });
+      clearTimeout(cotePartT); cotePartT = setTimeout(() => k.remove('cote-gl', 'cote-part'), 320);
+    }
+    return;
+  }
+  if (!coteGlOn()) {
+    clearTimeout(cotePartT); if (!k.contains('a-cote')) coteD.cal = coteD.sec = null;
+    if (!k.contains('cote-gl')) { pose('0px'); k.add('cote-gl'); void document.querySelector('.main').offsetWidth; }   // part de sa place, pour glisser au lieu de sauter
+    k.remove('cote-part');
+  }
+  const f = coteFam(), d = Math.max(0, Math.min(w, coteD[f] === null ? (f === 'cal' ? w : 0) : coteD[f])), b = $('coteFl');
   document.documentElement.style.setProperty('--cote-d', Math.round(d) + 'px');
   const cache = d > w / 2, s = document.querySelector('.sidebar').getBoundingClientRect();
   b.style.left = Math.round(cache ? s.right + 6 : innerWidth - w - 42) + 'px';
@@ -18594,17 +18615,15 @@ function coteGlisse(on) {
   $$('#canvas > .cal-swipe .tg-allday > .ad-bar').forEach(x => { const l = x.querySelector('.ad-lbl'), m = 68 + d - x.offsetLeft; if (l) l.style.paddingLeft = d && m > 0 && x.offsetWidth - m > 40 ? Math.round(m) + 'px' : ''; });
   b.title = cache ? 'Voir ce qui est sous le menu' : 'Voir la suite, à droite'; b.setAttribute('aria-label', b.title);
 }
-function coteFleche() { const w = $('cote').offsetWidth, f = coteFam(), d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0; coteD[f] = d > w / 2 ? 0 : w; coteGlisse(true); }
+function coteFleche() { const w = coteL(), f = coteFam(), d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0; coteD[f] = d > w / 2 ? 0 : COTE_FIN; coteGlisse(); }
 // glisser à l'horizontale sur le pavé tactile, sauf au-dessus d'un tableau ou d'une frise qui défile déjà
 document.addEventListener('wheel', e => {
   if (!coteGlOn() || e.shiftKey || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !e.target.closest || !e.target.closest('.main')) return;
   for (let x = e.target; x && !x.classList.contains('main'); x = x.parentElement) if (x.scrollWidth > x.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(x).overflowX)) return;
   e.preventDefault();
   const d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0;
-  coteD[coteFam()] = Math.max(0, Math.min($('cote').offsetWidth, d + e.deltaX));
-  document.body.classList.add('cote-suit'); clearTimeout(coteSuitT); coteSuitT = setTimeout(() => document.body.classList.remove('cote-suit'), 200); coteGlisse(true);
+  const n = Math.max(0, d + e.deltaX); coteD[coteFam()] = n >= coteL() ? COTE_FIN : n; coteSuit(); coteGlisse();
 }, { passive: false });
-let coteSuitT = 0;
 // avant le dessin : rien d'écrit n'est perdu en quittant Notes, et en y entrant la note gardée prend sa colonne
 function coteAvant() {
   if (noteSale && isNoteDocked() && !coteNote() && !notes3Active()) filNoteGarde();
@@ -18732,12 +18751,15 @@ function basDessine() {
   if (on) basPlacer();
   if (on !== avant) window.dispatchEvent(new Event('resize'));   // la page gagne ou perd la hauteur de la barre
 }
-function basPlacer() {
+function basPlacer() {   // appelé aussi quand la fiche de droite change de largeur
   const s = document.querySelector('.sidebar').getBoundingClientRect(), p = $('pageOverlay').classList, v = p.contains('show') && p.contains('side') ? $('pageOverlay').querySelector('.page-panel').offsetWidth : document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0;
   $('basBar').style.left = Math.round(Math.max(0, s.right) + 14) + 'px'; $('basBar').style.right = v + 14 + 'px';
 }
 window.addEventListener('resize', () => { if (document.body.classList.contains('a-bas') !== (basActif() && bas.length > 0)) basDessine(); else if (bas.length) basPlacer(); });
 $('basBar').addEventListener('wheel', e => { if (e.deltaY && !e.deltaX) { $('basBar').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+// une fiche s'ouvre, se ferme ou change de largeur à droite : la page glisse avec elle
+new MutationObserver(() => { coteGlisse(); if (bas.length) basPlacer(); }).observe($('pageOverlay'), { attributes: true, attributeFilter: ['class', 'style'] });
+window.addEventListener('resize', () => coteGlisse());
 Object.assign(window, { basReduire, basRouvrir, basOter });
 
 function render() {
@@ -37730,6 +37752,7 @@ function ficheMettre(o, garder) { Object.keys(o).forEach(k => { if (o[k]) fiche[
     const va = ev => {
       const dx = ev.clientX - x0, dy = ev.clientY - y0; if (!bouge && Math.abs(dx) + Math.abs(dy) < 3) return; bouge = true;
       ficheMettre({ ...(q !== 'b' ? { [k]: r.width + dx * n * sens } : {}), ...(q === 'b' || q === 'c' ? { h: r.height + dy * n } : {}) });
+      if (k === 'side') coteTire();
     };
     const fin = () => { g.removeEventListener('pointermove', va); g.removeEventListener('pointerup', fin); g.removeEventListener('pointercancel', fin); g.classList.remove('drag'); if (bouge) ficheMettre({}, true); };
     g.addEventListener('pointermove', va); g.addEventListener('pointerup', fin); g.addEventListener('pointercancel', fin);
@@ -44097,7 +44120,7 @@ $$('.overlay').forEach(o => o.addEventListener('mousedown', e => { if (e.target 
   const g = $('coteG'), fini = w => { coteW = w; coteTaille(); if (w) coteW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-w')) || w; coteRetenir(); coteDessine(); };
   g.addEventListener('pointerdown', e => {
     if (e.button) return; e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); let bouge = false;
-    const va = ev => { bouge = true; coteW = innerWidth - ev.clientX + 6; coteTaille(); if (coteD[coteFam()]) coteD[coteFam()] = null; coteGlisse(true); if (isNoteDocked()) dockSync(); };
+    const va = ev => { bouge = true; coteW = innerWidth - ev.clientX + 6; coteTaille(); coteTire(); if (isNoteDocked()) dockSync(); };
     const fin = () => { ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => g.removeEventListener(t, i ? fin : va)); g.classList.remove('drag'); if (bouge) fini(coteW); };
     g.addEventListener('pointermove', va); g.addEventListener('pointerup', fin); g.addEventListener('pointercancel', fin);
   });
