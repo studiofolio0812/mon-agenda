@@ -5564,7 +5564,7 @@
   html[data-theme="dark"] .space-sum .late, html[data-theme="dark"] .pj-info.late, html[data-theme="dark"] .pj-next .late, html[data-theme="dark"] .crm-l-s.urgent { color: #e58f88; }
 
   /* ===== Icônes : pastille, couleur et style au choix (2026-12-28) ===== */
-  .ico-pa { display: inline-flex; align-items: center; justify-content: center; border-radius: 28%; flex: none; vertical-align: middle; line-height: 0; }
+  .ico-pa { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: none; vertical-align: middle; line-height: 0; }
   .ico-pa .lib-ico { vertical-align: 0; }
   .cat-ico, .hb-ico { width: auto; height: auto; min-width: 14px; }
   .ico-regl { display: grid; gap: 12px; margin-bottom: 14px; }
@@ -5929,6 +5929,48 @@
     .ko-say { position: relative; } .ko-say::before { content: ''; position: absolute; inset: -11px -9px; }
     .hplan-call { padding: 9px 16px; } .hm-link { min-height: 32px; }
   }
+
+  /* ---------- Téléphone : petits menus dans une feuille du bas, et onglets au choix (2027-01-01) ---------- */
+  .pf-t, .dtp-rac, .pf-fond { display: none; }
+  @media (max-width: 640px) {
+    .pf-fond { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); touch-action: none; transition: opacity .16s; } .pf-fond.part { opacity: 0; }
+    :is(#styledMenu, #dtpPop, #nuancier, #iconPickPop, #noteAttachMenu, #tsPop, #rgPop, #fbPop) {
+      left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--clavier, 0px) !important; box-sizing: border-box; width: auto !important; min-width: 0 !important; max-width: none;
+      max-height: calc(86dvh - var(--clavier, 0px)) !important; overflow-y: auto; overscroll-behavior: contain; padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+      border: 0; border-radius: 20px 20px 0 0; box-shadow: none; animation: feuilleMonte .24s cubic-bezier(.2,.8,.3,1);
+    }
+    :is(#styledMenu, #dtpPop, #nuancier, #iconPickPop, #noteAttachMenu, #tsPop, #rgPop, #fbPop).glisse { animation: none; }
+    .pf-t, .pf .tsp-h, .pf .fb-h { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 3; min-height: 0; margin: 0 -14px 4px; padding: 20px 14px 4px 22px; background: var(--surface); touch-action: none; user-select: none; -webkit-user-select: none; }
+    .pf-t::before, .pf .tsp-h::before, .pf .fb-h::before { content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 9px; background: var(--border-strong); }
+    .pf-t b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-texte); font-weight: 600; color: var(--text); }
+    .pf-t button { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--text); font: 600 var(--t-corps) var(--font-sans); cursor: pointer; }
+    /* listes de choix */
+    #styledMenu:not(.hidden) { display: flex; flex-direction: column; overflow: hidden; } #styledMenu .pf-t { flex: none; }
+    #styledMenu #smBody { min-height: 0; overflow-y: auto; overscroll-behavior: contain; } #styledMenu.titre-pris .sm-group { display: none; }
+    #styledMenu .sm-item { min-height: 48px; padding: 7px 8px; gap: 12px; font-size: var(--t-texte); } #styledMenu .sm-group { padding-left: 8px; } #styledMenu .sm-item.on { color: var(--text); font-weight: 600; } #styledMenu .sm-item.on .sm-check { color: var(--text); }
+    #styledMenu .sm-search { flex: none; min-height: 44px; padding: 8px 12px; border-radius: 10px; font-size: 16px; }
+    /* date et heure */
+    .dtp .dtp-q, .dtp .dtp-time-input { min-height: 44px; font-size: 16px; } .dtp-idee { min-height: 46px; font-size: var(--t-corps); }
+    .dtp-rac { display: flex; gap: 8px; margin-bottom: 6px; } .dtp.cherche .dtp-rac { display: none; }
+    .dtp-rac button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: 500 var(--t-call) var(--font-sans); cursor: pointer; } .dtp-rac button:disabled { opacity: .4; }
+    .dtp .dtp-head { margin-bottom: 4px; } .dtp .dtp-title { font-size: var(--t-corps); } .dtp .dtp-nav { width: 44px; height: 44px; } .dtp .dtp-day { height: 44px; font-size: var(--t-corps); } .dtp .dtp-dow { font-size: var(--t-call); }
+    .dtp .dtp-foot { justify-content: center; margin-top: 4px; padding-top: 4px; } .dtp .dtp-foot-btn { min-height: 44px; font-size: var(--t-corps); } .dtp .dtp-foot [data-act="today"] { display: none; }
+    .dtp .dtp-time-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-height: 46dvh; } .dtp .dtp-time-opt { min-height: 44px; font-size: var(--t-corps); }
+    /* couleur */
+    .nuan .nuan-sv { height: 190px; } .nuan .nuan-h { height: 22px; border-radius: 11px; margin: 16px 0 14px; } .nuan i { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+    .nuan .nuan-hex, .nuan .nuan-pip, .nuan .nuan-ok { height: 44px; } .nuan .nuan-hex { font-size: 16px; } .nuan .nuan-pip { width: 44px; } .nuan .nuan-ap { width: 40px; height: 40px; } .nuan .nuan-m button { min-height: 44px; font-size: var(--t-call); } .nuan .nuan-g button { height: 40px; }
+    /* icônes, notes, affichage */
+    .icon-pick-pop .ipk-catsw { top: 68px; } .note-attach .na-item, .note-attach .na-new { min-height: 46px; }
+    .pf .tsp-h b, .pf .fb-h b { font-size: var(--t-texte); } .pf .fb-h { padding-right: 14px; }
+    /* onglets du bas : la barre reste visible sous « Plus » */
+    body:has(#moreOverlay.show) .tabbar { z-index: 51; } #moreOverlay.show .modal { padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
+    #moreOverlay .modal-head { gap: 4px; } #moreOverlay .modal-head h2 { flex: 1; min-width: 0; font-size: var(--t-texte); line-height: 1.25; } #moreOverlay.ed .modal-head .icon-btn { display: none; }
+    .more-modif { flex: none; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text); font: 600 var(--t-corps) var(--font-sans); cursor: pointer; }
+    .more-grid button.vise { box-shadow: inset 0 0 0 1.5px var(--accent); } .more-grid button.pris, .tabbar.ed .tab.pris { background: var(--text); color: var(--surface); } .more-grid button:disabled { opacity: .35; }
+    .more-grid .more-depart { grid-column: 1 / -1; min-height: 44px; background: none; color: var(--text-soft); text-decoration: underline; }
+    .tabbar.ed .tab { margin: 4px 3px; padding: 4px 1px; border-radius: 11px; background: var(--surface-2); color: var(--text); } .tabbar.ed .tab:disabled { background: none; opacity: .35; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pf { animation: none !important; } .pf-fond { transition: none; } }
 </style>
 </head>
 <body>
@@ -6171,7 +6213,7 @@
 <!-- ============ « Plus » : les autres sections (téléphone) ============ -->
 <div class="overlay" id="moreOverlay">
   <div class="modal">
-    <div class="modal-head"><h2>Toutes les sections</h2><button class="icon-btn" data-close aria-label="Fermer">✕</button></div>
+    <div class="modal-head"><h2 id="moreTitre" aria-live="polite">Toutes les sections</h2><button type="button" class="more-modif" id="moreModif" onclick="tbModifier()">Modifier</button><button class="icon-btn" data-close aria-label="Fermer">✕</button></div>
     <div class="modal-body"><div class="more-grid" id="moreGrid"></div></div>
   </div>
 </div>
@@ -16921,6 +16963,7 @@ const defaultState = () => ({
   view: 'home',
   // tableau de bord d'accueil (ordinateur) : ordre, widgets masqués, widgets repliés
   home: { order: [], hidden: [], collapsed: {} },
+  onglets: ['home', 'cal', 'tasks', 'notes'],   // barre du bas du téléphone
   dayBlock: 3,          // nombre de jours affichés par la vue « N jours »
   sidebarCollapsed: false,
   // sections dépliées de la barre latérale (repliables pour ne pas manger tout l'espace)
@@ -21617,8 +21660,22 @@ const TB_PLEIN = {
   notes: '<path d="M428 224H288a48 48 0 01-48-48V36a4 4 0 00-4-4h-92a64 64 0 00-64 64v320a64 64 0 0064 64h224a64 64 0 0064-64V228a4 4 0 00-4-4zm-92 160H176a16 16 0 010-32h160a16 16 0 010 32zm0-80H176a16 16 0 010-32h160a16 16 0 010 32z"/><path d="M419.22 188.59L275.41 44.78a2 2 0 00-3.41 1.41V176a16 16 0 0016 16h129.81a2 2 0 001.41-3.41z"/>',
   more: '<path d="M204 240H68a36 36 0 01-36-36V68a36 36 0 0136-36h136a36 36 0 0136 36v136a36 36 0 01-36 36zM444 240H308a36 36 0 01-36-36V68a36 36 0 0136-36h136a36 36 0 0136 36v136a36 36 0 01-36 36zM204 480H68a36 36 0 01-36-36V308a36 36 0 0136-36h136a36 36 0 0136 36v136a36 36 0 01-36 36zM444 480H308a36 36 0 01-36-36V308a36 36 0 0136-36h136a36 36 0 0136 36v136a36 36 0 01-36 36z"/>',
 };
-const TABBAR = [['home', 'Accueil'], ['cal', 'Agenda'], ['tasks', 'Tâches'], ['notes', 'Notes'], ['more', 'Plus']];
-const TABBAR_MORE = [['projects', 'Projets'], ['habits', 'Habitudes'], ['objectives', 'Objectifs'], ['timeclock', 'Heures'], ['health', 'Santé'], ['korean', 'Langues'],
+Object.assign(TB_PLEIN, {
+  projects: '<path d="M496 152a56 56 0 00-56-56H220.11a23.89 23.89 0 01-13.31-4L179 73.41A55.77 55.77 0 00147.89 64H72a56 56 0 00-56 56v48a8 8 0 008 8h464a8 8 0 008-8zM16 392a56 56 0 0056 56h368a56 56 0 0056-56V216a8 8 0 00-8-8H24a8 8 0 00-8 8z"/>',
+  objectives: '<path d="M80 480a16 16 0 01-16-16V68.13a24 24 0 0111.9-20.72C88 40.38 112.38 32 160 32c37.21 0 78.83 14.71 115.55 27.68C305.12 70.13 333.05 80 352 80a183.84 183.84 0 0071-14.5 18 18 0 0125 16.58v219.36a20 20 0 01-12 18.31c-8.71 3.81-40.51 16.25-84 16.25-24.14 0-54.38-7.14-86.39-14.71C229.63 312.79 192.43 304 160 304c-36.87 0-55.74 5.58-64 9.11V464a16 16 0 01-16 16z"/>',
+  timeclock: '<path d="M256 48C141.13 48 48 141.13 48 256s93.13 208 208 208 208-93.13 208-208S370.87 48 256 48zm96 240h-96a16 16 0 01-16-16V128a16 16 0 0132 0v128h80a16 16 0 010 32z"/>',
+  health: '<path d="M256 448a32 32 0 01-18-5.57c-78.59-53.35-112.62-89.93-131.39-112.8-40-48.75-59.15-98.8-58.61-153C48.63 114.52 98.46 64 159.08 64c44.08 0 74.61 24.83 92.39 45.51a6 6 0 009.06 0C278.31 88.81 308.84 64 352.92 64c60.62 0 110.45 50.52 111.08 112.64.54 54.21-18.63 104.26-58.61 153-18.77 22.87-52.8 59.45-131.39 112.8a32 32 0 01-18 5.56z"/>',
+  korean: '<path d="M478.33 433.6l-90-218a22 22 0 00-40.67 0l-90 218a22 22 0 1040.67 16.79L316.66 406h102.67l18.33 44.39A22 22 0 00458 464a22 22 0 0020.32-30.4zM334.83 362L368 281.65 401.17 362zM267.84 342.92a22 22 0 00-4.89-30.7c-.2-.15-15-11.13-36.49-34.73 39.65-53.68 62.11-114.75 71.27-143.49H330a22 22 0 000-44H214V70a22 22 0 00-44 0v20H54a22 22 0 000 44h197.25c-9.52 26.95-27.05 69.5-53.79 108.36-31.41-41.68-43.08-68.65-43.17-68.87a22 22 0 00-40.58 17c.58 1.38 14.55 34.23 52.86 83.93.92 1.19 1.83 2.35 2.74 3.51-39.24 44.35-77.74 71.86-93.85 80.74a22 22 0 1021.07 38.63c2.16-1.18 48.6-26.89 101.63-85.59 22.52 24.08 38 35.44 38.93 36.1a22 22 0 0030.75-4.9z"/>',
+  bilan: '<path d="M104 496H72a24 24 0 01-24-24V328a24 24 0 0124-24h32a24 24 0 0124 24v144a24 24 0 01-24 24zM328 496h-32a24 24 0 01-24-24V232a24 24 0 0124-24h32a24 24 0 0124 24v240a24 24 0 01-24 24zM440 496h-32a24 24 0 01-24-24V120a24 24 0 0124-24h32a24 24 0 0124 24v352a24 24 0 01-24 24zM216 496h-32a24 24 0 01-24-24V40a24 24 0 0124-24h32a24 24 0 0124 24v432a24 24 0 01-24 24z"/>',
+  crm: '<path d="M336 256c-20.56 0-40.44-9.18-56-25.84-15.13-16.25-24.37-37.92-26-61-1.74-24.62 5.77-47.26 21.14-63.76S312 80 336 80c23.83 0 45.38 9.06 60.7 25.52 15.47 16.62 23 39.22 21.26 63.63-1.67 23.11-10.9 44.77-26 61C376.44 246.82 356.57 256 336 256zm66-88zM467.83 432H204.18a27.71 27.71 0 01-22-10.67 30.22 30.22 0 01-5.26-25.79c8.42-33.81 29.28-61.85 60.32-81.08C264.79 297.4 299.86 288 336 288c36.85 0 71 9 98.71 26.05 31.11 19.13 52 47.33 60.38 81.55a30.27 30.27 0 01-5.32 25.78A27.68 27.68 0 01467.83 432zM147 260c-35.19 0-66.13-32.72-69-72.93-1.42-20.6 5-39.65 18-53.62 12.86-13.83 31-21.45 51-21.45s38 7.66 50.93 21.57c13.1 14.08 19.5 33.09 18 53.52-2.87 40.2-33.8 72.91-68.93 72.91zM212.66 291.45c-17.59-8.6-40.42-12.9-65.65-12.9-29.46 0-58.07 7.68-80.57 21.62-25.51 15.83-42.67 38.88-49.6 66.71a27.39 27.39 0 004.79 23.36A25.32 25.32 0 0041.72 400h111a8 8 0 007.87-6.57c.11-.63.25-1.26.41-1.88 8.48-34.06 28.35-62.84 57.71-83.82a8 8 0 00-.63-13.39c-1.57-.92-3.37-1.89-5.42-2.89z"/>',
+  mail: '<path d="M424 80H88a56.06 56.06 0 00-56 56v240a56.06 56.06 0 0056 56h336a56.06 56.06 0 0056-56V136a56.06 56.06 0 00-56-56zm-14.18 92.63l-144 112a16 16 0 01-19.64 0l-144-112a16 16 0 1119.64-25.26L256 251.73l134.18-104.36a16 16 0 0119.64 25.26z"/>',
+  daily: '<path d="M208 512a24.84 24.84 0 01-23.34-16l-39.84-103.6a16.06 16.06 0 00-9.19-9.19L32 343.34a25 25 0 010-46.68l103.6-39.84a16.06 16.06 0 009.19-9.19L184.66 144a25 25 0 0146.68 0l39.84 103.6a16.06 16.06 0 009.19 9.19l103 39.63a25.49 25.49 0 0116.63 24.1 24.82 24.82 0 01-16 22.82l-103.6 39.84a16.06 16.06 0 00-9.19 9.19L231.34 496A24.84 24.84 0 01208 512zm66.85-254.84zM88 176a14.67 14.67 0 01-13.69-9.4l-16.86-43.84a7.28 7.28 0 00-4.21-4.21L9.4 101.69a14.67 14.67 0 010-27.38l43.84-16.86a7.31 7.31 0 004.21-4.21L74.16 9.79A15 15 0 0186.23.11a14.67 14.67 0 0115.46 9.29l16.86 43.84a7.31 7.31 0 004.21 4.21l43.84 16.86a14.67 14.67 0 010 27.38l-43.84 16.86a7.28 7.28 0 00-4.21 4.21l-16.86 43.84A14.67 14.67 0 0188 176zM400 256a16 16 0 01-14.93-10.26l-22.84-59.37a8 8 0 00-4.6-4.6l-59.37-22.84a16 16 0 010-29.86l59.37-22.84a8 8 0 004.6-4.6l22.67-58.95a16.45 16.45 0 0113.17-10.57 16 16 0 0116.86 10.15l22.84 59.37a8 8 0 004.6 4.6l59.37 22.84a16 16 0 010 29.86l-59.37 22.84a8 8 0 00-4.6 4.6l-22.84 59.37A16 16 0 01400 256z"/>',
+  tags: '<path d="M467 45.2A44.45 44.45 0 00435.29 32H312.36a30.63 30.63 0 00-21.52 8.89L45.09 286.59a44.82 44.82 0 000 63.32l117 117a44.83 44.83 0 0063.34 0l245.65-245.6A30.6 30.6 0 00480 199.8v-123a44.24 44.24 0 00-13-31.6zM384 160a32 32 0 1132-32 32 32 0 01-32 32z"/>',
+});
+/* Barre du bas (téléphone) : quatre onglets au choix (state.onglets), puis « Plus », toujours là.
+   On les change dans « Plus » › Modifier. La corbeille n'est pas une page : elle reste dans « Plus ». */
+const TB_DEPART = ['home', 'cal', 'tasks', 'notes'];
+const TB_TOUT = [['home', 'Accueil'], ['cal', 'Agenda'], ['tasks', 'Tâches'], ['notes', 'Notes'], ['projects', 'Projets'], ['habits', 'Habitudes'], ['objectives', 'Objectifs'], ['timeclock', 'Heures'], ['health', 'Santé'], ['korean', 'Langues'],
   ['bilan', 'Bilan'], ['crm', 'CRM'], ['mail', 'Mails'], ['daily', 'Widgets'], ['tags', 'Étiquettes'], ['trash', 'Corbeille']];
 const tbSvg = (tab, n = 22, plein) => plein && TB_PLEIN[tab]
   ? `<svg viewBox="0 0 512 512" width="${n}" height="${n}" fill="currentColor" aria-hidden="true">${TB_PLEIN[tab]}</svg>`
@@ -21634,16 +21691,49 @@ function goTab(tab) {
   save(); render();
 }
 window.goTab = goTab;
-function openMoreTabs() {
-  const cur = tbCur();
-  $('moreGrid').innerHTML = TABBAR_MORE.map(([tab, label]) =>
-    `<button class="${tab === cur ? 'on' : ''}" onclick="goTab('${tab}')" ${tab === cur ? 'aria-current="page"' : ''}>${tbSvg(tab, 24)}<span>${tab === 'timeclock' && tcData().name ? esc(tcData().name) : label}</span></button>`).join('');
-  $('moreOverlay').classList.add('show');
+const tbNom = k => k === 'timeclock' && tcData().name ? tcData().name : TB_TOUT.find(x => x[0] === k)[1];
+// quatre onglets valables et tous différents, quoi que dise l'enregistrement
+function tbOnglets() {
+  const ok = k => k !== 'trash' && TB_TOUT.some(x => x[0] === k), l = [...new Set((Array.isArray(state.onglets) ? state.onglets : []).filter(ok))].slice(0, 4);
+  [...TB_DEPART, ...TB_TOUT.map(x => x[0])].forEach(k => { if (l.length < 4 && ok(k) && !l.includes(k)) l.push(k); });
+  return l;
 }
+let tbEd = false, tbPris = null;   // « Modifier » ouvert ; section touchée en premier
+function openMoreTabs() {
+  if ($('moreOverlay').classList.contains('show')) { closeModals(); return; }
+  tbEd = false; tbPris = null;
+  renderMoreTabs(); $('moreOverlay').classList.add('show');
+}
+function renderMoreTabs() {
+  const cur = tbCur(), bas = tbOnglets(), t = tbPris;
+  $('moreTitre').textContent = !tbEd ? 'Toutes les sections' : !t ? 'Touche un onglet du bas' : bas.includes(t) ? `Qui prend la place de ${tbNom(t)} ?` : `${tbNom(t)} prend la place de qui ?`;
+  $('moreModif').textContent = tbEd ? 'Terminé' : 'Modifier';
+  $('moreOverlay').classList.toggle('ed', tbEd);
+  $('moreGrid').innerHTML = TB_TOUT.filter(([k]) => !bas.includes(k)).map(([k]) => tbEd
+    ? `<button type="button" data-k="${k}" class="${k === t ? 'pris' : t && bas.includes(t) ? 'vise' : ''}" aria-pressed="${k === t}" ${k === 'trash' ? 'disabled' : ''} onclick="tbToucher('${k}')">${tbSvg(k, 24)}<span>${esc(tbNom(k))}</span></button>`
+    : `<button type="button" data-k="${k}" class="${k === cur ? 'on' : ''}" onclick="goTab('${k}')" ${k === cur ? 'aria-current="page"' : ''}>${tbSvg(k, 24)}<span>${esc(tbNom(k))}</span></button>`).join('')
+    + (tbEd && bas.join() !== TB_DEPART.join() ? '<button type="button" class="more-depart" onclick="tbRemettre()">Remettre les onglets du début</button>' : '');
+}
+function tbModifier() { tbEd = !tbEd; tbPris = null; renderMoreTabs(); renderTabbar(); }
+// deux touchers : le premier choisit, le second échange les places
+function tbToucher(k) {
+  const l = tbOnglets(), a = tbPris, ia = l.indexOf(a), ik = l.indexOf(k);
+  if (!a || (ia < 0 && ik < 0)) tbPris = k;
+  else if (a === k) tbPris = null;
+  else {
+    if (ia >= 0) l[ia] = k; if (ik >= 0) l[ik] = a;
+    state.onglets = l; tbPris = null; save();
+  }
+  renderMoreTabs(); renderTabbar();
+  const b = document.querySelector(`#tabbar [data-tab="${k}"], #moreGrid [data-k="${k}"]`); if (b) b.focus({ preventScroll: true });
+}
+function tbRemettre() { state.onglets = TB_DEPART.slice(); tbPris = null; save(); renderMoreTabs(); renderTabbar(); $('moreModif').focus({ preventScroll: true }); }
+Object.assign(window, { tbModifier, tbToucher, tbRemettre });
 function renderTabbar() {
-  const cur = tbCur(), on = TABBAR.some(([t]) => t === cur) ? cur : 'more';   // section du panneau ouverte → « Plus » reste allumé
-  $('tabbar').innerHTML = TABBAR.map(([tab, label]) =>
-    `<button class="tab ${tab === on ? 'on' : ''}" data-tab="${tab}" ${tab === on ? 'aria-current="page"' : ''}>${tbSvg(tab, 22, tab === on)}<span>${label}</span></button>`).join('');
+  const cur = tbCur(), l = tbOnglets(), on = l.includes(cur) ? cur : 'more';   // section du panneau ouverte → « Plus » reste allumé
+  $('tabbar').classList.toggle('ed', tbEd);
+  $('tabbar').innerHTML = l.concat('more').map(tab =>
+    `<button class="tab ${tbEd ? (tab === tbPris ? 'pris' : '') : tab === on ? 'on' : ''}" data-tab="${tab}" ${tbEd ? (tab === 'more' ? 'disabled' : `aria-pressed="${tab === tbPris}"`) : tab === on ? 'aria-current="page"' : ''}>${tbSvg(tab, 22, !tbEd && tab === on)}<span>${tab === 'more' ? 'Plus' : esc(tbNom(tab))}</span></button>`).join('');
 }
 window.openSpace = openSpace;
 
@@ -23704,6 +23794,51 @@ let noteDraftFolder = '', noteDraftLink = '', noteDraftFav = false;
 /* ---------- Menu déroulant stylé (réutilisable) ----------
    Remplace les <select> natifs par un panneau flottant cohérent avec l'app :
    sections, pastilles de couleur, coche sur l'option courante. */
+/* ---- Petits menus au téléphone : ils montent du bas, dans une feuille (ordinateur : rien ne change) ----
+   PF : chaque petite fenêtre et sa façon de se fermer. Un fond gris unique se glisse sous celle du dessus.
+   pfTete : la poignée, le titre et « Fermer », cachés sur ordinateur. */
+const pfTete = t => `<div class="pf-t"><b>${esc(t)}</b><button type="button" onclick="event.stopPropagation();pfFermer(this.closest('.pf'))">Fermer</button></div>`;
+const PF = {
+  styledMenu: () => closeStyledMenu(), dtpPop: () => dtpClose(), noteAttachMenu: () => closeNoteAttachMenu(),
+  nuancier: () => { if (nuan) fermerNuancier(nuan.champ.value !== nuan.depart); },
+  iconPickPop: e => { e.classList.add('hidden'); _iconPickCb = null; _iconPickAnchor = null; },
+  tsPop: () => tsPanneau(null), rgPop: () => rgFermer(), fbPop: () => fbFermer(),
+};
+const pfFermer = e => { if (e && PF[e.id]) PF[e.id](e); };
+window.pfFermer = pfFermer;
+const pfHaut = () => Object.keys(PF).map(id => $(id)).filter(e => e && !e.classList.contains('hidden')).sort((a, b) => getComputedStyle(b).zIndex - getComputedStyle(a).zIndex)[0];
+let pfFond = null, pfCible = null, pfFin = 0, pfTire = null;
+const pfVeille = new MutationObserver(() => pfSuivre());
+function pfSuivre() {
+  Object.keys(PF).forEach(id => { const e = $(id); if (e && !e.pfVu) { e.pfVu = true; e.classList.add('pf'); pfVeille.observe(e, { attributes: true, attributeFilter: ['class'] }); } if (e && e.classList.contains('hidden') && e.style.transform) { e.style.transform = ''; e.classList.remove('glisse'); } });
+  const h = isMobile() ? pfHaut() : null;
+  clearTimeout(pfFin);
+  if (h) { pfFond.style.zIndex = getComputedStyle(h).zIndex - 1; pfFond.classList.remove('hidden', 'part'); }
+  else if (!pfFond.classList.contains('hidden')) { pfFond.classList.add('part'); pfFin = setTimeout(() => pfFond.classList.add('hidden'), 180); }   // reste un instant : le doigt ne touche pas ce qui est dessous
+}
+function pfPoser() {
+  pfFond = document.createElement('div'); pfFond.id = 'pfFond'; pfFond.className = 'pf-fond hidden'; document.body.appendChild(pfFond);
+  pfFond.addEventListener('pointerdown', e => { e.stopPropagation(); pfCible = pfHaut(); });
+  pfFond.addEventListener('mousedown', e => { e.stopPropagation(); e.preventDefault(); });
+  pfFond.addEventListener('click', e => { e.stopPropagation(); const c = pfCible; pfCible = null; if (c && c.isConnected && !c.classList.contains('hidden')) pfFermer(c); });
+  pfVeille.observe(document.body, { childList: true });
+  window.addEventListener('resize', pfSuivre);
+  // tirer la feuille vers le bas par son titre pour la fermer
+  document.addEventListener('pointerdown', e => { const t = isMobile() && e.target.closest && e.target.closest('.pf-t, .tsp-h, .fb-h'); if (!t || e.target.closest('button')) return; pfTire = { e: t.closest('.pf'), y: e.clientY, d: 0, id: e.pointerId }; try { t.setPointerCapture(e.pointerId); } catch (_) {} });
+  document.addEventListener('pointermove', e => { if (!pfTire || !pfTire.e || e.pointerId !== pfTire.id) return; pfTire.d = Math.max(0, e.clientY - pfTire.y); pfTire.e.classList.add('glisse'); pfTire.e.style.transform = pfTire.d ? `translateY(${pfTire.d}px)` : ''; });
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, e => { if (!pfTire || e.pointerId !== pfTire.id) return; const { e: f, d } = pfTire; pfTire = null; if (!f) return; if (n === 'pointerup' && d > 70) pfFermer(f); else f.style.transform = ''; }));
+  // les champs de couleur ouvrent le nuancier de l'app, pas celui du téléphone : même choix libre
+  document.addEventListener('click', e => { const c = isMobile() && e.target.matches && e.target.matches('input[type="color"]:not(.hidden, :disabled)') ? e.target : null; if (!c) return; e.preventDefault(); e.stopPropagation(); ouvrirNuancier(c); }, true);
+  pfSuivre();
+}
+// le titre d'une liste de choix : son seul intertitre, sinon le nom de la ligne ou du bouton touché
+function smTitre(anchor, groups) {
+  const t = groups.filter(g => g.label), l = groups.flatMap(g => g.items);
+  if (t.length === 1) return t[0].label;
+  const lig = anchor && anchor.closest && anchor.closest('.prop-row, .nv-row, .field'), n = lig && lig.querySelector('.ft-cap, .prop-name, .prop-label, label, .nv-l');
+  if (l.some(x => /^(Supprimer|Modifier|Renommer|Dupliquer|Ouvrir)/.test(x.label || ''))) return 'Actions';
+  return (n && n.textContent.trim()) || 'Choisir';
+}
 let styledMenuCb = null, styledMenuAnchor = null;
 function openStyledMenu(anchor, groups, current, onPick, opts) {
   opts = opts || {};
@@ -23715,7 +23850,9 @@ function openStyledMenu(anchor, groups, current, onPick, opts) {
       ${it.etq !== undefined ? '' : it.icon || (it.dot !== undefined ? `<span class="sm-dot" style="background:${it.dot || 'transparent'};${it.dot ? '' : 'border:1.5px solid var(--border-strong)'}"></span>` : '<span class="sm-dot" style="background:transparent"></span>')}
       <span class="sm-lbl ${it.sous ? 'sous' : ''}">${it.etq !== undefined ? `<span class="etq ${it.etq ? '' : 'vide'}" style="${it.etq}"><span class="etq-t">${esc(it.label)}</span></span>` : esc(it.label)}${it.sub ? `<span class="sm-sub">${esc(it.sub)}</span>` : ''}</span>${it.value === current ? '<span class="sm-check">✓</span>' : ''}
     </div>`).join('') + `</div>`).join('');
-  menu.innerHTML = (opts.search ? `<input id="smSearch" class="sm-search" placeholder="${esc(opts.placeholder || 'Rechercher…')}" autocomplete="off">` : '') + `<div id="smBody">${body}</div>`;
+  const titre = smTitre(anchor, groups);
+  menu.classList.toggle('titre-pris', groups.filter(g => g.label).length === 1);
+  menu.innerHTML = pfTete(titre) + (opts.search ? `<input id="smSearch" class="sm-search" placeholder="${esc(opts.placeholder || 'Rechercher…')}" autocomplete="off">` : '') + `<div id="smBody">${body}</div>`;
   menu.classList.toggle('has-search', !!opts.search);
   const r = anchor.getBoundingClientRect();
   menu.style.left = r.left + 'px';
@@ -23738,7 +23875,7 @@ function openStyledMenu(anchor, groups, current, onPick, opts) {
         w.style.display = (q && hasReal && !any) ? 'none' : '';
       });
     };
-    requestAnimationFrame(() => inp.focus());
+    if (!isMobile()) requestAnimationFrame(() => inp.focus());   // au téléphone, on voit d'abord la liste, sans le clavier
   }
   requestAnimationFrame(() => {
     const mr = menu.getBoundingClientRect();
@@ -23865,9 +24002,11 @@ function dtpRenderDate() {
     cells += `<button type="button" class="dtp-day ${other ? 'oth' : ''} ${sel && sameDay(d, sel) ? 'sel' : ''} ${sameDay(d, today) ? 'today' : ''} ${dis ? 'dis' : ''}" ${dis ? 'disabled' : ''} data-d="${s}">${d.getDate()}</button>`;
   }
   dtpEl.classList.remove('cherche');
-  dtpEl.innerHTML = `
+  const dans = n => ymd(addDays(today, n)), rac = [["Aujourd'hui", 0], ['Demain', 1], ['Dans une semaine', 7]].map(([l, n]) => `<button type="button" data-rac="${dans(n)}" ${(min && dans(n) < min) || (max && dans(n) > max) ? 'disabled' : ''}>${l}</button>`).join('');
+  dtpEl.innerHTML = pfTete('Choisir une date') + `
     <input type="text" class="dtp-q" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="${dtpAvecHeure() ? 'Demain 15h, vendredi…' : 'Demain, vendredi…'}" aria-label="Écrire une date">
     <div class="dtp-idees"></div>
+    <div class="dtp-rac">${rac}</div>
     <div class="dtp-head">
       <button type="button" class="dtp-nav" data-act="prev" title="Mois précédent">${DTP_CHEV_L}</button>
       <span class="dtp-title">${MONTHS[dtpView.getMonth()]} ${dtpView.getFullYear()}</span>
@@ -23894,7 +24033,7 @@ function dtpRenderTime() {
     const t = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
     opts += `<button type="button" class="dtp-time-opt ${t === cur ? 'sel' : ''}" data-t="${t}">${t}</button>`;
   }
-  dtpEl.innerHTML = `
+  dtpEl.innerHTML = pfTete('Choisir une heure') + `
     <div class="dtp-time-top"><input type="text" class="dtp-time-input" value="${esc(cur)}" placeholder="hh:mm" maxlength="5" inputmode="numeric"></div>
     <div class="dtp-time-list">${opts}</div>
     <div class="dtp-foot"><button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button></div>`;
@@ -23909,6 +24048,7 @@ function dtpNormTime(v) {
 }
 function dtpOnClick(e) {
   const idee = e.target.closest('.dtp-idee'); if (idee) { dtpPrendre(dtpIdees(dtpQ)[+idee.dataset.i]); return; }
+  const rac = e.target.closest('[data-rac]'); if (rac) { dtpSetValue(rac.dataset.rac); return; }
   const day = e.target.closest('.dtp-day'); if (day) { if (!day.disabled) dtpSetValue(day.dataset.d); return; }
   const opt = e.target.closest('.dtp-time-opt'); if (opt) { dtpSetValue(opt.dataset.t); return; }
   const nav = e.target.closest('[data-act]'); if (!nav) return;
@@ -26229,7 +26369,7 @@ function openNoteIconPicker(anchor, current, cb, cible) {
     pop = document.createElement('div'); pop.id = 'iconPickPop'; pop.className = 'icon-pick-pop hidden'; document.body.appendChild(pop);
     pop.addEventListener('click', ev => { const b = ev.target.closest('button[data-ic]'); if (!b) return; if (_iconPickCb) _iconPickCb(b.dataset.ic); pop.querySelectorAll('button[data-ic]').forEach(x => x.classList.toggle('sel', x === b)); icoReglSync(); });
   }
-  pop.innerHTML = '<div class="ico-regl">' + icoReglHtml() + '</div>' + iconCatsRowHtml() + '<div class="ipk-grid"><button type="button" class="ipk-always' + (!current ? ' sel' : '') + '" data-ic="" data-cat="all" title="Aucune icône">\u2205</button>' +
+  pop.innerHTML = pfTete('Icône') + '<div class="ico-regl">' + icoReglHtml() + '</div>' + iconCatsRowHtml() + '<div class="ipk-grid"><button type="button" class="ipk-always' + (!current ? ' sel' : '') + '" data-ic="" data-cat="all" title="Aucune icône">\u2205</button>' +
     iconPickBtns(current, null, false) + '</div>';
   const r = anchor.getBoundingClientRect();
   pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 348)) + 'px';
@@ -34434,7 +34574,7 @@ function nuanBox() {
   let p = document.getElementById('nuancier'); if (p) return p;
   p = document.createElement('div'); p.id = 'nuancier'; p.className = 'nuan hidden';
   p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choisir une couleur');
-  p.innerHTML = '<div class="nuan-sv" tabindex="0" role="slider" aria-label="Saturation et luminosité"><i></i></div>'
+  p.innerHTML = pfTete('Couleur') + '<div class="nuan-sv" tabindex="0" role="slider" aria-label="Saturation et luminosité"><i></i></div>'
     + '<div class="nuan-h" tabindex="0" role="slider" aria-label="Teinte"><i></i></div>'
     + '<div class="nuan-l"><span class="nuan-ap"></span><input type="text" class="nuan-hex" maxlength="7" spellcheck="false" aria-label="Code de la couleur">'
     + (window.EyeDropper ? '<button type="button" class="nuan-pip" title="Pipette : prendre une couleur à l\'écran" aria-label="Pipette"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="34"><path d="M262.51 204.22L70 396.69C57.56 409.15 48 464 48 464s54.38-9.09 67.31-22L307.8 249.51"/><rect x="211.72" y="172.19" width="192.15" height="64.05" rx="32.03" ry="32.03" transform="rotate(45 307.788 204.2)"/><path d="M289.91 141s20.57 8.57 37.22-8.08l54.67-70.63c18.5-19.41 49.26-18.69 67.94 0h0c18.68 18.68 19.34 48.81 0 67.93l-70.68 54.67c-15.65 15.65-8.08 37.22-8.08 37.22M115.31 442s-26.48 17.34-44.56-.73-.75-44.58-.75-44.58"/></g></svg></button>' : '')
@@ -35747,6 +35887,7 @@ function navigate(dir) {
 function closeModals() {
   if ($('iconOverlay').classList.contains('show')) { closeIconPicker(); return; }
   closeStyledMenu();
+  if (tbEd) { tbEd = false; tbPris = null; renderTabbar(); }
   hideBubble(); hideSlashMenu();
   /* La note s'enregistre en se fermant (croix, Échap, clic à côté) : depuis que
      l'aperçu masque le bouton « Enregistrer », rien ne doit dépendre d'un clic.
@@ -37533,7 +37674,7 @@ function noteAttachNode(n, lv) {
 function noteAttachMenuHtml() {
   const roots = noteAttachChildren('');
   const tree = roots.length ? roots.map(n => noteAttachNode(n, 0)).join('') : '<div class="na-empty">Aucune note pour l\'instant.</div>';
-  return `<div class="na-new" data-new="1">${ICON_PLUS}<span>Nouvelle note</span></div><div class="na-sep"></div>${tree}`;
+  return pfTete('Ajouter une note') + `<div class="na-new" data-new="1">${ICON_PLUS}<span>Nouvelle note</span></div><div class="na-sep"></div>${tree}`;
 }
 function openNoteAttachMenu(cible, id, e) {
   e.stopPropagation();
@@ -39532,7 +39673,7 @@ function iconOf(rec, coll, size = 15, o) {
 // carré d'icône d'une habitude (tableau de la semaine)
 function habitIcoHtml(h, size) {
   const base = h.iconColor || h.color || '#eae8e4', pa = icoStyle(h) === 'pastille';
-  return `<span class="hs-ico" style="background:${pa ? base : lighten(base)};${pa ? 'color:' + icoEncre(base) : ''}">${pa ? iconSvg(h.icon, size, 'currentColor') : iconOf(h, 'habits', size, { nu: true })}</span>`;
+  return `<span class="hs-ico" style="${pa ? 'border-radius:50%;' : ''}background:${pa ? base : lighten(base)};${pa ? 'color:' + icoEncre(base) : ''}">${pa ? iconSvg(h.icon, size, 'currentColor') : iconOf(h, 'habits', size, { nu: true })}</span>`;
 }
 
 const ICON_CHEV ='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
@@ -40982,6 +41123,7 @@ if (window.visualViewport) {
   };
   window.visualViewport.addEventListener('resize', poser); window.visualViewport.addEventListener('scroll', poser);
 }
+pfPoser();
 function closeDrawer() { $('app').classList.remove('drawer-open'); }
 $('sidebarToggle').onclick = () => {
   if (isMobile()) { $('app').classList.toggle('drawer-open'); return; }   // mobile : tiroir coulissant
@@ -40993,7 +41135,7 @@ $('settingsAddCat').onclick = () => openCatModal();
 $('settingsDataBtn').onclick = () => { $('settingsOverlay').classList.remove('show'); openDataPanel(); };
 $('settingsAutomBtn').onclick = () => { $('settingsOverlay').classList.remove('show'); openAutoms(); };
 // délégation : les boutons de la barre sont régénérés à chaque changement de page
-$('tabbar').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) goTab(b.dataset.tab); });
+$('tabbar').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) tbEd ? tbToucher(b.dataset.tab) : goTab(b.dataset.tab); });
 
 /* Cocher une case directement depuis une tuile de note (liste de courses au supermarché…).
    En phase de capture pour intercepter le clic AVANT l'ouverture de la note. */
@@ -42479,7 +42621,7 @@ function gmailSelectAllVisible() {
   renderMailSpace();
 }
 function gmailClearSelection() { gmailSelected.clear(); gmailBulkMenuOpen = false; renderMailSpace(); }
-function gmailToggleBulkMenu(ev) { if (ev) ev.stopPropagation(); gmailBulkMenuOpen = !gmailBulkMenuOpen; renderMailSpace(); }
+function gmailToggleBulkMenu(ev) { if (ev) ev.stopPropagation(); if (ev && isMobile()) return mailRanger(ev.currentTarget); gmailBulkMenuOpen = !gmailBulkMenuOpen; renderMailSpace(); }
 
 async function gmailBulkTrash() {
   const ids = Array.from(gmailSelected);
@@ -42632,8 +42774,14 @@ function gmailToTask() {
   nvSync();
 }
 // menu « Ranger » du mail ouvert : ajouté sans redessiner, pour ne pas recharger le mail
+// téléphone : les dossiers du mail dans la même feuille que les autres menus (mid vide = les mails cochés)
+function mailRanger(btn, mid) {
+  openStyledMenu(btn, [{ label: 'Ranger dans', items: gmailLabels.map(l => ({ value: l.id, label: l.name, dot: gmailFolderColor(l.id) ? dotOf(gmailFolderColor(l.id)) : '' })) }, { items: [{ value: '+', label: 'Nouveau dossier…', action: true }] }], null,
+    v => v === '+' ? (mid ? gmailCreateFolderAndMove(mid) : gmailBulkCreateFolderAndMove()) : mid ? gmailMoveTo(mid, v) : gmailBulkMove(v));
+}
 function gmailReadMove(btn, ev) {
   ev.stopPropagation();
+  if (isMobile()) return mailRanger(btn, gmailOpenedId);
   const w = btn.parentNode, m = w.querySelector('.mail-move-menu');
   if (m) { m.remove(); return; }
   w.insertAdjacentHTML('beforeend', gmailMoveMenuHtml(gmailOpenedId));
@@ -42997,6 +43145,7 @@ window.gmailSendCompose = gmailSendCompose;
 // sinon (menu depuis une ligne de la liste), on rafraîchit la liste.
 function gmailToggleMoveMenu(id, ev) {
   if (ev) ev.stopPropagation();
+  if (ev && isMobile()) return mailRanger(ev.currentTarget, id);
   gmailMoveMenuFor = (gmailMoveMenuFor === id) ? null : id;
   const inOverlay = gmailOpenedId === id && document.getElementById('mailOverlay') && document.getElementById('mailOverlay').classList.contains('show');
   if (inOverlay) renderMailOverlay();
