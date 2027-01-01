@@ -1071,6 +1071,9 @@
   .n3-fold { position: relative; }
   .n3-fold-gear { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 7px; color: var(--text-soft); cursor: pointer; opacity: 0; }
   .n3-fold-gear svg, .n3-mod svg { width: 15px; height: 15px; }
+  .space-bar:has(.n-reaff) { flex-wrap: wrap; } .space-bar:has(.n-reaff) .space-head-btn { white-space: nowrap; }
+  .n3-fold-oeil { right: 32px; opacity: 1; }
+  .n3-fold:has(.n3-fold-oeil) .n3-fold-main { padding-right: 64px; } .n3-fold:has(.n3-fold-oeil) .n3-count { display: none; }
   .n3-fold-gear:hover { background: var(--surface); color: var(--text); }
   .n3-fold-main .n3-count { position: absolute; right: 10px; }
   .n3-fold:hover .n3-fold-gear, .n3-fold.on .n3-fold-gear, .n3-fold-gear:focus-visible { opacity: 1; }
@@ -27456,7 +27459,7 @@ function updateNoteIconBtn() {
   b.style.opacity = has ? '1' : '.4';
 }
 function toggleNoteHidden(id, ev) { if (ev) ev.stopPropagation(); const n = (state.notes || []).find(x => x.id === id); if (n) { n.hidden = !n.hidden; n.updated = Date.now(); save(); render(); } }
-function toggleFolderHidden(id, ev) { if (ev) ev.stopPropagation(); const f = folderById(id); if (f) { f.hidden = !f.hidden; save(); render(); } }
+function toggleFolderHidden(id, ev) { if (ev) ev.stopPropagation(); const f = folderById(id); if (!f) return; const m = histMarque(); f.hidden = !f.hidden; save(); render(); histMessage(m, `Dossier « ${(f.name || 'Dossier').slice(0, 40)} » ${f.hidden ? 'masqué, rangé dans « Masquées »' : 'réaffiché'}`); }
 function folderTileHtml(f) {
   const face = f.cover
     ? '<div class="folder-tile-cover"><img src="' + f.cover + '" alt="" loading="lazy"' + objFit(f) + '></div>'
@@ -27467,7 +27470,7 @@ function folderTileHtml(f) {
     folderBulle(f) +
     '<div class="tile-actions">' +
     '<button onclick="event.stopPropagation();openFolderModal(\'' + f.id + '\')" title="Modifier">' + ICON_GEAR + '</button>' +
-    '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="Masquer cette tuile">' + ICON_EYE + '</button>' +
+    '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="' + (f.hidden ? 'Réafficher' : 'Masquer') + ' ce dossier">' + (f.hidden ? ICON_EYE_OFF : ICON_EYE) + '</button>' +
     '</div></div>';
 }
 // ligne compacte de dossier pour l'accueil Notes mobile (alternative aux tuiles)
@@ -27478,7 +27481,7 @@ function nmobFolderRowHtml(f) {
     folderBulle(f) +
     '<span class="nmob-frow-act">' +
     '<button onclick="event.stopPropagation();openFolderModal(\'' + f.id + '\')" title="Modifier le dossier">' + ICON_GEAR + '</button>' +
-    '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="Masquer ce dossier">' + ICON_EYE + '</button>' +
+    '<button onclick="toggleFolderHidden(\'' + f.id + '\',event)" title="' + (f.hidden ? 'Réafficher' : 'Masquer') + ' ce dossier">' + (f.hidden ? ICON_EYE_OFF : ICON_EYE) + '</button>' +
     '</span>' +
     '<span class="nmob-frow-chev">\u203a</span>' +
     '</div>';
@@ -27624,7 +27627,7 @@ function n3SmartHtml() {
     '__fav__': tops.filter(n => n.fav && vis(n)).length,
     '__recent__': '',
     '__nofolder__': tops.filter(n => (!n.folderId || !folderById(n.folderId)) && vis(n)).length,
-    '__hidden__': tops.filter(n => n.hidden).length
+    '__hidden__': tops.filter(n => n.hidden).length + (state.noteFolders || []).filter(f => f.hidden).length
   };
   const rows = [['__all__', 'Toutes'], ['__fav__', 'Favoris'], ['__recent__', 'Récentes'], ['__nofolder__', 'Sans dossier'], ['__hidden__', 'Masquées']];
   return rows.map(([k, label]) => `<button class="n3-smart${notesFilter === k ? ' on' : ''}" onclick="notesFilterSet('${k}')"><span class="n3-smart-lbl">${label}</span>${counts[k] !== '' ? `<span class="n3-count">${counts[k]}</span>` : ''}</button>`).join('');
@@ -27638,7 +27641,7 @@ function n3FolderNode(f, depth) {
   let h = `<div class="n3-fold${notesFilter === f.id ? ' on' : ''}" style="padding-left:${depth * 14}px" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'${f.id}',this)">
       <button class="n3-fold-tw${hasKids ? '' : ' nokids'}" onclick="event.stopPropagation();notesToggleFolder('${f.id}')" title="${open ? 'Replier' : 'Déplier'}">${hasKids ? (open ? '▾' : '▸') : '•'}</button>
       <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')}">${folderIco(f.color, f.icon, 16, f.iconColor, f.iconStyle)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
-      <button type="button" class="n3-fold-gear" onclick="event.stopPropagation();openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier ${esc(f.name || '')}">${ICON_GEAR}</button>
+      ${f.hidden ? `<button type="button" class="n3-fold-gear n3-fold-oeil" onclick="toggleFolderHidden('${f.id}',event)" title="Réafficher ce dossier" aria-label="Réafficher le dossier ${esc(f.name || '')}">${ICON_EYE_OFF}</button>` : ''}<button type="button" class="n3-fold-gear" onclick="event.stopPropagation();openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier ${esc(f.name || '')}">${ICON_GEAR}</button>
     </div>`;
   if (open && hasKids) h += kids.map(k => n3FolderNode(k, depth + 1)).join('');
   return h;
@@ -27772,12 +27775,13 @@ function renderNotesSpaceMobile() {
       <div class="space-bar">
         <button class="space-head-btn" onclick="openNote(null${f ? `,'${f.id}'` : ''})">${ICON_PLUS} Note</button>
         ${f ? `<button class="space-head-btn" onclick="openFolderModal(null,'${f.id}')">${ICON_PLUS} Sous-dossier</button>
-        <button class="space-head-btn" onclick="openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier">${ICON_GEAR}</button>` : ''}
+        <button class="space-head-btn" onclick="openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier">${ICON_GEAR}</button>${f.hidden ? `<button class="space-head-btn n-reaff" onclick="toggleFolderHidden('${f.id}')">${ICON_EYE} Réafficher</button>` : ''}` : ''}
       </div>`;
     // dans la vue « Masquées » : montrer aussi les dossiers masqués (de 1er niveau) pour les retrouver
     const hidFolderTiles = key === '__hidden__' ? foldersInParent('').filter(x => x.hidden) : [];
     const tileFolders = subs.concat(hidFolderTiles);
-    if (tileFolders.length) h += `<div class="folder-tiles">${tileFolders.map(folderTileHtml).join('')}</div>`;
+    if (hidFolderTiles.length) h += `<div class="nmob-frows">${hidFolderTiles.map(nmobFolderRowHtml).join('')}</div>`;
+    else if (tileFolders.length) h += `<div class="folder-tiles">${tileFolders.map(folderTileHtml).join('')}</div>`;
     h += items.length ? `<div class="n3-rows nmob-rows">${items.map(n3RowHtml).join('')}</div>`
       : (tileFolders.length ? '' : `<div class="space-empty">${key === '__hidden__' ? 'Rien de masqué.' : 'Rien ici pour le moment.' + videBtn('Écrire une note', `openNote(null${f ? `,'${f.id}'` : ''})`)}</div>`);
     canvas.innerHTML = h + '</div>';
@@ -27791,7 +27795,7 @@ function renderNotesSpaceMobile() {
     '__all__': tops.filter(vis).length,
     '__fav__': tops.filter(n => n.fav && vis(n)).length,
     '__nofolder__': tops.filter(n => (!n.folderId || !folderById(n.folderId)) && vis(n)).length,
-    '__hidden__': tops.filter(n => n.hidden).length
+    '__hidden__': tops.filter(n => n.hidden).length + (state.noteFolders || []).filter(f => f.hidden).length
   };
   const totalVisible = counts['__all__'];
 
@@ -36691,6 +36695,11 @@ const GO_ALIAS = {
   objectifs: 'objectives', projets: 'projects', taches: 'tasks', tâches: 'tasks',
   mails: 'mail', calendrier: 'cal'
 };
+// un raccourci arrive toujours sur la première page de sa section
+function goAccueil(vue) {
+  if (vue === 'korean') { state.langueActive = 'ko'; const k = koData(); k.tab = 'cours'; k.openLesson = null; }
+  if (vue === 'timeclock' && state.timeclock) state.timeclock.tab = 'punch';
+}
 const GO_CAL_VIEWS = ['month', 'week', 'day', 'agenda'];   // vues du calendrier (haut de l'écran)
 function handleLaunchAction() {
   const fiche = /^(events|tasks):(.+)$/.exec(new URLSearchParams(location.search).get('ouvre') || '');
@@ -36703,13 +36712,15 @@ function handleLaunchAction() {
   if (go === 'task') return openModal('task');
   if (go === 'event') return openModal('event');
   if (go === 'note') return openNote();
+  if (go === 'session') return openModal('block');
+  if (go === 'nouveau') return nouvOuvrir(isMobile() ? $('fab') : $('addBtn'));   // le choix : tâche, événement, session…
   // 2) « aujourd'hui » : dernière vue calendrier, recentrée sur le jour même
   if (go === 'today' || go === "aujourd'hui" || go === 'cal') { cursor = new Date(); state.view = lastCalView || 'month'; save(); render(); return; }
   const target = GO_ALIAS[go] || go;
   // 3) une vue du calendrier
   if (GO_CAL_VIEWS.includes(target)) { cursor = new Date(); state.view = target; lastCalView = target; save(); render(); return; }
   // 4) n'importe quelle section de la barre latérale
-  if (isSpaceView(target)) { state.view = target; if (target === 'notes') notesOpenFolder = null; save(); render(); return; }
+  if (isSpaceView(target)) { state.view = target; if (target === 'notes') notesOpenFolder = null; goAccueil(target); save(); render(); return; }
 }
 
 /* ---------- Habitude cochée depuis une notification ----------
@@ -40008,12 +40019,12 @@ function ctxListe(quoi, o) {
    [action, icône, texte, touche]. Mail : seulement dans Mail. Ajout rapide : téléphone, où il n'est nulle part ailleurs. */
 const nouvGroupes = () => [
   ...(state.view === 'mail' ? [[['mail', 'E-mail']]] : []),
-  [['task', 'Tâche', 'N'], ['event', 'Événement', 'E'], ['note', 'Note']],
+  [['task', 'Tâche', 'N'], ['event', 'Événement', 'E'], ['block', 'Session'], ['note', 'Note']],
   [['projet', 'Projet'], ['contact', 'Contact'], ['habitude', 'Habitude']],
   ...(isMobile() ? [[['vite', 'Ajout rapide']]] : []),
 ];
 const NOUV_ICO = { mail: 'mail', task: 'tasks', event: 'cal', note: 'notes', projet: 'projects', contact: 'crm', habitude: 'habits' };
-const NOUV_FAIT = { mail: () => gmailNewMail(), task: () => openModal('task'), event: () => openModal('event'), note: () => openNote(), projet: () => openProjModal(), contact: () => createCrmContact(), habitude: () => openHabitModal(), vite: () => openQuickAdd() };
+const NOUV_FAIT = { mail: () => gmailNewMail(), task: () => openModal('task'), event: () => openModal('event'), block: () => openModal('block'), note: () => openNote(), projet: () => openProjModal(), contact: () => createCrmContact(), habitude: () => openHabitModal(), vite: () => openQuickAdd() };
 function nouvOuvrir(b) {
   if (ctxTarget && ctxTarget.coll === 'nouveau') return closeCtxMenu();
   const r = b.getBoundingClientRect();
@@ -40023,7 +40034,7 @@ function nouvOuvrir(b) {
 window.nouvOuvrir = nouvOuvrir;
 function ctxDessine(quoi) {
   if (ctxTarget.coll === 'nouveau') {
-    $('ctxMenu').innerHTML = '<div class="ctx-t">Ajouter</div>' + nouvGroupes().map(g => g.map(([a, t, k]) => `<button type="button" role="menuitem" data-act="${a}">${NOUV_ICO[a] ? tbSvg(NOUV_ICO[a], 17) : ctxSvg('<path d="M315 32L64 288h176l-43 192 251-256H272z"/>')}<span>${t}</span>${k ? `<kbd aria-hidden="true">${k}</kbd>` : ''}</button>`).join('')).join('<hr>');
+    $('ctxMenu').innerHTML = '<div class="ctx-t">Ajouter</div>' + nouvGroupes().map(g => g.map(([a, t, k]) => `<button type="button" role="menuitem" data-act="${a}">${a === 'block' ? ftSvg(FT_ICO.focus) : NOUV_ICO[a] ? tbSvg(NOUV_ICO[a], 17) : ctxSvg('<path d="M315 32L64 288h176l-43 192 251-256H272z"/>')}<span>${t}</span>${k ? `<kbd aria-hidden="true">${k}</kbd>` : ''}</button>`).join('')).join('<hr>');
     $('ctxMenu').scrollTop = 0; return;
   }
   const { coll, id } = ctxTarget, o = ctxRec(ctxTarget); if (!o) return closeCtxMenu();
@@ -43582,7 +43593,7 @@ $('ctxMenu').onclick = e => {
 $('ctxFond').onclick = closeCtxMenu;
 document.addEventListener('mousedown', e => { if (ctxTarget && !e.target.closest('#ctxMenu, #ctxFond' + (ctxTarget.coll === 'nouveau' ? ', #addBtn, #fab, .mm-add' : ''))) closeCtxMenu(); });
 document.addEventListener('scroll', e => { if (ctxTarget && !isMobile() && e.target !== $('ctxMenu')) closeCtxMenu(); }, true);
-window.addEventListener('resize', () => { if (ctxTarget) closeCtxMenu(); });
+window.addEventListener('resize', () => { if (ctxTarget && !isMobile()) closeCtxMenu(); });
 document.addEventListener('keydown', e => {
   if (!ctxTarget) return;
   const l = [...$('ctxMenu').querySelectorAll('button')], i = l.indexOf(document.activeElement), k = e.key;

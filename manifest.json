@@ -17,11 +17,15 @@
   ],
   "shortcuts": [
     {
-      "name": "Nouvelle tâche", "short_name": "Tâche", "url": "./?go=task",
+      "name": "Nouveau…", "short_name": "Nouveau", "url": "./?go=nouveau",
+      "icons": [{ "src": "icon-new.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Mes tâches", "short_name": "Tâches", "url": "./?go=tasks",
       "icons": [{ "src": "icon-task.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Nouvel événement", "short_name": "Événement", "url": "./?go=event",
+      "name": "Agenda", "short_name": "Agenda", "url": "./?go=cal",
       "icons": [{ "src": "icon-event.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
