@@ -833,7 +833,7 @@
   .dtp { position: fixed; z-index: 200; width: 264px; padding: 10px; background: var(--surface);
     border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.16); font-size: var(--t-call); }
   .dtp.hidden { display: none; }
-  .dtp.dtp-timepop { width: 152px; }
+  .dtp.dtp-timepop { width: 272px; }
   .dtp .dtp-q { box-sizing: border-box; width: 100%; min-height: 34px; margin: 0 0 8px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--surface); color: var(--text); font: 400 var(--t-corps) var(--font-sans); } .dtp .dtp-q:focus { border-color: var(--accent); outline: none; } @media (max-width: 640px) { .dtp .dtp-q { font-size: var(--t-t3); } }
   .dtp.cherche .dtp-head, .dtp.cherche .dtp-grid, .dtp.cherche .dtp-foot { display: none; } .dtp-idees p { margin: 2px 4px 4px; font-size: var(--t-call); color: var(--text-soft); }
   .dtp-idee { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; align-items: center; padding: 5px 10px; border-radius: 8px; color: var(--text); font-size: var(--t-call); text-align: left; } .dtp-idee.un, .dtp-idee:hover { background: var(--surface-2); } .dtp-idee b { font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -858,10 +858,6 @@
   .dtp-time-input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; font-size: var(--t-corps);
     text-align: center; background: var(--surface); color: var(--text); }
   .dtp-time-input:focus { border-color: var(--accent); outline: none; }
-  .dtp-time-list { max-height: 216px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-  .dtp-time-opt { text-align: center; padding: 7px; border-radius: 8px; color: var(--text); font-size: var(--t-call); }
-  .dtp-time-opt:hover { background: var(--surface-2); }
-  .dtp-time-opt.sel { background: var(--accent); color: #fff; }
   .note-db .ndb-settings { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 8px;
     margin: 0 4px 10px; }
   .note-db .ndb-seg-row { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; }
@@ -5949,7 +5945,6 @@
     .dtp-rac button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: 500 var(--t-call) var(--font-sans); cursor: pointer; } .dtp-rac button:disabled { opacity: .4; }
     .dtp .dtp-head { margin-bottom: 4px; } .dtp .dtp-title { font-size: var(--t-corps); } .dtp .dtp-nav { width: 44px; height: 44px; } .dtp .dtp-day { height: 44px; font-size: var(--t-corps); } .dtp .dtp-dow { font-size: var(--t-call); }
     .dtp .dtp-foot { justify-content: center; margin-top: 4px; padding-top: 4px; } .dtp .dtp-foot-btn { min-height: 44px; font-size: var(--t-corps); } .dtp .dtp-foot [data-act="today"] { display: none; }
-    .dtp .dtp-time-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-height: 46dvh; } .dtp .dtp-time-opt { min-height: 44px; font-size: var(--t-corps); }
     /* couleur */
     .nuan .nuan-sv { height: 190px; } .nuan .nuan-h { height: 22px; border-radius: 11px; margin: 16px 0 14px; } .nuan i { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
     .nuan .nuan-hex, .nuan .nuan-pip, .nuan .nuan-ok { height: 44px; } .nuan .nuan-hex { font-size: 16px; } .nuan .nuan-pip { width: 44px; } .nuan .nuan-ap { width: 40px; height: 40px; } .nuan .nuan-m button { min-height: 44px; font-size: var(--t-call); } .nuan .nuan-g button { height: 40px; }
@@ -6211,6 +6206,29 @@
   }
   @media (max-width: 640px) { .nav-perso { display: none; } }
   @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+  /* ---------- Choix de l'heure : grilles, roues, durée ---------- */
+  .nv-dur { padding: 3px 9px; border-radius: 12px; background: var(--surface-2); color: var(--text-soft); font-size: var(--t-note); font-weight: 600; white-space: nowrap; } .nv-dur:empty { display: none; }
+  .dtp-time-input { box-sizing: border-box; font-variant-numeric: tabular-nums; } .dtp-time-input.faux { border-color: #b4544f; }
+  .dtp-st { margin: 8px 4px 5px; font-size: var(--t-note); font-weight: 600; color: var(--text-soft); }
+  .dtp-gh { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .dtp-gh button { min-width: 0; height: 32px; padding: 0; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: var(--t-corps); font-variant-numeric: tabular-nums; }
+  .dtp-gh .nuit { color: var(--text-soft); } .dtp-gh .quart { background: var(--accent-soft); font-weight: 700; }
+  .dtp-gh button:hover, .dtp-time-opt:hover { box-shadow: inset 0 0 0 1.500px var(--border-strong); }
+  .dtp-gh .sel, .dtp-time-opt.sel { background: var(--accent); color: var(--enc); font-weight: 600; }
+  .dtp-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .dtp-time-opt { display: grid; gap: 1px; padding: 7px 11px; border-radius: 10px; background: var(--surface-2); color: var(--text); text-align: left; font-size: var(--t-corps); font-variant-numeric: tabular-nums; } .dtp-time-opt b { font-weight: 600; } .dtp-time-opt span { font-size: var(--t-note); }
+  .dtp-autre { width: 100%; margin-top: 6px; padding: 8px; border-radius: 9px; color: var(--text); font-size: var(--t-corps); font-weight: 600; text-align: center; } .dtp-autre:hover { background: var(--surface-2); }
+  .dtp-timepop .dtp-foot-btn.accent { color: var(--text); }
+  .dtp-roues { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; height: 200px; overflow: hidden; } .dtp-roues > b { font-size: 24px; }
+  .dtp-roues > i { position: absolute; left: 0; right: 0; top: 80px; height: 40px; border-radius: 11px; background: var(--accent-soft); } .dtp-roues > :not(i) { position: relative; }
+  .dtp-roue { width: 84px; height: 200px; box-sizing: border-box; padding: 80px 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; outline-offset: -3px; -webkit-mask: linear-gradient(transparent, #000 38%, #000 62%, transparent); mask: linear-gradient(transparent, #000 38%, #000 62%, transparent); } .dtp-roue::-webkit-scrollbar { display: none; }
+  .dtp-roue button { display: block; width: 100%; height: 40px; padding: 0; scroll-snap-align: center; color: var(--text); font-size: 20px; font-variant-numeric: tabular-nums; text-align: center; } .dtp-roue .ici { font-size: 25px; font-weight: 700; }
+  .dtp-ok { width: 100%; min-height: 40px; margin-top: 8px; border-radius: 11px; background: var(--accent); color: var(--enc); font-size: var(--t-corps); font-weight: 600; }
+  @media (max-width: 640px) {
+    .dtp-gh { gap: 6px; } .dtp-gh button { height: 44px; font-size: var(--t-texte); } .dtp-time-opt { min-height: 54px; } .dtp-autre, .dtp-ok { min-height: 48px; font-size: var(--t-texte); }
+    .dtp-roues { height: 240px; } .dtp-roues > i { top: 96px; height: 48px; } .dtp-roue { width: 104px; height: 240px; padding: 96px 0; } .dtp-roue button { height: 48px; font-size: 23px; } .dtp-roue .ici { font-size: 30px; }
+    .dtp-timepop .dtp-foot { justify-content: space-between; }
+  }
 </style>
 </head>
 <body>
@@ -6497,8 +6515,8 @@
            derrière un bouton « + … » tant qu'elles sont vides (voir NV_FIELDS / nvSync). -->
       <div id="dateFields">
         <div class="nv-row" ><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.046875)" stroke-width="36"><rect x="48" y="80" width="416" height="384" rx="48"/><path d="M128 48v32M384 48v32M464 160H48"/></g></svg></span><div class="nv-main"><div class="nv-line"><input type="date" id="fDate">
-          <span id="timeRow" class="nv-hrs"><input type="time" id="fStart" value="09:00" aria-label="Début" oninput="onTravelTimeChange()"><span>à</span><input type="time" id="fEnd" value="10:00" aria-label="Fin" oninput="onTravelTimeChange()"></span></div><label class="nv-cap" for="fDate" id="dateLabel">Date</label></div></div>
-        <div id="taskTimeField" class="hidden"><div class="nv-row" data-nv="time"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.046875)" stroke-width="36"><path d="M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z"/><path d="M256 128v144h96"/></g></svg></span><div class="nv-main"><span class="nv-hrs"><input type="time" id="fDueTime" aria-label="Heure"><span>à</span><input type="time" id="fDueEnd" aria-label="Fin"></span><label class="nv-cap" for="fDueTime">Heure</label></div></div></div>
+          <span id="timeRow" class="nv-hrs"><input type="time" id="fStart" value="09:00" aria-label="Début" oninput="onTravelTimeChange()"><span>à</span><input type="time" id="fEnd" value="10:00" aria-label="Fin" oninput="onTravelTimeChange()"><small class="nv-dur"></small></span></div><label class="nv-cap" for="fDate" id="dateLabel">Date</label></div></div>
+        <div id="taskTimeField" class="hidden"><div class="nv-row" data-nv="time"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.046875)" stroke-width="36"><path d="M256 64C150 64 64 150 64 256s86 192 192 192 192-86 192-192S362 64 256 64z"/><path d="M256 128v144h96"/></g></svg></span><div class="nv-main"><span class="nv-hrs"><input type="time" id="fDueTime" aria-label="Heure"><span>à</span><input type="time" id="fDueEnd" aria-label="Fin"><small class="nv-dur"></small></span><label class="nv-cap" for="fDueTime">Heure</label></div></div></div>
         <div id="taskStartRow" class="hidden"><div class="nv-row" data-nv="start"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16"/><path d="M9 12h11M16 8l4 4-4 4"/></svg></span><div class="nv-main"><input type="date" id="fTaskStart"><label class="nv-cap" for="fTaskStart">Début : la tâche s'affiche en barre dans la chronologie, du début à l'échéance</label></div></div></div>
         <div id="evAllDayRow">
           <div class="nv-row" data-nv="allday"><span class="ft-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.046875)" stroke-width="36"><rect x="48" y="80" width="416" height="384" rx="48"/><path d="M128 48v32M384 48v32M464 160H48"/></g></svg></span><div class="nv-main"><label class="nv-check" for="fAllDay">Journée entière</label><input type="checkbox" id="fAllDay"></div></div>
@@ -7273,6 +7291,8 @@
         <option value="1">Lundi</option>
         <option value="0">Dimanche</option>
       </select>
+      <label id="heureLabel" style="margin-top:20px;">Choix de l'heure</label>
+      <div id="heureRow"></div>
       <label style="margin-top:20px;">Couleur des priorités <span class="hint-inline">la case à cocher d'une tâche prend cette couleur</span></label>
       <div id="prioColorRows"></div>
       <button class="btn-ghost" id="prioColorReset" style="width:100%; margin-top:8px;">Rétablir les couleurs par défaut</button>
@@ -24660,11 +24680,13 @@ function dtpEnsure() {
   document.body.appendChild(dtpEl);
   dtpEl.addEventListener('click', dtpOnClick);
   dtpEl.addEventListener('input', e => { if (e.target.classList.contains('dtp-q')) { e.stopPropagation(); dtpQ = e.target.value; dtpEcrire(); } });
-  dtpEl.addEventListener('change', e => { if (e.target.classList.contains('dtp-time-input')) { const v = dtpNormTime(e.target.value); if (v) dtpSetValue(v); } });
+  dtpEl.addEventListener('change', e => { if (e.target.classList.contains('dtp-time-input')) { const v = dtpNormTime(e.target.value); if (v) dtpHeure(v); } });
   dtpEl.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.stopPropagation(); dtpClose(); return; }
     if (e.target.classList.contains('dtp-q')) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); dtpPrendre(dtpIdees(dtpQ)[0]); } return; }
-    if (e.target.classList.contains('dtp-time-input') && e.key === 'Enter') { e.preventDefault(); const v = dtpNormTime(e.target.value); if (v) dtpSetValue(v); }
+    if (e.target.classList.contains('dtp-time-input') && e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); dtpOk(); return; }
+    const roue = e.target.closest('.dtp-roue');
+    if (roue && /^(ArrowUp|ArrowDown|Enter)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); if (e.key === 'Enter') dtpOk(); else dtpRoueAller(roue, e.key === 'ArrowUp' ? -1 : 1); }
   });
   return dtpEl;
 }
@@ -24780,25 +24802,127 @@ function dtpRenderDate() {
     </div>`;
 }
 // --- Heure ---
+/* Choix de Clémence, 01/01/2027 : des grilles sur ordinateur, des roues au téléphone, au choix dans les réglages
+   (state.choixHeure = { ordi, tel } : 'grille' ou 'roue'). L'heure de fin se choisit d'abord par la durée.
+   dtpH = ce qui est choisi dans la petite fenêtre, pas encore écrit dans le champ. */
+let dtpH = null, dtpPan = '';
+const choixHeure = () => (state.choixHeure || {})[isMobile() ? 'tel' : 'ordi'] || (isMobile() ? 'roue' : 'grille');
+const dureeTxt = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+const DTP_COUPLES = [['fStart', 'fEnd'], ['fDueTime', 'fDueEnd']], DTP_CHAMPS = { events: ['start', 'end'], tasks: ['dueTime', 'dueEnd'] };
+/* le début et la fin qui vont ensemble : { a, b, fin } ou null (fin = ce champ est l'heure de fin) */
+function dtpCouple(i) {
+  if (!i) return null;
+  const c = DTP_COUPLES.find(x => x.includes(i.id));
+  if (c) {
+    if (i.id[1] !== 'D' && $('fEndDate').value && $('fEndDate').value > $('fDate').value) return null;   // sur plusieurs jours, pas de durée
+    return { a: $(c[0]), b: $(c[1]), fin: i.id === c[1] };
+  }
+  const m = /updData\('(events|tasks)','([^']+)','(\w+)'/.exec(i.getAttribute('onchange') || ''), ch = m && DTP_CHAMPS[m[1]], n = ch ? ch.indexOf(m[3]) : -1;
+  if (n < 0) return null;
+  const rec = collArr(m[1]).find(x => x.id === m[2]);
+  if (!rec || (m[1] === 'events' && rec.endDate && rec.endDate > rec.date)) return null;
+  const autre = `updData('${m[1]}','${m[2]}','${ch[1 - n]}'`;
+  for (let p = i.parentElement, k = 0; p && k < 6; p = p.parentElement, k++) {
+    const o = [...p.querySelectorAll('input[type="time"]')].find(x => (x.getAttribute('onchange') || '').startsWith(autre));
+    if (o) return { a: n ? o : i, b: n ? i : o, fin: !!n };
+  }
+  return null;
+}
+const dureeDe = c => { if (!c || !c.a.value || !c.b.value) return 0; const d = (timeToMin(c.b.value) || 1440) - timeToMin(c.a.value); return d > 0 ? d : 0; };
+const dureeBulle = (a, b) => { const d = a && b ? (timeToMin(b) || 1440) - timeToMin(a) : 0; return d > 0 ? dureeTxt(d) : ''; };
+/* la durée affichée à côté des heures, dans une petite bulle */
+function dureeVoir() {
+  DTP_COUPLES.forEach(([x, y]) => { const s = $(y).parentElement.querySelector('.nv-dur'); if (s) s.textContent = dureeBulleDe($(x)); });
+  $$('#pageProps .nv-dur').forEach(s => { s.textContent = dureeBulleDe(s.parentElement.querySelector('input[type="time"]')); });
+}
+const dureeBulleDe = i => { const d = dureeDe(dtpCouple(i)); return d ? dureeTxt(d) : ''; };
+['input', 'change'].forEach(n => document.addEventListener(n, e => { if (e.target.matches && e.target.matches('input[type="time"], input[type="date"]')) dureeVoir(); }));
 function dtpOpenTime(input) {
   dtpEnsure(); dtpInput = input; dtpKind = 'time';
-  dtpEl.classList.add('dtp-timepop');
-  dtpRenderTime();
-  dtpPosition(input);
-  requestAnimationFrame(() => { const s = dtpEl.querySelector('.dtp-time-opt.sel'); if (s) s.scrollIntoView({ block: 'center' }); });
+  dtpEl.classList.remove('cherche'); dtpEl.classList.add('dtp-timepop');
+  const c = dtpCouple(input), n = new Date(), v = dtpNormTime((input.value || '').slice(0, 5));
+  dtpPan = c && c.fin && c.a.value && timeToMin(c.a.value) < 1425 ? 'duree' : choixHeure();
+  dtpH = { h: v ? +v.slice(0, 2) : null, m: v ? +v.slice(3) : null, vide: !v, touche: false };
+  if (!v && c && c.fin && c.a.value) { const s = Math.min(1435, timeToMin(c.a.value) + 60); dtpH.h0 = Math.floor(s / 60); dtpH.m0 = s % 60; }
+  else if (!v) { dtpH.h0 = n.getHours(); dtpH.m0 = Math.floor(n.getMinutes() / 5) * 5; }
+  dtpRenderTime(); dtpPosition(input); dtpApres();
 }
+const dtpTxt = () => dtpH.h === null ? '' : fmtMin(dtpH.h * 60 + (dtpH.m || 0));
 function dtpRenderTime() {
-  const cur = dtpInput ? dtpInput.value : '';
-  let opts = '';
-  for (let h = 0; h < 24; h++) for (let m = 0; m < 60; m += 30) {
-    const t = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-    opts += `<button type="button" class="dtp-time-opt ${t === cur ? 'sel' : ''}" data-t="${t}">${t}</button>`;
+  const c = dtpCouple(dtpInput), p2 = n => String(n).padStart(2, '0'), fin = c && c.fin;
+  const champ = `<div class="dtp-time-top"><input type="text" class="dtp-time-input" value="${dtpTxt()}" placeholder="hh:mm" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="Écrire l'heure, par exemple 9:07"></div>`;
+  const pied = (ok, plus) => `<div class="dtp-foot"><button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button>${plus || ''}${ok ? '<button type="button" class="dtp-foot-btn accent" data-act="ok">OK</button>' : ''}</div>`;
+  let corps;
+  if (dtpPan === 'duree') {
+    const a = timeToMin(c.a.value), d = dureeDe(c);
+    corps = champ + `<p class="dtp-st">Durée</p><div class="dtp-dur">${[15, 30, 45, 60, 90, 120].filter(x => a + x < 1440).map(x => `<button type="button" data-t="${fmtMin(a + x)}" class="dtp-time-opt ${x === d ? 'sel' : ''}" aria-pressed="${x === d}"><b>${dureeTxt(x)}</b><span>${fmtMin(a + x)}</span></button>`).join('')}</div><button type="button" class="dtp-autre" data-act="autre">Une autre heure…</button>` + pied(false);
+  } else if (dtpPan === 'roue') {
+    const h = dtpH.h ?? dtpH.h0, m = dtpH.m ?? dtpH.m0, ms = [...new Set([...Array(12)].map((_, i) => i * 5).concat(m))].sort((x, y) => x - y);
+    const roue = (k, l, v, nom) => `<div class="dtp-roue" data-k="${k}" tabindex="0" role="spinbutton" aria-label="${nom}" aria-valuemin="0" aria-valuemax="${k === 'h' ? 23 : 59}" aria-valuenow="${v}">${l.map(x => `<button type="button" tabindex="-1" data-v="${x}" class="${x === v ? 'ici' : ''}">${p2(x)}</button>`).join('')}</div>`;
+    corps = `<div class="dtp-roues"><i></i>${roue('h', [...Array(24).keys()], h, 'Heure')}<b>:</b>${roue('m', ms, m, 'Minutes')}</div><button type="button" class="dtp-ok" data-act="ok">OK</button>` + pied(false, '<button type="button" class="dtp-foot-btn" data-act="taper">Écrire l\'heure</button>');
+  } else {
+    const g = (k, l, cl) => `<div class="dtp-gh">${l.map(x => `<button type="button" data-${k}="${x}" class="${cl(x)} ${dtpH[k] === x ? 'sel' : ''}" aria-pressed="${dtpH[k] === x}" aria-label="${k === 'h' ? x + ' heures' : x + ' minutes'}">${k === 'h' ? x : p2(x)}</button>`).join('')}</div>`;
+    corps = champ + (dtpPan === 'ecrire' ? '' : `<p class="dtp-st">Heure</p>${g('h', [...Array(24).keys()], x => x < 7 ? 'nuit' : '')}<p class="dtp-st">Minutes</p>${g('m', [...Array(12)].map((_, i) => i * 5), x => x % 15 ? '' : 'quart')}`) + pied(true);
   }
-  dtpEl.innerHTML = pfTete('Choisir une heure') + `
-    <div class="dtp-time-top"><input type="text" class="dtp-time-input" value="${esc(cur)}" placeholder="hh:mm" maxlength="5" inputmode="numeric"></div>
-    <div class="dtp-time-list">${opts}</div>
-    <div class="dtp-foot"><button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button></div>`;
+  dtpEl.style.setProperty('--enc', inkOn(state.accent));
+  dtpEl.innerHTML = pfTete(fin ? 'Heure de fin' : c ? 'Heure de début' : "Choisir l'heure") + corps;
 }
+/* après le dessin : les roues se placent sur l'heure, le champ est prêt à écrire (sur ordinateur) */
+function dtpApres() {
+  dtpEl.querySelectorAll('.dtp-roue').forEach(r => {
+    const pas = () => r.firstElementChild.offsetHeight;
+    r.scrollTop = [...r.children].findIndex(b => b.classList.contains('ici')) * pas();
+    r.addEventListener('scroll', () => {
+      const b = r.children[Math.max(0, Math.min(r.children.length - 1, Math.round(r.scrollTop / pas())))];
+      if (!b || b.classList.contains('ici')) return;
+      r.querySelectorAll('.ici').forEach(x => x.classList.remove('ici')); b.classList.add('ici');
+      r.setAttribute('aria-valuenow', b.dataset.v);
+    }, { passive: true });
+  });
+  const q = dtpEl.querySelector('.dtp-time-input');
+  if (q && (dtpPan === 'ecrire' || (!isMobile() && matchMedia('(hover: hover)').matches))) setTimeout(() => { if (!dtpIsHidden() && q.isConnected) { q.focus({ preventScroll: true }); q.select(); } }, 0);
+}
+function dtpRoueAller(r, sens) { const l = [...r.children], i = l.findIndex(b => b.classList.contains('ici')); r.scrollTo({ top: ((i + sens + l.length) % l.length) * l[0].offsetHeight }); }
+/* écrit l'heure ; si on change le début, la fin suit et la durée reste la même */
+function dtpHeure(v) {
+  const c = dtpCouple(dtpInput), i = dtpInput, d = v && c && !c.fin ? dureeDe(c) : 0;
+  if (d && v !== c.a.value) {
+    c.b.value = fmtMin(Math.min(1439, timeToMin(v) + d));
+    ['input', 'change'].forEach(n => c.b.dispatchEvent(new Event(n, { bubbles: true })));
+    dtpInput = i;
+  }
+  dtpSetValue(v); dureeVoir();
+}
+// clic ailleurs : une heure touchée dans la grille est gardée
+function dtpQuitter() {
+  if (dtpKind === 'time' && dtpH && dtpH.touche && dtpInput && dtpTxt() !== dtpInput.value) dtpHeure(dtpTxt()); else dtpClose();
+}
+function dtpOk() {
+  const r = k => dtpEl.querySelector(`.dtp-roue[data-k="${k}"] .ici`), q = dtpEl.querySelector('.dtp-time-input');
+  if (r('h')) { dtpHeure(fmtMin(+r('h').dataset.v * 60 + +r('m').dataset.v)); return; }
+  const v = dtpNormTime(q.value);
+  if (v) dtpHeure(v); else { q.classList.add('faux'); q.setAttribute('aria-invalid', 'true'); q.focus(); q.select(); }
+}
+function dtpClicHeure(e) {
+  const b = e.target.closest('button'); if (!b) return false;
+  const act = b.dataset.act;
+  if (b.dataset.t) dtpHeure(b.dataset.t);
+  else if (b.dataset.h) { dtpH.h = +b.dataset.h; dtpH.touche = true; dtpRenderTime(); const n = dtpEl.querySelector(`[data-h="${dtpH.h}"]`); if (n) n.focus({ preventScroll: true }); }
+  else if (b.dataset.m) { dtpH.m = +b.dataset.m; if (dtpH.h === null) { dtpH.h = dtpH.h0; } dtpHeure(dtpTxt()); }
+  else if (b.dataset.v) { const r = b.parentElement; r.scrollTo({ top: [...r.children].indexOf(b) * b.offsetHeight, behavior: 'smooth' }); }
+  else if (act === 'ok') dtpOk();
+  else if (act === 'clear') dtpHeure('');
+  else if (act === 'autre' || act === 'taper') { const a = dtpInput; dtpPan = act === 'taper' ? 'ecrire' : choixHeure(); dtpRenderTime(); dtpPosition(a); dtpApres(); }
+  else return false;
+  return true;
+}
+function renderHeureRow() {
+  const v = choixHeure();
+  $('heureLabel').innerHTML = `Choix de l'heure <span class="hint-inline">${isMobile() ? 'sur ton téléphone' : 'sur ton ordinateur'}, l'autre appareil garde son choix</span>`;
+  $('heureRow').innerHTML = '<div class="ico-c">' + [['grille', 'Grilles'], ['roue', 'Roues']].map(([k, l]) => `<button type="button" class="ico-st ${v === k ? 'on' : ''}" aria-pressed="${v === k}" onclick="setChoixHeure('${k}')">${l}</button>`).join('') + '</div>';
+}
+function setChoixHeure(v) { state.choixHeure = { ...(state.choixHeure || {}), [isMobile() ? 'tel' : 'ordi']: v }; save(); renderHeureRow(); }
+window.setChoixHeure = setChoixHeure;
 function dtpNormTime(v) {
   v = (v || '').trim();
   let m = v.match(/^(\d{1,2})\s*[:hH.]\s*(\d{1,2})$/);
@@ -24808,10 +24932,10 @@ function dtpNormTime(v) {
   return null;
 }
 function dtpOnClick(e) {
+  if (dtpKind === 'time') { dtpClicHeure(e); return; }
   const idee = e.target.closest('.dtp-idee'); if (idee) { dtpPrendre(dtpIdees(dtpQ)[+idee.dataset.i]); return; }
   const rac = e.target.closest('[data-rac]'); if (rac) { dtpSetValue(rac.dataset.rac); return; }
   const day = e.target.closest('.dtp-day'); if (day) { if (!day.disabled) dtpSetValue(day.dataset.d); return; }
-  const opt = e.target.closest('.dtp-time-opt'); if (opt) { dtpSetValue(opt.dataset.t); return; }
   const nav = e.target.closest('[data-act]'); if (!nav) return;
   const act = nav.dataset.act;
   if (act === 'prev') { dtpView.setMonth(dtpView.getMonth() - 1); dtpRenderDate(); }
@@ -24825,11 +24949,12 @@ document.addEventListener('mousedown', e => {
   const inp = (e.button === 0 && e.target.closest) ? e.target.closest('input[type="date"], input[type="time"]') : null;
   if (inp && !inp.readOnly && !inp.disabled && inp.dataset.native !== '1') {
     e.preventDefault();   // empêche le focus + le picker natif
-    if (dtpInput === inp && !dtpIsHidden()) { dtpClose(); return; }
+    if (dtpInput === inp && !dtpIsHidden()) { dtpQuitter(); return; }
+    if (!dtpIsHidden()) dtpQuitter();
     if (inp.type === 'date') dtpOpen(inp); else dtpOpenTime(inp);
     return;
   }
-  if (!dtpIsHidden()) dtpClose();   // clic ailleurs → fermer
+  if (!dtpIsHidden()) dtpQuitter();   // clic ailleurs → fermer
 }, true);
 // fermeture au défilement de la PAGE, mais pas quand c'est la liste d'heures du popover
 // qui défile (sinon le scrollIntoView de l'heure sélectionnée referme le popover aussitôt)
@@ -35549,6 +35674,7 @@ const NV_FIELDS = [
 const nvShown = new Set();
 const nvRow = key => $('itemOverlay').querySelector(`[data-nv="${key}"]`);
 function nvSync() {
+  requestAnimationFrame(dureeVoir);
   $('nvPlus').innerHTML = NV_FIELDS.map(([key, label, filled]) => {
     const row = nvRow(key), open = nvShown.has(key) || !!filled();
     row.classList.toggle('nv-off', !open);
@@ -36141,6 +36267,7 @@ function openSettings(tab) {
   renderTitresRow();
   renderIconStyleRow();
   renderVerreRow();
+  renderHeureRow();
   $$('#themeToggle button').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
   $('accentPicker').innerHTML = paletteHtml(state.accent, 'setAccent', 'accent', ACCENT_PALETTE);
   renderPrioColors();
@@ -37139,9 +37266,9 @@ function ftControl(coll, rec, f) {
   const parts = ftKeys(coll, f.key).map(k => PAGE_BUILTINS[coll].find(b => b[0] === k)).map(([key, label, kind]) => ({ key, label, kind }));
   if (f.key === 'cancelled') return `<input type="checkbox" ${rec.cancelled ? 'checked' : ''} onchange="ficheSetCancel('${rec.id}',this.checked)">`;
   const off = pageHiddenOf(coll), ctl = p => builtinField(coll, rec, p).replace(/^<(input|select)/, `<$1 aria-label="${esc(p.label)}"`);
-  if (f.key === 'date') return ctl(parts[0]) + (rec.allDay ? '' : `<span class="ft-hrs">${parts.slice(1).filter(p => ftEdit || !off.includes(p.key)).map(ctl).join('<span>à</span>')}</span>`);
+  if (f.key === 'date') return ctl(parts[0]) + (rec.allDay ? '' : `<span class="ft-hrs">${parts.slice(1).filter(p => ftEdit || !off.includes(p.key)).map(ctl).join('<span>à</span>')}<small class="nv-dur">${rec.endDate && rec.endDate > rec.date ? '' : dureeBulle(rec.start, rec.end)}</small></span>`);
   if (coll === 'projects' && f.key === 'start') return `<span class="ft-hrs ft-dates">${parts.map(ctl).join('<span>au</span>')}</span>`;
-  if (f.key === 'dueTime') return `<span class="ft-hrs">${parts.map(ctl).join('<span>à</span>')}</span>`;
+  if (f.key === 'dueTime') return `<span class="ft-hrs">${parts.map(ctl).join('<span>à</span>')}<small class="nv-dur">${dureeBulle(rec.dueTime, rec.dueEnd)}</small></span>`;
   return ctl(f);
 }
 function ftRow(coll, rec, f) {
