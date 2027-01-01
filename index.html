@@ -3584,8 +3584,6 @@
   .theme-toggle-row button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
   /* ---------- Repli de la barre latérale ---------- */
-  .sidebar { transition: margin-left .22s ease; }
-  #app.sidebar-collapsed .sidebar { margin-left: -301px; }
   #sidebarToggle { font-size: var(--t-t2b); }
   /* logo dans la barre d'outils (téléphone) : ouvre les Réglages ; masqué sur ordinateur */
   .tb-logo {
@@ -5988,7 +5986,6 @@
   html[data-verre] .canvas { padding-top: calc(var(--hb, 62px) + 18px); scroll-padding-top: calc(var(--hb, 62px) + 10px); } html[data-verre] .canvas:has(.notes3) { padding-top: calc(var(--hb, 62px) + 8px); }
   /* menu de gauche : un panneau arrondi, la barre du haut se prolonge derrière lui jusqu'au bord */
   html[data-verre] .sidebar { width: 292px; margin: 8px 0 8px 8px; border: 0; border-radius: 22px; position: relative; z-index: 21; background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--flotte); }
-  html[data-verre] #app.sidebar-collapsed .sidebar { margin-left: -292px; box-shadow: none; }
   /* menus */
   html[data-verre] :is(.styled-menu, .dtp, .note-attach, .ctx-menu, .tsp, .fb-pop, .icon-pick-pop, .nuan, .slash-menu, .tag-sugg, .kb-props) {
     --surface-2: var(--voile); --border: color-mix(in srgb, var(--text) 12%, transparent); --border-strong: color-mix(in srgb, var(--text) 20%, transparent);
@@ -6169,6 +6166,51 @@
   @media (min-width: 641px) { .month-grid { height: auto; min-height: 100%; } .tg-allday { box-shadow: 0 -10px 0 var(--bg); } }
   @media (max-width: 640px) { .mm-grid { --ml: 18px; } .mmw { flex: none; height: calc(26px + 3 * var(--ml)); } .mmw-bar, .mm-pill { height: calc(var(--ml) - 2px); line-height: calc(var(--ml) - 2px); } .mm-pill { padding: 0 3px; text-overflow: clip; } .mmw-chips { gap: 2px; padding: 1px 1px 0; } .mm-pmore { height: calc(var(--ml) - 2px); line-height: calc(var(--ml) - 2px); text-align: center; } }
   .mm-tache { color: var(--text); } .mm-tache i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border: 1.5px solid; border-radius: 50%; box-sizing: border-box; vertical-align: -.5px; } .mm-tache.finie { opacity: .5; text-decoration: line-through; }
+  /* ---------- Menu de gauche : liste allégée, menu étroit, Personnaliser ---------- */
+  .side-nav { padding-bottom: 6px; overflow-x: hidden; } .nav-trash { margin-top: 4px; }
+  .nav-perso { flex: none; display: flex; align-items: center; gap: 9px; margin: 2px 12px 6px; padding: 7px 10px 7px 22px; border-radius: var(--radius-sm); font-size: var(--t-corps); color: var(--text-soft); text-align: left; }
+  .nav-perso:hover { background: var(--surface); color: var(--text); }
+  .nav-autres .nav-label { color: var(--text-soft); } .nav-masquees { padding-left: 10px; } .nav-masquees[hidden], .nav-group[hidden], .nav-autres[hidden] { display: none; }
+  .mini-abr { display: none; } .nav-count { color: var(--text-soft); }
+  .nav-bulle { position: fixed; z-index: 90; transform: translateY(-50%); pointer-events: none; background: var(--text); color: var(--bg); font-size: var(--t-corps); font-weight: 500; padding: 6px 11px; border-radius: 9px; white-space: nowrap; }
+  .nav-bulle[hidden] { display: none; }
+  @media (hover: hover) and (min-width: 641px) {
+    .side-nav .nav-add { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 4px 5px; opacity: 0; }
+    .side-nav .nav-chev { opacity: 0; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+    .nav-item:is(:hover, :focus-visible) :is(.nav-add, .nav-chev), .nav-item.open .nav-chev { opacity: 1; }
+    .nav-item:has(.nav-add):is(:hover, :focus-visible) .nav-count { opacity: 0; }
+  }
+  .nav-edit { display: none; }
+  #app.nav-ed .sidebar > *:not(.nav-edit) { display: none; }
+  #app.nav-ed .nav-edit { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .ne-tete { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 10px 24px; font-size: var(--t-texte); }
+  .ne-ok { background: var(--accent); color: #fff; font-weight: 600; font-size: var(--t-corps); border-radius: 16px; padding: 7px 18px; }
+  .ne-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 12px; position: relative; }
+  .ne-g { padding: 13px 12px 4px; font-size: var(--t-note); font-weight: 500; color: var(--text-soft); } .ne-m { margin-top: 12px; border-top: 1px solid var(--border); }
+  .ne-r { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 4px; border-radius: 10px; font-size: var(--t-corps); font-weight: 500; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .ne-r:hover { background: var(--surface); } .ne-r > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ne-r.leve { position: relative; z-index: 2; cursor: grabbing; background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  .ne-grip, .ne-oeil { width: 30px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--text-soft); flex: none; } .ne-grip { cursor: inherit; touch-action: none; width: 24px; } .ne-oeil { cursor: pointer; } .ne-oeil:hover { background: var(--accent-soft); }
+  .ne-r.off > span, .ne-r.off .nav-ico { color: var(--text-soft); } .ne-r:not(.off) .ne-oeil { color: var(--accent); }
+  .ne-vide { margin: 6px 12px; font-size: var(--t-note); line-height: 1.45; color: var(--text-soft); }
+  .ne-zero { flex: none; margin: 4px 16px 14px; padding: 9px; border-radius: 10px; font-size: var(--t-corps); color: var(--text-soft); } .ne-zero:hover { background: var(--surface); color: var(--text); } .ne-zero[hidden] { display: none; }
+  @media (min-width: 641px) {
+    .sidebar { transition: width .2s ease; }
+    #app.sidebar-collapsed .sidebar { width: 72px; overflow-x: hidden; }
+    .sidebar-collapsed .brand { flex-direction: column; padding: 14px 0 6px; gap: 4px; } .sidebar-collapsed .brand h1 { display: none; }
+    .sidebar-collapsed .side-section:not(.mini-cal) { padding: 4px 14px 8px; } .sidebar-collapsed #addBtn { padding: 10px 0; } .sidebar-collapsed .nv-t { display: none; }
+    .sidebar-collapsed .side-nav { padding: 0 12px 10px; scrollbar-width: none; } .sidebar-collapsed .side-nav::-webkit-scrollbar { display: none; }
+    .sidebar-collapsed :is(.nav-item, .nav-perso) { justify-content: center; padding: 0; height: 34px; gap: 0; } .sidebar-collapsed .nav-ico { width: 20px; height: 20px; }
+    .sidebar-collapsed .nav-perso { margin: 2px 12px 6px; width: 48px; }
+    .sidebar-collapsed :is(.nav-add, .nav-chev, .nav-panel.open, .nav-masquees, .nav-count:not(.nav-mails)) { display: none; }
+    .sidebar-collapsed :is(.nav-item .nav-label, .nav-perso span) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+    .sidebar-collapsed .nav-group { height: 1px; padding: 0; margin: 5px 10px; background: var(--border-strong); font-size: 0; }
+    .sidebar-collapsed .nav-mails:not(:empty) { position: absolute; right: 3px; top: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 10px; line-height: 16px; text-align: center; opacity: 1; }
+    .sidebar-collapsed .mini-cal { padding: 6px 12px; } .sidebar-collapsed :is(.mini-title, .mini-chev, .mini-nav, .mini-grid) { display: none; } .sidebar-collapsed .mini-head { margin: 0; }
+    .sidebar-collapsed .mini-fold { justify-content: center; padding: 0; margin: 0; } .sidebar-collapsed .mini-abr { display: block; font-size: var(--t-note); font-weight: 600; }
+  }
+  @media (max-width: 640px) { .nav-perso { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
 </style>
 </head>
 <body>
@@ -6183,10 +6225,10 @@
     </div>
 
     <div class="side-section">
-      <button class="btn-primary" id="addBtn" aria-haspopup="menu" aria-expanded="false">＋ Nouveau</button>
+      <button class="btn-primary" id="addBtn" aria-haspopup="menu" aria-expanded="false">＋<span class="nv-t"> Nouveau</span></button>
     </div>
 
-    <nav class="side-nav">
+    <nav class="side-nav" id="sideNav" aria-label="Sections">
       <!-- Accueil (tableau de bord, ordinateur) -->
       <button class="nav-item" data-section="home">
         <svg class="nav-ico" viewBox="0 0 512 512" width="17" height="17" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M80 212v236a16 16 0 0016 16h96V328a24 24 0 0124-24h80a24 24 0 0124 24v136h96a16 16 0 0016-16V212"/><path d="M480 256L266.89 52c-5-5.28-16.69-5.34-21.78 0L32 256M400 179V64h-48v69"/></svg>
@@ -6205,6 +6247,7 @@
       <button class="nav-item" data-section="habits">
         <svg class="nav-ico" viewBox="0 0 512 512" width="17" height="17" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M320 120l48 48-48 48"/><path d="M352 168H144a80.24 80.24 0 00-80 80v16M192 392l-48-48 48-48"/><path d="M160 344h208a80.24 80.24 0 0080-80v-16"/></svg>
         <span class="nav-label">Habitudes</span>
+        <span class="nav-count" id="navHabits"></span>
         <span class="nav-add" id="addHabitBtn" title="Ajouter une habitude" role="button">＋</span>
         <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
@@ -6238,6 +6281,7 @@
       <button class="nav-item" data-section="mail">
         <svg class="nav-ico" viewBox="0 0 512 512" width="17" height="17" fill="none" stroke="currentColor" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="96" width="416" height="320" rx="40" ry="40"/><path d="M112 160l144 112 144-112"/></svg>
         <span class="nav-label">Mail</span>
+        <span class="nav-count nav-mails" id="navMails"></span>
       </button>
 
       <div class="nav-group">Mes projets</div>
@@ -6306,12 +6350,25 @@
         <span class="nav-label">Corbeille</span>
       </button>
     </nav>
+    <!-- rangées dans le menu par navRanger() -->
+    <div hidden>
+      <button type="button" class="nav-item nav-autres" id="navAutres" aria-controls="navMasquees" aria-expanded="false"><svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg>
+        <span class="nav-label">Autres sections</span><span class="nav-count"></span>
+        <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      <div class="nav-masquees" id="navMasquees" hidden></div>
+    </div>
+    <button type="button" class="nav-perso" id="navPerso" data-bulle="Personnaliser le menu" aria-label="Personnaliser le menu"><svg class="nav-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg><span>Personnaliser</span></button>
+    <div class="nav-edit" id="navEd" role="group" aria-label="Personnaliser le menu">
+      <div class="ne-tete"><strong>Personnaliser</strong><button type="button" class="ne-ok" id="navEdOk">OK</button></div>
+      <div class="ne-liste" id="navEdListe"></div>
+      <button type="button" class="ne-zero" id="navEdZero" hidden>Remettre comme au départ</button>
+    </div>
 
     <!-- mini calendrier, au pied de la barre, repliable -->
     <div class="side-section mini-cal" id="miniCal">
       <div class="mini-head">
         <button type="button" class="mini-fold" id="miniFold" aria-controls="miniGrid" aria-expanded="false">
-          <span class="mini-title" id="miniTitle"></span>
+          <span class="mini-title" id="miniTitle"></span><span class="mini-abr" id="miniAbr" aria-hidden="true"></span>
           <svg class="mini-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
         </button>
         <div class="mini-nav">
@@ -6324,6 +6381,7 @@
   </aside>
   <!-- fond sombre quand le tiroir de la barre latérale est ouvert (mobile) -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="nav-bulle" id="navBulle" aria-hidden="true" hidden></div>
 
   <!-- ============ MAIN ============ -->
   <main class="main">
@@ -18388,7 +18446,6 @@ function render() {
   }
   applyFavicon();
   document.title = state.title;
-  $('app').classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
 
   $$('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
   renderNavSections();
@@ -24155,6 +24212,7 @@ function renderMiniCal() {
   $('miniCal').classList.toggle('open', miniOpen);
   $('miniFold').setAttribute('aria-expanded', miniOpen);
   $('miniFold').title = miniOpen ? 'Replier le calendrier' : 'Ouvrir le calendrier';
+  $('miniAbr').textContent = new Intl.DateTimeFormat('fr', { month: 'short' }).format(miniCursor);
   $('miniTitle').textContent = `${MONTHS[miniCursor.getMonth()]} ${miniCursor.getFullYear()}`;
   const first = new Date(miniCursor.getFullYear(), miniCursor.getMonth(), 1);
   const gridStart = startOfWeek(first);
@@ -24179,7 +24237,7 @@ window.goToDate = goToDate;
 /* ---------- Sections repliables de la barre latérale ---------- */
 function renderNavSections() {
   if (!state.navOpen) state.navOpen = { tasks: true, projects: false, cats: false };
-  $$('.nav-item').forEach(btn => {
+  $$('.nav-item[data-section]').forEach(btn => {
     const key = btn.dataset.section;
     // « ouvert » n'a de sens que pour les sections qui ont une liste à déplier (Mes tâches n'en a pas)
     const panel = document.querySelector(`.nav-panel[data-panel="${key}"]`), open = !!panel && !!state.navOpen[key];
@@ -24192,6 +24250,7 @@ function renderNavSections() {
   // compteur de tâches non terminées, visible même quand la section est repliée
   const todo = state.tasks.filter(t => !t.done).length;
   $('tasksCount').textContent = todo ? todo : '';
+  navPoser();
 }
 function toggleNavSection(key) {
   if (!state.navOpen) state.navOpen = {};
@@ -41965,9 +42024,168 @@ $('prioPicker').onclick = e => { const b = e.target.closest('button'); if (b) se
 $('saveBtn').onclick = saveItem;
 $('deleteBtn').onclick = deleteItem;
 
-$('miniFold').onclick = toggleMiniCal;
+$('miniFold').onclick = () => { if (navEtroit()) { navGrand(); if ($('miniCal').classList.contains('open')) return; } toggleMiniCal(); };
 $('miniPrev').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), miniCursor.getMonth() - 1, 1); renderMiniCal(); };
 $('miniNext').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), miniCursor.getMonth() + 1, 1); renderMiniCal(); };
+
+/* ============================================================
+   MENU DE GAUCHE (ordinateur), choix de Clémence du 01/01/2027
+   — liste allégée : ＋ et flèche au passage de la souris, petits nombres ;
+   — ☰ le réduit aux icônes (state.sidebarCollapsed) au lieu de le cacher ;
+   — « Personnaliser » : ordre et sections masquées, dans state.navCfg = { ordre, masques }.
+   Les titres de groupe sont des repères dans l'ordre (g0, g1, g2). Une section masquée garde ses données
+   et reste ouvrable dans « Autres sections ». Le menu « Plus » du téléphone n'est pas concerné.
+   ============================================================ */
+let navEd = false, navAutres = false, navSigne = '', navTire = null;
+const navEls = {}, navDefaut = [];
+{
+  let g = 0;
+  [...$('sideNav').children].forEach(el => {
+    if (el.matches('.nav-panel')) return;
+    const k = el.dataset.section || 'g' + g++;
+    navEls[k] = el; navDefaut.push(k);
+  });
+}
+const navTitre = k => k[0] === 'g' && /^g\d$/.test(k), navNom = k => navTitre(k) ? navEls[k].textContent : navEls[k].querySelector('.nav-label').textContent;
+const navEtroit = () => !!state.sidebarCollapsed && !navEd && !isMobile();
+/* ordre complet et à jour : une section ajoutée plus tard à l'app prend sa place d'origine */
+function navLire() {
+  const c = state.navCfg || {}, masques = (c.masques || []).filter(k => navEls[k] && !navTitre(k)), ordre = [...new Set(c.ordre || navDefaut)].filter(k => navEls[k] && !masques.includes(k));
+  navDefaut.forEach(k => { if (!ordre.includes(k) && !masques.includes(k)) navPlacer(ordre, k); });
+  return { ordre, masques: [...new Set(masques)] };
+}
+function navPlacer(ordre, k) {
+  for (let i = navDefaut.indexOf(k) - 1; i >= 0; i--) { const j = ordre.indexOf(navDefaut[i]); if (j >= 0) { ordre.splice(j + 1, 0, k); return; } }
+  ordre.unshift(k);
+}
+function navEcrire(ordre, masques) { state.navCfg = { ordre, masques }; save(); navRanger(); }
+/* range les vrais boutons (et leurs listes) dans l'ordre choisi */
+function navRanger() {
+  const { ordre, masques } = navLire(), signe = ordre.join() + '|' + masques.join(), nav = $('sideNav');
+  if (signe !== navSigne) {
+    navSigne = signe;
+    const poser = (k, ou) => { ou.appendChild(navEls[k]); const p = document.querySelector(`.nav-panel[data-panel="${k}"]`); if (p) ou.appendChild(p); };
+    ordre.forEach(k => poser(k, nav));
+    nav.append($('navAutres'), $('navMasquees'));
+    masques.forEach(k => poser(k, $('navMasquees')));
+    // un titre sans section dessous ne s'affiche pas
+    ordre.forEach((k, i) => { if (navTitre(k)) navEls[k].hidden = !ordre[i + 1] || navTitre(ordre[i + 1]); });
+  }
+  const ici = masques.includes(state.view);
+  $('navAutres').hidden = !masques.length; $('navMasquees').hidden = !masques.length || !navAutres;
+  $('navAutres').querySelector('.nav-count').textContent = masques.length || '';
+  $('navAutres').setAttribute('aria-expanded', navAutres); $('navAutres').classList.toggle('open', navAutres); $('navAutres').classList.toggle('space-on', ici && !navAutres);
+}
+function navNombres() {
+  const j = new Date(), k = ymd(j), h = habitsOn(j), n = gmailCounts['INBOX_UNREAD'];
+  $('navHabits').textContent = h.length ? h.filter(o => habitIsDone(o.habit.id, k, o.time)).length + '/' + h.length : '';
+  $('navMails').textContent = typeof n === 'number' && n > 0 ? (n > 99 ? '99+' : n) : '';
+}
+function navPoser() {
+  $('app').classList.toggle('sidebar-collapsed', navEtroit());
+  $('app').classList.toggle('nav-ed', navEd);
+  const t = state.sidebarCollapsed ? 'Agrandir le menu' : 'Réduire le menu aux icônes';
+  $('sidebarToggle').title = t; $('sidebarToggle').setAttribute('aria-label', t); $('sidebarToggle').setAttribute('aria-expanded', !state.sidebarCollapsed);
+  navRanger(); navNombres();
+}
+/* menu étroit : le nom s'affiche à côté de l'icône */
+function navBulle(b) {
+  const el = $('navBulle');
+  if (!b || !navEtroit()) { el.hidden = true; return; }
+  const l = b.querySelector('.nav-label'), n = b.querySelector('.nav-count'), r = b.getBoundingClientRect();
+  el.textContent = (l ? l.textContent : b.dataset.bulle) + (n && n.textContent ? ' · ' + n.textContent : '');
+  el.hidden = false; el.style.left = r.right + 12 + 'px'; el.style.top = r.top + r.height / 2 + 'px';
+}
+function navGrand() { state.sidebarCollapsed = false; save(); navBulle(null); navPoser(); }
+
+/* ---------- Personnaliser ---------- */
+function navEdOuvrir() { navEd = true; navBulle(null); navPoser(); navEdDessin(); $('navEdOk').focus(); }
+function navEdFermer() { navEd = false; navPoser(); $('navPerso').focus(); }
+function navEdDessin() {
+  const { ordre, masques } = navLire();
+  const ligne = (k, off) => navTitre(k) ? `<div class="ne-g" data-k="${k}">${esc(navNom(k))}</div>`
+    : `<div class="ne-r ${off ? 'off' : ''}" data-k="${k}"><button type="button" class="ne-grip" aria-label="Déplacer ${esc(navNom(k))} avec les flèches haut et bas" title="Glisser pour déplacer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></button>${navEls[k].querySelector('.nav-ico').outerHTML}<span>${esc(navNom(k))}</span><button type="button" class="ne-oeil" aria-pressed="${!off}" aria-label="${off ? 'Afficher' : 'Masquer'} ${esc(navNom(k))}" title="${off ? 'Afficher' : 'Masquer'}">${off ? ICON_EYE_OFF : ICON_EYE}</button></div>`;
+  $('navEdListe').innerHTML = ordre.map(k => ligne(k)).join('') + `<div class="ne-g ne-m" data-k="|">Masquées</div>` + (masques.map(k => ligne(k, true)).join('') || `<p class="ne-vide">Clique sur l’œil d’une section, ou glisse-la ici. Elle garde tout son contenu.</p>`);
+  $('navEdZero').hidden = ordre.join() === navDefaut.join() && !masques.length;
+}
+// la liste à l'écran fait foi : tout ce qui suit « Masquées » est masqué
+function navEdLire() {
+  const l = [...$('navEdListe').querySelectorAll('[data-k]')].map(e => e.dataset.k), i = l.indexOf('|');
+  const apres = l.slice(i + 1);
+  navEcrire(l.slice(0, i).concat(apres.filter(navTitre)), apres.filter(k => !navTitre(k)));
+}
+function navOeil(k) {
+  const { ordre, masques } = navLire();
+  if (masques.includes(k)) { masques.splice(masques.indexOf(k), 1); navPlacer(ordre, k); } else { ordre.splice(ordre.indexOf(k), 1); masques.push(k); }
+  navEcrire(ordre, masques); navEdDessin();
+  const b = $('navEdListe').querySelector(`[data-k="${k}"] .ne-oeil`); if (b) b.focus();
+}
+function navZero() {
+  const avant = state.navCfg; delete state.navCfg; save(); navRanger(); navEdDessin(); $('navEdOk').focus();
+  showToast('Menu remis comme au départ', () => { state.navCfg = avant; save(); navRanger(); if (navEd) navEdDessin(); });
+}
+function navVoisin(el, sens) { let v = el; do v = sens < 0 ? v.previousElementSibling : v.nextElementSibling; while (v && !v.dataset.k); return v; }
+function navSuivre(y) {
+  const t = navTire, el = t.el, liste = $('navEdListe');
+  for (let n = 0; n < 30; n++) {
+    el.style.transform = '';
+    const r = el.getBoundingClientRect(), haut = y - t.dy, a = navVoisin(el, -1), b = navVoisin(el, 1);
+    if (a) { const q = a.getBoundingClientRect(); if (haut < q.top + q.height / 2) { liste.insertBefore(el, a); continue; } }
+    if (b) { const q = b.getBoundingClientRect(); if (haut + r.height > q.top + q.height / 2) { b.after(el); continue; } }
+    el.style.transform = `translateY(${haut - r.top}px)`; break;
+  }
+}
+function navLacher(garder) {
+  const t = navTire; if (!t) return; navTire = null; cancelAnimationFrame(t.raf);
+  t.el.style.transform = ''; t.el.classList.remove('leve');
+  if (t.bouge && garder) navEdLire();
+  if (t.bouge) navEdDessin();
+}
+{
+  const liste = $('navEdListe'), boite = $('navEd');
+  $('navPerso').onclick = navEdOuvrir; $('navEdOk').onclick = navEdFermer; $('navEdZero').onclick = navZero;
+  $('navAutres').onclick = () => { if (navEtroit()) { navAutres = true; navGrand(); return; } navAutres = !navAutres; navRanger(); };
+  liste.addEventListener('click', e => { const b = e.target.closest('.ne-oeil'); if (b) navOeil(b.closest('.ne-r').dataset.k); });
+  liste.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.ne-r'); if (!el || e.button || e.target.closest('.ne-oeil')) return;
+    if (e.pointerType === 'touch' && !e.target.closest('.ne-grip')) return;   // au doigt, le reste de la ligne fait défiler
+    navTire = { el, id: e.pointerId, y0: e.clientY, y: e.clientY, dy: e.clientY - el.getBoundingClientRect().top, bouge: false, raf: 0 };
+  });
+  document.addEventListener('pointermove', e => {
+    const t = navTire; if (!t || e.pointerId !== t.id) return;
+    t.y = e.clientY;
+    if (!t.bouge) {
+      if (Math.abs(t.y - t.y0) < 4) return;
+      t.bouge = true; t.el.classList.add('leve');
+      const pas = () => {   // près d'un bord, la liste défile toute seule
+        if (navTire !== t) return;
+        const r = liste.getBoundingClientRect(), v = t.y < r.top + 30 ? -7 : t.y > r.bottom - 30 ? 7 : 0;
+        if (v) { const s = liste.scrollTop; liste.scrollTop += v; if (liste.scrollTop !== s) navSuivre(t.y); }
+        t.raf = requestAnimationFrame(pas);
+      };
+      pas();
+    }
+    e.preventDefault(); navSuivre(t.y);
+  });
+  document.addEventListener('pointerup', () => navLacher(true));
+  document.addEventListener('pointercancel', () => navLacher(false));
+  boite.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); if (navTire) navLacher(false); else navEdFermer(); return; }
+    const g = e.target.closest('.ne-grip'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault(); e.stopPropagation();
+    const el = g.closest('.ne-r'), v = navVoisin(el, e.key === 'ArrowUp' ? -1 : 1); if (!v) return;
+    if (e.key === 'ArrowUp') liste.insertBefore(el, v); else v.after(el);
+    navEdLire(); navEdDessin();
+    const n = liste.querySelector(`[data-k="${el.dataset.k}"] .ne-grip`); n.focus(); n.closest('.ne-r').scrollIntoView({ block: 'nearest' });
+  });
+  const barre = document.querySelector('.sidebar'), cible = e => e.target.closest && e.target.closest('.nav-item, .nav-perso');
+  barre.addEventListener('mouseover', e => navBulle(cible(e)));
+  barre.addEventListener('mouseleave', () => navBulle(null));
+  barre.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) navBulle(cible(e)); });
+  barre.addEventListener('focusout', () => navBulle(null));
+  barre.addEventListener('scroll', () => navBulle(null), true);
+  window.addEventListener('resize', navPoser);
+}
 
 // sections repliables de la barre latérale (le ＋ ne doit pas replier la section)
 /* Deux gestes distincts sur une section de la barre latérale :
@@ -41975,11 +42193,15 @@ $('miniNext').onclick = () => { miniCursor = new Date(miniCursor.getFullYear(), 
    — le NOM ouvre l'espace de travail plein cadre correspondant.
    Les sections sans espace dédié (Agendas) gardent l'ancien comportement partout. */
 const SECTION_SPACE = { home: 'home', tasks: 'tasks', projects: 'projects', notes: 'notes', crm: 'crm', health: 'health', habits: 'habits', bilan: 'bilan', mail: 'mail', objectives: 'objectives', timeclock: 'timeclock', korean: 'korean' };
-$$('.nav-item').forEach(btn => {
+$$('.nav-item[data-section]').forEach(btn => {
   btn.onclick = e => {
     if (e.target.closest('.nav-add')) return;
     if (btn.dataset.section === 'trash') { closeDrawer(); openTrash(); return; }
     const space = SECTION_SPACE[btn.dataset.section];
+    if (navEtroit()) {   // menu étroit : l'icône ouvre la section ; les Agendas, qui n'ont pas de page, s'ouvrent dans le grand menu
+      if (space) { openSpace(space); return; }
+      navGrand(); if (!state.navOpen[btn.dataset.section]) toggleNavSection(btn.dataset.section); return;
+    }
     // section sans panneau à déplier (ex. Bilan) : tout le bouton ouvre l'espace
     const hasPanel = !!document.querySelector(`.nav-panel[data-panel="${btn.dataset.section}"]`);
     if (space && (!hasPanel || e.target.closest('.nav-label'))) { openSpace(space); return; }
@@ -43689,7 +43911,7 @@ async function gmailFetchCounts() {
     }
     catch (e) {}
   }));
-  renderMailTopBadge();
+  renderMailTopBadge(); navNombres();
 }
 /* Pastille de l'enveloppe (barre du haut, téléphone) : nombre de mails non lus dans la boîte de réception. */
 function renderMailTopBadge() {
