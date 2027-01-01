@@ -5387,6 +5387,17 @@
   .wk-t-n { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
   .wk-t-n small { display: block; font-size: var(--t-note); color: var(--text-soft); }
   .wk-t.done .wk-t-n { text-decoration: line-through; color: var(--text-faint); }
+  /* Ma semaine en colonnes */
+  .wc { display: grid; margin-top: 14px; border-top: 1px solid var(--border); overflow-x: auto; } .wc-j { min-width: 0; padding: 8px 7px 12px; border-left: 1px solid var(--border); } .wc-j:first-child { border-left: 0; } .wc-j.auj { background: var(--surface-2); } .wc-j.drop-hover { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 8px; }
+  .wc-h { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 34px; margin-bottom: 6px; padding: 2px 3px 2px 0; border: 0; border-radius: 8px; background: none; color: var(--text); font: 400 var(--t-call) var(--font-sans); cursor: pointer; } .wc-h:hover { background: color-mix(in srgb, var(--text) 6%, transparent); } .wc-h:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .wc .wk-chev { width: 18px; height: 20px; } .wc-h[aria-expanded="false"] .wk-chev svg, .wc-e.plie .wk-chev svg { transform: rotate(-90deg); } .wc-d { white-space: nowrap; } .wc-d b { font-size: var(--t-t2); font-weight: 600; } .auj .wc-d b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .wc-n { margin-left: auto; font-size: var(--t-note); font-variant-numeric: tabular-nums; white-space: nowrap; } .wc-h .wc-n { color: var(--text-soft); } .wc-an { flex: none; fill: none; stroke: color-mix(in srgb, var(--text) 13%, transparent); stroke-width: 3.2; } .wc-an .f { stroke: #1D9E75; stroke-linecap: round; }
+  .wc-e { margin-bottom: 6px; padding: 6px 8px; border-radius: 8px; overflow-wrap: anywhere; font-size: var(--t-corps); cursor: pointer; } .wc-eh { display: flex; align-items: center; gap: 2px; font-size: var(--t-note); } .wc-eh .wk-chev { margin-left: -4px; } .wc-t { display: inline-block; font-weight: 500; line-height: 1.3; } .wc-t:hover { text-decoration: underline; }
+  .wc-l { margin: -1px 0 10px 4px; padding-left: 7px; border-left: 2px solid var(--border); } .wc .wk-t { align-items: flex-start; gap: 7px; padding: 5px 0; border-bottom: 0; line-height: 1.35; } .wc .wk-t .task-check { margin-top: 1px; } .wc .hf-t { margin-top: 4px; color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); } .wc .hf-fb { min-height: 30px; padding-left: 0; } .wc-libre { margin: 4px 3px; color: var(--text-soft); font-size: var(--t-call); }
+  .wc .hf-t, .wc .hf-fb { white-space: nowrap; }
+  /* écran moyen : les widgets passent sous la semaine, pour garder les sept jours en vue */
+  @container home (max-width: 1420px) { .hw-layout:has(.wc) { display: flex; flex-direction: column; } .hw-layout:has(.wc) > * { width: 100%; } .hw-layout:has(.wc) > .hw-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; } }
+  .wc-j.serre { padding: 8px 4px; } .serre .wc-h { flex-direction: column; gap: 3px; padding: 2px 0 6px; } .serre .wc-h .wc-n { margin: 0; } .serre .wc-d b { display: block; text-align: center; } .wc-pts { display: grid; gap: 4px; padding: 2px 8px 10px; cursor: pointer; } .wc-pts i { height: 8px; border-radius: 4px; }
   .wk-t .etq { flex: 0 1 auto; max-width: 40%; font-size: var(--t-note); }
   .wk-j { flex: none; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--text-soft); font: 500 var(--t-note) var(--font-sans); cursor: pointer; }
   .wk-j.late { color: #a4463f; }
@@ -21844,14 +21855,14 @@ function hoTaskHtml(t, droite) {
   return `<div class="wk-t ${t.done ? 'done' : ''}"><span class="task-check ${t.done ? 'done' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="homeToggleTask('${t.id}',event)" title="Cocher / décocher"></span><span class="wk-t-n" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)} ${esc(t.title || 'Sans titre')}${sous ? `<small>${esc(sous)}</small>` : ''}</span>${tag}${j}</div>`;
 }
 function hoWeekHtml() {
-  const days = hoDays(), a = ymd(days[0]), b = ymd(days[6]), by = homeCfg().weekBy === 'jour' ? 'jour' : 'projet';
+  const days = hoDays(), a = ymd(days[0]), b = ymd(days[6]), by = ['jour', 'cols'].includes(homeCfg().weekBy) ? homeCfg().weekBy : 'projet';
   const l = state.tasks.filter(t => t.due && t.due >= a && t.due <= b && !t.cancelled && catVisible(t.catId))
     .sort((x, y) => (x.due + (x.dueTime || '99')).localeCompare(y.due + (y.dueTime || '99')));
   const sans = topLevelTasks(state.tasks).filter(t => !t.due && !t.done && !t.cancelled && catVisible(t.catId));
   const n = l.filter(t => t.done).length, coul = t => dotOf(djTaskCol(t));
   const seg = l.length > 60 ? `<i style="flex:${n};background:#1D9E75"></i><i style="flex:${l.length - n}"></i>` : [...l].sort((x, y) => !!y.done - !!x.done).map(t => `<i${t.done ? ` style="background:${coul(t)}"` : ''}></i>`).join('');
   let h = `<section class="wk-pan"><div class="wk-av"><span>${l.length ? 'Mes tâches de la semaine' : 'Aucune tâche cette semaine'}</span><span>${l.length ? `${n} faite${n > 1 ? 's' : ''} sur ${l.length}` : ''}</span></div>${l.length ? `<div class="wk-prog">${seg}</div>` : ''}
-    <div class="wk-tools"><div class="wk-by" role="group" aria-label="Ranger la semaine">${[['projet', 'Par projet'], ['jour', 'Par jour']].map(([k, t]) => `<button type="button" class="${by === k ? 'on' : ''}" aria-pressed="${by === k}" onclick="hoBy('${k}')">${t}</button>`).join('')}</div><button type="button" class="wk-lien" onclick="hoPreparer()">Préparer ma semaine</button><span class="wk-tout"><button type="button" class="wk-lien" onclick="hoToutPlier(true)">Tout replier</button><button type="button" class="wk-lien" onclick="hoToutPlier(false)">Tout déplier</button></span></div>`;
+    <div class="wk-tools"><div class="wk-by" role="group" aria-label="Ranger la semaine">${[['projet', 'Par projet'], ['jour', 'Par jour'], ['cols', 'En colonnes']].map(([k, t]) => `<button type="button" class="${by === k ? 'on' : ''}" aria-pressed="${by === k}" onclick="hoBy('${k}')">${t}</button>`).join('')}</div><button type="button" class="wk-lien" onclick="hoPreparer()">Préparer ma semaine</button><span class="wk-tout"><button type="button" class="wk-lien" onclick="hoToutPlier(true)">Tout replier</button><button type="button" class="wk-lien" onclick="hoToutPlier(false)">Tout déplier</button></span></div>`;
   const grp = (tete, corps) => { h += `<div class="wk-g"><div class="wk-g-h">${tete}</div>${corps}</div>`; };
   // un bloc que l'on replie : flèche, titre, avancement. niv : 'wk-g' (jour, projet), 'wk-s' (session), 'wk-et' (étape)
   const cpt = x => x.length ? `<span class="wk-n">${x.filter(t => t.done).length} sur ${x.length}</span>` : '';
@@ -21869,7 +21880,8 @@ function hoWeekHtml() {
           + (hors.length ? pli('wk-et', 'wk:e:' + p.id + ':', 'Sans étape', '<span class="wk-nom">Sans étape</span>', hors, () => rangs(hors, 'jour')) : ''));
     });
     const x = l.filter(t => !t.projectId || !projById(t.projectId)); if (x.length) h += pli('wk-g', 'wk:p:', 'Sans projet', 'Sans projet', x, () => rangs(x, 'jour'));
-  } else days.forEach(d => {
+  } else if (by === 'cols') h += wcHtml(days, l);
+  else days.forEach(d => {
     const k = ymd(d), evs = eventsOn(d), x = l.filter(t => t.due === k); if (!evs.length && !x.length) return;
     // chaque tâche va dans la première session (ou le premier événement) à laquelle elle est liée ; une sous-tâche suit sa tâche
     const place = {}, pris = new Set();
@@ -21884,6 +21896,46 @@ function hoWeekHtml() {
   return h + '</section>';
 }
 function hoSansJour() { hoSans = !hoSans; render(); }
+/* ---- « Ma semaine » en colonnes (préfixe wc, 2027-01-01, demande de Clémence) ----
+   Sept colonnes égales ; un clic sur l'en-tête d'un jour le resserre, un autre le rouvre : toujours à la main, jamais d'office.
+   Clés de state.plis : wk:c: jour resserré, wk:s: bloc fermé, wk:a: « Autres tâches » fermé, wk:o: bloc tout fait OUVERT (fermé au départ). */
+let wcX = null;   // défilement gardé d'un affichage à l'autre, quand les colonnes ne tiennent pas
+const wcAnneau = (n, tot) => { const c = 2 * Math.PI * 8, p = tot ? n / tot : 0; return `<svg class="wc-an" viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="8"/>${p ? `<circle class="f" cx="11" cy="11" r="8" stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 11 11)"/>` : ''}</svg>`; };
+function wcTache(t) {
+  const pc = prioCol(t.prio || 'med'), par = t.parentId ? state.tasks.find(x => x.id === t.parentId) : null, sous = [t.dueTime, par ? 'dans ' + (par.title || 'Sans titre') : ''].filter(Boolean).join(' · ');
+  return `<div class="wk-t ${t.done ? 'done' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}"><span class="task-check ${t.done ? 'done' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="homeToggleTask('${t.id}',event)" title="Cocher / décocher"></span><span class="wk-t-n" onclick="openPage('tasks','${t.id}')">${repIco(t)}${iconOf(t, 'tasks', 13)} ${esc(t.title || 'Sans titre')}${sous ? `<small>${esc(sous)}</small>` : ''}</span></div>`;
+}
+function wcHtml(days, l) {
+  const ch = '<span class="wk-chev" aria-hidden="true">' + TS_CHEV + '</span>';
+  const liste = (x, cle) => { const f = x.filter(t => t.done); return x.filter(t => !t.done).map(wcTache).join('') + hfLigne(cle, f.length) + (hfOuv.has(cle) ? f.map(wcTache).join('') : ''); };
+  const cols = days.map(d => {
+    const k = ymd(d), evs = eventsOn(d), x = l.filter(t => t.due === k), n = x.filter(t => t.done).length, serre = plie('wk:c:' + k), nom = pwJour(d), place = {}, pris = new Set();
+    const tete = `<button type="button" class="wc-h" aria-expanded="${!serre}" aria-label="${nom}${x.length ? `, ${n} tâche${n > 1 ? 's' : ''} faite${n > 1 ? 's' : ''} sur ${x.length}` : ''}" title="${serre ? 'Rouvrir ce jour' : 'Resserrer ce jour'}" onclick="wcJour('${k}')">${ch}<span class="wc-d">${DOW_LONG[d.getDay()].slice(0, 3).toLowerCase()}. <b>${d.getDate()}</b></span>${x.length ? `<span class="wc-n">${n}/${x.length}</span>${wcAnneau(n, x.length)}` : ''}</button>`;
+    const col = `${isToday(d) ? 'auj' : ''}" data-k="${k}" ${wkDepot(k)}>${tete}`;
+    if (serre) return `<div class="wc-j serre ${col}<div class="wc-pts" onclick="wcJour('${k}')">${evs.map(e => `<i style="${eventLook(e).style}" title="${esc(e.title || 'Sans titre')}"></i>`).join('')}</div></div>`;
+    evs.forEach(e => { const ids = new Set(evLinkedTasks(e).map(t => t.id)); place[e.id] = x.filter(t => !pris.has(t.id) && (ids.has(t.id) || ids.has(t.parentId))); place[e.id].forEach(t => pris.add(t.id)); });
+    const reste = x.filter(t => !pris.has(t.id)), ca = 'wk:a:' + k, oa = !plie(ca);
+    return `<div class="wc-j ${col}${evs.map(e => {
+      const y = place[e.id], f = y.filter(t => t.done).length, tout = y.length && f === y.length, cle = (tout ? 'wk:o:' : 'wk:s:') + k + ':' + e.id, on = y.length && (tout ? plie(cle) : !plie(cle)), titre = e.title || 'Sans titre', lk = eventLook(e);
+      const long = evEnd(e) > evStart(e);
+      return `<div class="wc-e ${on ? '' : 'plie'}" style="${lk.style}" ${long ? '' : `${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}"`} ${y.length ? `data-pli="${esc(cle)}"` : ''} onclick="${y.length ? `plier('${esc(cle)}')` : `openEdit('event','${e.id}',event)`}"><div class="wc-eh">${y.length ? `<button type="button" class="wk-chev" aria-expanded="${!!on}" aria-label="${on ? 'Replier' : 'Déplier'} ${esc(titre)}">${TS_CHEV}</button>` : ''}<span>${isAllDayEv(e) ? 'journée' : e.start || ''}</span>${y.length ? `<span class="wc-n">${f}/${y.length}</span>` : ''}</div><span class="wc-t" title="Ouvrir" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${iconOf(e, 'events', 13)}${esc(titre)}</span></div>${on ? `<div class="wc-l">${tout ? y.map(wcTache).join('') : liste(y, 'c-' + k + e.id)}</div>` : ''}`;
+    }).join('')}${reste.length ? (pris.size || evs.length ? hfTitre(ca, pris.size ? 'Autres tâches' : 'Tâches', reste.length, oa) : '') + (oa || !(pris.size || evs.length) ? liste(reste, 'c-' + k) : '') : ''}${evs.length || x.length ? '' : '<p class="wc-libre">Libre</p>'}</div>`;
+  }).join('');
+  queueMicrotask(() => { const el = document.querySelector('.wc'), a = el && el.querySelector('.auj'); if (el) el.scrollLeft = wcX !== null ? wcX : a ? a.offsetLeft - el.offsetLeft - 20 : 0; });
+  return `<div class="wc" style="grid-template-columns:${days.map(d => plie('wk:c:' + ymd(d)) ? '76px' : 'minmax(142px,1fr)').join(' ')}" onscroll="wcDef(this)">${cols}</div>`;
+}
+function wcDef(el) { wcX = el.scrollLeft; }
+function wcJour(k) { plier('wk:c:' + k); const b = document.querySelector(`.wc-j[data-k="${k}"] .wc-h`); if (b) b.focus({ preventScroll: true }); }
+// « Tout replier » ferme les blocs de tâches ; « Tout déplier » les ouvre et rouvre les jours resserrés
+function wcTout(on) {
+  const l = new Set(state.plis || []), q = hoDays().map(ymd);
+  if (!on) q.forEach(k => l.delete('wk:c:' + k));
+  state.plis = [...l]; if (!on) render();
+  document.querySelectorAll('.wc [data-pli]').forEach(e => { const c = e.dataset.pli; (c.startsWith('wk:o:') ? !on : on) ? l.add(c) : l.delete(c); });
+  q.forEach(k => on ? l.add('wk:a:' + k) : l.delete('wk:a:' + k));
+  state.plis = [...l]; save(); render();
+}
+Object.assign(window, { wcJour, wcDef });
 /* Blocs repliés (semaine de l'accueil, fil groupé) : liste de clés dans state.plis. Les jours de plus de deux mois sont oubliés. */
 const plie = k => (state.plis || []).includes(k);
 function plier(k, on) {
@@ -21892,7 +21944,7 @@ function plier(k, on) {
   state.plis = [...l].filter(x => { const d = /^wk:.*?(\d{4}-\d\d-\d\d)/.exec(x); return !d || d[1] >= vieux; });
   save(); render();
 }
-function hoToutPlier(on) { plier([...document.querySelectorAll('.wk-g[data-pli]')].map(e => e.dataset.pli), on); }
+function hoToutPlier(on) { if (document.querySelector('.wc')) return wcTout(on); plier([...document.querySelectorAll('.wk-g[data-pli]')].map(e => e.dataset.pli), on); }
 Object.assign(window, { plier, hoToutPlier });
 const djTaskCol = t => { const p = t.projectId ? projById(t.projectId) : null; return p ? p.color || '#eae8e4' : taskColor(t); };
 Object.assign(window, { hoSetTab, hoWeek, hoPick, hoBy, hoPreparer, hoJour, hoSansJour });
