@@ -6085,6 +6085,10 @@
     .modal-head > .fil-r { margin: -6px 0 -6px -8px; }
     #noteModal .modal-head.a-fil > .note-title-input { flex: 0 0 100%; }
   }
+  /* la grille des heures forme un seul calque : rien de ce qu'elle contient ne passe devant les jours ni la bande du haut */
+  .tg-body { z-index: 0; }
+  /* mode sombre : un projet sans couleur de texte choisie garde une encre foncée sur son fond clair */
+  html[data-theme="dark"] .ad-bar.project { color: var(--ink-on-pastel); }
 </style>
 </head>
 <body>
