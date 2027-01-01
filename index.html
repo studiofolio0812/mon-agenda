@@ -3540,6 +3540,19 @@
   .dow-picker button { flex: 1; padding: 7px 0; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); font-size: var(--t-note); font-weight: 500; color: var(--text-soft); background: var(--surface); }
   .dow-picker button.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
   /* petit ↻ posé sur les éléments d'une série, dans le calendrier */
+  /* cloche : toujours au bord droit, le titre se coupe avant elle */
+  .rap-ic { display: inline-flex; flex: none; margin-left: auto; align-self: center; } .rap-ic svg { display: block; }
+  .rap-tx { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .mm-pill:has(> .rap-ic), .mmw-bar:has(> .rap-ic), .ad-bar .ad-lbl:has(> .rap-ic) { display: flex; align-items: center; gap: 2px; }
+  .ad-bar .ad-lbl:has(> .rap-ic) { width: 100%; } .ad-bar .ad-lbl > .rap-ic { margin: 0 0 0 auto; }
+  .mm-pill > .rap-ic svg, .mmw-bar > .rap-ic svg { width: 9px; height: 9px; } .mm-pill > i { flex: none; }
+  .ag-chip > .rap-ic { align-self: flex-start; margin-top: 3px; }
+  .ev-block > .rap-ic { position: absolute; top: 7px; right: 6px; } .ev-block:has(> .rap-ic) > .t { padding-right: 14px; }
+  .time-grid.is-compact .ev-block > .rap-ic { top: 4px; } .time-grid.is-compact .ev-block.is-short > .rap-ic { top: 50%; transform: translateY(-50%); }
+  .time-grid.is-compact .ev-block.is-short:has(> .rap-ic) { padding-right: 20px; } .ev-block.is-short:has(> .rap-ic) > .t { padding-right: 0; }
+  .task-block > .rap-ic { align-self: flex-start; margin-top: 2px; }
+  @media (max-width: 640px) { .mm-pill .rap-tx, .mmw-bar .rap-tx { text-overflow: clip; } }
+  .dj-ad .rap-ic { margin-left: 8px; vertical-align: -1px; }
   .rep-ico { display: inline-flex; vertical-align: -2px; margin-right: 3px; opacity: .55; flex: none; }
   /* bandeau « se répète » en haut d'une page d'enregistrement */
   .rep-badge { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 12px; margin-bottom: 14px;
@@ -19011,7 +19024,7 @@ function dayEntries(d, styled, opts) {
   const evTaskIds = new Set();   // tâches déjà montrées sous un événement → pas en double dans la liste
   eventsOn(d).forEach(e => {
     const look = eventLook(e), timed = !isAllDayEv(e) && e.start;
-    const inner = `${repIco(e)}${iconOf(e, 'events', 13)}<span class="ag-title">${esc(e.title)}</span>`;
+    const inner = `${repIco(e)}${iconOf(e, 'events', 13)}<span class="ag-title">${esc(e.title)}</span>${rapIco(e, !styled)}`;
     const body = styled
       ? `<span class="ag-chip" style="${look.style}">${inner}</span>`
       : `<span class="ag-dot" style="background:${look.dot}"></span>${inner}`;
@@ -19027,7 +19040,7 @@ function dayEntries(d, styled, opts) {
   tasksOn(d).forEach(t => {
     if (evTaskIds.has(t.id)) return;
     const pr = t.prio || 'med', pc = prioCol(pr);
-    const inner = `${repIco(t)}${iconOf(t, 'tasks', 13)}<span class="ag-title">${esc(t.title)}${cancelTag(t)}</span>`;
+    const inner = `${repIco(t)}${iconOf(t, 'tasks', 13)}<span class="ag-title">${esc(t.title)}${cancelTag(t)}</span>${rapIco(t, !styled)}`;
     const body = styled
       ? `<span class="ag-chip task-lite" style="${taskStyle(t)}">${inner}</span>`
       : inner;
@@ -19152,11 +19165,11 @@ function mmDayChips(k, p) {
     const style = (look.style && look.style.indexOf('undefined') === -1)
       ? look.style
       : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
-    return `<span class="mm-pill" style="${style}" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${esc(e.title)}</span>`;
+    return `<span class="mm-pill" style="${style}" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${rapMet(e, esc(e.title))}</span>`;
   };
   const lt = lookDe('task'), tache = t => {
     const fini = t.done || t.cancelled, c = taskStripe(t);
-    return `<span class="mm-pill mm-tache ${fini ? 'finie' : ''}" style="${lt.op || lt.contour ? taskStyle(t) : ''}" onclick="event.stopPropagation();openEdit('task','${t.id}',event)"><i style="border-color:${c};${t.done ? 'background:' + c : ''}"></i>${esc(t.title)}</span>`;
+    return `<span class="mm-pill mm-tache ${fini ? 'finie' : ''}" style="${lt.op || lt.contour ? taskStyle(t) : ''}" onclick="event.stopPropagation();openEdit('task','${t.id}',event)"><i style="border-color:${c};${t.done ? 'background:' + c : ''}"></i>${rapMet(t, esc(t.title))}</span>`;
   };
   const pills = [...mmSeuls(k).map(chip), ...mmTaches(k).map(tache)].slice(0, p.vus).join('');
   return pills + (p.reste ? `<span class="mm-pmore" data-n="${p.reste}" onclick="event.stopPropagation();goToDay('${k}')">+${p.reste}</span>` : '');
@@ -19192,7 +19205,7 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
         ? look.style
         : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
       barres.push({ s, e, cut: { l: evStart(ev) < debut, r: evEnd(ev) > fin },
-        style, open: `openEdit('event','${ev.id}',event)`, label: esc(ev.title) });
+        style, open: `openEdit('event','${ev.id}',event)`, label: rapMet(ev, esc(ev.title)) });
     });
 
   // empilement : deux barres qui se croisent ne se superposent pas
@@ -19596,7 +19609,7 @@ function renderMonth() {
           cut: { l: evStart(ev) < debut, r: evEnd(ev) > fin },
           style: look.style,
           open: `openEdit('event','${ev.id}',event)`,
-          html: `<span class="ad-dot" style="background:${look.dot}"></span>${repIco(ev)}${iconOf(ev, 'events', 11)}${esc(ev.title)}` });
+          html: `<span class="ad-dot" style="background:${look.dot}"></span>${repIco(ev)}${iconOf(ev, 'events', 11)}${rapMet(ev, esc(ev.title))}` });
       });
 
     // empilement : deux barres qui se croisent ne doivent pas se superposer
@@ -19650,9 +19663,9 @@ function renderMonth() {
       shown.forEach(it => {
         if (it.kind === 'event') {
           const look = eventLook(it.o);
-          chips += `<div class="chip event ${look.isProject ? 'as-project' : ''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${it.o.id}" style="${look.style}" onclick="openEdit('event','${it.o.id}',event)"><span class="ev-dot" style="background:${look.dot}"></span>${it.o.start ? `<span class="ev-h">${it.o.start}</span> ` : ''}${repIco(it.o)}${iconOf(it.o, 'events', 11)}${esc(it.o.title)}</div>`;
+          chips += `<div class="chip event ${look.isProject ? 'as-project' : ''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${it.o.id}" style="${look.style}" onclick="openEdit('event','${it.o.id}',event)"><span class="ev-dot" style="background:${look.dot}"></span>${it.o.start ? `<span class="ev-h">${it.o.start}</span> ` : ''}${repIco(it.o)}${iconOf(it.o, 'events', 11)}${rapMet(it.o, esc(it.o.title))}</div>`;
         } else {
-          chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="${taskStyle(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick ${it.o.cancelled ? 'cancelled' : it.o.done ? 'done' : ''}" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : ''}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${esc(it.o.title)}</div>`;
+          chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="${taskStyle(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick ${it.o.cancelled ? 'cancelled' : it.o.done ? 'done' : ''}" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : ''}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${rapMet(it.o, esc(it.o.title))}</div>`;
         }
       });
       if (reste) chips += `<div class="more-link" data-n="${reste}" onclick="goToDay('${k}')">+${reste} de plus</div>`;
@@ -19688,7 +19701,7 @@ function renderAllDayRow(days, colTemplate, sansTaches) {
       items.push({
         kind: 'event', id: e.id, s, en, asProject: look.isProject,
         cut: { left: evStart(e) < first, right: evEnd(e) > last },
-        html: `<span class="ad-dot" style="background:${look.dot}"></span>${repIco(e)}${iconOf(e,'events',11)}${esc(e.title)}`,
+        html: `<span class="ad-dot" style="background:${look.dot}"></span>${repIco(e)}${iconOf(e,'events',11)}${rapMet(e, esc(e.title))}`,
         style: look.style,
       });
     });
@@ -19971,7 +19984,7 @@ function renderTimeGrid(nDays) {
       evLinkedTasks(e).forEach(t => evTaskIds.add(t.id));
       body += `<div class="ev-block ${look.isProject?'as-project':''} ${isBlockEv(e)?'is-tblock':''} ${overBlock(e)?'on-tblock':''} ${shortCls(height)}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" style="top:${top}px;height:${height}px;${look.style}" onclick="openEdit('event','${e.id}',event)">
         <div class="ev-resize top" data-edge="top"></div>
-        <div class="t">${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}</div><div class="h">${e.start||''}${shortCls(height) ? '' : ` – ${e.end||''}`}</div>
+        ${rapIco(e)}<div class="t">${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}</div><div class="h">${e.start||''}${shortCls(height) ? '' : ` – ${e.end||''}`}</div>
         ${eventPeopleHtml(e)}
         ${eventGridChecklistHtml(e)}
         <div class="ev-resize bottom" data-edge="bottom"></div>
@@ -19982,7 +19995,7 @@ function renderTimeGrid(nDays) {
     const tkPoses = [];
     timedTasksOn(d).forEach(t => {
       if (evTaskIds.has(t.id)) return;
-      const label = `<span class="tk-tick ${t.cancelled?'cancelled':t.done?'done':''}" onclick="toggleTask('${t.id}',event)" title="${t.cancelled?'Réactiver':'Cocher / décocher'}">${t.cancelled?'✕':''}</span><span class="tk-title">${repIco(t)}${iconOf(t,'tasks',12)}${esc(t.title)}${cancelTag(t)}</span>`;
+      const label = `<span class="tk-tick ${t.cancelled?'cancelled':t.done?'done':''}" onclick="toggleTask('${t.id}',event)" title="${t.cancelled?'Réactiver':'Cocher / décocher'}">${t.cancelled?'✕':''}</span><span class="tk-title">${repIco(t)}${iconOf(t,'tasks',12)}${esc(t.title)}${cancelTag(t)}</span>${rapIco(t)}`;
       const startMin = timeToMin(t.dueTime);
       const endMin = Math.max(startMin + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1440, startMin + 30))));
       const top = startMin *gridHourPx/60;
@@ -20149,11 +20162,11 @@ function djFilHtml(d) {
   timedEventsOn(d).forEach(e => {
     const s = timeToMin(e.start || '09:00'), f = Math.max(s, timeToMin(e.end || fmtMin(Math.min(1439, s + 60)))), tr = evTravel(e);
     const sous = [f > s ? fmtMinutes(f - s) : '', tr && tr.before ? `départ à ${tr.depStr}${tr.depPrevDay ? ' la veille' : ''}` : '', tr && tr.after ? 'retour à ' + tr.retStr : ''].filter(Boolean).join(', ');
-    its.push({ s, a: tr ? tr.depMin : s, b: tr ? tr.retMin : f, html: ligne(e.start || '', `<div class="dj-e ${isBlockEv(e) ? 'est-session' : ''}" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><div class="dj-e-t">${repIco(e)}${iconOf(e, 'events', 15)}<span>${esc(e.title || 'Sans titre')}</span></div>${sous ? `<div class="dj-e-s">${sous}</div>` : ''}${eventPeopleHtml(e)}${eventGridChecklistHtml(e)}</div>`) });
+    its.push({ s, a: tr ? tr.depMin : s, b: tr ? tr.retMin : f, html: ligne(e.start || '', `<div class="dj-e ${isBlockEv(e) ? 'est-session' : ''}" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><div class="dj-e-t">${repIco(e)}${iconOf(e, 'events', 15)}<span>${esc(e.title || 'Sans titre')}</span>${rapIco(e)}</div>${sous ? `<div class="dj-e-s">${sous}</div>` : ''}${eventPeopleHtml(e)}${eventGridChecklistHtml(e)}</div>`) });
   });
   timedTasksOn(d).filter(t => !liees.has(t.id)).forEach(t => {
     const s = timeToMin(t.dueTime), f = Math.max(s + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1439, s + 30)))), pc = prioCol(t.prio || 'med');
-    its.push({ id: t.id, s, a: s, b: t.cancelled ? s : f, html: ligne(t.dueTime, `<div ${t.done || t.cancelled ? '' : `${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}"`} class="dj-e ${t.done || t.cancelled ? 'done' : ''}" style="${djTaskStyle(t)}" onclick="openEdit('task','${t.id}',event)"><div class="dj-e-t"><span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher">${t.cancelled ? '✕' : ''}</span>${repIco(t)}${iconOf(t, 'tasks', 15)}<span>${esc(t.title || 'Sans titre')}</span></div></div>`) });
+    its.push({ id: t.id, s, a: s, b: t.cancelled ? s : f, html: ligne(t.dueTime, `<div ${t.done || t.cancelled ? '' : `${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}"`} class="dj-e ${t.done || t.cancelled ? 'done' : ''}" style="${djTaskStyle(t)}" onclick="openEdit('task','${t.id}',event)"><div class="dj-e-t"><span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher">${t.cancelled ? '✕' : ''}</span>${repIco(t)}${iconOf(t, 'tasks', 15)}<span>${esc(t.title || 'Sans titre')}</span>${rapIco(t)}</div></div>`) });
   });
   its.sort((x, y) => x.s - y.s);
   djOcc = its.map(x => ({ id: x.id, a: x.a, b: x.b })).sort((x, y) => x.a - y.a);
@@ -20168,7 +20181,7 @@ function djFilHtml(d) {
     secs[prev = sec(it.s)].push(it.html); fin = Math.max(fin || 0, it.b);
   });
   if (auj) mettreNow();
-  const jour = eventsOn(d).filter(isAllDayEv).map(e => `<div class="dj-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)">${iconOf(e, 'events', 14)} ${esc(e.title || 'Sans titre')}${eventGridChecklistHtml(e)}</div>`)
+  const jour = eventsOn(d).filter(isAllDayEv).map(e => `<div class="dj-e" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)">${iconOf(e, 'events', 14)} ${esc(e.title || 'Sans titre')}${rapIco(e)}${eventGridChecklistHtml(e)}</div>`)
     .concat(projectsOn(d).map(p => `<div class="dj-e" style="background:${lighten(p.color)};border:1.5px solid ${dotOf(p.color)};color:${projInk(p)}" onclick="openPage('projects','${p.id}')">${iconOf(p, 'projects', 14)} ${esc(p.name)}</div>`));
   return (jour.length ? `<div class="dj-ad">${jour.join('')}</div>` : '')
     + DJ_ICO.map(([l, c, p], i) => `<div class="dj-m" ${djDepot(i)}><div class="dj-s"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${l}</div>${secs[i].join('') || '<div class="dj-rien">Rien de prévu</div>'}</div>`).join('');
@@ -35802,6 +35815,29 @@ window.addEventListener('keydown', e => {
 /* 'block' = un événement avec draft.block : le reste du formulaire le traite comme un événement. */
 /* Rappel d'un événement : `e.notify` = minutes avant le début (0 = à l'heure), null/absent = aucun rappel.
    Lu par la fonction serveur (notifications/). Rien n'est envoyé sans choix explicite. */
+/* Cloche du calendrier : mêmes conditions que le serveur (`notifications/reminder-logic.mjs`), pour ne jamais annoncer un rappel qui ne partira pas. */
+function rapDits(o) {
+  const q = [], mot = (l, v) => (l.find(x => x[0] === v) || [0, v + ' minutes avant'])[1].toLowerCase();
+  if ('due' in o && !('date' in o)) { if (typeof o.notify === 'number' && o.due && o.dueTime && !o.done && !o.cancelled) q.push(mot(NOTIFY_OPTS_TACHE, o.notify)); return q; }
+  if (o.allDay || !o.start || !o.date) return q;
+  if (!o.isBlock && typeof o.notify === 'number') q.push(mot(NOTIFY_OPTS, o.notify));
+  if (typeof o.travelNotify === 'number' && o.travelBefore > 0 && !(o.endDate && o.endDate > o.date)) q.push(mot(DEPART_OPTS, o.travelNotify));
+  return q;
+}
+/* Couleur de la cloche : celle choisie pour l'élément (projet, agenda ou la sienne), code exact. Si elle se confond avec le fond,
+   la couleur de texte choisie, sinon l'encre habituelle : même règle que le titre des sessions. `page` = ligne sans fond de couleur. */
+function rapCol(o, page) {
+  const tache = 'due' in o && !('date' in o), p = o.projectId ? projById(o.projectId) : null, c = o.catId ? catById(o.catId) : null;
+  const src = tache ? c || p : p || c, base = (!src ? o.color : src === p ? p.color : catColor(c)) || (tache ? '' : PALETTE[0]);
+  if (!base) return '';
+  const st = page ? '' : tache ? taskStyle(o) : eventLook(o).style, m = /background:(#[0-9a-f]{6})/i.exec(st), b = hexRgb(base);
+  const fond = m ? m[1] : /color-mix/.test(st) && b ? '#' + b.map(v => Math.round(v * .45 + 255 * .55).toString(16).padStart(2, '0')).join('') : document.documentElement.dataset.theme === 'dark' ? '#21201c' : '#ffffff';
+  return [dotOf(base), base, src === p && p ? p.textColor : c ? catTextColor(c) : ''].find(x => x && hexRgb(x) && contraste(x, fond) >= 1.7) || encreSur(fond);
+}
+const rapIco = (o, page) => { const q = rapDits(o); return q.length ? `<span class="rap-ic" style="color:${rapCol(o, page)}" role="img" aria-label="Rappel" title="Rappel : ${q.join(', ')}">${RAP_CLOCHE}</span>` : ''; };
+// titre puis cloche au bord droit ; sans rappel, le titre est rendu tel quel
+const rapMet = (o, html) => { const c = rapIco(o); return c ? `<span class="rap-tx">${html}</span>${c}` : html; };
+const RAP_CLOCHE = '<svg viewBox="0 0 512 512" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M427.68 351.43C402 320 383.87 304 383.87 217.35 383.87 138 343.35 109.73 310 96c-4.43-1.82-8.6-6-9.95-10.55C294.2 65.54 277.8 48 256 48s-38.21 17.55-44 37.47c-1.35 4.6-5.52 8.71-9.95 10.53-33.39 13.75-73.87 41.92-73.87 121.35C128.13 304 110 320 84.32 351.43 73.68 364.45 83 384 101.61 384h308.88c18.51 0 27.77-19.61 17.19-32.57zM192 408a64 56 0 00128 0z"/></svg>';
 const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
 /* Rappel d'une tâche : `t.notify` = minutes avant son heure, seulement si elle a une date et une heure. Éteint par défaut. */
 const NOTIFY_OPTS_TACHE = [['', 'Non'], [0, "À l'heure"], [10, '10 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant']];
