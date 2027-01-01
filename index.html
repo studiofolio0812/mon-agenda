@@ -3424,6 +3424,37 @@
   .ko-home-done { font-size: var(--t-call); color: var(--text-soft); display: flex; align-items: center; gap: 6px; }
   .hw-muted { font-size: var(--t-call); color: var(--text-faint); }
   /* ---- Espace Objectifs ---- */
+  .obq-s { display: flex; flex-wrap: wrap; gap: 6px; } .obq-s button { flex: 1 1 auto; min-height: 36px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text); font: 400 var(--t-call) var(--font-sans); cursor: pointer; } .obq-s button:hover { border-color: var(--border-strong); }
+  .obq-s button[aria-pressed="true"] { background: var(--accent-soft); border-color: transparent; font-weight: 600; } .obq-s button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .obq-z { margin-top: 10px; display: grid; gap: 8px; } .obq-z .m { display: grid; grid-template-columns: repeat(4, 1fr); } .obq-z .t { display: grid; grid-template-columns: 1fr 1fr; } .obq-z small { color: var(--text-soft); font-size: var(--t-note); font-weight: 400; } .obq-d { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sec-seg.obt-seg button { width: auto; padding: 0 12px; font: 500 var(--t-call) var(--font-sans); }
+  .obt-an { display: inline-flex; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; } .obt-an button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-soft); cursor: pointer; } .obt-an button:hover { background: var(--surface-2); color: var(--text); } .obt-an button:first-child svg { transform: rotate(180deg); }
+  .ob-tete.space-head { align-items: center; }
+  .obt-w { margin-top: 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; } .obt { position: relative; --w: 290px; min-width: calc(var(--w) + var(--n) * 150px); } .obt.m { --w: 230px; min-width: calc(var(--w) + 12 * 68px); } .obt.m .obt-c { padding: 8px 2px; } .obt.m .obt-p { flex-direction: column; gap: 3px; } .obt.m .obt-p small { white-space: nowrap; } .obt.m .obt-h { padding: 8px 4px 8px 8px; } .obt.m .obt-b { margin: 6px 3px; padding: 6px 8px; }
+  .obt-now { position: absolute; top: 0; bottom: 0; left: calc(var(--w) + (100% - var(--w)) / var(--n) * var(--i)); width: calc((100% - var(--w)) / var(--n)); background: color-mix(in srgb, var(--accent) 6%, transparent); pointer-events: none; }
+  .obt-l { position: relative; display: grid; grid-template-columns: var(--w) repeat(var(--n), minmax(0, 1fr)); align-items: center; min-height: 76px; border-top: 1px solid var(--border); } .obt-l.h { min-height: 62px; border-top: 0; }
+  .obt-h { padding: 8px 12px; font-size: var(--t-corps); font-weight: 600; } .obt-h small { display: block; font-size: var(--t-note); font-weight: 400; color: var(--text-soft); }
+  .obt-n { position: sticky; left: 0; z-index: 2; grid-column: 1; grid-row: 1; align-self: stretch; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 12px 12px 18px; border: 0; background: var(--surface); color: var(--text); font: 400 var(--t-corps)/1.35 var(--font-sans); text-align: left; cursor: pointer; } .obt-l.deux .obt-n { grid-row: 1 / 3; } .obt-l.h .obt-n { cursor: default; }
+  button.obt-n:hover .obt-t { text-decoration: underline; } .obt-l.sel .obt-n { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); } .obt-l:last-child .obt-n { border-radius: 0 0 0 15px; } .obt-l.h .obt-n { border-radius: 15px 0 0 0; }
+  .obt-x { min-width: 0; } .obt-t { display: block; font-weight: 600; overflow-wrap: anywhere; } .obt-s { display: block; margin-top: 1px; font-size: var(--t-call); color: var(--text-soft); } .obt-s .late { color: #c0504a; font-weight: 500; }
+  .obt-c { grid-row: 1; min-width: 0; padding: 8px 6px; } .obt-p { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 5px 6px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 500 var(--t-corps)/1.35 var(--font-sans); text-align: left; cursor: pointer; } .obt-p:hover { background: var(--surface-2); } .obt-p > span:last-child { min-width: 0; overflow-wrap: anywhere; } .obt-p small { display: block; font-size: var(--t-note); font-weight: 400; color: var(--text-soft); } .obt-p small.late { color: #c0504a; }
+  .obt-o { flex: none; display: grid; place-items: center; width: 17px; height: 17px; margin-top: 1px; box-sizing: border-box; border: 2px solid var(--cj); border-radius: 50%; } .obt-o.fa { background: var(--cj); color: var(--cji); } .obt-o svg { width: 11px; height: 11px; } .obt-f { flex: none; margin-top: 2px; color: var(--text-soft); }
+  .obt-b { grid-row: 1; margin: 6px 8px; min-width: 0; padding: 6px 11px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--cj) 20%, var(--surface)); color: var(--text); font: 500 var(--t-call)/1.35 var(--font-sans); text-align: left; cursor: pointer; } .obt-b:hover { background: color-mix(in srgb, var(--cj) 28%, var(--surface)); } .obt-b.avec { grid-row: 2; margin-top: 0; }
+  .obt-n:focus-visible, .obt-p:focus-visible, .obt-b:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .obt-vide { padding: 34px 20px; text-align: center; color: var(--text-soft); border-top: 1px solid var(--border); }
+  .obt-ail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: var(--t-call); color: var(--text-soft); }
+  .obt-m { margin-left: auto; padding: 4px 0; border: 0; background: none; color: var(--text); font: 500 var(--t-note) var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .tsp .tsp-c.obt-cc { cursor: default; } .obt-cc > label { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 32px; margin: 0; font: inherit; color: inherit; text-transform: none; letter-spacing: 0; cursor: pointer; } .obt-cc b { font-weight: 400; color: var(--text-soft); }
+  #obFiche { z-index: 45; } #obFicheB { container-type: inline-size; } #obFicheB .ob-t { font-size: var(--t-t1); font-weight: 700; } #obFicheB .ob-h { align-items: flex-start; }
+  .ob-puces { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .ob-puces .sec-btn.late { color: #c0504a; }
+  @media (max-width: 640px) { #obFiche { z-index: 50; } #obFiche ~ .overlay, #objOverlay, #projOverlay { z-index: 51; } .obq-s button { min-height: 44px; } #objQuand > .obq-s:first-child button { flex: 1 1 30%; } }
+  .obq-rs { position: relative; display: flex; justify-content: center; gap: 12px; --p: 40px; height: calc(var(--p) * 3); overflow: hidden; } .obq-rs > i { position: absolute; left: 0; right: 0; top: var(--p); height: var(--p); border-radius: 11px; background: var(--accent-soft); }
+  .obq-rs .dtp-roue { position: relative; flex: 0 1 180px; width: auto; height: calc(var(--p) * 3); padding: var(--p) 0; } .obq-rs [data-k="an"] { flex-basis: 110px; } .obq-rs .dtp-roue button { height: var(--p); border: 0; background: none; font-family: var(--font-sans); font-size: 17px; cursor: pointer; } .obq-rs .dtp-roue .ici { font-size: 19px; font-weight: 600; } .obq-rs .dtp-roue:focus-visible { outline: 2px solid var(--accent); border-radius: 11px; }
+  .obq-dit { text-align: center; font-size: var(--t-call); color: var(--text-soft); }
+  @media (max-width: 640px) { .obq-rs { --p: 46px; } .obq-rs .dtp-roue button { font-size: 19px; } .obq-rs .dtp-roue .ici { font-size: 21px; } }
+  .ob-qd { min-height: 38px; text-align: left; justify-content: flex-start; }
+  @media (min-width: 641px) { #obFiche { background: transparent; pointer-events: none; padding: 0; justify-content: flex-end; align-items: stretch; } #obFiche .page-panel { pointer-events: auto; position: relative; width: var(--ob-w, 480px); max-width: 94vw; height: 100%; max-height: none; border-radius: 0; border-left: 1px solid var(--border); box-shadow: -10px 0 28px oklch(22% 0.015 260 / .10); } }
+  .obl-g { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 10px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 var(--t-t3) var(--font-sans); text-align: left; cursor: pointer; } .obl-g svg { color: var(--text-soft); transition: transform .15s; } .obl-g[aria-expanded="true"] svg { transform: rotate(90deg); } .obl-g span { font-weight: 400; color: var(--text-soft); }
+  .obl { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; } .obl .obt-n { position: static; width: 100%; min-height: 72px; padding: 12px 16px; } .obl .obt-n + .obt-n { border-top: 1px solid var(--border); } .obl p { margin: 0; padding: 16px; color: var(--text-soft); }
   .obj-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1080px; margin-top: 16px; }
   .obj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px 14px; container-type: inline-size; }
   .obj-card.done { opacity: .6; }
@@ -6233,7 +6264,15 @@
   .bl-top .bl-nav-lbl { text-wrap: balance; }
   .bl-top .bl-nav-lbl::first-letter { text-transform: uppercase; }
   /* vue Année */
-  .an-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 20px; max-width: 1180px; margin: 0 auto; }
+  .an { box-sizing: border-box; }
+  .an-g { display: grid; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+  @media (min-width: 641px) {
+    /* 4 mois par ligne, 3 lignes qui se partagent toute la hauteur ; sous la taille lisible, la page défile */
+    .an { height: 100%; min-height: 600px; container-type: inline-size; } .an-g { box-sizing: border-box; height: 100%; grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2cqh, 22px) clamp(20px, 3.4cqw, 64px); padding: 18px clamp(18px, 2.4cqw, 44px); }
+    .an-m { display: flex; flex-direction: column; min-height: 0; } .an-m .an-t { align-self: flex-start; } .an-m .an-j { flex: 1; min-height: 0; grid-template-rows: auto repeat(6, minmax(0, 1fr)); align-items: center; container-type: size; }
+    .an-m .an-j button { margin: 0; width: min(36px, 13.6cqw); height: min(36px, (100cqh - 24px) / 6 - 1px); font-size: var(--t-call); }
+  }
+  @media (min-width: 641px) { @container (max-width: 700px) { .an-g { height: auto; grid-template: none / repeat(3, minmax(0, 1fr)); } .an-m .an-j { flex: none; height: 200px; } } @container (max-width: 520px) { .an-g { grid-template: none / repeat(2, minmax(0, 1fr)); } } }
   .an-m { min-width: 0; text-align: left; }
   .an-t { display: block; margin: 0 0 4px; padding: 4px 8px; border-radius: 8px; font-size: var(--t-t3); font-weight: 600; }
   .an-t:hover { background: var(--surface-2); } .an-m.ici .an-t, .an-m.ici b { color: var(--accent); }
@@ -6245,14 +6284,13 @@
   .an-j button.auj { background: var(--accent); color: #fff; font-weight: 600; }
   .tb-vue { display: none; }
   @media (max-width: 640px) {
-    .an { padding: 4px 12px 24px; }
+    .an { padding: 4px 12px 64px; }
     .an-nav { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .an-nav button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; font-size: var(--t-corps); font-weight: 500; color: var(--text-soft); }
-    .an-g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
-    .an-m { display: block; padding: 6px 4px; border-radius: 10px; align-self: start; } .an-m:active { background: var(--surface-2); }
-    .an-m b { display: block; margin: 0 0 4px 3px; font-size: var(--t-corps); font-weight: 600; }
-    .an-m .an-j { font-size: 10px; line-height: 18px; color: var(--text-soft); }
-    .an-m .an-j .auj { justify-self: center; width: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; }
+    .an-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; padding: 12px 8px 18px; }
+    .an-m { scroll-margin-top: 72px; } .an-m .an-t { width: 100%; min-height: 44px; margin: 0; padding: 0 6px; text-align: left; } .an-t:active { background: var(--surface-2); }
+    .an-m .an-j i { padding: 0 0 4px; } .an-m .an-j button { width: 100%; height: 34px; margin: 0; padding: 0; font-size: 13px; letter-spacing: 0; } .an-m .an-j button:active { background: var(--surface-2); }
+    .an-m .an-j button.auj { width: 26px; height: 26px; align-self: center; border-radius: 50%; background: var(--accent); }
     /* barre du haut sur une ligne */
     .toolbar { flex-wrap: nowrap; gap: 2px; }
     html[data-verre] .toolbar { gap: 2px; padding: 4px 8px; }
@@ -7058,8 +7096,10 @@
       <input id="objTitle" placeholder="Ex : Reprendre le sport, Lancer mon studio…" autocomplete="off">
       <label style="margin-top:16px">Comment je le mesure (facultatif)</label>
       <input id="objTarget" placeholder="Ex : courir 3× par semaine, 10 clients…" autocomplete="off">
-      <label style="margin-top:16px">Échéance (facultative)</label>
-      <input type="date" id="objDue">
+      <label style="margin-top:16px" id="objStL">Statut</label>
+      <div class="obq-s" id="objStatut" role="group" aria-labelledby="objStL"></div>
+      <label style="margin-top:16px" id="objQL">Quand ?</label>
+      <div id="objQuand" role="group" aria-labelledby="objQL"></div>
       <label style="margin-top:16px">Couleur</label>
       <div class="color-picker" id="objColorPicker"></div>
       <label style="margin-top:16px">Pourquoi, ou une note (facultatif)</label>
@@ -7069,6 +7109,15 @@
       <button class="btn-ghost btn-danger hidden" id="objDeleteBtn" onclick="deleteObjective()">Supprimer</button>
       <button class="btn-primary" onclick="saveObjective()">Enregistrer</button>
     </div>
+  </div>
+</div>
+
+<!-- ============ VOLET : un objectif ============ -->
+<div class="overlay ft" id="obFiche">
+  <div class="page-panel" role="region" aria-label="Objectif">
+    <div class="fg fg-g" id="obFicheG" aria-hidden="true" title="Glisser pour ajuster, double-clic pour revenir à la taille d'origine"></div>
+    <div class="page-head"><span class="page-crumb">Objectif</span><button class="icon-btn" data-close aria-label="Fermer" title="Fermer">✕</button></div>
+    <div class="page-body"><div id="obFicheB"></div></div>
   </div>
 </div>
 
@@ -18283,6 +18332,7 @@ function posApres() {
   const k = posCleDe(); if (k === posCle) return;
   const grille = ['week', 'days', 'day'].includes(state.view);
   posCle = k;
+  if (k === 'year' && posHaut[k] === undefined && isMobile()) return;   // première ouverture : elle se place sur le mois en cours
   if (grille && (lastGridKey !== posGrille || posHaut[k] === undefined)) return;   // la grille se cadre elle-même sur les heures
   canvas.scrollTop = (posHaut[k] || 0) * (grille && posPas[k] ? gridHourPx / posPas[k] : 1);
 }
@@ -18611,24 +18661,27 @@ function anOccupes(y) {
   state.tasks.forEach(t => { if (!t.done && t.due && t.due >= a && t.due <= z && catVisible(t.catId)) met(t.due, t.title); });
   return o;
 }
+let anVue = 0;   // année déjà affichée : on ne redéplace pas la page à chaque dessin
 function renderYear() {
   const y = cursor.getFullYear(), auj = new Date(), tel = isMobile(), occ = tel ? {} : anOccupes(y);
   const lettres = [...Array(7)].map((_, i) => `<i>${DOW_SHORT[(state.weekStart + i) % 7].charAt(0).toUpperCase()}</i>`).join('');
   const mois = MONTHS.map((nom, m) => {
     const vide = (new Date(y, m, 1).getDay() - state.weekStart + 7) % 7, n = new Date(y, m + 1, 0).getDate(), ici = y === auj.getFullYear() && m === auj.getMonth(), titre = cap1(nom);
-    let jours = '<span></span>'.repeat(vide);
+    let jours = '<span></span>'.repeat(vide);   // au téléphone aussi, chaque date s'ouvre
     for (let j = 1; j <= n; j++) {
       const cls = ici && j === auj.getDate() ? 'auj' : '';
-      if (tel) { jours += `<span class="${cls}">${j}</span>`; continue; }
       const k = ymd(new Date(y, m, j)), l = occ[k];
-      jours += `<button type="button" tabindex="-1" class="${cls} ${l ? 'pris' : ''}" onclick="goToDay('${k}')" ${l ? `title="${esc(l.slice(0, 5).join('\n') + (l.length > 5 ? `\n+ ${l.length - 5}` : ''))}"` : ''}>${j}</button>`;
+      jours += `<button type="button" tabindex="-1" class="${cls} ${l ? 'pris' : ''}" onclick="anJour('${k}')" ${l ? `title="${esc(l.slice(0, 5).join('\n') + (l.length > 5 ? `\n+ ${l.length - 5}` : ''))}"` : ''}>${j}</button>`;
     }
-    return tel
-      ? `<button type="button" class="an-m ${ici ? 'ici' : ''}" onclick="anMois(${m})" aria-label="Ouvrir ${esc(nom.toLowerCase())} ${y}"><b>${titre}</b><span class="an-j" aria-hidden="true">${jours}</span></button>`
-      : `<section class="an-m ${ici ? 'ici' : ''}"><button type="button" class="an-t" onclick="anMois(${m})" title="Ouvrir ce mois">${titre}</button><div class="an-j">${lettres}${jours}</div></section>`;
+    return `<section class="an-m ${ici ? 'ici' : ''}"><button type="button" class="an-t" onclick="anMois(${m})" title="Ouvrir ce mois">${titre}</button><div class="an-j">${lettres}${jours}</div></section>`;
   }).join('');
   canvas.innerHTML = `<div class="an ${tel ? 'cal-swipe' : ''}">${tel ? `<div class="an-nav"><button type="button" onclick="navigate(-1)">${DTP_CHEV_L}${y - 1}</button><button type="button" onclick="navigate(1)">${y + 1}${DTP_CHEV_R}</button></div>` : ''}<div class="an-g">${mois}</div></div>`;
+  // au téléphone, l'année en cours s'ouvre sur le mois où l'on est
+  if (tel && anVue !== y) { const e = canvas.querySelector('.an-m.ici'); if (e && auj.getMonth() > 1) e.scrollIntoView({ block: 'start' }); else canvas.scrollTop = 0; }
+  anVue = y;
 }
+function anJour(k) { if (!swipeSuppressClick) goToDay(k); }
+window.anJour = anJour;
 function anMois(m) {
   if (swipeSuppressClick) return;
   const a = new Date(), y = cursor.getFullYear();
@@ -18741,7 +18794,7 @@ const coteD = { cal: null, sec: null };
 const coteFam = () => isSpaceView(state.view) || state.view === 'agenda' || (state.view === 'day' && state.dayMode !== 'grille') ? 'sec' : 'cal';
 const coteGlOn = () => document.body.classList.contains('cote-gl') && !document.body.classList.contains('cote-part');
 // largeur de ce qui couvre la droite : le volet gardé à côté, ou n'importe quelle fiche ouverte en panneau latéral
-const voletL = () => { const o = $('pageOverlay'), c = o.classList; return coteLarge() && c.contains('show') && c.contains('side') ? o.querySelector('.page-panel').offsetWidth : 0; };
+const voletL = () => { const o = $('pageOverlay'), c = o.classList, f = $('obFiche'); return !coteLarge() ? 0 : Math.max(c.contains('show') && c.contains('side') ? o.querySelector('.page-panel').offsetWidth : 0, f.classList.contains('show') ? f.querySelector('.page-panel').offsetWidth : 0); };
 const coteL = () => Math.max(document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0, voletL());
 const COTE_FIN = 1e6;   // « glissé jusqu'au bout », quelle que soit la largeur
 let coteSuitT = 0, cotePartT = 0;
@@ -18909,7 +18962,7 @@ function basDessine() {
   if (on !== avant) window.dispatchEvent(new Event('resize'));   // la page gagne ou perd la hauteur de la barre
 }
 function basPlacer() {   // appelé aussi quand la fiche de droite change de largeur
-  const s = document.querySelector('.sidebar').getBoundingClientRect(), p = $('pageOverlay').classList, v = p.contains('show') && p.contains('side') ? $('pageOverlay').querySelector('.page-panel').offsetWidth : document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0;
+  const s = document.querySelector('.sidebar').getBoundingClientRect(), p = $('pageOverlay').classList, v = p.contains('show') && p.contains('side') ? $('pageOverlay').querySelector('.page-panel').offsetWidth : voletL() ? voletL() : document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0;
   $('basBar').style.left = Math.round(Math.max(0, s.right) + 14) + 'px'; $('basBar').style.right = v + 14 + 'px';
 }
 window.addEventListener('resize', () => { if (document.body.classList.contains('a-bas') !== (basActif() && bas.length + fenReste() > 0)) basDessine(); else if (document.body.classList.contains('a-bas')) basPlacer(); });
@@ -19106,6 +19159,7 @@ function render() {
 
   // la matrice n'est plus un espace mais une disposition des tâches : on migre un ancien état sauvegardé
   if (state.view === 'matrix') { state.view = 'tasks'; tasksSpaceCfg().layout = 'matrix'; }
+  if (state.view !== 'objectives') obFicheFerme();
   if (state.view === 'home') { isMobile() ? renderHomeMobile() : renderHomeSpace(); }
   else if (state.view === 'daily') renderDailySpace();
   else if (state.view === 'tasks') renderTasksSpace();
@@ -23495,6 +23549,7 @@ function tsProp(k) { const cp = spaceProps(); cp[k] = k === 'tags' && tsCartes()
 let rg = null, rgErr = '';
 const RG = {
   pr: { btn: 'prAff', html: () => prPanHtml(), ici: () => state.view === 'projects' },
+  ob: { btn: 'obAff', html: () => obPanHtml(), ici: () => state.view === 'objectives' },
   dp: { btn: 'dpAff', html: () => dpPanHtml(), ici: () => $('dataOverlay').classList.contains('show'), apres: () => { if (rg.sec === 'props') wireDPPropDrag(dataTab); } },
 };
 function rgOuvrir(q, sec) { rg = sec === undefined ? (rg ? null : { q, sec: 'menu' }) : sec ? { q, sec } : null; rgErr = ''; rgDessine(true); }
@@ -23502,7 +23557,7 @@ function rgFermer() { if (rg) { rg = null; rgDessine(); } }
 function rgDessine(neuf) {
   let e = $('rgPop'); const d = rg && RG[rg.q], b = d && d.ici() ? $(d.btn) : null;
   if (!b) rg = null;
-  ['prAff', 'dpAff'].forEach(id => { const x = $(id); if (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); } });
+  ['prAff', 'dpAff', 'obAff'].forEach(id => { const x = $(id); if (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-expanded', x === b); } });
   if (!rg) { if (e) { const q = e.dataset.b, f = e.contains(document.activeElement); e.remove(); if (f && $(q)) $(q).focus({ preventScroll: true }); } return; }
   if (!e) { e = document.createElement('div'); e.id = 'rgPop'; e.className = 'tsp'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', "Réglages de l'affichage"); document.body.appendChild(e); }
   e.dataset.b = d.btn;
@@ -23513,7 +23568,7 @@ function rgDessine(neuf) {
   const l = foc(), x = neuf === true ? l[0] : i >= 0 ? l[Math.min(i, l.length - 1)] : null; if (x) x.focus({ preventScroll: true });
   if (d.apres) d.apres();
 }
-document.addEventListener('pointerdown', e => { if (rg && !e.target.closest('#rgPop, #prAff, #dpAff, #styledMenu, #dtpPop, #appToast')) rgFermer(); });
+document.addEventListener('pointerdown', e => { if (rg && !e.target.closest('#rgPop, #prAff, #dpAff, #obAff, #styledMenu, #dtpPop, #appToast')) rgFermer(); });
 document.addEventListener('keydown', e => { if (rg && e.key === 'Escape' && $('styledMenu').classList.contains('hidden') && dtpIsHidden()) { e.stopPropagation(); rgOuvrir(rg.q, rg.sec === 'menu' ? null : 'menu'); } }, true);
 function rgCherche(v) { const q = v.trim().toLowerCase(); $$('#rgPop .rg-p').forEach(e => { e.style.display = !q || e.innerText.toLowerCase().includes(q) ? '' : 'none'; }); }
 const rgSvg = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -29599,6 +29654,72 @@ function objProgress(o) {
 // ---- création / édition (modale) ----
 let objEditId = null;
 let objColorDraft = PALETTE[0];
+/* ---- Statut et période (préfixe ob) ----
+   Statut : o.done = terminé, o.soon = prochainement, sinon en cours.
+   Période : o.per = '2027' (année), '2027-T3' (trimestre) ou '2027-09' (mois) ; o.due garde toujours sa fin, pour que tout le reste
+   (retard, recherche, synchro) continue de marcher. Dates précises : o.start et o.due, sans per. */
+const OB_ST = [['cours', 'En cours'], ['venir', 'Prochainement'], ['fini', 'Terminé']], OB_TRI = ['1er', '2e', '3e', '4e'];
+const obStatut = o => o.done ? 'fini' : o.soon ? 'venir' : 'cours';
+function obPoserStatut(o, s) { o.done = s === 'fini'; if (s === 'venir') o.soon = true; else delete o.soon; }
+const obFinMois = (a, m) => ymd(new Date(a, m, 0));
+function obBornes(per) {
+  const a = +per.slice(0, 4), t = per[5] === 'T' ? +per[6] : 0, m = !t && per.length > 4 ? +per.slice(5) : 0, p2 = n => String(n).padStart(2, '0');
+  return t ? [`${a}-${p2(t * 3 - 2)}-01`, obFinMois(a, t * 3)] : m ? [`${a}-${p2(m)}-01`, obFinMois(a, m)] : [`${a}-01-01`, `${a}-12-31`];
+}
+const obPer = o => o.per && obBornes(o.per)[1] === o.due ? o.per : '';   // date changée ailleurs : la période ne vaut plus
+const obDebut = o => obPer(o) ? obBornes(o.per)[0] : o.start || '';
+function obPerNom(p) { return p[5] === 'T' ? `${OB_TRI[p[6] - 1]} trimestre ${p.slice(0, 4)}` : p.length > 4 ? obCap(MONTHS[+p.slice(5) - 1]) + ' ' + p.slice(0, 4) : 'Année ' + p; }
+const obCap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const obQuandNom = o => obPer(o) ? obPerNom(o.per) : o.start && o.due ? `Du ${cjDate(o.start)} au ${cjDate(o.due)}` : o.due ? 'Pour le ' + cjDate(o.due) : o.start ? 'À partir du ' + cjDate(o.start) : 'Sans date';
+const obRetard = o => !!o.due && !o.done && o.due < ymd(new Date());
+function obChoisirStatut(id, btn) { openStyledMenu(btn, [{ label: 'Statut', items: OB_ST.map(([value, label]) => ({ value, label })) }], obStatut(objById(id)), v => { const o = objById(id); if (!o) return; obPoserStatut(o, v); opDraw(); }); }
+// dans la fenêtre de création : obQ = ce qui est choisi, avant d'enregistrer
+let obQ = null, obSt = 'cours';
+function obqLire(o) {
+  const n = new Date(), p = o ? obPer(o) : '';
+  obSt = o ? obStatut(o) : 'cours';
+  obQ = { k: p ? (p[5] === 'T' ? 'tri' : p.length > 4 ? 'mois' : 'an') : o && (o.due || o.start) ? 'dates' : '', an: p ? +p.slice(0, 4) : n.getFullYear(), tri: p[5] === 'T' ? +p[6] : Math.floor(n.getMonth() / 3) + 1, mois: p.length > 4 && p[5] !== 'T' ? +p.slice(5) : n.getMonth() + 1, deb: o && !p ? o.start || '' : '', fin: o && !p ? o.due || '' : '' };
+}
+function obqDessine() {
+  const b = (on, js, t) => `<button type="button" aria-pressed="${on}" onclick="${js}">${t}</button>`, q = obQ, a0 = new Date().getFullYear();
+  $('objStatut').innerHTML = OB_ST.map(([v, l]) => b(v === obSt, `obqSt('${v}')`, l)).join('');
+  const debAn = Math.min(a0 - 20, q.an - 5), ans = [...Array(Math.max(a0, q.an) + 30 - debAn)].map((_, i) => debAn + i);
+  $('objQuand').innerHTML = `<div class="obq-s">${[['', 'Sans date'], ['an', 'Année'], ['tri', 'Trimestre'], ['mois', 'Mois'], ['dates', 'Dates']].map(([v, l]) => b(v === q.k, `obqMet('k','${v}')`, l)).join('')}</div>`
+    + (!q.k ? '' : `<div class="obq-z">${q.k === 'dates'
+      ? `<div class="obq-d"><label>Début (facultatif)<input type="date" id="objDeb" value="${esc(q.deb)}" onchange="obQ.deb=this.value"></label><label>Fin<input type="date" id="objDue" value="${esc(q.fin)}" onchange="obQ.fin=this.value"></label></div>`
+      : `<div class="obq-rs"><i></i>${q.k === 'mois' ? obqRoue('mois', MONTHS.map((m, i) => [i + 1, cap1(m)]), 'Mois') : q.k === 'tri' ? obqRoue('tri', OB_TRI.map((t, i) => [i + 1, t + ' trimestre']), 'Trimestre') : ''}${obqRoue('an', ans.map(a => [a, a]), 'Année')}</div>${q.k === 'tri' ? `<div class="obq-dit" id="objDit">${obqMois3()}</div>` : ''}`}</div>`);
+  obqRoues();
+}
+/* Les roulettes : on fait défiler (doigt, molette, flèches) ou on touche la ligne voisine. Celle des années se rallonge toute seule. */
+const obqMois3 = () => `De ${MONTHS[obQ.tri * 3 - 3]} à ${MONTHS[obQ.tri * 3 - 1]}`.replace('De a', "D'a").replace('De o', "D'o");
+const obqLigne = ([v, t], ici) => `<button type="button" tabindex="-1" data-v="${v}" class="${ici ? 'ici' : ''}">${t}</button>`;
+const obqRoue = (k, l, nom) => `<div class="dtp-roue" data-k="${k}" tabindex="0" role="spinbutton" aria-label="${nom}" aria-valuenow="${obQ[k]}" aria-valuetext="${l.find(x => x[0] === obQ[k])[1]}">${l.map(x => obqLigne(x, x[0] === obQ[k])).join('')}</div>`;
+function obqRoues() {
+  $('objQuand').querySelectorAll('.dtp-roue').forEach(e => {
+    const k = e.dataset.k, pas = () => e.firstElementChild.offsetHeight, rang = () => [...e.children].findIndex(b => b.classList.contains('ici'));
+    const aller = i => { e.scrollTop = Math.max(0, Math.min(e.children.length - 1, i)) * pas(); };
+    const place = () => aller(rang());
+    place(); if (!pas()) requestAnimationFrame(() => { if (e.isConnected) place(); });   // la fenêtre n'était pas encore affichée
+    e.addEventListener('scroll', () => {
+      const p = pas(); if (!p) return;
+      const i = Math.max(0, Math.min(e.children.length - 1, Math.round(e.scrollTop / p))), b = e.children[i];
+      if (!b.classList.contains('ici')) {
+        e.querySelectorAll('.ici').forEach(x => x.classList.remove('ici')); b.classList.add('ici');
+        obQ[k] = +b.dataset.v; e.setAttribute('aria-valuenow', b.dataset.v); e.setAttribute('aria-valuetext', b.textContent);
+        if ($('objDit')) $('objDit').textContent = obqMois3();
+      }
+      if (k === 'an' && i > e.children.length - 12) { const n = +e.lastElementChild.dataset.v; e.insertAdjacentHTML('beforeend', [...Array(30)].map((_, j) => obqLigne([n + 1 + j, n + 1 + j])).join('')); }
+    }, { passive: true });
+    let cumul = 0;
+    e.addEventListener('wheel', ev => { ev.preventDefault(); cumul += ev.deltaMode ? ev.deltaY * 40 : ev.deltaY; const n = Math.trunc(cumul / 60); if (n) { cumul = 0; aller(Math.round(e.scrollTop / pas()) + Math.sign(n)); } }, { passive: false });
+    e.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) aller([...e.children].indexOf(b)); });
+    e.addEventListener('keydown', ev => { const s = { ArrowUp: -1, ArrowDown: 1, PageUp: -5, PageDown: 5 }[ev.key]; if (s) { ev.preventDefault(); ev.stopPropagation(); aller(Math.round(e.scrollTop / pas()) + s); } });
+  });
+}
+function obqRefocus(z, i) { const l = $(z).querySelectorAll('button'); if (l[i]) l[i].focus({ preventScroll: true }); }
+function obqSt(v) { const i = [...$('objStatut').querySelectorAll('button')].indexOf(document.activeElement); obSt = v; obqDessine(); obqRefocus('objStatut', i); }
+function obqMet(k, v) { const i = [...$('objQuand').querySelectorAll('button')].indexOf(document.activeElement); obQ[k] = v; obqDessine(); obqRefocus('objQuand', i); }
+Object.assign(window, { obqSt, obqMet, obChoisirStatut }); Object.defineProperty(window, 'obQ', { get: () => obQ });
 function renderObjColorPicker() { $('objColorPicker').innerHTML = paletteHtml(objColorDraft, 'pickObjColor', 'objective'); }
 function pickObjColor(c) { objColorDraft = c; rememberColor(c); renderObjColorPicker(); }
 window.pickObjColor = pickObjColor;
@@ -29610,7 +29731,7 @@ function openObjectiveModal(id) {
   $('objModalTitle').textContent = o ? 'Modifier l\'objectif' : 'Nouvel objectif';
   $('objTitle').value = o ? (o.title || '') : '';
   $('objTarget').value = o ? (o.target || '') : '';
-  $('objDue').value = o ? (o.due || '') : '';
+  obqLire(o); obqDessine();
   $('objNote').value = o ? (o.note || '') : '';
   objColorDraft = o ? (o.color || PALETTE[0]) : allColors()[Math.floor(Math.random() * PALETTE.length)];
   renderObjColorPicker();
@@ -29622,10 +29743,13 @@ window.openObjectiveModal = openObjectiveModal;
 function saveObjective() {
   const title = $('objTitle').value.trim();
   if (!title) { champErr('objTitle', "Donne un titre à ton objectif.", true); return; }
-  const patch = { title, target: $('objTarget').value.trim(), due: $('objDue').value || '', color: objColorDraft, note: $('objNote').value.trim() };
-  if (objEditId) { Object.assign(objById(objEditId), patch); }
-  else { objArr().push({ id: 'obj_' + uid(), createdAt: new Date().toISOString(), done: false, projectIds: [], habitIds: [], ...patch }); }
-  save(); closeModals(); renderObjectivesSpace();
+  const q = obQ, dates = q.k === 'dates', per = q.k === 'an' ? String(q.an) : q.k === 'tri' ? q.an + '-T' + q.tri : q.k === 'mois' ? q.an + '-' + String(q.mois).padStart(2, '0') : '';
+  if (dates) { q.deb = $('objDeb').value; q.fin = $('objDue').value; if (q.deb && q.fin && q.fin < q.deb) { champErr('objDue', 'La fin doit être après le début.', true); return; } }
+  const patch = { title, target: $('objTarget').value.trim(), per, start: dates ? q.deb : '', due: per ? obBornes(per)[1] : dates ? q.fin : '', color: objColorDraft, note: $('objNote').value.trim() };
+  let o = objEditId && objById(objEditId); const neuf = !o;
+  if (o) Object.assign(o, patch); else { o = { id: 'obj_' + uid(), createdAt: new Date().toISOString(), done: false, projectIds: [], habitIds: [], ...patch }; objArr().push(o); }
+  obPoserStatut(o, obSt); save(); closeModals();
+  if (neuf && state.view === 'objectives') obOuvrir(o.id); else render();
 }
 window.saveObjective = saveObjective;
 async function deleteObjective() {
@@ -29638,7 +29762,7 @@ window.deleteObjective = deleteObjective;
 function toggleObjectiveDone(id, ev) {
   if (ev) ev.stopPropagation();
   const o = objById(id); if (!o) return;
-  o.done = !o.done; save(); renderObjectivesSpace();
+  obPoserStatut(o, o.done ? 'cours' : 'fini'); save(); renderObjectivesSpace();
 }
 window.toggleObjectiveDone = toggleObjectiveDone;
 // ---- relier / délier projets et habitudes ----
@@ -29673,7 +29797,8 @@ let opNew = null, opDat = null, opTk = null;
 const opTrouve = (oid, id) => opListe(objById(oid) || {}).find(x => x.id === id);
 function opDraw() { etDraw(); }
 // un palier se montre dans l'objectif et dans la fiche du projet : on vise la fiche si elle est ouverte
-const opDans = q => (pageCtx && $('pageExtra').querySelector(q)) || canvas.querySelector(q);
+const opDans = q => (pageCtx && $('pageExtra').querySelector(q)) || obZone().querySelector(q);
+const obZone = () => $('obFicheB');   // les paliers et résultats d'un objectif vivent dans son volet
 function opVoir() { render(); if (pageCtx) renderPage(); }
 function opNouveau(oid) { opNew = oid; renderObjectivesSpace(); const i = $('opNewIn'); if (i) i.focus(); }
 function opAjout(oid) {
@@ -29739,7 +29864,7 @@ let cjOuv = {};   // palier déplié par objectif ; par défaut, le prochain à 
 const cjDate = s => fmtDateShort(s) + (s.slice(0, 4) === ymd(new Date()).slice(0, 4) ? '' : ' ' + s.slice(0, 4));
 const cjProchain = o => (opListe(o).find(s => !opFait(s)) || {}).id || '';
 const cjBarre = (pct, col) => `<div class="cj-b" role="img" aria-label="${pct} %"><i style="width:${Math.min(100, pct)}%;background:${col}"></i></div>`;
-function cjOuvrir(oid, id) { const o = objById(oid); if (!o) return; const a = oid in cjOuv ? cjOuv[oid] : cjProchain(o); cjOuv[oid] = a === id ? '' : id; opDat = null; opTk = null; render(); const b = canvas.querySelector(`[data-cj="${id}"]`); if (b) b.focus({ preventScroll: true }); }
+function cjOuvrir(oid, id) { const o = objById(oid); if (!o) return; const a = oid in cjOuv ? cjOuv[oid] : cjProchain(o); cjOuv[oid] = a === id ? '' : id; opDat = null; opTk = null; render(); const b = obZone().querySelector(`[data-cj="${id}"]`); if (b) b.focus({ preventScroll: true }); }
 function cjPalier(o, s, col, prochain, ouvert) {
   const l = opLien(s), fait = opFait(s), ech = opEch(s), propre = l && (l.et || l.ts), ici = s.id === prochain, retard = !fait && ech && ech < ymd(new Date());
   const nom = l ? [l.ts && l.ts.length > 1 ? '' : l.nom, l.p.name || 'Sans titre'].filter(Boolean).join(' · ') : '';
@@ -29771,7 +29896,7 @@ let obForm = null, obVal = null;   // résultat en cours de modification { oid, 
 const obNum = v => { const t = String(v == null ? '' : v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'); return t !== '' && isFinite(t) ? +t : null; };
 const obFmt = n => (n || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 const obTrouve = (oid, id) => obListe(objById(oid) || {}).find(r => r.id === id);
-function obFocus(q) { const i = canvas.querySelector(q); if (i) { i.focus(); if (i.select) i.select(); } }
+function obFocus(q) { const i = obZone().querySelector(q); if (i) { i.focus(); if (i.select) i.select(); } }
 function obAjouter(oid, btn) {
   openStyledMenu(btn, [{ items: [{ value: 'num', label: 'Un chiffre que je note' }, { value: 'hab', label: 'Une habitude' }, { value: 'proj', label: 'Un projet' }] }], null, v => {
     if (v === 'num') { obForm = { oid, id: '' }; obVal = null; render(); obFocus('.ob-f [name=title]'); return; }
@@ -29814,7 +29939,7 @@ function obMenu(oid, id, btn) {
 }
 function obRepondre(oid, champ, v) { const o = objById(oid); if (!o || (champ === 'due' && v && v < '1900')) return; o[champ] = v.trim(); save(); obCompte(oid); }
 // réponses comptées sans redessiner la fiche : on peut passer d'une question à l'autre sans perdre le curseur
-function obCompte(oid) { const e = canvas.querySelector(`[data-obq="${oid}"]`), o = objById(oid); if (e && o) e.textContent = obFaites(o) + ' sur 5'; }
+function obCompte(oid) { const e = obZone().querySelector(`[data-obq="${oid}"]`), o = objById(oid); if (e && o) e.textContent = obFaites(o) + ' sur 5'; }
 const obFaites = o => [o.quoi, o.target || obListe(o).length, o.faisable, o.note, o.due].filter(Boolean).length;
 Object.assign(window, { obAjouter, obEnregistrer, obAnnuler, obNoter, obValeur, obMenu, obRepondre });
 
@@ -29849,32 +29974,114 @@ function obBloc(cle, ico, titre, compte, corps, force) {
 }
 function obQuestions(o) {
   const q = (champ, titre, aide) => `<label><span>${titre}</span><textarea rows="1" placeholder="${aide}" oninput="obHaut(this)" onchange="obRepondre('${o.id}','${champ}',this.value)">${esc(o[champ] || '')}</textarea></label>`;
-  return `<div class="ob-q">${q('quoi', 'Quoi, précisément ?', 'Ce que je veux réussir')}${q('target', 'Comment je le mesure ?', obListe(o).length ? 'Avec mes résultats chiffrés' : 'Ce qui prouvera que c\'est fait')}${q('faisable', 'Est-ce faisable ?', 'Le temps et les moyens que j\'ai')}${q('note', 'Pourquoi ça compte ?', 'Ce que ça va changer pour moi')}<label><span>Pour quand ?</span><input type="date" value="${esc(o.due || '')}" onchange="obRepondre('${o.id}','due',this.value)"></label></div>`;
+  return `<div class="ob-q">${q('quoi', 'Quoi, précisément ?', 'Ce que je veux réussir')}${q('target', 'Comment je le mesure ?', obListe(o).length ? 'Avec mes résultats chiffrés' : 'Ce qui prouvera que c\'est fait')}${q('faisable', 'Est-ce faisable ?', 'Le temps et les moyens que j\'ai')}${q('note', 'Pourquoi ça compte ?', 'Ce que ça va changer pour moi')}<label><span>Pour quand ?</span><button type="button" class="sec-btn ob-qd" onclick="openObjectiveModal('${o.id}')">${esc(obQuandNom(o))}</button></label></div>`;
 }
 function obHaut(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 window.obHaut = obHaut;
+const obAnneauHtml = (o, n = 46) => { const p = objProgress(o).pct; return `<span class="obj-ring" style="width:${n}px;height:${n}px" ${p != null ? `role="img" aria-label="Avancement : ${p} %" title="Avancement"` : 'aria-hidden="true"'}>${progressRing(p || 0, p ? tlTeinte(o) : 'transparent', n, 5)}${p != null ? `<span class="obj-ring-val">${p}%</span>` : ''}</span>`; };
 function objCardHtml(o) {
-  const col = tlTeinte(o), pr = objProgress(o), pal = opListe(o), faits = pal.filter(opFait).length;
-  const retard = o.due && o.due < ymd(new Date()) && !o.done;
-  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(cjDate(o.due))}</span>` : '', pal.length ? `${faits} palier${faits > 1 ? 's' : ''} sur ${pal.length}` : ''].filter(Boolean).join(' · ');
-  return `<div class="obj-card ${o.done ? 'done' : ''}">
-    <div class="ob-h">${pr.pct != null ? `<div class="obj-ring" role="img" aria-label="Avancement : ${pr.pct} %" title="Avancement">${progressRing(pr.pct, col, 52, 5)}<span class="obj-ring-val">${pr.pct}%</span></div>` : ''}<div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}${o.target ? `<div class="ob-s">${esc(o.target)}</div>` : ''}</div><button class="ob-x" onclick="cjMenu('${o.id}',this)" aria-label="Options : ${esc(o.title || 'Sans titre')}">${OB_POINTS}</button></div>
-    ${o.note ? `<div class="ob-note">${esc(o.note)}</div>` : ''}
+  const col = tlTeinte(o), pal = opListe(o), faits = pal.filter(opFait).length, st = obStatut(o);
+  return `<div class="ob-h">${obAnneauHtml(o, 52)}<div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${pal.length ? `<div class="ob-s">${faits} palier${faits > 1 ? 's' : ''} sur ${pal.length}</div>` : ''}</div><button class="ob-x" onclick="cjMenu('${o.id}',this)" aria-label="Options : ${esc(o.title || 'Sans titre')}">${OB_POINTS}</button></div>
+    <div class="ob-puces"><button class="sec-btn" aria-haspopup="menu" title="Changer le statut" onclick="obChoisirStatut('${o.id}',this)">${OB_ST.find(x => x[0] === st)[1]}</button><button class="sec-btn ${obRetard(o) ? 'late' : ''}" title="Changer la période" onclick="openObjectiveModal('${o.id}')">${esc(obQuandNom(o))}</button></div>
+    ${o.target ? `<div class="ob-note">${esc(o.target)}</div>` : ''}${o.note ? `<div class="ob-note">${esc(o.note)}</div>` : ''}
     <div class="cj-c">${cjPaliers(o, col)}<div><div class="cj-h">Ce qui me fait avancer</div>${obLignes(o, col)}</div></div>
-    ${obBloc('ob:q:' + o.id, FT_ICO.text, 'Bien définir mon objectif', `<span class="ob-dn" data-obq="${o.id}">${obFaites(o)} sur 5</span>`, () => obQuestions(o))}
-  </div>`;
+    ${obBloc('ob:q:' + o.id, FT_ICO.text, 'Bien définir mon objectif', `<span class="ob-dn" data-obq="${o.id}">${obFaites(o)} sur 5</span>`, () => obQuestions(o))}`;
+}
+/* ---- Le volet d'un objectif (#obFiche) : à droite sur ordinateur (la page glisse, comme pour les autres fiches), feuille du bas au téléphone ---- */
+let obVue = null;
+function obOuvrir(id, palier) {
+  if (!objById(id)) return;
+  if (FEN) return openObjectiveModal(id);
+  const autre = obVue !== id; obVue = id; if (palier) cjOuv[id] = palier; if (autre) { opNew = obForm = obVal = opDat = opTk = null; }
+  if (state.view !== 'objectives') { state.view = 'objectives'; save(); }
+  render(); if (autre) $('obFiche').querySelector('.page-body').scrollTop = 0;
+}
+function obFicheFerme() { if (obVue) { obVue = null; $('obFiche').classList.remove('show'); coteSync(); if (state.view === 'objectives') canvas.querySelectorAll('.obt-l.sel').forEach(x => x.classList.remove('sel')); } }
+function obFicheDessine() {
+  const o = obVue && objById(obVue), f = $('obFiche'), b = f.querySelector('.page-body');
+  if (!o) { obFicheFerme(); return; }
+  obFicheTaille(); f.classList.add('show');
+  if (obZone().contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA' && obZone().dataset.id === o.id) return;   // on est en train d'y écrire
+  const y = b.scrollTop; obZone().dataset.id = o.id; obZone().innerHTML = objCardHtml(o); obZone().querySelectorAll('.ob-q textarea').forEach(obHaut); b.scrollTop = y;
+}
+// largeur partagée avec les autres fiches ouvertes sur le côté
+function obFicheTaille() { const f = $('obFiche'); if (fiche.side) f.style.setProperty('--ob-w', ficheBorne('side', fiche.side) + 'px'); else f.style.removeProperty('--ob-w'); }
+{
+  const g = $('obFicheG'), pose = (w, fin) => { ficheMettre({ side: w }, fin); obFicheTaille(); coteTire(); };
+  g.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); let w = 0;
+    const va = ev => { w = innerWidth - ev.clientX; pose(w); }, fin = () => { g.removeEventListener('pointermove', va); g.classList.remove('drag'); if (w) pose(w, true); };
+    g.addEventListener('pointermove', va); g.addEventListener('pointerup', fin, { once: true }); g.addEventListener('pointercancel', fin, { once: true });
+  });
+  g.addEventListener('dblclick', () => pose(0, true));
+}
+/* ---- La vue de l'année (préfixe obt) : une ligne par objectif, les paliers dans leur colonne ---- */
+let obAn = new Date().getFullYear();
+const obCfg = () => { const c = state.objVue || (state.objVue = {}); if (!['M', 'T', 'A'].includes(c.mode)) c.mode = 'T'; if (!Array.isArray(c.st)) c.st = ['cours', 'venir']; return c; };
+function obEchelle(m) { obCfg().mode = m; save(); render(); }
+function obAnnee(n) { obAn = n; render(); }
+function obMontre(s, seul) { const c = obCfg(); c.st = seul ? [s] : c.st.includes(s) ? c.st.filter(x => x !== s) : OB_ST.map(x => x[0]).filter(x => x === s || c.st.includes(x)); save(); render(); rgDessine(); }
+function obPanHtml() {
+  const c = obCfg(), nb = s => objArr().filter(o => obStatut(o) === s).length;
+  return rgTete('Affichage') + '<div class="tsp-g"><span>Objectifs à montrer</span></div>' + [['cours', 'En cours'], ['venir', 'Prochainement'], ['fini', 'Terminés']].map(([s, l]) => `<div class="tsp-c obt-cc"><label><input type="checkbox" ${c.st.includes(s) ? 'checked' : ''} onchange="obMontre('${s}')"><span>${l}</span><b>${nb(s)}</b></label>${c.st.length === 1 && c.st[0] === s ? '' : `<button class="obt-m" aria-label="Montrer seulement : ${l}" onclick="obMontre('${s}',1)">Seulement</button>`}</div>`).join('');
+}
+Object.assign(window, { obOuvrir, obEchelle, obAnnee, obMontre });
+function obColonnes(mode) {
+  const a = obAn;
+  return mode === 'T' ? OB_TRI.map((t, i) => [t + ' trimestre', [0, 1, 2].map(k => MONTHS_SHORT[i * 3 + k]).join(', '), ...obBornes(a + '-T' + (i + 1))])
+    : mode === 'M' ? MONTHS_SHORT.map((m, i) => [obCap(m), '', ...obBornes(a + '-' + String(i + 1).padStart(2, '0'))]) : [a, a + 1, a + 2].map(x => [x, '', ...obBornes(String(x))]);
+}
+const obTri = l => l.map((o, i) => [OB_ST.findIndex(x => x[0] === obStatut(o)), i, o]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+function obVisible(o, a, b) {
+  if (opListe(o).some(s => { const e = opEch(s); return e && e >= a && e <= b; })) return true;
+  const auj = ymd(new Date()), d = obDebut(o) || (o.createdAt || auj).slice(0, 10), f = o.due;
+  if (!f && !obDebut(o)) return auj >= a && auj <= b;
+  return (f && f < d ? f : d) <= b && (f || '9999') >= a;
+}
+const obNomHtml = o => `${obAnneauHtml(o)}<span class="obt-x"><span class="obt-t">${esc(o.title || 'Sans titre')}</span><span class="obt-s">${isMobile() || obStatut(o) === 'cours' ? '' : OB_ST.find(x => x[0] === obStatut(o))[1] + ' · '}<span class="${obRetard(o) ? 'late' : ''}">${esc(obQuandNom(o))}</span></span></span>`;
+function obLigneHtml(o, cols) {
+  const col = tlTeinte(o), auj = ymd(new Date()), deb = obDebut(o), fin = o.due || (deb ? cols[cols.length - 1][3] : ''), dans = (d, c) => d && d >= c[2] && d <= c[3];
+  const cell = cols.map((c, i) => {
+    const l = opListe(o).filter(s => dans(opEch(s), c)).sort((x, y) => opEch(x) < opEch(y) ? -1 : 1).map(s => { const f = opFait(s), e = opEch(s); return `<button class="obt-p" onclick="obOuvrir('${o.id}','${s.id}')" title="${esc(s.title)}"><span class="obt-o ${f ? 'fa' : ''}">${f ? ftSvg(FT_ICO.ok) : ''}</span><span>${esc(s.title)}<small class="${!f && e < auj ? 'late' : ''}">${esc(fmtDateShort(e))}${f ? ', atteint' : ''}</small></span></button>`; }).join('')
+      + (!deb && dans(o.due, c) ? `<button class="obt-p" onclick="obOuvrir('${o.id}')"><span class="obt-f">${ftSvg(FT_ICO.flag)}</span><span>Fin prévue<small class="${obRetard(o) ? 'late' : ''}">${esc(fmtDateShort(o.due))}</small></span></button>` : '');
+    return l ? `<div class="obt-c" style="grid-column:${i + 2}">${l}</div>` : '';
+  }).join('');
+  // période choisie, ou dates avec un début : un bandeau de la couleur de l'objectif, sous les paliers
+  const i = deb ? cols.findIndex(c => c[3] >= deb) : -1, j = cols.reduce((n, c, k) => c[2] <= fin ? k : n, -1);
+  const bande = i >= 0 && j >= i ? `<button class="obt-b ${cell ? 'avec' : ''}" style="grid-column:${i + 2} / ${j + 3}" onclick="obOuvrir('${o.id}')">${esc(obQuandNom(o))}</button>` : '';
+  return `<div class="obt-l ${obVue === o.id ? 'sel' : ''} ${cell && bande ? 'deux' : ''}" style="--cj:${col};--cji:${encreSur(col)}"><button class="obt-n" onclick="obOuvrir('${o.id}')">${obNomHtml(o)}</button>${cell}${bande}</div>`;
+}
+function obAnneeHtml() {
+  const c = obCfg(), cols = obColonnes(c.mode), a = cols[0][2], b = cols[cols.length - 1][3], auj = ymd(new Date()), now = cols.findIndex(x => auj >= x[2] && auj <= x[3]);
+  const choisis = obTri(objArr().filter(o => c.st.includes(obStatut(o)))), vus = choisis.filter(o => obVisible(o, a, b)), ail = {};
+  choisis.filter(o => !vus.includes(o)).forEach(o => { const y = (o.due || obDebut(o) || (opListe(o).map(opEch).filter(Boolean)[0]) || auj).slice(0, 4); ail[y] = (ail[y] || 0) + 1; });
+  return `<div class="obt-w"><div class="obt ${c.mode === 'M' ? 'm' : ''}" style="--n:${cols.length}">${now >= 0 ? `<div class="obt-now" style="--i:${now}"></div>` : ''}
+    <div class="obt-l h"><div class="obt-n"></div>${cols.map(x => `<div class="obt-h">${x[0]}${x[1] ? `<small>${x[1]}</small>` : ''}</div>`).join('')}</div>
+    ${vus.map(o => obLigneHtml(o, cols)).join('') || `<div class="obt-vide">${c.st.length ? 'Aucun objectif à montrer ici.' : 'Tous les statuts sont masqués. Ouvre « Affichage » pour en choisir un.'}</div>`}</div></div>`
+    + (Object.keys(ail).length ? `<div class="obt-ail"><span>Ailleurs :</span>${Object.keys(ail).sort().map(y => `<button class="sec-btn" onclick="obAnnee(${+y})">${ail[y]} en ${y}</button>`).join('')}</div>` : '');
+}
+// téléphone : trois groupes qui se plient ; les terminés sont pliés d'office (la clé veut alors dire « ouvert »)
+function obListeHtml() {
+  return [['cours', 'En cours'], ['venir', 'Prochainement'], ['fini', 'Terminés']].map(([s, t]) => {
+    const l = objArr().filter(o => obStatut(o) === s), cle = 'ob:g:' + s, on = s === 'fini' ? plie(cle) : !plie(cle);
+    return `<button class="obl-g" aria-expanded="${on}" onclick="plier('${cle}')">${ICON_CHEV}${t}<span>${l.length}</span></button>${on ? `<div class="obl">${l.map(o => `<button class="obt-n" onclick="obOuvrir('${o.id}')">${obNomHtml(o)}</button>`).join('') || '<p>Aucun objectif.</p>'}</div>` : ''}`;
+  }).join('');
 }
 function renderObjectivesSpace() {
-  const list = objArr().slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0));
-  const head = `<div class="space-head"><span class="space-title">Objectifs</span><span class="space-count">${objArr().length}</span><span style="flex:1"></span><button class="sec-btn fort" onclick="createObjective()">${ICON_PLUS} Nouvel objectif</button></div>`;
-  const body = list.length
-    ? `<div class="obj-grid">${list.map(objCardHtml).join('')}</div>`
+  const n = objArr().length, mob = isMobile(), c = obCfg(), masques = objArr().some(o => !c.st.includes(obStatut(o))), fl = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const outils = mob || !n ? '' : `<span class="obt-an"><button onclick="obAnnee(${obAn - 1})" aria-label="Année précédente" title="Année précédente">${fl}</button><span>${obAn}</span><button onclick="obAnnee(${obAn + 1})" aria-label="Année suivante" title="Année suivante">${fl}</button></span>
+    <span class="sec-seg obt-seg" role="group" aria-label="Échelle">${[['M', 'Mois'], ['T', 'Trimestres'], ['A', 'Années']].map(([m, l]) => `<button class="${c.mode === m ? 'on' : ''}" aria-pressed="${c.mode === m}" onclick="obEchelle('${m}')">${l}</button>`).join('')}</span>
+    <button id="obAff" class="sec-btn" aria-haspopup="dialog" aria-expanded="false" title="${masques ? 'Certains objectifs sont masqués' : 'Choisir les statuts à montrer'}" onclick="rgOuvrir('ob')">${NDB_ICON_SETTINGS}<span class="tsk-mot">Affichage</span></button>`;
+  const head = `<div class="space-head ob-tete"><span class="space-title">Objectifs</span><span class="space-count">${n}</span><span style="flex:1"></span>${outils}<button class="sec-btn fort" onclick="createObjective()">${ICON_PLUS} Nouvel objectif</button></div>`;
+  const body = n ? (mob ? obListeHtml() : obAnneeHtml())
     : `<div class="obj-empty"><div class="obj-empty-ico"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.4"><g transform="scale(.046875)" stroke-width="30"><path d="M80 464V68.14a8 8 0 014-6.9C91.81 56.66 112.92 48 160 48c64 0 145 48 192 48a199.53 199.53 0 0077.23-15.77 2 2 0 012.77 1.85v219.36a4 4 0 01-2.39 3.65C421.37 308.7 392.33 320 352 320c-48 0-128-32-192-32s-80 16-80 16"/></g></svg></div>
       <p>Pas encore d'objectif.</p>
       <p class="obj-empty-sub">Crée un grand but (reprendre le sport, lancer ton studio…) et relie-lui des projets ou des habitudes : ta progression se calcule toute seule.</p>
       <button class="sec-btn fort" style="margin-top:16px" onclick="createObjective()">Créer mon premier objectif</button></div>`;
+  const w = canvas.querySelector('.obt-w'), x = w ? w.scrollLeft : 0;
   canvas.innerHTML = `<div class="space wide">${head}${body}</div>`;
-  canvas.querySelectorAll('.ob-q textarea').forEach(obHaut);
+  const w2 = canvas.querySelector('.obt-w'); if (w2) w2.scrollLeft = x;
+  obFicheDessine(); rgDessine();
 }
 window.renderObjectivesSpace = renderObjectivesSpace;
 
@@ -37889,7 +38096,10 @@ function fenetresFermer() {
   if ($('mailOverlay').classList.contains('show')) { gmailOpenedId = null; gmailOpenedBody = null; gmailMoveMenuFor = null; }
   if ($('healthChartOverlay') && $('healthChartOverlay').classList.contains('show')) healthChartZoom = null;
   const wasEditingTpl = noteTplEdit || closingProjTpl;
+  // une fenêtre ouverte par-dessus un objectif se ferme seule : l'objectif reste
+  const obReste = obVue && !!document.querySelector('.overlay.show:not(#obFiche)');
   $$('.overlay').forEach(o => o.classList.remove('show'));
+  if (obReste) $('obFiche').classList.add('show'); else obFicheFerme();
   // fenêtre dossier ouverte depuis une note, puis annulée → on rouvre la note
   if (reopenNoteAfterFolder) { reopenNoteAfterFolder = false; $('noteOverlay').classList.add('show'); }
   // si on revient d'un sous-formulaire (ajout/édition de tâche d'un projet), on rouvre la fenêtre du projet
@@ -46590,7 +46800,7 @@ function searchOpen(i) {
   gsCherche(inp.value); $('searchOverlay').classList.remove('show'); inp.blur();
   if (r.c === 'notes') { if (isNoteDocked() || $('noteOverlay').classList.contains('show')) noteFlush(); openNote(r.id); }   // la note en cours est enregistrée d'abord
   else if (r.c === 'habits') openHabitDetail(r.id);
-  else if (r.c === 'objectives') openObjectiveModal(r.id);
+  else if (r.c === 'objectives') obOuvrir(r.id);
   else openPage(r.c, r.id);
 }
 window.searchOpen = searchOpen;
