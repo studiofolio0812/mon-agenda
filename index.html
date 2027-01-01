@@ -1816,6 +1816,38 @@
   #folderOverlay { z-index: 57; }      /* la fenêtre dossier passe au-dessus de l'éditeur de note */
   #propOverlay { z-index: 60; }        /* la fenêtre « colonne » passe au-dessus de l'éditeur de note (＋ Colonne d'une base locale) */
   #pageOverlay.over-note { z-index: 58; }   /* fiche ouverte depuis un bloc BDD d'une note : au-dessus de la note */
+  /* ---- Garder à côté (préfixe cote, ordinateur) : .main se resserre, la fiche ou la note occupe la droite ---- */
+  .cote { display: none; }
+  body.a-cote .cote { display: flex; flex: none; width: var(--cote-w); height: 100%; }
+  .cote-g { flex: none; width: 12px; position: relative; cursor: ew-resize; touch-action: none; user-select: none; outline: none; }
+  .cote-g::after { content: ''; position: absolute; left: 4px; top: 50%; width: 4px; height: 46px; margin-top: -23px; border-radius: 4px; background: var(--border-strong); }
+  .cote-g:hover::after, .cote-g.drag::after, .cote-g:focus-visible::after { background: var(--accent); }
+  #coteF { flex: 1; min-width: 0; background: var(--surface); border-left: 1px solid var(--border); display: grid; place-content: center; padding: 24px; text-align: center; font-size: var(--t-note); color: var(--text-soft); }
+  /* la page garde sa taille et glisse sous le menu de gauche (partout sauf Notes, dont l'éditeur est posé par-dessus sa colonne) */
+  body.cote-gl { overflow-x: hidden; }
+  body.cote-gl .cote { position: fixed; top: 0; right: 0; bottom: 0; height: auto; z-index: 25; background: var(--bg); }
+  body.cote-gl .main { position: relative; left: calc(-1 * var(--cote-d, 0px)); transition: left .28s cubic-bezier(.2,.8,.3,1); }
+  body.cote-gl.cote-suit .main { transition: none; }
+  body.cote-gl .sidebar { position: relative; z-index: 21; }
+  /* les heures restent à l'écran pendant que les jours glissent */
+  body.cote-gl #canvas > .cal-swipe > .time-grid > :is(.tg-head, .tg-allday, .tg-body) > :first-child { position: relative; left: var(--cote-d, 0px); z-index: 40; background: var(--bg); box-shadow: -24px 0 0 var(--bg); transition: left .28s cubic-bezier(.2,.8,.3,1); }
+  body.cote-gl.cote-suit #canvas .time-grid > * > :first-child { transition: none !important; }
+  .cote-fl { display: none; }
+  body.cote-gl .cote-fl { display: grid; place-items: center; position: fixed; z-index: 24; top: 50%; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
+  .cote-fl::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
+  .cote-fl:hover { border-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { body.cote-gl .main, body.cote-gl #canvas .time-grid > * > :first-child { transition: none; } }
+  @media print { .cote-fl { display: none !important; } body.cote-gl .main { left: 0; } }
+  #pageOverlay.cote { display: flex; z-index: 30; left: auto; width: calc(var(--cote-w) - 12px); }
+  #pageOverlay.cote.side .page-panel { width: 100% !important; max-width: none; box-shadow: none; animation: none; }
+  #pageOverlay.cote .fg, #noteOverlay.en-cote :is(#noteZoomBtn, #noteWideBtn) { display: none !important; }
+  #pageOverlay.cote.side .page-body { padding-left: 18px; padding-right: 18px; } #pageOverlay.cote .et-t { flex-basis: 90px; }
+  #noteOverlay.en-cote { z-index: 30; }
+  #noteOverlay.en-cote .note-modal.docked { background: var(--surface); border-left: 1px solid var(--border); }
+  #noteOverlay.en-cote .modal-head { flex-wrap: wrap; justify-content: flex-end; }
+  #noteOverlay.en-cote #noteTitle { order: 9; flex: 1 0 100%; }
+  @media (max-width: 640px) { #noteCoteBtn { display: none !important; } }
+  @media print { .cote { display: none !important; } }
   /* mode « panneau latéral » : pas de voile, l'app reste utilisable derrière */
   #pageOverlay.side { background: transparent; pointer-events: none; padding: 0; justify-content: flex-end; align-items: stretch; }
   #pageOverlay.side .page-panel {
@@ -6499,6 +6531,12 @@
     </div>
     <div class="canvas" id="canvas"></div>
   </main>
+  <!-- Fiche ou note gardée à côté (ordinateur) : la fenêtre de la fiche ou de la note se pose par-dessus #coteF -->
+  <aside class="cote" id="cote" aria-label="Gardé à côté">
+    <div class="cote-g" id="coteG" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largeur de la partie à côté" title="Glisser pour ajuster, double-clic pour revenir à la taille d'origine"></div>
+    <div id="coteF"></div>
+  </aside>
+  <button type="button" class="cote-fl" id="coteFl" onclick="coteFleche()"></button>
 
   <!-- Bouton d'ajout flottant (téléphone uniquement) -->
   <button class="fab" id="fab" title="Ajouter" aria-label="Ajouter" aria-haspopup="menu" aria-expanded="false">
@@ -6776,6 +6814,7 @@
       <button class="icon-btn note-ico-btn" id="noteIconBtn" title="Icône de la note"></button>
       <textarea id="noteTitle" class="note-title-input" rows="1" placeholder="Titre de la note" aria-label="Titre de la note" autocomplete="off"></textarea>
       <button class="icon-btn" title="Modèles" onclick="openTplMenu(this,'note')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></button>
+      <button class="icon-btn" id="noteCoteBtn" onclick="coteNoteBascule()"></button>
       <button class="icon-btn" id="noteReadBtn" title="Aperçu"></button>
       <button class="icon-btn" id="noteZoomBtn" title="Ouvrir en grand"></button>
       <button class="icon-btn hidden" id="noteWideBtn" title="Élargir en paysage"></button>
@@ -18321,7 +18360,7 @@ function filOuvre(cible, faire) {
   if (filDedans) { faire(); return; }
   const force = filForce, dock = isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null, ici = filIci();
   filForce = null;
-  const av = force || (filDehors ? null : ici || dock), meme = filMeme(ici || dock, cible);
+  const av = force || (filDehors || (!ici && coteNote()) ? null : ici || dock), meme = filMeme(ici || dock, cible);
   if (cible.t === 'note' && !meme && (dock || (ici && filVue('noteOverlay')))) { filNoteGarde(); if (av && av.t === 'note') av.id = editingNote; }
   if (av && !force) av.y = filDef(av.t).map(x => x.scrollTop);
   filDedans++; try { faire(); } finally { filDedans--; }
@@ -18356,6 +18395,7 @@ function filAller(e) {
   filSync();
 }
 function filRetour() {
+  if (!document.querySelector('.overlay.show') && coteAutre()) { coteRevenir(); return; }
   const f = ['itemOverlay', 'habitOverlay'].find(filVue);
   if (f) { feuilleCroix($(f)).click(); return; }   // même chemin que la croix : rien d'écrit n'est perdu sans question
   while (filPile.length) { const e = filPile.pop(); if (filExiste(e)) { filAller(e); return; } }
@@ -18366,7 +18406,7 @@ function filApres() {
   if (filForm && !document.querySelector('.overlay.show')) { const f = filForm; filForm = null; if (filExiste(f)) { filAller(f); return; } }
   const ici = filIci() || (isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null), i = filPile.findIndex(x => filMeme(x, ici));
   if (i >= 0) filPile.length = i; else if (!ici && !document.querySelector('.overlay.show')) filPile.length = 0;
-  filSync();
+  coteSync(); filSync();
 }
 function filSync() {
   while (filPile.length && !filExiste(filPile[filPile.length - 1])) filPile.pop();
@@ -18377,8 +18417,8 @@ function filSync() {
     b.classList.toggle('hidden', !e); ou.classList.toggle('a-fil', !!e);
     if (e) { const n = filNom(e); b.lastChild.textContent = n; b.title = 'Revenir à « ' + n + ' »'; b.setAttribute('aria-label', b.title); }
   };
-  poser($('pageOverlay').querySelector('.page-head'), der);
-  poser($('noteModal').querySelector('.modal-head'), der);
+  poser($('pageOverlay').querySelector('.page-head'), cotePage() ? coteAutre() : der);
+  poser($('noteModal').querySelector('.modal-head'), coteNote() ? coteAutre() : der);
   poser($('habitDetailOverlay').querySelector('.modal-head'), der);
   ['itemOverlay', 'habitOverlay'].forEach(id => poser($(id).querySelector('.modal-head'), filVue(id) && form && filExiste(form) ? form : null));
   const n = state.notes.find(x => x.id === editingNote); if (n && n.parentId && der && der.t === 'note') $('noteBackBtn').classList.toggle('hidden', der.id === n.parentId);
@@ -18492,10 +18532,137 @@ $('periodTitle').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.
 function agAller(n) { if (n) navigate(n); else { cursor = new Date(); render(); } canvas.scrollTop = 0; }
 window.agAller = agAller;
 
+/* ---- Garder à côté (préfixe cote, 2027-01-01, ordinateur) : un projet ou une note reste à droite, quelle que soit la section ----
+   Une seule fenêtre de fiche et un seul éditeur de note existent dans la page : à côté, ils portent .cote / .en-cote au lieu de .show
+   (donc « une fenêtre est ouverte ? » répond non). Une fiche ouverte depuis le calendrier prend cette place, la flèche ramène à celle
+   qu'on garde. Dans la section Notes, la note gardée reprend sa colonne. Mémorisé par appareil, hors synchro. */
+const COTE_KEY = 'mon-agenda-cote', COTE_L = 400, COTE_MIN = 330, COTE_RESTE = 460;
+let cote = null, coteW = 0, coteForce = false, coteCalme = false, coteT = 0, noteSale = false, noteVu = 0;
+try { const c = JSON.parse(localStorage.getItem(COTE_KEY)) || {}; coteW = c.w || 0; if (c.id && (c.coll === 'notes' || c.coll === 'projects')) cote = { coll: c.coll, id: c.id }; } catch (e) {}
+const coteRetenir = () => { try { localStorage.setItem(COTE_KEY, JSON.stringify({ w: coteW, ...(cote ? { coll: cote.coll, id: cote.id } : {}) })); } catch (e) {} };
+const coteA = (coll, id) => (collArr(coll) || []).some(x => x.id === id);
+const coteLarge = () => !window.WIDGET_MODE && !isMobile() && innerWidth >= 1080;
+const coteOn = () => !!cote && coteLarge() && coteA(cote.coll, cote.id) && !(cote.coll === 'notes' && notes3Active());
+const coteEst = (coll, id) => !!cote && cote.coll === coll && cote.id === id;
+const cotePage = () => $('pageOverlay').classList.contains('cote'), coteNote = () => $('noteOverlay').classList.contains('en-cote');
+const pageVue = () => filVue('pageOverlay') || cotePage();
+// cette fiche doit-elle s'ouvrir à côté ? (jamais par-dessous une fenêtre déjà ouverte ; une note pas encore créée reste en fenêtre)
+function coteVeut(coll, id, avantNote) {
+  if (!id || !coteOn() || (coll === 'notes') !== (cote.coll === 'notes')) return false;
+  if (coteForce || !document.querySelector('.overlay.show')) return true;
+  return coll === 'notes' ? coteNote() && avantNote === id : cotePage() && !!pageCtx && pageCtx.coll === coll && pageCtx.id === id;
+}
+// ce qui est affiché à côté n'est pas ce qu'on garde : l'élément gardé, pour la flèche de retour
+function coteAutre() {
+  if (!cote) return null;
+  if (cotePage()) return pageCtx && coteEst(pageCtx.coll, pageCtx.id) ? null : { t: 'page', ...cote };
+  return coteNote() && editingNote !== cote.id ? { t: 'note', id: cote.id } : null;
+}
+function coteTaille() {
+  const s = document.querySelector('.sidebar'), g = s ? Math.max(0, s.getBoundingClientRect().right) : 0;
+  document.documentElement.style.setProperty('--cote-w', Math.round(Math.max(COTE_MIN, Math.min(coteW || COTE_L, innerWidth - g - COTE_RESTE))) + 'px');
+}
+/* Glissement : le calendrier part sous le menu, les autres sections (noms à gauche) gardent leur début visible.
+   coteD = décalage de chaque famille, de 0 (début visible) à la largeur du volet (fin visible) ; null = position de départ. */
+const coteD = { cal: null, sec: null };
+const coteFam = () => isSpaceView(state.view) || state.view === 'agenda' || (state.view === 'day' && state.dayMode !== 'grille') ? 'sec' : 'cal';
+const coteGlOn = () => document.body.classList.contains('cote-gl');
+function coteGlisse(on) {
+  const gl = on && !notes3Active(); document.body.classList.toggle('cote-gl', gl); if (!gl) return;
+  const w = $('cote').offsetWidth, f = coteFam(), d = Math.max(0, Math.min(w, coteD[f] === null ? (f === 'cal' ? w : 0) : coteD[f])), b = $('coteFl');
+  document.documentElement.style.setProperty('--cote-d', Math.round(d) + 'px');
+  const cache = d > w / 2, s = document.querySelector('.sidebar').getBoundingClientRect();
+  b.style.left = Math.round(cache ? s.right + 6 : innerWidth - w - 42) + 'px';
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${cache ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'}"/></svg>`;
+  // une bande qui a commencé plus tôt garde son nom visible
+  $$('#canvas > .cal-swipe .tg-allday > .ad-bar').forEach(x => { const l = x.querySelector('.ad-lbl'), m = 68 + d - x.offsetLeft; if (l) l.style.paddingLeft = d && m > 0 && x.offsetWidth - m > 40 ? Math.round(m) + 'px' : ''; });
+  b.title = cache ? 'Voir ce qui est sous le menu' : 'Voir la suite, à droite'; b.setAttribute('aria-label', b.title);
+}
+function coteFleche() { const w = $('cote').offsetWidth, f = coteFam(), d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0; coteD[f] = d > w / 2 ? 0 : w; coteGlisse(true); }
+// glisser à l'horizontale sur le pavé tactile, sauf au-dessus d'un tableau ou d'une frise qui défile déjà
+document.addEventListener('wheel', e => {
+  if (!coteGlOn() || e.shiftKey || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !e.target.closest || !e.target.closest('.main')) return;
+  for (let x = e.target; x && !x.classList.contains('main'); x = x.parentElement) if (x.scrollWidth > x.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(x).overflowX)) return;
+  e.preventDefault();
+  const d = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-d')) || 0;
+  coteD[coteFam()] = Math.max(0, Math.min($('cote').offsetWidth, d + e.deltaX));
+  document.body.classList.add('cote-suit'); clearTimeout(coteSuitT); coteSuitT = setTimeout(() => document.body.classList.remove('cote-suit'), 200); coteGlisse(true);
+}, { passive: false });
+let coteSuitT = 0;
+// avant le dessin : rien d'écrit n'est perdu en quittant Notes, et en y entrant la note gardée prend sa colonne
+function coteAvant() {
+  if (noteSale && isNoteDocked() && !coteNote() && !notes3Active()) filNoteGarde();
+  if (coteNote() && notes3Active()) {
+    if (noteSale) filNoteGarde();
+    if (state.noteDoc) undockNote(); else { notesSel = editingNote; $('noteOverlay').classList.remove('en-cote'); }
+  }
+}
+function coteSync() {
+  if (window.WIDGET_MODE) return;
+  if (cote && !coteA(cote.coll, cote.id)) { cote = null; coteRetenir(); }
+  const on = coteOn(), p = $('pageOverlay').classList, n = $('noteOverlay').classList, note = on && cote.coll === 'notes', page = on && !note;
+  const bouge = document.body.classList.contains('a-cote') !== on;
+  document.body.classList.toggle('a-cote', on); if (on) { coteTaille(); $('coteF').textContent = recTitle(cote.coll, cote.id) || 'Sans titre'; }
+  coteGlisse(on);
+  if (!page || p.contains('show')) { if (p.contains('cote')) { p.remove('cote'); applyPageMode(); } }
+  else if (!p.contains('cote') || !pageCtx || !coteA(pageCtx.coll, pageCtx.id)) {
+    pageCtx = { coll: cote.coll, id: cote.id }; ftTab = cote.tab || ftFirst(cote.coll); ftEdit = false; ftShown.clear(); fcRelOpen = null;
+    p.remove('over-note'); p.add('cote'); renderPage(); $('pageOverlay').querySelector('.page-body').scrollTop = 0;
+  }
+  if (!note || n.contains('show')) { if (n.contains('en-cote')) { if (noteSale && coteA('notes', editingNote)) noteFlush(); undockNote(); applyNoteMode(); } }
+  else {
+    const x = n.contains('en-cote') && state.notes.find(z => z.id === editingNote);
+    // pas encore là, supprimée, ou changée depuis un autre appareil sans rien d'écrit ici : on (re)charge
+    if (!x || (!noteSale && (x.updated || 0) !== noteVu)) { coteForce = coteCalme = true; try { noteOuvre(x ? x.id : cote.id); } finally { coteForce = coteCalme = false; } }
+  }
+  coteBouton(); if (on) filSync(); return bouge;
+}
+// le calendrier ou une liste a changé quelque chose : la fiche à côté suit, sauf pendant qu'on y écrit ou qu'un menu est ouvert
+function coteSuivre() {
+  clearTimeout(coteT); if (!cotePage()) return;
+  coteT = setTimeout(() => {
+    const a = document.activeElement, o = $('pageOverlay'), b = o.querySelector('.page-body');
+    if (!cotePage() || !pageCtx || !coteA(pageCtx.coll, pageCtx.id) || (o.contains(a) && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) || document.querySelector('.overlay.show')) return;
+    const y = b.scrollTop; renderPage(); b.scrollTop = y;
+  }, 80);
+}
+function coteBouton() {
+  const b = $('noteCoteBtn'), la = coteEst('notes', editingNote); if (!b) return;
+  b.classList.toggle('hidden', !coteLarge() || !!noteTplEdit); b.classList.toggle('on', la);
+  b.innerHTML = ctxSvg(CTX_ICO.cote); b.title = la ? 'Ne plus garder à côté' : 'Garder à côté'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', la);
+}
+const coteDessine = () => { render(); window.dispatchEvent(new Event('resize')); };   // la place a changé : tout ce qui se mesure se remesure
+function coteGarder(coll, id) {
+  if (!coteLarge() || !coteA(coll, id)) return;
+  reopenNoteAfterPage = reopenData = false; reopenPage = null; reopenProjDetail = null; filForm = null; filPile.length = 0;
+  closeModals();
+  if (coteNote()) { if (noteSale) filNoteGarde(); undockNote(); }
+  $('pageOverlay').classList.remove('cote');
+  cote = { coll, id }; coteRetenir(); coteSync(); filSync(); coteDessine();
+  if (!coteOn()) showToast('Cette note restera à côté quand tu quitteras Notes');
+}
+function coteFermer() {
+  if (coteNote()) { if (coteA('notes', editingNote) && noteSale) noteFlush(); undockNote(); applyNoteMode(); filPile.length = 0; }
+  champNet(); cote = null; coteRetenir(); coteSync(); filSync(); coteDessine();
+}
+function coteRevenir() {
+  champNet(); filPile.length = 0;
+  if (coteNote()) { if (coteA('notes', editingNote) && noteSale) noteFlush(); undockNote(); } else $('pageOverlay').classList.remove('cote');
+  coteSync(); filSync();
+}
+function coteCroix() { if (coteAutre()) coteRevenir(); else coteFermer(); }
+function coteNoteBascule() {
+  if (!editingNote) noteFlush();   // la note doit exister pour être gardée
+  if (!editingNote) return showToast('Écris d\'abord un titre ou quelques mots');
+  const id = editingNote; if (!coteEst('notes', id)) return coteGarder('notes', id);
+  const la = coteNote(); coteFermer(); if (la) openNote(id);
+}
+Object.assign(window, { coteNoteBascule, coteFleche });
+
 function render() {
   // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
   if (window.WIDGET_MODE) { renderWidget(); return; }
-  posAvant();
+  posAvant(); coteAvant();
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
   if (['week', 'days'].includes(state.view) && isMobile()) state.view = 'day';   // ni la vue « N jours » (choix de Clémence)
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
@@ -18574,6 +18741,7 @@ function render() {
 
   wireItemDrag(); // rend déplaçables la barre latérale ET les éléments déjà posés
   renderMailTopBadge(); // enveloppe Mail (mobile) : état actif + pastille de non-lus
+  coteSync(); coteSuivre();
   if (typeof dockSync === 'function') dockSync(); // éditeur de note adossé : recale sa position (ou le détache hors de la section Notes)
   posApres(); pastilleIcone();
 }
@@ -27543,19 +27711,20 @@ function noteFlush() {
 }
 function undockNote() {
   const ov = $('noteOverlay'), nm = document.getElementById('noteModal');
-  ov.classList.remove('dockhost');
+  ov.classList.remove('dockhost', 'en-cote');
   if (nm) { nm.classList.remove('docked'); nm.style.left = nm.style.top = nm.style.width = nm.style.height = ''; const x = nm.querySelector('[data-close]'); if (x) x.onclick = closeModals; }
 }
 function dockSync() {
   const ov = $('noteOverlay'), nm = document.getElementById('noteModal'), slot = document.getElementById('n3Editor');
   if (!ov || !nm) return;
-  if (!(notes3Active() && notesSel !== null && !state.noteDoc && slot)) { if (ov.classList.contains('dockhost')) undockNote(); return; }
-  const r = slot.getBoundingClientRect();
+  const la = ov.classList.contains('en-cote');
+  if (!la && !(notes3Active() && notesSel !== null && !state.noteDoc && slot)) { if (ov.classList.contains('dockhost')) undockNote(); return; }
+  const r = (la ? $('coteF') : slot).getBoundingClientRect();
   ov.classList.add('dockhost'); ov.classList.remove('show');
   nm.classList.add('docked');
   nm.style.left = Math.round(r.left) + 'px'; nm.style.top = Math.round(r.top) + 'px';
   nm.style.width = Math.round(r.width) + 'px'; nm.style.height = Math.round(r.height) + 'px';
-  const x = nm.querySelector('[data-close]'); if (x) x.onclick = notesCloseDocked;
+  const x = nm.querySelector('[data-close]'); if (x) x.onclick = la ? coteCroix : notesCloseDocked;
 }
 function notesCloseDocked() { noteFlush(); filPile.length = 0; notesSel = null; undockNote(); if (state.view === 'notes' && !isMobile()) renderNotesSpace(); }
 window.notesCloseDocked = notesCloseDocked;
@@ -32864,7 +33033,7 @@ const ICON_WIDE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 const ICON_NARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="1.5"/></svg>';
 function applyNoteMode() {
   const o = $('noteOverlay');
-  o.classList.toggle('doc', !!state.noteDoc);
+  o.classList.toggle('doc', !!state.noteDoc && !o.classList.contains('en-cote'));
   o.classList.toggle('reading', !!state.noteRead);
   $('noteZoomBtn').innerHTML = state.noteDoc ? ICON_SHRINK : ICON_EXPAND;
   $('noteZoomBtn').title = state.noteDoc ? 'Revenir à la petite fenêtre' : 'Ouvrir en grand, comme un document';
@@ -32931,7 +33100,7 @@ window.printNote = printNote;
    Une note vraiment vide (ni titre ni texte) n'est pas créée pour rien. */
 let noteSaveTimer = null;
 function noteAutosave(now) {
-  clearTimeout(noteSaveTimer);
+  clearTimeout(noteSaveTimer); noteSale = true;
   const faire = () => {
     if (!$('noteOverlay').classList.contains('show') && !isNoteDocked()) return;
     const title = $('noteTitle').value.trim();
@@ -32961,6 +33130,7 @@ function noteRecordFromForm(title, body) {
     eventId: noteDraftLink.startsWith('e:') ? noteDraftLink.slice(2) : '',
     taskId: noteDraftLink.startsWith('t:') ? noteDraftLink.slice(2) : '',
     fav: noteDraftFav, updated: Date.now() };
+  noteSale = false; noteVu = data.updated;
   if (editingNote) Object.assign(state.notes.find(x => x.id === editingNote) || {}, data);
   else { const id = uid(); state.notes.push({ id, ...data }); editingNote = id; $('deleteNoteBtn').classList.remove('hidden'); }
   // sous-pages : un bloc-lien retiré du corps supprime la note enfant correspondante (et ses propres sous-pages)
@@ -32980,7 +33150,8 @@ function noteOuvre(id, presetFolder) {
   clearTimeout(noteSaveTimer);
   noteTplEdit = null;                       // ouverture d'une VRAIE note : jamais en mode modèle
   $('noteTplBanner').classList.add('hidden');
-  editingNote = id || null; gsVu('notes', id);
+  const avantNote = editingNote; editingNote = id || null; if (!coteCalme) gsVu('notes', id);
+  noteSale = false; noteVu = ((id && state.notes.find(x => x.id === id)) || {}).updated || 0;
   const n = id ? state.notes.find(x => x.id === id) : null;
   $('deleteNoteBtn').classList.toggle('hidden', !id);
   $('noteTitle').value = n ? (n.title || '') : '';
@@ -33013,10 +33184,14 @@ function noteOuvre(id, presetFolder) {
     $('noteOverlay').classList.remove('show');
     if (document.getElementById('n3Editor')) { renderNotesList(); renderNotesSide(); dockSync(); }
     else renderNotesSpace();
+  } else if (coteVeut('notes', id, avantNote)) {
+    $('noteOverlay').classList.remove('show', 'doc'); $('noteOverlay').classList.add('en-cote'); dockSync();
   } else {
+    if (coteNote()) { undockNote(); applyNoteMode(); }
     $('noteOverlay').classList.add('show');
   }
-  setTimeout(() => $(n ? 'noteBody' : 'noteTitle').focus(), 50);
+  coteBouton();
+  if (!coteCalme) setTimeout(() => $(n ? 'noteBody' : 'noteTitle').focus(), 50);
 }
 window.openNote = openNote;
 // on enregistre la note courante avant de basculer vers une sous-page (ou retour au parent)
@@ -37427,10 +37602,12 @@ function pageOuvre(coll, id) {
   if ($('noteOverlay').classList.contains('show')) { reopenNoteAfterPage = true; $('pageOverlay').classList.add('over-note'); }
   else { reopenNoteAfterPage = false; $('pageOverlay').classList.remove('over-note'); }
   // la fiche rouvre sur « Détails », sauf si on revient sur la même (tâche ajoutée, sous-formulaire refermé…)
-  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || $('pageOverlay').classList.contains('show')))) { ftTab = ftFirst(coll); ftEdit = false; ftShown.clear(); fcRelOpen = null; }
+  if (!(pageCtx && pageCtx.coll === coll && pageCtx.id === id && (ftKeep || pageVue()))) { ftTab = ftFirst(coll); ftEdit = false; ftShown.clear(); fcRelOpen = null; }
+  const la = coteVeut(coll, id);
   pageCtx = { coll, id }; etNew = false;
+  $('pageOverlay').classList.toggle('cote', la);
   renderPage();
-  $('pageOverlay').classList.add('show');
+  if (la) { $('pageOverlay').classList.remove('show'); filSync(); } else $('pageOverlay').classList.add('show');
   // la hauteur d'une zone de texte n'est mesurable qu'une fois la fenêtre visible
   $$('#pageProps .prop-textarea').forEach(autoGrow);
 }
@@ -37440,7 +37617,7 @@ function togglePageMode() {
   save(); applyPageMode();
 }
 function applyPageMode() {
-  const side = state.pageMode === 'side';
+  const side = state.pageMode === 'side' || cotePage();
   $('pageOverlay').classList.toggle('side', side);
   $('pageModeBtn').innerHTML = side ? ICON_MODAL : ICON_SIDE;
   $('pageModeBtn').title = side ? 'Afficher en fenêtre' : 'Afficher en panneau latéral';
@@ -37586,7 +37763,7 @@ function ftHide(coll, key) {
   keys.forEach(k => { const i = l.indexOf(k); if (on && i >= 0) l.splice(i, 1); else if (!on && i < 0) l.push(k); });
   save(); renderPage();
 }
-function ftSetTab(t) { ftTab = t; renderPage(); $('pageOverlay').querySelector('.page-body').scrollTop = 0; }
+function ftSetTab(t) { ftTab = t; if (cotePage() && pageCtx && coteEst(pageCtx.coll, pageCtx.id)) cote.tab = t; renderPage(); $('pageOverlay').querySelector('.page-body').scrollTop = 0; }
 function ftToggleEdit() { ftEdit = !ftEdit; ftTab = pageCtx && isPeopleColl(pageCtx.coll) ? 'i' : 'd'; ftShown.clear(); renderPage(); }
 /* Bouton « ＋ champ » : ouvre le champ et y place le curseur. Une case à cocher sans risque se coche directement. */
 function ftAdd(key) {
@@ -37601,9 +37778,9 @@ function ftAdd(key) {
 function ftMenu(btn) {
   const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [it('mode', side ? 'Afficher en fenêtre' : 'Afficher sur le côté')])] },
+  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
-    if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'del') deleteCurrentPage();
+    if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); } else if (v === 'del') deleteCurrentPage();
     else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
   });
 }
@@ -38371,7 +38548,7 @@ function openLinkPicker(coll, id, ev) {
   openStyledMenu(anchor, groups, null, v => {
     const [c, i] = splitRef(v);
     addLink(coll, id, c, i);
-    if ($('pageOverlay') && $('pageOverlay').classList.contains('show')) renderPage();
+    if ($('pageOverlay') && pageVue()) renderPage();
     if ($('noteOverlay') && ($('noteOverlay').classList.contains('show') || isNoteDocked())) renderNoteLinks();
   }, { search: true, placeholder: 'Rechercher…' });
 }
@@ -39004,7 +39181,7 @@ window.pickIcon = pickIcon;
 function closeIconPicker() {
   $('iconOverlay').classList.remove('show');
   icoT = null; iconCtx = null;
-  if (pageCtx && $('pageOverlay').classList.contains('show')) renderPage();
+  if (pageCtx && pageVue()) renderPage();
   if ($('dataOverlay').classList.contains('show')) { reopenData = false; renderDataPanel(); }
 }
 window.closeIconPicker = closeIconPicker;
@@ -39706,12 +39883,12 @@ function histRedessiner(ch) {
   const id = editingNote;
   if (id && histNoteOuverte() && ch.some(x => x.p === 'notes\ti' + id)) {
     if (state.notes.some(n => n.id === id)) openNote(id);
-    else { clearTimeout(noteSaveTimer); editingNote = null; if (isNoteDocked()) notesCloseDocked(); else $('noteOverlay').classList.remove('show'); }
+    else { clearTimeout(noteSaveTimer); editingNote = null; if (isNoteDocked()) { notesSel = null; undockNote(); } else $('noteOverlay').classList.remove('show'); }
   }
   render();
   if ($('dataOverlay').classList.contains('show')) renderDataPanel();
   if ($('trashOverlay').classList.contains('show')) renderTrash();
-  if (pageCtx && $('pageOverlay').classList.contains('show')) {
+  if (pageCtx && pageVue()) {
     if (collArr(pageCtx.coll).some(x => x.id === pageCtx.id)) { ftKeep = true; openPage(pageCtx.coll, pageCtx.id); ftKeep = false; }
     else { pageCtx = null; closeModals(); }
   }
@@ -39987,6 +40164,7 @@ const CTX_ICO = {
   ouvrir: '<path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.480M336 64h112v112M224 288L440 72"/>',
   ok: '<path d="M416 128L192 384l-96-96"/>', demain: '<path d="M268 112l144 144-144 144M392 256H100"/>', date: 'calendrier', agenda: '<circle cx="256" cy="256" r="192"/>', prio: 'drapeau',
   dup: 'copie', non: '<circle cx="256" cy="256" r="200"/><path d="M114.580 114.580l282.840 282.840"/>', sup: 'corbeille', fav: 'etoile', dos: 'dossier', plus: '<path d="M256 112v288M400 256H112"/>',
+  cote: '<rect x="48" y="80" width="416" height="352" rx="48"/><path d="M304 80v352"/>',
   masquer: '<path d="M64 64l384 384M104 180c-28 24-48 52-56 76 30 80 112 144 208 144 32 0 62-7 89-19M198 121c18-6 38-9 58-9 96 0 178 64 208 144-10 26-29 52-54 74M214 214a60 60 0 0084 84"/>',
   voir: 'oeil', coul: 'palette', part: 'partage', relance: 'cloche', suite: '<path d="M184 112l144 144-144 144"/>', retour: '<path d="M328 112L184 256l144 144"/>',
 };
@@ -40000,12 +40178,13 @@ window.ctxPoints = ctxPoints;
 // groupes séparés par un trait ; [action, icône, texte, ouvre une liste]. Ce qui ne s'applique pas n'apparaît pas.
 function ctxGroupes(coll, o) {
   const dup = ['dup', 'dup', 'Dupliquer'], ouvrir = ['ouvrir', 'ouvrir', 'Ouvrir'], fin = [['sup', 'sup', 'Supprimer…']];
+  const aCote = coteLarge() ? [['cote', 'cote', coteEst(coll, o.id) ? 'Ne plus garder à côté' : 'Garder à côté']] : [];
   if (coll === 'tasks') return [
     [ouvrir, ...(o.cancelled ? [] : [['ok', 'ok', o.done ? 'Remettre à faire' : 'Terminer']]), ...(o.done ? [] : [['demain', 'demain', 'Reporter à demain'], ['date', 'date', o.due ? 'Changer la date…' : 'Choisir une date…']])],
     [['agenda', 'agenda', 'Agenda', 1], ['prio', 'prio', 'Priorité', 1], dup, ...(o.done && !o.cancelled ? [] : [['non', 'non', o.cancelled ? 'Réactiver la tâche' : 'Ne sera pas fait']])], fin];
   if (coll === 'events') return [[ouvrir, ['date', 'date', 'Changer la date…']], [['agenda', 'agenda', 'Agenda', 1], dup], fin];
-  if (coll === 'notes') return [[ouvrir, ['fav', 'fav', o.fav ? 'Retirer des favoris' : 'Mettre en favori']], [['dos', 'dos', 'Ranger dans', 1], dup, ['masquer', o.hidden ? 'voir' : 'masquer', o.hidden ? 'Réafficher' : 'Masquer']], fin];
-  if (coll === 'projects') return [[ouvrir, ['plus', 'plus', 'Ajouter une tâche…']], [['coul', 'coul', 'Changer la couleur…'], dup, ['part', 'part', 'Partager…']], fin];
+  if (coll === 'notes') return [[ouvrir, ...aCote, ['fav', 'fav', o.fav ? 'Retirer des favoris' : 'Mettre en favori']], [['dos', 'dos', 'Ranger dans', 1], dup, ['masquer', o.hidden ? 'voir' : 'masquer', o.hidden ? 'Réafficher' : 'Masquer']], fin];
+  if (coll === 'projects') return [[ouvrir, ...aCote, ['plus', 'plus', 'Ajouter une tâche…']], [['coul', 'coul', 'Changer la couleur…'], dup, ['part', 'part', 'Partager…']], fin];
   if (isPeopleColl(coll)) return [[ouvrir, ...(o.crmNoRelance || !fcProp('followup') ? [] : [['relance', 'relance', crmFollowUpIn(o) === null ? 'Programmer une relance…' : 'Changer la relance…']])], [dup], fin];
   return [[ouvrir], [dup], fin];
 }
@@ -40094,6 +40273,7 @@ async function ctxFaire(act, v, { coll, id, x, y }) {
   else if (act === 'dos') { ctxNote(id, () => noteSendTo(id, v ? { type: 'folder', id: v } : { type: 'root' })); histMessage(m, v ? `Rangée dans « ${(folderById(v) || {}).name || 'Dossier'} »` : 'Sortie de son dossier'); }
   else if (act === 'masquer') { ctxNote(id, n => { n.hidden = !n.hidden; }); fini((ctxRec({ coll, id }) || {}).hidden ? 'Note masquée. Elle est dans « Masquées »' : 'Note réaffichée'); }
   else if (act === 'dup') { if (coll === 'notes' && editingNote === id && isNoteDocked()) noteFlush(); duplicateRecord(coll, id, false); histMessage(m, 'Copie ajoutée'); }
+  else if (act === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); }
   else if (act === 'plus') { openModal('task'); $('fProj').value = id; syncDotSelects(); }
   else if (act === 'coul') {
     const i = document.createElement('input'); i.value = /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : DEFAULT_ACCENT;
@@ -43667,9 +43847,24 @@ $('fDate').addEventListener('change', () => {
 
 // fermeture des modales
 $$('[data-close]').forEach(b => b.onclick = closeModals);
+$('pageOverlay').querySelector('.page-head [data-close]').onclick = () => cotePage() ? coteCroix() : closeModals();
 // éditeur de note adossé (3 volets) : recaler sa position quand la fenêtre change de taille
 window.addEventListener('resize', () => { if (typeof isNoteDocked === 'function' && isNoteDocked()) dockSync(); });
 $$('.overlay').forEach(o => o.addEventListener('mousedown', e => { if (e.target === o) closeModals(); }));
+// largeur de la partie gardée à côté
+{
+  const g = $('coteG'), fini = w => { coteW = w; coteTaille(); if (w) coteW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cote-w')) || w; coteRetenir(); coteDessine(); };
+  g.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); let bouge = false;
+    const va = ev => { bouge = true; coteW = innerWidth - ev.clientX + 6; coteTaille(); if (coteD[coteFam()]) coteD[coteFam()] = null; coteGlisse(true); if (isNoteDocked()) dockSync(); };
+    const fin = () => { ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => g.removeEventListener(t, i ? fin : va)); g.classList.remove('drag'); if (bouge) fini(coteW); };
+    g.addEventListener('pointermove', va); g.addEventListener('pointerup', fin); g.addEventListener('pointercancel', fin);
+  });
+  g.addEventListener('dblclick', () => fini(0));
+  g.addEventListener('keydown', e => { const p = { ArrowLeft: 24, ArrowRight: -24 }[e.key]; if (p) { e.preventDefault(); fini($('cote').offsetWidth + p); } });
+  new ResizeObserver(() => { if (coteGlOn()) coteGlisse(true); }).observe(document.querySelector('.sidebar'));   // menu réduit ou agrandi : la flèche suit
+  let t = 0; window.addEventListener('resize', () => { if (!cote) return; clearTimeout(t); t = setTimeout(() => { if (coteSync()) render(); else if (isNoteDocked()) dockSync(); }, 60); });
+}
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openGlobalSearch(); return; }
   if (e.key === 'Escape') { closeCtxMenu(); closeModals(); }
