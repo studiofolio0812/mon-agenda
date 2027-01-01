@@ -5971,6 +5971,61 @@
     .tabbar.ed .tab { margin: 4px 3px; padding: 4px 1px; border-radius: 11px; background: var(--surface-2); color: var(--text); } .tabbar.ed .tab:disabled { background: none; opacity: .35; }
   }
   @media (prefers-reduced-motion: reduce) { .pf { animation: none !important; } .pf-fond { transition: none; } }
+
+  /* ---------- Barres et menus en verre flottant (2027-01-01) ----------
+     Actif sous html[data-verre] (Réglages › Apparence › Barres et menus). --vt : transparence choisie, --hb : bas de la barre du haut.
+     Le verre ne va que sur la navigation et les menus, jamais sur les fiches ni sur les couleurs choisies. */
+  .vr-row { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: var(--t-corps); } .vr-row input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  html[data-verre] {
+    --fv: color-mix(in srgb, var(--surface) calc((100 - var(--vt, 30)) * 1%), transparent); --flou: blur(18px) saturate(1.7);
+    --voile: color-mix(in srgb, var(--text) 8%, transparent); --lum: inset 0 0 0 1px rgba(255,255,255,.55);
+    --flotte: var(--lum), 0 0 0 1px color-mix(in srgb, var(--text) 7%, transparent), 0 8px 28px rgba(29,31,36,.14), 0 1px 4px rgba(29,31,36,.08);
+  }
+  html[data-verre][data-theme="dark"] {
+    --fv: color-mix(in srgb, var(--surface) calc((100 - var(--vt, 30) * .7) * 1%), transparent); --lum: inset 0 0 0 1px rgba(255,255,255,.13);
+    --flotte: var(--lum), 0 8px 28px rgba(0,0,0,.45), 0 1px 4px rgba(0,0,0,.3);
+  }
+  /* barre du haut : collée en haut sur ordinateur, flottante au téléphone (choix de Clémence) ; la page défile dessous */
+  html[data-verre] .main { position: relative; }
+  html[data-verre] .toolbar { position: absolute; z-index: 20; top: 0; left: -300px; right: 0; padding-left: 320px; border-bottom-color: color-mix(in srgb, var(--text) 9%, transparent); background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); }
+  html[data-verre] .toolbar .sync-badge { background: none; border-color: color-mix(in srgb, var(--text) 16%, transparent); } html[data-verre] .toolbar .sync-badge, html[data-verre] .toolbar .view-switch button:not(.active) { color: var(--text); }
+  html[data-verre] .canvas { padding-top: calc(var(--hb, 62px) + 18px); scroll-padding-top: calc(var(--hb, 62px) + 10px); } html[data-verre] .canvas:has(.notes3) { padding-top: calc(var(--hb, 62px) + 8px); }
+  /* menu de gauche : un panneau arrondi, la barre du haut se prolonge derrière lui jusqu'au bord */
+  html[data-verre] .sidebar { width: 292px; margin: 8px 0 8px 8px; border: 0; border-radius: 22px; position: relative; z-index: 21; background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--flotte); }
+  html[data-verre] #app.sidebar-collapsed .sidebar { margin-left: -292px; box-shadow: none; }
+  /* menus */
+  html[data-verre] :is(.styled-menu, .dtp, .note-attach, .ctx-menu, .tsp, .fb-pop, .icon-pick-pop, .nuan, .slash-menu, .tag-sugg, .kb-props) {
+    --surface-2: var(--voile); --border: color-mix(in srgb, var(--text) 12%, transparent); --border-strong: color-mix(in srgb, var(--text) 20%, transparent);
+    --text-soft: color-mix(in srgb, var(--text) 82%, transparent); --text-faint: var(--text-soft);
+    background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); border-color: transparent; border-radius: 16px; box-shadow: var(--flotte);
+  }
+  html[data-verre] :is(.tsp-h, .fb-h, .pf-t, .ctx-t, .icon-pick-pop .ipk-catsw) { background: none; }
+  html[data-verre] .defile :is(.tsp-h, .fb-h, .pf-t, .ctx-t, .ipk-catsw) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  html[data-verre] .sm-item.on { color: var(--text); font-weight: 600; }
+  @media (max-width: 640px) {
+    html[data-verre] .main::before { content: ''; position: absolute; z-index: 19; top: 0; left: 0; right: 0; height: calc(var(--hb, 62px) * .6); background: linear-gradient(var(--bg) 10px, transparent); pointer-events: none; }
+    html[data-verre] .toolbar { top: 8px; border: 0; box-shadow: var(--flotte); left: 10px; right: 10px; padding: 7px 10px; border-radius: 24px; gap: 4px 8px; }
+    html[data-verre] .toolbar .mail-top-btn { border-color: transparent; }
+    html[data-verre] .main { padding-bottom: 0; }
+    html[data-verre] .canvas { padding-top: calc(var(--hb, 100px) + 6px); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    /* barre du bas */
+    html[data-verre] .tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 62px; padding: 0 6px; border: 0; border-radius: 31px; background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--flotte); }
+    html[data-verre] .tabbar .tab { margin: 5px 0; padding: 3px 1px; border-radius: 26px; color: var(--text); } html[data-verre] .tabbar .tab.on { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+    html[data-verre] .tabbar.ed .tab { margin: 5px 2px; background: var(--voile); } html[data-verre] .tabbar.ed .tab.pris { background: var(--text); color: var(--surface); } html[data-verre] .tabbar.ed .tab:disabled { background: none; }
+    html[data-verre] :is(.fab, .mmail-fab) { bottom: calc(86px + env(safe-area-inset-bottom)); } html[data-verre] .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+    /* feuilles du bas */
+    html[data-verre] :is(.pf-fond, .ctx-fond), html[data-verre] #moreOverlay.overlay.overlay { background: rgba(0,0,0,.2); }
+    html[data-verre] :is(#styledMenu, #dtpPop, #nuancier, #iconPickPop, #noteAttachMenu, #tsPop, #rgPop, #fbPop, #ctxMenu) {
+      left: 10px !important; right: 10px !important; bottom: calc(10px + env(safe-area-inset-bottom) + var(--clavier, 0px)) !important; max-height: calc(84dvh - var(--clavier, 0px)) !important;
+      border-radius: 28px; padding-bottom: 14px; box-shadow: var(--flotte);
+    }
+    html[data-verre] #moreOverlay.overlay.overlay { padding: 0 10px calc(82px + env(safe-area-inset-bottom)) !important; }
+    html[data-verre] #moreOverlay.overlay.overlay > .modal.modal { --surface-2: var(--voile); padding-bottom: 14px !important; border-radius: 28px !important; background: var(--fv); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: var(--flotte); }
+    html[data-verre] #moreOverlay.overlay.overlay > .modal.modal > .modal-head { background: none; }
+  }
+  /* le bandeau « Journée » passe devant la ligne rouge de l'heure, et se cale sous les jours au téléphone */
+  .tg-allday { z-index: 5; } @media (max-width: 640px) { .day-strip + .time-grid .tg-allday { top: 70px; } }
+  @media (prefers-reduced-transparency: reduce) { html[data-verre], html[data-verre][data-theme="dark"] { --fv: var(--surface); } }
 </style>
 </head>
 <body>
@@ -6992,6 +7047,8 @@
       <div class="ico-c" id="titresRow"></div>
       <label>Style des icônes <span class="hint-inline">agendas, projets, habitudes… chaque icône peut avoir le sien</span></label>
       <div class="ico-c" id="iconStyleRow"></div>
+      <label>Barres et menus <span class="hint-inline">en verre, les couleurs de la page passent derrière</span></label>
+      <div id="verreRow"></div>
       <label id="looksLabel">Événements, sessions et tâches <span class="hint-inline">opacité de la couleur dans le calendrier, avec ou sans contour</span></label>
       <div id="looksBox"></div>
       <label id="suiviLabel">Couleurs du suivi santé et des heures</label>
@@ -16992,6 +17049,7 @@ const defaultState = () => ({
   colOrder: {},   // ordre des colonnes par table
   colHidden: {},  // colonnes masquées par table (ID comprise)
   customColors: [],
+  verre: 30,          // barres et menus : transparence du verre (0 à 45), ou 'non' pour des barres pleines
   titres: 'simples',  // titres et dates : 'simples' (Public Sans) ou 'ronds' (Google Sans Flex arrondie)
   iconStyle: 'duo',   // style des icônes choisies : 'duo' (touche de couleur) ou 'pastille'
   // couleurs des 3 niveaux de priorité (modifiables dans les Réglages)
@@ -17723,6 +17781,7 @@ function render() {
      modulaire. L'aiguillage se fait au rendu (comme pour la vue Mois). */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-titres', state.titres === 'ronds' ? 'ronds' : 'simples');
+  appliquerVerre();
   document.documentElement.style.setProperty('--accent', state.accent);
   appliquerSuivi();
   document.documentElement.style.setProperty('--accent-soft', state.accent + '33');
@@ -19069,7 +19128,7 @@ let compactFitting = false;
 function gridStuckPx() {
   const head = canvas.querySelector('.tg-head'), all = canvas.querySelector('.tg-allday');
   const pad = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
-  return all ? pad + (parseFloat(getComputedStyle(all).top) || 0) + all.offsetHeight : head ? head.offsetHeight : 0;
+  return all ? pad + (parseFloat(getComputedStyle(all).top) || 0) + all.offsetHeight : head ? pad + (parseFloat(getComputedStyle(head).top) || 0) + head.offsetHeight : 0;
 }
 function fitWeekCompact(nDays) {
   // la grille du jour défile dans son cadre, la semaine dans la page
@@ -35327,6 +35386,32 @@ function setTitres(v) { state.titres = v; save(); render(); renderTitresRow(); }
 window.setTitres = setTitres;
 function setIconStyle(v) { state.iconStyle = v; save(); render(); renderIconStyleRow(); }
 window.setIconStyle = setIconStyle;
+/* ---------- Barres et menus en verre ----------
+   state.verre : transparence de 0 à 45 (30 au départ), ou 'non' pour les barres pleines d'avant.
+   Tout le dessin est dans la feuille de style, sous html[data-verre]. */
+const verreVal = () => state.verre === 'non' ? null : Math.max(0, Math.min(45, Number(state.verre ?? 30) || 0));
+function appliquerVerre() {
+  const v = verreVal(), h = document.documentElement;
+  if (v === null) h.removeAttribute('data-verre'); else { h.setAttribute('data-verre', ''); h.style.setProperty('--vt', v); }
+  verreHaut();
+}
+// place prise en haut par la barre flottante : sa hauteur change quand elle passe sur deux lignes
+function verreHaut() {
+  const t = document.querySelector('.toolbar'); if (!t) return;
+  document.documentElement.style.setProperty('--hb', (t.offsetTop + t.offsetHeight) + 'px');
+}
+// un menu qui défile : son titre floute ce qui passe dessous
+document.addEventListener('scroll', e => { const m = e.target; if (m.matches && m.matches('.pf, .tsp, .fb-pop, .ctx-menu, .icon-pick-pop')) m.classList.toggle('defile', m.scrollTop > 4); }, true);
+new ResizeObserver(verreHaut).observe(document.querySelector('.toolbar'));
+function renderVerreRow() {
+  const v = verreVal();
+  $('verreRow').innerHTML = '<div class="ico-c">' + [[true, 'En verre'], [false, 'Pleins']].map(([on, l]) => { const a = (v !== null) === on;
+    return `<button type="button" class="ico-st ${a ? 'on' : ''}" aria-pressed="${a}" onclick="setVerre(${on ? 30 : "'non'"})">${l}</button>`; }).join('') + '</div>'
+    + (v === null ? '' : `<div class="vr-row"><span>Transparence</span><input type="range" min="0" max="45" step="1" value="${v}" aria-label="Transparence des barres et des menus" aria-valuetext="${v} %" oninput="verreGlisse(this)" onchange="save()"><span class="lk-val">${v} %</span></div>`);
+}
+function setVerre(v) { if ((v === 'non') !== (verreVal() === null)) { state.verre = v; save(); render(); } renderVerreRow(); }
+function verreGlisse(el) { state.verre = +el.value; appliquerVerre(); el.setAttribute('aria-valuetext', el.value + ' %'); el.parentElement.querySelector('.lk-val').textContent = el.value + ' %'; }
+Object.assign(window, { setVerre, verreGlisse });
 let setTab = 'look';
 function setSettingsTab(k) {
   setTab = k;
@@ -35339,6 +35424,7 @@ function openSettings(tab) {
   setSettingsTab(typeof tab === 'string' ? tab : $('settingsOverlay').classList.contains('show') ? setTab : 'look');
   renderTitresRow();
   renderIconStyleRow();
+  renderVerreRow();
   $$('#themeToggle button').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
   $('accentPicker').innerHTML = paletteHtml(state.accent, 'setAccent', 'accent', ACCENT_PALETTE);
   renderPrioColors();
