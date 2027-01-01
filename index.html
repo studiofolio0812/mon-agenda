@@ -1829,6 +1829,25 @@
   body.cote-gl .main { position: relative; left: calc(-1 * var(--cote-d, 0px)); transition: left .28s cubic-bezier(.2,.8,.3,1); }
   body.cote-gl.cote-suit .main { transition: none; }
   body.cote-gl .sidebar { position: relative; z-index: 21; }
+  /* fenêtre « Mes fiches » (?fiches) : une barre d'onglets et la fiche en dessous, rien d'autre */
+  #fenBar, #fenVide { display: none; }
+  @media (max-width: 640px) { body:not(.fen) .fen-b { display: none !important; } }
+  #noteOverlay.dockhost:not(.en-cote) .fen-b { display: none; }
+  body.fen { background: var(--surface); }
+  body.fen > .app, body.fen :is(#pageModeBtn, #noteCoteBtn, #noteZoomBtn, #noteWideBtn, .bas-b, .fg), body.fen #fab, body.fen .tabbar { display: none !important; }
+  body.fen #fenBar { position: fixed; inset: 0 0 auto 0; height: 50px; z-index: 40; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  #fenL { flex: 0 1 auto; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  #fenL .bas-o { flex: 0 0 auto; max-width: 240px; } #fenL .bas-o:not(.on) { opacity: .72; } #fenL .bas-o:hover { opacity: 1; }
+  #fenL .bas-o.on { box-shadow: 0 0 0 1px var(--border-strong) inset, var(--shadow-sm); }
+  #fenBar .icon-btn { flex: none; }
+  body.fen #fenVide { display: grid; place-content: center; position: fixed; inset: 50px 0 0 0; padding: 24px; text-align: center; color: var(--text-soft); font-size: var(--t-corps); }
+  body.fen.fen.fen :is(#pageOverlay, #noteOverlay) { inset: 50px 0 0 0 !important; padding: 0 !important; background: var(--surface); align-items: stretch; justify-content: stretch; backdrop-filter: none; }
+  body.fen.fen.fen #pageOverlay > .page-panel.page-panel, body.fen.fen.fen #noteOverlay > .note-modal { min-height: 0 !important; width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; margin: 0 !important; border: 0; border-radius: 0 !important; box-shadow: none; animation: none; background: var(--surface); }
+  body.fen #noteOverlay .note-modal { display: flex; flex-direction: column; } body.fen #noteOverlay .modal-head, body.fen #noteOverlay .modal-foot { flex: none; }
+  body.fen #noteOverlay .modal-body { flex: 1; min-height: 0; overflow-y: auto; } body.fen #noteOverlay .note-body { max-height: none; }
+  body.fen.fen.fen :is(#pageOverlay, #noteOverlay) > div > :is(.page-head, .modal-head) { padding-top: 12px; } body.fen.fen.fen :is(#pageOverlay, #noteOverlay) > div > :is(.page-head, .modal-head)::before { display: none; }
+  body.fen #pageOverlay .page-body, body.fen #noteOverlay .modal-body { padding-inline: max(22px, calc((100% - 860px) / 2)); }
+  @media print { #fenBar { display: none !important; } }
   /* fiches rabattues en onglets */
   #basBar { display: none; }
   #noteOverlay.dockhost:not(.en-cote) #noteBasBtn { display: none; }
@@ -6564,6 +6583,8 @@
 
 <!-- zone d'impression : reçoit une copie de la note à imprimer (voir printNote / @media print) -->
 <div id="printArea" aria-hidden="true"></div>
+<nav id="fenBar" aria-label="Mes fiches"></nav>
+<div id="fenVide"><p>Aucune fiche ici pour le moment.</p></div>
 
 <!-- ============ RECHERCHE GLOBALE (Ctrl/Cmd+K) ============ -->
 <div class="overlay" id="searchOverlay">
@@ -6831,6 +6852,7 @@
       <button class="icon-btn" id="noteZoomBtn" title="Ouvrir en grand"></button>
       <button class="icon-btn hidden" id="noteWideBtn" title="Élargir en paysage"></button>
       <button class="icon-btn" id="notePrintBtn" title="Imprimer cette note" onclick="printNote()" ><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M384 368h24a40.12 40.12 0 0040-40V168a40.12 40.12 0 00-40-40H104a40.12 40.12 0 00-40 40v160a40.12 40.12 0 0040 40h24"/><rect x="128" y="240" width="256" height="208" rx="24.32" ry="24.32"/><path d="M384 128v-24a40.12 40.12 0 00-40-40H168a40.12 40.12 0 00-40 40v24"/><circle cx="392" cy="184" r="24" fill="currentColor" stroke="none"/></g></svg></button>
+      <button type="button" class="icon-btn fen-b" onclick="fenBouton()"></button>
       <button type="button" class="icon-btn bas-b" id="noteBasBtn" onclick="basReduire()" title="Rabattre en bas de la page" aria-label="Rabattre en bas de la page"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"/></svg></button>
       <button class="icon-btn" data-close>✕</button>
     </div>
@@ -7064,6 +7086,7 @@
         <button class="icon-btn" id="pageDupBtn" title="Dupliquer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><rect x="128" y="128" width="336" height="336" rx="57" ry="57"/><path d="M383.5 128l.5-24a56.16 56.16 0 00-56-56H112a64.19 64.19 0 00-64 64v216a56.16 56.16 0 0056 56h24"/></g></svg></button>
         <button class="icon-btn" id="pageModeBtn" title="Basculer entre fenêtre et panneau latéral"></button>
         <button class="icon-btn danger" id="pageDelBtn" title="Supprimer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320"/><path d="M80 112h352" fill="currentColor"/><path d="M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224"/></g></svg></button>
+        <button type="button" class="icon-btn fen-b" onclick="fenBouton()"></button>
         <button type="button" class="icon-btn bas-b" id="pageBasBtn" onclick="basReduire()" title="Rabattre en bas de la page" aria-label="Rabattre en bas de la page"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"/></svg></button>
         <button class="icon-btn" data-close title="Fermer">✕</button>
       </div>
@@ -17428,9 +17451,15 @@ const defaultState = () => ({
 // convertit les anciennes couleurs saturées (versions précédentes) vers les pastels du design system,
 // une seule fois — ne change plus rien une fois qu'une couleur fait déjà partie de la nouvelle palette.
 let colorsMigrated = false;
+/* ---- Plusieurs fenêtres de l'app sur le même ordinateur (préfixe lien, 2027-01-01) ----
+   Elles partagent le même enregistrement. Chacune retient le dernier texte commun (lienRaw) : avant d'écrire, et dès qu'une autre a écrit,
+   on réunit champ par champ ce qui a changé de chaque côté. Les objets gardent leur identité, pour ne pas casser une action en cours. */
+const FEN = new URLSearchParams(location.search).has('fiches');   // la fenêtre « Mes fiches »
+const LIEN_PROPRE = ['view', 'pageMode', 'noteDoc', 'noteRead'];   // ce qui est affiché reste propre à chaque fenêtre
+let lienRaw = null, lienT = 0, lienSyncT = 0, lienMetaKo = false;
 function load() {
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = lienRaw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const s = Object.assign(defaultState(), JSON.parse(raw));
       // passage au design system : on adopte l'accent « Clay » si l'ancien violet n'avait jamais été changé
@@ -17482,7 +17511,7 @@ let storageWarned = false;
 // place manquante : on retire les plus vieilles sauvegardes automatiques, jamais les données du jour
 function ecrireEtatLocal(texte) {
   for (;;) {
-    try { localStorage.setItem(STORE_KEY, texte); return; }
+    try { localStorage.setItem(STORE_KEY, texte); lienRaw = texte; return; }
     catch (e) {
       let l = []; try { l = JSON.parse(localStorage.getItem('mon-agenda-backups')) || []; } catch (x) {}
       if (!l.length) {                             // puis les plus vieux éléments de la corbeille
@@ -17498,6 +17527,7 @@ function save() {
   try {
     if (typeof crmSyncAllEvents === 'function') crmSyncAllEvents();   // Calendrier → CRM (« Dernier contact »)
     try { histNoter(); } catch (e) { console.error('Historique', e); }   // annulation et corbeille : jamais au prix de l'enregistrement
+    try { if (lienRecoller()) lienDessine(); } catch (e) { console.error('Fenêtres', e); }
     ecrireEtatLocal(JSON.stringify(state));
     storageWarned = false;
     cloudMarkDirty();          // synchro : signale un changement à envoyer
@@ -17511,6 +17541,91 @@ function save() {
     }
   }
 }
+const lienEg = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b) || (a !== undefined && b !== undefined && canon(a) === canon(b));
+const lienCle = x => histCle(x) || 'v' + JSON.stringify(x);
+function lienTable(l) { const m = new Map(); if (!Array.isArray(l)) return m; for (const x of l) { const k = lienCle(x); if (m.has(k)) return null; m.set(k, x); } return m; }
+// base = dernier texte commun, l = cette fenêtre, r = ce que l'autre a écrit. Changé des deux côtés : cette fenêtre garde le sien.
+function lienFondre(base, l, r) {
+  if (lienEg(l, r) || lienEg(r, base)) return l;
+  if (lienEg(l, base)) return r;
+  if (estObjet(l) && estObjet(r)) {
+    const b = estObjet(base) ? base : {}, o = {};
+    for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) { const v = lienFondre(b[k], l[k], r[k]); if (v !== undefined) o[k] = v; }
+    return o;
+  }
+  if (Array.isArray(l) && Array.isArray(r)) {
+    const tb = lienTable(base), tl = lienTable(l), tr = lienTable(r); if (!tb || !tl || !tr) return l;
+    const ici = [...tl.keys()].join('\n') !== [...tb.keys()].join('\n'), out = [];   // l'ordre vient du côté qui l'a changé
+    for (const k of new Set(ici ? [...tl.keys(), ...tr.keys()] : [...tr.keys(), ...tl.keys()])) { const v = lienFondre(tb.get(k), tl.get(k), tr.get(k)); if (v !== undefined) out.push(v); }
+    return out;
+  }
+  return l === undefined ? r : l;   // enlevé ici, modifié là-bas : on garde
+}
+// pose v dans a sans remplacer les objets qui existent déjà
+function lienPoser(a, v) {
+  if (a === v || lienEg(a, v)) return a;
+  if (estObjet(a) && estObjet(v)) { for (const k of Object.keys(a)) if (!(k in v)) delete a[k]; for (const k of Object.keys(v)) a[k] = lienPoser(a[k], v[k]); return a; }
+  if (Array.isArray(a) && Array.isArray(v)) {
+    const t = lienTable(a); if (!t) return v;
+    const n = v.map(x => { const o = t.get(lienCle(x)); return o === undefined ? x : lienPoser(o, x); });
+    a.length = 0; for (const x of n) a.push(x); return a;
+  }
+  return v;
+}
+// une autre fenêtre a écrit depuis la dernière fois ? on réunit. Renvoie true si quelque chose est arrivé ici.
+function lienRecoller() {
+  const raw = localStorage.getItem(STORE_KEY); if (!raw || raw === lienRaw) return false;
+  const r = JSON.parse(raw), b = lienRaw ? JSON.parse(lienRaw) : {};
+  if (!FEN) LIEN_PROPRE.forEach(k => { r[k] = b[k] = state[k]; });
+  lienPoser(state, lienFondre(b, state, r)); lienRaw = raw;
+  if (FEN) fenVue = state.view;
+  if (histPhoto) { histPhoto = histLire(); histRef = state; histAvant = null; }   // ce qui vient d'à côté n'entre pas dans « Annuler » d'ici
+  return true;
+}
+function lienRecevoir() {
+  let neuf = false; try { neuf = lienRecoller(); } catch (e) { console.error('Fenêtres', e); }
+  if (!neuf) return;
+  syncSeq++; lienDessine();
+  // l'autre fenêtre envoie en ligne ; si elle s'est fermée avant, c'est celle-ci qui le fait
+  clearTimeout(lienSyncT); lienSyncT = setTimeout(() => { const m = lienMeta(); if (m && m.dirty) cloudSyncNow(true).catch(cloudOnError); }, 6000);
+}
+// l'affichage suit, sans déranger quelqu'un qui écrit ou qui glisse quelque chose
+function lienDessine(ms) {
+  clearTimeout(lienT); lienT = setTimeout(() => {
+    const a = document.activeElement, ecrit = a && (a.isContentEditable || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(checkbox|radio|range|button|color)$/.test(a.type)));
+    if ((ecrit && document.hasFocus()) || document.querySelector('.dragging')) return lienDessine(700);
+    const id = editingNote;
+    if (id && histNoteOuverte() && !coteNote() && !noteSale) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) { editingNote = null; if (isNoteDocked()) { notesSel = null; undockNote(); } else $('noteOverlay').classList.remove('show'); }
+      else if ((n.updated || 0) !== noteVu) {
+        const y = filDef('note').map(x => x.scrollTop); filDedans++; coteCalme = true;
+        try { noteOuvre(id); } finally { filDedans--; coteCalme = false; }
+        filDef('note').forEach((x, i) => { x.scrollTop = y[i]; });
+      }
+    }
+    render();
+    if (pageCtx && filVue('pageOverlay')) {
+      if (!(collArr(pageCtx.coll) || []).some(x => x.id === pageCtx.id)) { pageCtx = null; closeModals(); }
+      else { const b = $('pageOverlay').querySelector('.page-body'), y = b.scrollTop; renderPage(); b.scrollTop = y; }
+    }
+  }, ms || 60);
+}
+const lienMeta = () => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)); } catch (e) { return null; } };
+// une seule fenêtre à la fois parle au serveur, en partant de ce que les autres ont enregistré
+function lienSeule(faire) {
+  const f = () => {
+    const m = lienMeta();
+    if (m && !lienMetaKo) { syncMeta.lastSyncedAt = m.lastSyncedAt || 0; syncMeta.dirty = syncMeta.dirty || !!m.dirty; }
+    return faire();
+  };
+  return navigator.locks ? navigator.locks.request('mon-agenda-synchro', f) : f();
+}
+window.addEventListener('storage', e => {
+  if (_partageSlug) return;
+  if (e.key === STORE_KEY) lienRecevoir();
+  else if (e.key === AUTH_KEY) { const avant = !!auth; loadAuth(); if (!!auth !== avant) { setSyncState(auth ? 'idle' : 'off'); if (auth) cloudSyncNow().catch(cloudOnError); } }
+});
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 /* ============================================================
@@ -17538,7 +17653,7 @@ let pushTimer = null;
 function loadAuth() { try { auth = JSON.parse(localStorage.getItem(AUTH_KEY)) || null; } catch (e) { auth = null; } }
 function saveAuth() { auth ? localStorage.setItem(AUTH_KEY, JSON.stringify(auth)) : localStorage.removeItem(AUTH_KEY); }
 function loadSyncMeta() { try { syncMeta = Object.assign({ lastSyncedAt: 0, dirty: false }, JSON.parse(localStorage.getItem(SYNC_KEY)) || {}); } catch (e) {} }
-function saveSyncMeta() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch (e) {} }
+function saveSyncMeta() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); lienMetaKo = false; } catch (e) { lienMetaKo = true; } }
 
 /* ---------- appels bruts ---------- */
 async function supaAuthCall(path, body) {
@@ -17564,6 +17679,8 @@ function setSession(j, email) {
 async function ensureToken() {
   if (!auth) return null;
   if (Date.now() < auth.expires_at - 60000) return auth.access_token;
+  // une autre fenêtre a peut-être déjà renouvelé la session
+  try { const a = JSON.parse(localStorage.getItem(AUTH_KEY)); if (a && a.expires_at > auth.expires_at) { auth = a; if (Date.now() < auth.expires_at - 60000) return auth.access_token; } } catch (e) {}
   let j;
   try { j = await supaAuthCall('token?grant_type=refresh_token', { refresh_token: auth.refresh_token }); }
   catch (e) { const err = new Error('Session expirée'); err.auth = true; throw err; }
@@ -17769,6 +17886,7 @@ const SYNC_PERTE = 10;        // au-delà, on ne remplace jamais sans demander
 function cloudMarkDirty() {
   if (!cloudReady() || !auth || applyingRemote) return;
   syncSeq++;
+  const m = lienMeta(); if (m && !lienMetaKo) syncMeta.lastSyncedAt = m.lastSyncedAt || 0;   // une autre fenêtre a pu synchroniser entre-temps
   syncMeta.dirty = true; saveSyncMeta();
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => cloudPush().catch(cloudOnError), 1500);
@@ -17784,7 +17902,7 @@ async function lireLigne() {
 /* Envoi. L'écriture ne passe que si la ligne en ligne est encore celle qu'on vient de lire :
    si un autre appareil a écrit entre-temps, on recommence au lieu de l'écraser. */
 async function envoyer(row) {
-  const seq = syncSeq, corps = JSON.parse(JSON.stringify(state));
+  const seq = syncSeq, brut = localStorage.getItem(STORE_KEY), corps = JSON.parse(JSON.stringify(state));
   if (row && absents(row.data, corps).length >= SYNC_PERTE) await garderCopie(row.data, 'Version en ligne, avant un envoi', true);
   const now = new Date().toISOString(), body = { user_id: auth.user_id, data: corps, updated_at: now };
   if (row) {
@@ -17795,7 +17913,7 @@ async function envoyer(row) {
   } else {
     await supaRest('POST', { headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body });
   }
-  syncMeta.lastSyncedAt = Date.parse(now); syncMeta.dirty = syncSeq !== seq; saveSyncMeta();
+  syncMeta.lastSyncedAt = Date.parse(now); syncMeta.dirty = syncSeq !== seq || localStorage.getItem(STORE_KEY) !== brut; saveSyncMeta();   // écrit ici ou dans une autre fenêtre pendant l'envoi
   await ecrireBase(corps, syncMeta.lastSyncedAt);
   if (syncMeta.dirty) syncEncore = true;
   return true;
@@ -17812,7 +17930,7 @@ async function cloudSyncNow(envoi) {
   if (!cloudReady() || !auth || syncQuestion || syncReportee) return;
   if (syncEnCours) { syncEncore = true; return; }
   syncEnCours = true;
-  try { let n = 0; do { syncEncore = false; await syncPasse(envoi === true); } while (syncEncore && !syncQuestion && ++n < 5); }
+  try { await lienSeule(async () => { let n = 0; do { syncEncore = false; lienRecevoir(); await syncPasse(envoi === true); } while (syncEncore && !syncQuestion && ++n < 5); }); }
   finally { syncEnCours = false; }
 }
 async function syncPasse(envoi) {
@@ -17899,7 +18017,7 @@ function demanderVersion(row) {
 // pendant qu'un choix s'applique, aucune autre synchro ne passe ; « true » en retour = comparer à nouveau
 async function appliquerChoix(fn) {
   fermerSync(); setSyncState('syncing'); syncEnCours = true; syncEncore = false;
-  let refaire; try { refaire = await fn(); } finally { syncEnCours = false; }
+  let refaire; try { refaire = await lienSeule(fn); } finally { syncEnCours = false; }
   if (refaire || syncEncore) await cloudSyncNow();
 }
 async function choisirVersion(choix, vue) {
@@ -18371,6 +18489,7 @@ function filNom(e) {
 }
 function filNoteGarde() { if (!editingNote || state.notes.some(n => n.id === editingNote)) noteFlush(); }   // ce qui est écrit dans la note est enregistré avant de la quitter
 function filOuvre(cible, faire) {
+  if (FEN && fenNouv && !filDedans && cible.id && (cible.t === 'page' || cible.t === 'note')) { fenNouv = false; filForce = null; fenAjouter(cible); return; }
   if (filDedans) { faire(); return; }
   const force = filForce, dock = isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null, ici = filIci();
   filForce = null;
@@ -18420,7 +18539,7 @@ function filApres() {
   if (filForm && !document.querySelector('.overlay.show')) { const f = filForm; filForm = null; if (filExiste(f)) { filAller(f); return; } }
   const ici = filIci() || (isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null), i = filPile.findIndex(x => filMeme(x, ici));
   if (i >= 0) filPile.length = i; else if (!ici && !document.querySelector('.overlay.show')) filPile.length = 0;
-  coteSync(); filSync();
+  coteSync(); filSync(); if (FEN) { fenNouv = false; fenSync(); }
 }
 function filSync() {
   while (filPile.length && !filExiste(filPile[filPile.length - 1])) filPile.pop();
@@ -18555,7 +18674,7 @@ let cote = null, coteW = 0, coteForce = false, coteCalme = false, coteT = 0, not
 try { const c = JSON.parse(localStorage.getItem(COTE_KEY)) || {}; coteW = c.w || 0; if (c.id && (c.coll === 'notes' || c.coll === 'projects')) cote = { coll: c.coll, id: c.id }; } catch (e) {}
 const coteRetenir = () => { try { localStorage.setItem(COTE_KEY, JSON.stringify({ w: coteW, ...(cote ? { coll: cote.coll, id: cote.id } : {}) })); } catch (e) {} };
 const coteA = (coll, id) => (collArr(coll) || []).some(x => x.id === id);
-const coteLarge = () => !window.WIDGET_MODE && !isMobile() && innerWidth >= 1080;
+const coteLarge = () => !FEN && !window.WIDGET_MODE && !isMobile() && innerWidth >= 1080;
 const coteOn = () => !!cote && coteLarge() && coteA(cote.coll, cote.id) && !(cote.coll === 'notes' && notes3Active());
 const coteEst = (coll, id) => !!cote && cote.coll === coll && cote.id === id;
 const cotePage = () => $('pageOverlay').classList.contains('cote'), coteNote = () => $('noteOverlay').classList.contains('en-cote');
@@ -18697,7 +18816,7 @@ Object.assign(window, { coteNoteBascule, coteFleche });
 const BAS_KEY = 'mon-agenda-bas';
 let bas = []; try { bas = (JSON.parse(localStorage.getItem(BAS_KEY)) || []).filter(x => x && x.id && (x.t === 'note' || (x.t === 'page' && x.coll))); } catch (e) {}
 const basRetenir = () => { try { localStorage.setItem(BAS_KEY, JSON.stringify(bas)); } catch (e) {} };
-const basActif = () => !window.WIDGET_MODE && !isMobile();
+const basActif = () => !FEN && !window.WIDGET_MODE && !isMobile();
 // la fiche ou la note visible, fenêtre d'abord, sinon ce qui est à côté (la note dans sa colonne de Notes n'en fait pas partie)
 function basIci() {
   const e = filIci(); if (e) return e.t === 'page' || e.t === 'note' ? e : null;
@@ -18741,9 +18860,10 @@ function basDessine() {
   const b = $('basBar'); if (!b) return;
   const ici = basIci(), n = bas.length;
   bas = bas.filter(e => filExiste(e) && !filMeme(e, ici)); if (bas.length !== n) basRetenir();
-  const on = basActif() && bas.length > 0, avant = document.body.classList.contains('a-bas');
+  const reste = fenReste(), on = basActif() && bas.length + reste > 0, avant = document.body.classList.contains('a-bas');
   document.body.classList.toggle('a-bas', on);
-  const h = on ? bas.map((e, i) => { const [s, pt] = basStyle(e), nom = esc(filNom(e)); return `<span class="bas-o" style="${s}"><button type="button" class="bas-t" onclick="basRouvrir(${i})" title="Rouvrir « ${nom} »">${pt ? `<i style="background:${pt}"></i>` : ''}<span>${nom}</span></button><button type="button" class="bas-x" onclick="basOter(${i},event)" title="Enlever l'onglet" aria-label="Enlever l'onglet « ${nom} »">✕</button></span>`; }).join('') : '';
+  let h = on ? bas.map((e, i) => { const [s, pt] = basStyle(e), nom = esc(filNom(e)); return `<span class="bas-o" style="${s}"><button type="button" class="bas-t" onclick="basRouvrir(${i})" title="Rouvrir « ${nom} »">${pt ? `<i style="background:${pt}"></i>` : ''}<span>${nom}</span></button><button type="button" class="bas-x" onclick="basOter(${i},event)" title="Enlever l'onglet" aria-label="Enlever l'onglet « ${nom} »">✕</button></span>`; }).join('') : '';
+  if (on && reste) h += `<span class="bas-o"><button type="button" class="bas-t" onclick="fenMontrer()" title="Rouvrir la fenêtre">${ctxSvg(CTX_ICO.fen)}<span>Mes fiches (${reste})</span></button><button type="button" class="bas-x" onclick="fenVider()" title="Enlever l'onglet" aria-label="Enlever l'onglet « Mes fiches »">✕</button></span>`;
   if (h !== basVu) { b.innerHTML = basVu = h; }
   if (on) basPlacer();
   if (on !== avant) window.dispatchEvent(new Event('resize'));   // la page gagne ou perd la hauteur de la barre
@@ -18752,19 +18872,144 @@ function basPlacer() {   // appelé aussi quand la fiche de droite change de lar
   const s = document.querySelector('.sidebar').getBoundingClientRect(), p = $('pageOverlay').classList, v = p.contains('show') && p.contains('side') ? $('pageOverlay').querySelector('.page-panel').offsetWidth : document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0;
   $('basBar').style.left = Math.round(Math.max(0, s.right) + 14) + 'px'; $('basBar').style.right = v + 14 + 'px';
 }
-window.addEventListener('resize', () => { if (document.body.classList.contains('a-bas') !== (basActif() && bas.length > 0)) basDessine(); else if (bas.length) basPlacer(); });
+window.addEventListener('resize', () => { if (document.body.classList.contains('a-bas') !== (basActif() && bas.length + fenReste() > 0)) basDessine(); else if (document.body.classList.contains('a-bas')) basPlacer(); });
 $('basBar').addEventListener('wheel', e => { if (e.deltaY && !e.deltaX) { $('basBar').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 // une fiche s'ouvre, se ferme ou change de largeur à droite : la page glisse avec elle
-new MutationObserver(() => { coteGlisse(); if (bas.length) basPlacer(); }).observe($('pageOverlay'), { attributes: true, attributeFilter: ['class', 'style'] });
+new MutationObserver(() => { coteGlisse(); if (document.body.classList.contains('a-bas')) basPlacer(); }).observe($('pageOverlay'), { attributes: true, attributeFilter: ['class', 'style'] });
 window.addEventListener('resize', () => coteGlisse());
 Object.assign(window, { basReduire, basRouvrir, basOter });
+
+/* ---- Fenêtre « Mes fiches » (préfixe fen, 2027-01-01, ordinateur, maquette B) ----
+   Une seule fenêtre à part (adresse ?fiches), avec un onglet par fiche ou note envoyée. C'est la même app, réduite à la fiche :
+   les données passent d'une fenêtre à l'autre par le bloc « lien ». Liste des onglets : localStorage FEN_KEY = { l: [{t, coll, id}], a: actif }.
+   La fenêtre ouverte tient le verrou FEN_VERROU ; les agendas ouverts partagent FEN_AGENDA. Messages par fenCanal. */
+const FEN_KEY = 'mon-agenda-fiches', FEN_TAILLE = 'mon-agenda-fiches-taille', FEN_VERROU = 'mon-agenda-fiches', FEN_AGENDA = 'mon-agenda-principale';
+const FEN_RAMENER = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19H5v-5M5 19l8-8M7 10V6a1 1 0 011-1h10a1 1 0 011 1v10a1 1 0 01-1 1h-4"/></svg>';
+const fenLire = () => { try { const f = JSON.parse(localStorage.getItem(FEN_KEY)) || {}; return { l: (f.l || []).filter(x => x && x.id && (x.t === 'note' || (x.t === 'page' && x.coll))), a: f.a || 0 }; } catch (e) { return { l: [], a: 0 }; } };
+const fenEcrire = f => { try { localStorage.setItem(FEN_KEY, JSON.stringify({ l: f.l.map(({ t, coll, id }) => ({ t, coll, id })), a: f.a })); } catch (e) {} };
+const fenCanal = 'BroadcastChannel' in window ? new BroadcastChannel('mon-agenda-fenetres') : null;
+const fenTenu = async nom => { if (!navigator.locks) return false; const q = await navigator.locks.query(); return q.held.some(x => x.name === nom); };
+let fenRef = null, fenOuverte = true, fenNouv = false, fenVue = state.view, fenVuIci = null, fenRetenu = new Map(), fenBarre = '';
+const fenReste = () => FEN || fenOuverte ? 0 : fenLire().l.filter(filExiste).length;
+const fenClef = e => e.t + '|' + (e.coll || '') + '|' + e.id;
+function fenInit() { $$('.fen-b').forEach(b => { b.innerHTML = FEN ? FEN_RAMENER : ctxSvg(CTX_ICO.fen); b.title = FEN ? "Ramener dans l'agenda" : 'Ouvrir dans sa fenêtre'; b.setAttribute('aria-label', b.title); }); }
+function fenBouton() { if (FEN) fenRamener(); else fenEnvoyer(); }
+
+/* -- côté agenda -- */
+function fenOuvrirFenetre() {
+  let t = {}; try { t = JSON.parse(localStorage.getItem(FEN_TAILLE)) || {}; } catch (e) {}
+  const w = t.w || 780, h = t.h || Math.min(860, screen.availHeight - 60), x = t.x !== undefined ? t.x : screen.availLeft + screen.availWidth - w - 30, y = t.y !== undefined ? t.y : screen.availTop + 30;
+  fenRef = window.open(location.pathname + '?fiches', 'mon-agenda-fiches', `popup=yes,width=${w},height=${h},left=${x},top=${y}`);
+  return !!fenRef;
+}
+// met la fenêtre devant, ou l'ouvre. Renvoie false si le navigateur l'a bloquée.
+async function fenMontrer(dite) {
+  if (fenRef && !fenRef.closed) { fenRef.focus(); return true; }
+  if (await fenTenu(FEN_VERROU)) { if (dite) showToast('Ajoutée à la fenêtre « Mes fiches »'); return true; }
+  const ok = fenOuvrirFenetre();
+  if (ok) { fenOuverte = true; basDessine(); }
+  else showToast('Ton navigateur a bloqué la fenêtre. Autorise les fenêtres pour Mon Agenda, près de l\'adresse.', null, { ms: 8000 });
+  return ok;
+}
+async function fenEnvoyer(e) {
+  if (!basActif()) return;
+  const ici = basIci();
+  if (!e || filMeme(e, ici)) { if (!basReduire()) return; e = bas.pop(); basRetenir(); }   // même chemin que le trait : ce qui est écrit est enregistré
+  else bas = bas.filter(x => !filMeme(x, e));
+  basRetenir();
+  const f = fenLire(); let i = f.l.findIndex(x => filMeme(x, e)); if (i < 0) i = f.l.push(e) - 1; f.a = i; fenEcrire(f);
+  if (!(await fenMontrer(true))) { const g = fenLire(); g.l = g.l.filter(x => !filMeme(x, e)); g.a = 0; fenEcrire(g); bas.push(e); basRetenir(); }   // bloquée : la fiche reste à portée, en bas
+  basDessine();
+}
+function fenVider() { fenEcrire({ l: [], a: 0 }); basDessine(); }
+async function fenEtat() { const la = await fenTenu(FEN_VERROU); if (la !== fenOuverte) { fenOuverte = la; basDessine(); } }
+function fenPrendre(m) {
+  closeModals();
+  if (m.t === 'ramener') { bas = bas.filter(x => !filMeme(x, m.e)); bas.push(m.e); basRouvrir(bas.length - 1); }
+  else { state.view = m.v; cursor = parseYmd(m.jour); save(); render(); }
+}
+
+/* -- côté fenêtre -- */
+const fenActif = () => { const f = fenLire(); return f.l[f.a] || f.l[0] || null; };
+function fenRetenir() {   // onglet et défilement de la fiche qu'on quitte
+  const ici = filIci(); if (!ici || !fenVuIci || filPile.length || !filMeme(ici, fenVuIci)) return;
+  fenRetenu.set(fenClef(ici), { tab: ici.tab, edit: ici.edit, y: filDef(ici.t).map(x => x.scrollTop) });
+}
+function fenQuitter() { if (filVue('noteOverlay')) filNoteGarde(); Object.values(FIL_OV).forEach(id => $(id).classList.remove('show')); filPile.length = 0; fenVuIci = null; }
+function fenSync() {
+  if (!FEN) return;
+  const f = fenLire(), ici = filIci(), act = f.l[f.a];
+  // l'élément affiché a changé de nature (converti) : son onglet suit
+  if (act && !filExiste(act) && ici && ici.id && filExiste(ici) && !f.l.some(x => filMeme(x, ici))) f.l[f.a] = ici;
+  const garde = f.l.filter(filExiste), a = garde.findIndex(x => filMeme(x, act));
+  const neuf = { l: garde, a: a >= 0 ? a : Math.max(0, Math.min(f.a, garde.length - 1)) };
+  if (garde.length !== f.l.length || neuf.a !== f.a || f.l[f.a] !== act) fenEcrire(neuf);
+  const e = neuf.l[neuf.a];
+  if (!e) { if (fenVuIci || ici) fenQuitter(); }
+  else if (!document.querySelector('.overlay.show') || (fenVuIci && !filMeme(fenVuIci, e))) {
+    fenRetenir(); if (fenVuIci) fenQuitter();
+    fenVuIci = { t: e.t, coll: e.coll, id: e.id }; filPile.length = 0; filAller({ ...e, ...(fenRetenu.get(fenClef(e)) || {}) });
+  }
+  const html = `<div id="fenL" role="tablist">${neuf.l.map((x, i) => { const [s, pt] = basStyle(x), nom = esc(filNom(x)); return `<span class="bas-o ${i === neuf.a ? 'on' : ''}" style="${s}"><button type="button" role="tab" aria-selected="${i === neuf.a}" class="bas-t" onclick="fenAller(${i})" title="${nom}">${pt ? `<i style="background:${pt}"></i>` : ''}<span>${nom}</span></button><button type="button" class="bas-x" onclick="fenFermer(${i})" title="Fermer l'onglet" aria-label="Fermer l'onglet « ${nom} »">✕</button></span>`; }).join('')}</div><button type="button" class="icon-btn" onclick="fenPlus()" title="Ajouter une fiche" aria-label="Ajouter une fiche"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`;
+  if (html !== fenBarre) { const y = $('fenL') ? $('fenL').scrollLeft : 0; $('fenBar').innerHTML = fenBarre = html; $('fenL').scrollLeft = y; const on = $('fenL').querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  document.title = e ? filNom(e) + ' · Mes fiches' : 'Mes fiches';
+}
+function fenAller(i) { const f = fenLire(); if (i === f.a && filPile.length) { fenQuitter(); } f.a = i; fenEcrire(f); fenSync(); }
+function fenAjouter(e) { const f = fenLire(); let i = f.l.findIndex(x => filMeme(x, e)); if (i < 0) i = f.l.push(e) - 1; fenRetenir(); f.a = i; fenEcrire(f); fenSync(); }
+function fenFermer(i) {
+  const f = fenLire(), e = f.l[i]; if (!e) return;
+  if (i === f.a) fenQuitter();
+  fenRetenu.delete(fenClef(e)); f.l.splice(i, 1); if (i < f.a || f.a >= f.l.length) f.a = Math.max(0, f.a - 1);
+  fenEcrire(f); fenSync(); if (!f.l.length) window.close();
+}
+function fenPlus() { fenNouv = true; openGlobalSearch(); }
+async function fenVers(m) {
+  if (await fenTenu(FEN_AGENDA)) { fenCanal.postMessage({ ...m, n: uid() }); try { if (window.opener && !window.opener.closed) window.opener.focus(); } catch (e) {} return; }
+  if (m.t === 'ramener') { try { const l = JSON.parse(localStorage.getItem(BAS_KEY)) || []; l.push(m.e); localStorage.setItem(BAS_KEY, JSON.stringify(l)); } catch (e) {} }   // aucun agenda ouvert : on l'ouvre, la fiche l'attend en bas
+  window.open(location.pathname, '_blank');
+}
+async function fenRamener() {
+  const ici = filIci(), f = fenLire(), act = fenActif(); if (!act) return;
+  if (filVue('noteOverlay')) filNoteGarde();
+  const e = !filPile.length && ici ? { ...act, tab: ici.tab, edit: ici.edit, y: filDef(ici.t).map(x => x.scrollTop) } : { ...act };
+  await fenVers({ t: 'ramener', e }); fenFermer(f.l.findIndex(x => filMeme(x, act)));
+}
+// appelé à la place du dessin de la page
+function fenRender() {
+  if (state.view !== fenVue) { const v = state.view; state.view = fenVue; fenVers({ t: 'vue', v, jour: ymd(cursor) }); }   // « voir dans… » s'ouvre dans l'agenda
+  applyFavicon(); fenSync();
+}
+if (FEN) {
+  document.body.classList.add('fen');
+  // la croix de la fiche : revenir à la précédente, sinon fermer l'onglet
+  window.addEventListener('click', ev => {
+    const x = ev.target.closest && ev.target.closest('#pageOverlay [data-close], #noteOverlay [data-close]'); if (!x) return;
+    ev.preventDefault(); ev.stopPropagation(); if (filPile.length) filRetour(); else fenFermer(fenLire().a);
+  }, true);
+  window.addEventListener('pagehide', () => {
+    if (filVue('noteOverlay') && noteSale) filNoteGarde();
+    try { localStorage.setItem(FEN_TAILLE, JSON.stringify({ w: innerWidth, h: innerHeight, x: screenX, y: screenY })); } catch (e) {}
+    if (fenCanal) fenCanal.postMessage({ t: 'fermee' });
+  });
+}
+window.addEventListener('storage', e => { if (e.key === FEN_KEY) { if (FEN) fenSync(); else basDessine(); } });
+if (fenCanal) fenCanal.onmessage = async ev => {
+  const m = ev.data || {}; if (FEN || window.WIDGET_MODE || _partageSlug) return;
+  if (m.t === 'ouverte') fenEtat();
+  else if (m.t === 'fermee') setTimeout(fenEtat, 900);   // un rechargement la rouvre aussitôt
+  else if (m.t === 'ramener' || m.t === 'vue') {   // plusieurs agendas ouverts : un seul répond, de préférence celui qu'on voit
+    if (document.hidden) await new Promise(ok => setTimeout(ok, 200));
+    navigator.locks.request('fen-' + m.n, { ifAvailable: true }, async v => { if (!v) return; fenPrendre(m); await new Promise(ok => setTimeout(ok, 3000)); });
+  }
+};
+Object.assign(window, { fenBouton, fenMontrer, fenVider, fenAller, fenFermer, fenPlus });
 
 function render() {
   // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
   if (window.WIDGET_MODE) { renderWidget(); return; }
-  posAvant(); coteAvant();
+  if (!FEN) { posAvant(); coteAvant(); }
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
-  if (['week', 'days'].includes(state.view) && isMobile()) state.view = 'day';   // ni la vue « N jours » (choix de Clémence)
+  if (!FEN && ['week', 'days'].includes(state.view) && isMobile()) state.view = 'day';   // ni la vue « N jours » (choix de Clémence)
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
      l'accueil « Aujourd'hui » (simple et factuel), sur ordinateur le tableau de bord
      modulaire. L'aiguillage se fait au rendu (comme pour la vue Mois). */
@@ -18774,6 +19019,7 @@ function render() {
   document.documentElement.style.setProperty('--accent', state.accent);
   appliquerSuivi();
   document.documentElement.style.setProperty('--accent-soft', state.accent + '33');
+  if (FEN) { fenRender(); return; }
   $('appTitle').textContent = state.title;
   $('navTimeclock').textContent = tcName();   // nom choisi par l'utilisatrice
   // logo : l'image choisie, à défaut l'initiale du titre
@@ -27798,7 +28044,7 @@ window.openNotesFolder = openNotesFolder;
    reconstructions du canvas ne le détruisent pas et la frappe ne perd pas le focus. */
 let notesFilter = '__all__';   // '__all__'|'__fav__'|'__recent__'|'__nofolder__'|'__hidden__'| id de dossier
 let notesSel = null;           // note ouverte dans l'éditeur adossé (null = éditeur vide)
-function notes3Active() { return state.view === 'notes' && !isMobile(); }
+function notes3Active() { return !FEN && state.view === 'notes' && !isMobile(); }
 function isNoteDocked() { return $('noteOverlay').classList.contains('dockhost'); }
 function noteFlush() {
   // enregistre la note en cours (adossée ou plein écran) sans rien re-dessiner
@@ -33133,7 +33379,7 @@ const ICON_WIDE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 const ICON_NARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="1.5"/></svg>';
 function applyNoteMode() {
   const o = $('noteOverlay');
-  o.classList.toggle('doc', !!state.noteDoc && !o.classList.contains('en-cote'));
+  o.classList.toggle('doc', !FEN && !!state.noteDoc && !o.classList.contains('en-cote'));
   o.classList.toggle('reading', !!state.noteRead);
   $('noteZoomBtn').innerHTML = state.noteDoc ? ICON_SHRINK : ICON_EXPAND;
   $('noteZoomBtn').title = state.noteDoc ? 'Revenir à la petite fenêtre' : 'Ouvrir en grand, comme un document';
@@ -37042,7 +37288,7 @@ if ('serviceWorker' in navigator && navigator.serviceWorker) {
     const m = e.data || {};
     if (m.type === 'navigate' && m.go === 'habits') { state.view = 'habits'; save(); render(); }
     // l'app s'est ouverte depuis sa copie, et une version plus récente vient d'être rangée
-    else if (m.type === 'maj' && !window.WIDGET_MODE) showToast('Nouvelle version prête', () => location.reload(), { label: 'Mettre à jour', ms: 20000 });
+    else if (m.type === 'maj' && !window.WIDGET_MODE && !FEN) showToast('Nouvelle version prête', () => location.reload(), { label: 'Mettre à jour', ms: 20000 });
     else if (m.type === 'rappel-tache') rapSuite();
     else if (m.type === 'ouvrir' && (m.coll === 'events' || m.coll === 'tasks') && !window.WIDGET_MODE) rapOuvrir(m.coll, m.id);
     else if (m.type === 'habit-done') { if (applyHabitDone(m.habitId, m.date, m.time)) { save(); render(); } }
@@ -37091,7 +37337,7 @@ function rapAppliquer(r) {
   return `${nom} : reportée au ${ftDay(k)}`;
 }
 async function rapSuite() {
-  if (_partageSlug) return;   // page partagée : ce n'est pas l'app
+  if (_partageSlug || FEN) return;   // page partagée : ce n'est pas l'app ; fenêtre « Mes fiches » : l'agenda s'en charge
   if (rapOccupe) { rapEncore = true; return; }
   rapOccupe = true;
   try {
@@ -37717,7 +37963,7 @@ function togglePageMode() {
   save(); applyPageMode();
 }
 function applyPageMode() {
-  const side = state.pageMode === 'side' || cotePage();
+  const side = !FEN && state.pageMode === 'side' || cotePage();
   $('pageOverlay').classList.toggle('side', side);
   $('pageModeBtn').innerHTML = side ? ICON_MODAL : ICON_SIDE;
   $('pageModeBtn').title = side ? 'Afficher en fenêtre' : 'Afficher en panneau latéral';
@@ -37879,7 +38125,7 @@ function ftAdd(key) {
 function ftMenu(btn) {
   const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(cvType(coll, rec) ? [it('conv', 'Convertir en…')] : []), ...(isMobile() ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
+  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(cvType(coll, rec) ? [it('conv', 'Convertir en…')] : []), ...(isMobile() || FEN ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); } else if (v === 'del') deleteCurrentPage();
     else if (v === 'conv') setTimeout(() => openStyledMenu(btn, [{ label: 'Convertir en', items: cvChoix(coll, rec).map(k => it(k, CV[k][0])) }], cvType(coll, rec), k => cvConvertir(coll, id, k)), 0);
@@ -40270,6 +40516,7 @@ const CTX_ICO = {
   ouvrir: '<path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.480M336 64h112v112M224 288L440 72"/>',
   ok: '<path d="M416 128L192 384l-96-96"/>', demain: '<path d="M268 112l144 144-144 144M392 256H100"/>', date: 'calendrier', agenda: '<circle cx="256" cy="256" r="192"/>', prio: 'drapeau',
   dup: 'copie', non: '<circle cx="256" cy="256" r="200"/><path d="M114.580 114.580l282.840 282.840"/>', sup: 'corbeille', fav: 'etoile', dos: 'dossier', plus: '<path d="M256 112v288M400 256H112"/>',
+  fen: '<path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48M336 64h112v112M224 288L440 72"/>',
   cote: '<rect x="48" y="80" width="416" height="352" rx="48"/><path d="M304 80v352"/>',
   masquer: '<path d="M64 64l384 384M104 180c-28 24-48 52-56 76 30 80 112 144 208 144 32 0 62-7 89-19M198 121c18-6 38-9 58-9 96 0 178 64 208 144-10 26-29 52-54 74M214 214a60 60 0 0084 84"/>',
   voir: 'oeil', coul: 'palette', part: 'partage', relance: 'cloche', suite: '<path d="M184 112l144 144-144 144"/>', retour: '<path d="M328 112L184 256l144 144"/>',
@@ -40413,6 +40660,7 @@ function cvAppliquer(coll, id, vers, serie) {
       if (x.id === id) { dit = r.dit; nid = r.n.id; }
     });
     if (coll === 'projects') { if (projectFilter === id) projectFilter = null; if (reopenProjDetail === id) reopenProjDetail = null; if (pdProjId === id) pdProjId = null; }
+    if (FEN) { const f = fenLire(), i = f.l.findIndex(x => x.coll === coll && x.id === id); if (i >= 0) { f.l[i] = { t: 'page', coll: but, id: nid }; fenEcrire(f); } }   // l'onglet suit
     save(); render();
   } finally { histConv = ''; }
   if (gardee && but === 'projects') coteGarder(but, nid); else if (ouverte) openPage(but, nid);
@@ -40438,7 +40686,7 @@ const cvIco = k => k === 'session' ? ftSvg(FT_ICO.focus) : tbSvg(CV_ICO[k], 17);
 // groupes séparés par un trait ; [action, icône, texte, ouvre une liste]. Ce qui ne s'applique pas n'apparaît pas.
 function ctxGroupes(coll, o) {
   const dup = ['dup', 'dup', 'Dupliquer'], ouvrir = ['ouvrir', 'ouvrir', 'Ouvrir'], fin = [['sup', 'sup', 'Supprimer…']];
-  const aCote = coteLarge() ? [['cote', 'cote', coteEst(coll, o.id) ? 'Ne plus garder à côté' : 'Garder à côté']] : [];
+  const aCote = [...(coteLarge() ? [['cote', 'cote', coteEst(coll, o.id) ? 'Ne plus garder à côté' : 'Garder à côté']] : []), ...(basActif() ? [['fen', 'fen', 'Ouvrir dans sa fenêtre']] : [])];
   if (coll === 'tasks') return [
     [ouvrir, ...(o.cancelled ? [] : [['ok', 'ok', o.done ? 'Remettre à faire' : 'Terminer']]), ...(o.done ? [] : [['demain', 'demain', 'Reporter à demain'], ['date', 'date', o.due ? 'Changer la date…' : 'Choisir une date…']])],
     [['agenda', 'agenda', 'Agenda', 1], ['prio', 'prio', 'Priorité', 1], dup, CV_LIGNE, ...(o.done && !o.cancelled ? [] : [['non', 'non', o.cancelled ? 'Réactiver la tâche' : 'Ne sera pas fait']])], fin];
@@ -40534,6 +40782,7 @@ async function ctxFaire(act, v, { coll, id, x, y }) {
   else if (act === 'dos') { ctxNote(id, () => noteSendTo(id, v ? { type: 'folder', id: v } : { type: 'root' })); histMessage(m, v ? `Rangée dans « ${(folderById(v) || {}).name || 'Dossier'} »` : 'Sortie de son dossier'); }
   else if (act === 'masquer') { ctxNote(id, n => { n.hidden = !n.hidden; }); fini((ctxRec({ coll, id }) || {}).hidden ? 'Note masquée. Elle est dans « Masquées »' : 'Note réaffichée'); }
   else if (act === 'dup') { if (coll === 'notes' && editingNote === id && isNoteDocked()) noteFlush(); duplicateRecord(coll, id, false); histMessage(m, 'Copie ajoutée'); }
+  else if (act === 'fen') fenEnvoyer(coll === 'notes' ? { t: 'note', id } : { t: 'page', coll, id });
   else if (act === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); }
   else if (act === 'conv') cvConvertir(coll, id, v);
   else if (act === 'plus') { openModal('task'); $('fProj').value = id; syncDotSelects(); }
@@ -46127,7 +46376,16 @@ if (_partageSlug) {
   registerServiceWorker();  // fonctionne hors ligne, mise en cache
   // rafraîchit l'affichage toutes les 5 min (sauf si une fenêtre, p.ex. la connexion, est ouverte)
   setInterval(() => { if (!document.querySelector('.overlay.show')) render(); }, 5 * 60000);
+} else if (FEN) {
+  // fenêtre « Mes fiches » : la même app, réduite à ses fiches
+  fenInit();
+  if (navigator.locks) navigator.locks.request(FEN_VERROU, { mode: 'shared' }, () => { if (fenCanal) fenCanal.postMessage({ t: 'ouverte' }); return new Promise(() => {}); });
+  render();
+  histPhoto = histLire(); histRef = state;
+  initCloud();
 } else {
+  fenInit();
+  if (navigator.locks) { navigator.locks.request(FEN_AGENDA, { mode: 'shared' }, () => new Promise(() => {})); setTimeout(fenEtat, 400); }
   render();
   histPhoto = histLire(); histRef = state;   // point de départ de l'annulation
   initCloud();            // synchro : reprend la session, va chercher les changements de l'autre appareil
