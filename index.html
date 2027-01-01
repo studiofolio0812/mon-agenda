@@ -5355,6 +5355,7 @@
   .hw-jour span::first-letter { text-transform: uppercase; }
   .hw-tl .ev-checklist { margin-left: 120px; }
   .hw-tasks > .hf-fb { grid-column: 1 / -1; justify-self: start; } .hf-fb { width: fit-content; }
+  .hf-t { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 8px 2px 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }  .hf-t:hover { color: var(--text); } .hf-t b { font-weight: 500; font-variant-numeric: tabular-nums; } .hf-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .ev-checklist > .hf-t { color: var(--text-soft); font: 500 var(--t-call) var(--font-sans); }
   .wk-pan { padding: 14px 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .wk-av { display: flex; justify-content: space-between; gap: 10px; font-size: var(--t-call); }
   .wk-av span:last-child { color: var(--text-soft); }
@@ -19527,8 +19528,12 @@ function eventGridChecklistHtml(e) {
 // glisser = true : lignes attrapables une par une (Focus de l'accueil)
 /* Focus du jour, ordinateur : les tâches faites se rangent sous « Terminées N » (2027-01-01, l'accueil était trop long) */
 const hfOuv = new Set();   // ouvertes à la main, refermées au prochain chargement
-function hfVoir(cle, ev) { if (ev) ev.stopPropagation(); hfOuv.has(cle) ? hfOuv.delete(cle) : hfOuv.add(cle); render(); const b = document.querySelector(`.hf-fb[data-cle="${cle}"]`); if (b) b.focus({ preventScroll: true }); }
+function hfVoir(cle, ev) { if (ev) ev.stopPropagation(); hfOuv.has(cle) ? hfOuv.delete(cle) : hfOuv.add(cle); render(); const b = document.querySelector(`:is(.hf-fb, .hf-t)[data-cle="${cle}"]`); if (b) b.focus({ preventScroll: true }); }
 window.hfVoir = hfVoir;
+// titre repliable d'une partie ; ce qui est gardé : hf:faire, hf:retard = fermé, hf:venir = OUVERT (fermé au départ)
+function hfPlier(cle, ev) { if (ev) ev.stopPropagation(); plier(cle); const b = document.querySelector(`.hf-t[data-cle="${cle}"]`); if (b) b.focus({ preventScroll: true }); }
+window.hfPlier = hfPlier;
+const hfTitre = (cle, nom, n, ouvert, cls, fn) => `<button type="button" class="hf-t ${cls || ''}" data-cle="${cle}" aria-expanded="${ouvert}" onclick="${fn || 'hfPlier'}('${cle}',event)"><span class="sub-chev ${ouvert ? 'open' : ''}">${ICON_CHEV}</span>${nom} <b>${n}</b></button>`;
 const hfLigne = (cle, n) => n ? `<button type="button" class="et-fb hf-fb" data-cle="${cle}" aria-expanded="${hfOuv.has(cle)}" onclick="hfVoir('${cle}',event)"><span class="sub-chev ${hfOuv.has(cle) ? 'open' : ''}">${ICON_CHEV}</span>Terminées <b>${n}</b></button>` : '';
 function eventChecklistBlockHtml(e, glisser) {
   const tks = evLinkedTasks(e);
@@ -19538,7 +19543,8 @@ function eventChecklistBlockHtml(e, glisser) {
       <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
       <span class="evc-txt" onclick="openEdit('task','${t.id}',event)">${esc(t.title)}</span></div>`; };
   const finies = glisser ? tks.filter(t => t.done) : [], cle = 's-' + e.id;
-  return `<div class="ev-checklist">` + tks.filter(t => !finies.includes(t)).map(ligne).join('') + hfLigne(cle, finies.length) + (hfOuv.has(cle) ? finies.map(ligne).join('') : '') + `</div>`;
+  const reste = tks.filter(t => !finies.includes(t)), cf = 'f-' + e.id, titre = glisser && reste.length > 3, ferme = titre && hfOuv.has(cf);
+  return `<div class="ev-checklist">` + (titre ? hfTitre(cf, 'À faire', reste.length, !ferme, '', 'hfVoir') : '') + (ferme ? '' : reste.map(ligne).join('')) + hfLigne(cle, finies.length) + (hfOuv.has(cle) ? finies.map(ligne).join('') : '') + `</div>`;
 }
 
 function dayEntries(d, styled, opts) {
@@ -21896,8 +21902,8 @@ function hwFocus() {
   const evs = eventsOn(d), ok = t => !t.cancelled && !liees.has(t.id), ouv = homeFocusTasks().filter(ok);
   const jour = tasksOn(d).filter(ok).sort((a, b) => !!a.done - !!b.done || (a.dueTime || '99').localeCompare(b.dueTime || '99'));
   const late = auj ? ouv.filter(t => t.due < tk) : [], vus = late.slice(0, 3);
-  // aujourd'hui, s'il reste de la place : ce qui arrive ensuite
-  const suite = auj ? ouv.filter(t => t.due > tk).slice(0, Math.max(0, 5 - vus.length - jour.filter(t => !t.done).length)) : [];
+  // aujourd'hui : ce qui arrive dans les 7 prochains jours, replié au départ
+  const dans7 = ymd(addDays(new Date(), 7)), suite = auj ? ouv.filter(t => t.due > tk && t.due <= dans7).sort((a, b) => a.due.localeCompare(b.due) || (a.dueTime || '99').localeCompare(b.dueTime || '99')) : [];
   const tete = auj ? '' : `<div class="hw-jour"><span>${pwJour(d)}</span><button class="hw-cta" onclick="goToDay('${k}')">Ouvrir ce jour</button></div>`;
   if (!evs.length && !jour.length && !vus.length && !suite.length)
     return tete + hwEmpty(auj ? "Rien d'urgent aujourd'hui. Profites-en !" : 'Rien de prévu ce jour-là.', auj ? 'Planifier ma journée' : 'Ajouter une tâche', 'homePlanDay()');
@@ -21914,9 +21920,9 @@ function hwFocus() {
   if (jour.length || vus.length || suite.length) {
     const grip = (col, lbl) => `<span class="hw-grip" onmousedown="homeColResizeStart('${col}',event)"
       ondblclick="homeColReset('${col}',event)" title="Glisser pour ajuster la colonne ${lbl} · double-clic pour réinitialiser"></span>`;
-    const bloc = (titre, l, cls) => l.length ? `<div class="hw-tasks-h ${cls || ''}">${titre}</div>` + l.map(t => hwTaskRow(t, tk)).join('') : '';
+    const bloc = (cle, titre, l, cls, n) => { if (!l.length) return ''; const ouvert = cle === 'hf:venir' ? plie(cle) : !plie(cle); return `<div class="hw-tasks-h ${cls || ''}">${hfTitre(cle, titre, n || l.length, ouvert)}</div>` + (ouvert ? l.map(t => hwTaskRow(t, tk)).join('') : ''); };
     h += `<div class="hw-tasks" style="${homeColsStyle()}">
-      ${bloc('À faire', jour.filter(t => !t.done))}${hfLigne('j-' + k, jour.filter(t => t.done).length)}${hfOuv.has('j-' + k) ? jour.filter(t => t.done).map(t => hwTaskRow(t, tk)).join('') : ''}${bloc(late.length > 3 ? `En retard (3 sur ${late.length})` : 'En retard', vus, 'late')}${bloc('À venir', suite)}
+      ${bloc('hf:faire', 'À faire', jour.filter(t => !t.done))}${hfLigne('j-' + k, jour.filter(t => t.done).length)}${hfOuv.has('j-' + k) ? jour.filter(t => t.done).map(t => hwTaskRow(t, tk)).join('') : ''}${bloc('hf:retard', 'En retard', vus, 'late', late.length > 3 ? '3 sur ' + late.length : 0)}${bloc('hf:venir', 'À venir', suite)}
       <div class="hw-grips" aria-hidden="true"><span></span><span></span>${grip('projet', 'Projet')}${grip('agenda', 'Agenda')}${grip('prio', 'Priorité')}${grip('due', 'Échéance')}</div>
     </div>`;
   }
