@@ -6167,7 +6167,8 @@
   .mday-chips > *, .mmw-chips > * { flex: none; } .mday-chips > [hidden], .mmw-chips > [hidden] { display: none; }
   .mday-chips, .mmw-chips { min-height: 0; } .mweek, .mmw { overflow: hidden; }
   @media (min-width: 641px) { .month-grid { height: auto; min-height: 100%; } .tg-allday { box-shadow: 0 -10px 0 var(--bg); } }
-  @media (max-width: 640px) { .mmw-bar, .mm-pill { height: 16px; line-height: 16px; } .mm-pill { padding: 0 4px; } .mmw-chips { gap: 1px; padding: 1px 1px 0; } .mm-pmore { line-height: 15px; text-align: center; } }
+  @media (max-width: 640px) { .mm-grid { --ml: 18px; } .mmw { flex: none; height: calc(26px + 3 * var(--ml)); } .mmw-bar, .mm-pill { height: calc(var(--ml) - 2px); line-height: calc(var(--ml) - 2px); } .mm-pill { padding: 0 3px; text-overflow: clip; } .mmw-chips { gap: 2px; padding: 1px 1px 0; } .mm-pmore { height: calc(var(--ml) - 2px); line-height: calc(var(--ml) - 2px); text-align: center; } }
+  .mm-tache { color: var(--text); } .mm-tache i { display: inline-block; width: 8px; height: 8px; margin-right: 3px; border: 1.5px solid; border-radius: 50%; box-sizing: border-box; vertical-align: -.5px; } .mm-tache.finie { opacity: .5; text-decoration: line-through; }
 </style>
 </head>
 <body>
@@ -19025,6 +19026,7 @@ function mmHabitDots(d, k) {
 // événements d'un seul jour, non répétitifs ; les récurrents (work/food/transport) restent masqués.
 const mmSeuls = k => state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isBlockEv(e) && (!isRecurringEv(e) || isYearlyEv(e)))
     .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+const mmTaches = k => tasksOn(parseYmd(k)).sort((a, b) => !!(a.done || a.cancelled) - !!(b.done || b.cancelled) || (a.dueTime || '99').localeCompare(b.dueTime || '99'));
 function mmDayChips(k, p) {
   if (!p.vus && !p.reste) return '';
   const chip = e => {
@@ -19034,7 +19036,11 @@ function mmDayChips(k, p) {
       : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
     return `<span class="mm-pill" style="${style}" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${esc(e.title)}</span>`;
   };
-  const pills = mmSeuls(k).slice(0, p.vus).map(chip).join('');
+  const lt = lookDe('task'), tache = t => {
+    const fini = t.done || t.cancelled, c = taskStripe(t);
+    return `<span class="mm-pill mm-tache ${fini ? 'finie' : ''}" style="${lt.op || lt.contour ? taskStyle(t) : ''}" onclick="event.stopPropagation();openEdit('task','${t.id}',event)"><i style="border-color:${c};${t.done ? 'background:' + c : ''}"></i>${esc(t.title)}</span>`;
+  };
+  const pills = [...mmSeuls(k).map(chip), ...mmTaches(k).map(tache)].slice(0, p.vus).join('');
   return pills + (p.reste ? `<span class="mm-pmore" data-n="${p.reste}" onclick="event.stopPropagation();goToDay('${k}')">+${p.reste}</span>` : '');
 }
 
@@ -19078,8 +19084,8 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
     if (l < 0) { lignes.push([]); l = lignes.length - 1; }
     lignes[l].push([b.s, b.e]); b.lane = l;
   });
-  const plan = moisPlan(barres, days.map(d => mmSeuls(ymd(d)).length)), nLanes = plan.voie;
-  const rows = `auto ${nLanes ? `repeat(${nLanes}, 17px) ` : ''}1fr`;
+  const plan = moisPlan(barres, days.map(d => mmSeuls(ymd(d)).length + mmTaches(ymd(d)).length)), nLanes = plan.voie;
+  const rows = `auto ${nLanes ? `repeat(${nLanes}, var(--ml)) ` : ''}1fr`;
 
   let html = `<div class="mmw" style="grid-template-rows:${rows}">`;
   // fonds de jour (cible du tap pour sélectionner / ouvrir), sur toute la hauteur
@@ -19097,7 +19103,7 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
       <span class="${numCls}">${d.getDate()}</span>${mmHabitDots(d, k)}</div>`;
   });
   // barres continues multi-jours
-  barres.filter(b => b.lane < nLanes).forEach(b => {
+  plan.barres.forEach(b => {
     html += `<div class="mmw-bar ${b.cut.l ? 'cut-l' : ''} ${b.cut.r ? 'cut-r' : ''}"
       style="grid-column:${b.s + 1}/${b.e + 2};grid-row:${b.lane + 2};${b.style}"
       onclick="event.stopPropagation();${b.open}">${b.label}</div>`;
@@ -19142,14 +19148,13 @@ function renderMonthMobile() {
   wireItemDrag();
   sizeMonthGrid();
 }
-// La grille du mois remplit la hauteur restante de l'écran : le détail du jour passe sous
-// la ligne de flottaison (on le voit en scrollant une fois), demandé le 2026-12-27.
+// Chaque case a la hauteur de ses trois lignes (01/01/2027) ; la ligne grandit un peu (17 à 20 px) si l'écran a la place.
 function sizeMonthGrid() {
   const g = document.querySelector('.mm-grid');
   if (!g) return;
   const top = g.getBoundingClientRect().top + canvas.scrollTop;   // mesuré comme si la page était en haut
-  const h = Math.max(300, window.innerHeight - top - 4);
-  g.style.height = h + 'px';
+  const nav = document.querySelector('.tabbar'), place = (window.innerHeight - top - (nav && nav.offsetHeight ? window.innerHeight - nav.getBoundingClientRect().top + 6 : 4)) / 6;
+  g.style.setProperty('--ml', Math.max(17, Math.min(20, Math.floor((place - 27) / 3))) + 'px');
   moisAjuster();
 }
 // recalage à la rotation / redimensionnement quand on est sur la vue Mois mobile
@@ -19511,7 +19516,7 @@ function renderMonth() {
     });
 
     // les barres continues
-    barres.filter(b => b.lane < nLanes).forEach(b => {
+    plan.barres.forEach(b => {
       html += `<div class="mbar ${b.cut.l ? 'cut-l' : ''} ${b.cut.r ? 'cut-r' : ''}" ${DRAG_ATTR}
         data-drag-kind="${b.kind}" data-drag-id="${b.id}"
         style="grid-column:${b.s + 1}/${b.e + 2};grid-row:${b.lane + 2};${b.style}"
@@ -19746,15 +19751,24 @@ const BANDE_MAX = 3;
 let adTout = false;
 function adDeplier() { adTout = !adTout; render(); }
 window.adDeplier = adDeplier;
-/* Vue Mois : une case = trois lignes en tout, « +N » compris. Si un jour déborde, la semaine ne garde qu'une barre
-   longue pour que les événements du jour restent lisibles. seuls[i] = nombre d'éléments d'un seul jour. */
+/* Vue Mois : une case = trois lignes en tout, « +N » compris, décidé jour par jour : tout si ça tient, sinon une barre
+   longue + un élément du jour + « +N » (deux barres s'il n'y a rien d'autre). Une barre cachée un jour reprend le
+   lendemain (barres = morceaux à dessiner). seuls[i] = nombre d'éléments d'un seul jour. */
 function moisPlan(barres, seuls) {
-  const sous = (i, max) => barres.reduce((m, b) => b.lane < max && b.s <= i && i <= b.e ? Math.max(m, b.lane + 1) : m, 0), voies = barres.reduce((m, b) => Math.max(m, b.lane + 1), 0);
-  const voie = seuls.some((n, i) => n && sous(i, 99) + n > BANDE_MAX) ? Math.min(voies, 1) : voies > BANDE_MAX ? BANDE_MAX - 1 : voies;
-  return { voie, jours: seuls.map((n, i) => {
-    const haut = sous(i, voie), caches = barres.filter(b => b.lane >= voie && b.s <= i && i <= b.e).length, libre = BANDE_MAX - haut;
+  const du = i => barres.filter(b => b.s <= i && i <= b.e), haut = (i, v) => du(i).reduce((m, b) => b.lane < v ? Math.max(m, b.lane + 1) : m, 0);
+  const voies = seuls.map((n, i) => haut(i, 99) + n <= BANDE_MAX ? BANDE_MAX : n ? 1 : BANDE_MAX - 1);
+  const morceaux = [];
+  barres.forEach(b => {
+    for (let i = b.s, m = null; i <= b.e; i++) {
+      if (b.lane >= voies[i]) { m = null; continue; }
+      if (m) m.e = i; else morceaux.push(m = { ...b, s: i, e: i });
+      m.cut = { l: m.s > b.s || b.cut.l, r: m.e < b.e || b.cut.r };
+    }
+  });
+  return { barres: morceaux, voie: morceaux.reduce((m, b) => Math.max(m, b.lane + 1), 0), jours: seuls.map((n, i) => {
+    const h = haut(i, voies[i]), caches = du(i).filter(b => b.lane >= voies[i]).length, libre = BANDE_MAX - h;
     const vus = n <= libre && !caches ? n : Math.min(n, libre - 1);
-    return { haut, vus, reste: n - vus + caches };
+    return { haut: h, vus, reste: n - vus + caches };
   }) };
 }
 // téléphone : heures resserrées d'office, « Heures larges » dans le menu des vues
