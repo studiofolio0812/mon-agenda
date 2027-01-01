@@ -422,6 +422,7 @@
   /* ---- Notes ---- */
   .note-title-input { flex: 1; border: none; font-size: var(--t-t2b); font-weight: 700; background: transparent; color: var(--text); padding: 2px 4px; }
   .note-title-input:focus { outline: none; }
+  textarea.note-title-input { resize: none; overflow: hidden; min-height: 0; margin: 0; font-family: inherit; line-height: 1.3; field-sizing: content; overflow-wrap: anywhere; }
   .note-toolbar { display: flex; align-items: center; gap: 4px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
   .nt-btn { width: 30px; height: 28px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: var(--t-call); display: grid; place-items: center; }
   .nt-btn:hover { background: var(--surface-2); }
@@ -475,8 +476,8 @@
   .radar-row { display: flex; align-items: center; gap: 9px; padding: 7px 4px; border-top: 1px solid var(--border); cursor: pointer; }
   .radar-row:first-of-type { border-top: none; }
   .radar-row:hover { background: var(--surface); border-radius: 7px; }
-  .radar-name { font-size: var(--t-corps); flex: none; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .radar-why { font-size: var(--t-note); color: #b4544f; flex: 1; min-width: 0; }
+  .radar-name { font-size: var(--t-corps); flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .radar-why { font-size: var(--t-note); color: #b4544f; flex: 1 0 auto; max-width: 60%; }
   .note-card-date { font-size: var(--t-note); color: var(--text-faint); flex: none; }
   .grp-edit { background: none; border: none; color: var(--text-faint); cursor: pointer; margin-left: 6px; display: inline-flex; }
   .grp-edit:hover { color: var(--accent); }
@@ -1590,7 +1591,8 @@
     display: grid; place-items: center; font-size: 9px; color: #fff; line-height: 1; }
   .habit-time { font-variant-numeric: tabular-nums; font-weight: 500; }
   .habit-name { overflow: hidden; text-overflow: ellipsis; }
-  .tg-habit { position: absolute; left: 2px; right: 2px; z-index: 3; }
+  .tg-habit { position: absolute; left: 2px; right: 2px; z-index: 3; container-type: inline-size; }
+  @container (max-width: 130px) { .habit-chip .habit-time { display: none; } }
   /* habitudes en points compacts, alignées dans le coin haut-droit de la case */
   .mday-habits { display: inline-flex; align-items: center; gap: 3px; overflow: hidden; justify-content: flex-end; }
   .habit-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; background: transparent; cursor: pointer; flex: none; }
@@ -2589,7 +2591,7 @@
   .hplan-person-x:hover { color: var(--text); }
   .hplan-person-fixed { background: #f3faf5; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
   :root[data-theme="dark"] .hplan-person-fixed { background: #1e2b22; }
-  .hplan-av-help { background: #5fb37a !important; color: #fff !important; font-size: var(--t-note) !important; font-weight: 600; }
+  .hplan-av-help { width: auto !important; min-width: 0; padding: 0 8px; border-radius: 999px !important; flex: none; height: 24px !important; background: #5fb37a !important; color: #fff !important; font-size: var(--t-note) !important; font-weight: 600; }
   .hplan-addsel { margin-top: 10px; font: inherit; padding: 7px 11px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-soft); }
   .hplan-rdv-date { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-call); color: var(--text); margin-bottom: 4px; text-transform: none; letter-spacing: 0; }
   .hplan-rdv-date input { font: inherit; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
@@ -3628,7 +3630,8 @@
     font-size: var(--t-note); font-weight: 500; color: var(--text); cursor: grab;
     display: flex; align-items: center; gap: 5px; overflow: hidden; box-shadow: var(--shadow-sm);
   }
-  .ad-bar .ad-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+  .ad-bar .ad-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; min-width: 0; }
+  .ad-bar .ad-lbl > * { display: inline-block; vertical-align: middle; margin-right: 5px; }
   .ad-bar .ad-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
   /* trois langages visuels : événement = aplat plein · tâche = fond blanc + bande à gauche
      · projet = contour coloré + fond de la même teinte en plus clair */
@@ -4952,8 +4955,6 @@
     /* Neutre et cohérent avec le reste de l'app ; touches ludiques gardées (post-its colorés, confettis) */
     --ar-ink: var(--text); --ar-ink-soft: var(--text-soft); --ar-card: var(--surface); --ar-bd: var(--border);
     --ar-accent: var(--accent); --ar-accent-soft: var(--accent-soft);
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: 20px; padding: 18px 18px 28px; margin-top: 4px;
   }
   .ar-space .ar-h1, .ar-space .ar-grp-t, .ar-space .ar-lbl, .ar-space .ar-card-year,
   .ar-space .ar-top-year, .ar-space .ar-step-lbl, .ar-space .ar-dom-n, .ar-space .ar-word-v,
@@ -5757,9 +5758,10 @@
   .tl-et .tl-lbl { white-space: nowrap; pointer-events: none; }
   .tl-et i { position: absolute; top: 0; bottom: 0; width: 7px; max-width: 33%; cursor: ew-resize; } .tl-et i[data-g="g"] { left: 0; } .tl-et i[data-g="d"] { right: 0; }
   .tl-sans { position: relative; z-index: 1; top: 5px; left: 8px; height: 24px; padding: 0 10px; border: 1px dashed var(--c); border-radius: 99px; background: var(--surface); color: var(--text-soft); font: 400 var(--t-note) var(--font-sans); cursor: pointer; }
-  .pm-l { display: grid; gap: 10px; margin-top: 12px; }
+  .pm-l { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .pm { padding: 10px 12px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .pm-h { display: flex; align-items: center; gap: 4px; } .pm-h .et-b { width: 36px; height: 36px; margin-left: -8px; }
+  .pm-h .et-n { flex: none; } .pm-h .tl-oeil { width: 36px; height: 36px; margin: 0 -8px 0 0; } .pm-t .etq { max-width: 100%; box-sizing: border-box; }
   .pm-t { flex: 1; min-width: 0; display: flex; min-height: 36px; align-items: center; padding: 0; border: 0; background: none; text-align: left; }
   .pm .pj-bar { margin: 4px 0 6px; }
   .pm-e { border-top: 1px solid var(--border); } .pm-e:first-of-type { margin-top: 10px; } .pj-info + .pm-e { margin-top: 10px; }
@@ -5906,6 +5908,26 @@
   @keyframes feuilleMonte { from { transform: translateY(100%); } to { transform: none; } }
   @media (prefers-reduced-motion: reduce) {
     .overlay > div, .qa-sheet { animation: none !important; transition: none !important; }
+  }
+  /* ---------- Téléphone : défauts d'affichage relevés le 01/01/2027 ---------- */
+  @media (max-width: 640px) {
+    .health-card-title:has(> button) { display: flow-root; } .health-card-title .health-card-hint { display: block; margin: 2px 0 0; }
+    .health-card-title > button { float: none; margin: 8px 6px 0 0; vertical-align: top; }
+    .health-card-title:has(> .hr-expand) { position: relative; padding-right: 48px; } .health-card-title > .hr-expand { position: absolute; top: -4px; right: 0; margin: 0; }
+    .hr-expand { width: 40px; height: 36px; } .hr-quad-help-btn, .spectrum-sens-btn { min-height: 36px; }
+    .hcn-modes { flex-wrap: wrap; } .hcn-mode { min-height: 36px; } .hcn-arrow { width: 40px; height: 40px; } .hrpt-actions .btn { min-height: 40px; }
+    .htrend-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .htrend-tab { flex: none; }
+    .tbl-table.liste tr.tbl-row { gap: 0 7px; } .liste .tbl-row > td { order: 3; } .liste .tbl-row > .tbl-title { order: 1; } .liste .tbl-row > td:has(> .tbl-date), .liste .tbl-row > td:has(> .prio-pill) { order: 2; }
+    .liste .tbl-row .tbl-date, .liste .tbl-row .tbl-cell { min-height: 36px; } .liste .tbl-row .tbl-date { padding: 0; border: 0; min-width: 0; } .liste .tbl-date::-webkit-calendar-picker-indicator { display: none; }
+    .tsk-l { position: relative; } .tsk-i > .tsk-m { position: absolute; top: 3px; right: 0; width: 34px; height: 34px; } .tsk-i > .tsk-m:has(+ .tsk-m) { right: 34px; }
+    .tsk-l:has(> .tsk-i > .tsk-m) > .tsk-t { margin-right: 34px; } .tsk-l:has(> .tsk-i > .tsk-m + .tsk-m) > .tsk-t { margin-right: 68px; }
+    .tsk-l:has(> .tsk-i > .tsk-m) > button.pt-v { margin-right: 34px; } .tsk-l:has(> .tsk-i > .tsk-m + .tsk-m) > button.pt-v { margin-right: 68px; } .tsk-l:has(> button.pt-v) > .tsk-t { margin-right: 0 !important; }
+    .ht { grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 4px 12px 8px; } .ht-r > span:first-child:empty { display: none; }
+    .ht-n { grid-column: 1 / -1; min-height: 0; padding: 10px 0 2px; } .ht-c { border-top: 0; min-height: 44px; } .ht-c .hs-cell { width: 28px; height: 28px; }
+    .cat-eye, .cat-edit, .cat-add { min-width: 36px; min-height: 36px; display: grid; place-items: center; padding: 0; } .cat-row { gap: 4px; }
+    .ko-lang, .ko-chip, .ko-vrate, .ko-pp-zone, .ko-rom-toggle { min-height: 36px; }
+    .ko-say { position: relative; } .ko-say::before { content: ''; position: absolute; inset: -11px -9px; }
+    .hplan-call { padding: 9px 16px; } .hm-link { min-height: 32px; }
   }
 </style>
 </head>
@@ -6378,7 +6400,7 @@
       <button class="icon-btn hidden" id="noteBackBtn" title="Revenir à la note parente">←</button>
       <button class="icon-btn note-fav-btn" id="noteFavBtn" title="Mettre en favori">☆</button>
       <button class="icon-btn note-ico-btn" id="noteIconBtn" title="Icône de la note"></button>
-      <input id="noteTitle" class="note-title-input" placeholder="Titre de la note" autocomplete="off">
+      <textarea id="noteTitle" class="note-title-input" rows="1" placeholder="Titre de la note" aria-label="Titre de la note" autocomplete="off"></textarea>
       <button class="icon-btn" title="Modèles" onclick="openTplMenu(this,'note')"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></button>
       <button class="icon-btn" id="noteReadBtn" title="Aperçu"></button>
       <button class="icon-btn" id="noteZoomBtn" title="Ouvrir en grand"></button>
@@ -24985,8 +25007,15 @@ function cycleBandsSvg(days, leftAt, rightAt, yTop, yBottom) {
 }
 
 // ---- HUMEUR : courbe lissée, points colorés, coupure sur les jours non renseignés ----
+/* Largeur de dessin des graphiques : au téléphone le dessin est affiché à sa taille, les textes restent lisibles. */
+const hcW = () => isMobile() ? 340 : 860;
+function hcDate(i, n) {
+  if (i === n - 1) return true;
+  const pas = Math.max(5, isMobile() ? Math.ceil(n / 30) * 5 : 5);
+  return i % pas === 0 && (!isMobile() || n < 8 || n - 1 - i >= pas * .8);
+}
 function healthMoodChartHtml(days) {
-  const n = days.length, W = 860, H = 190, x0 = 74, x1 = 846, top = 20, bottom = 150;
+  const n = days.length, W = hcW(), H = 190, x0 = 74, x1 = W - 14, top = 20, bottom = 150;
   const step = n > 1 ? (x1 - x0) / (n - 1) : 0;
   const xAt = i => x0 + i * step;
   const yMood = v => bottom - (v + 3) * ((bottom - top) / 6);
@@ -25000,7 +25029,7 @@ function healthMoodChartHtml(days) {
     if (!p || i === pts.length - 1) { if (seg.length > 1) paths += `<path d="${smoothPath(seg)}" class="hc-line"/>`; seg = []; }
   });
   const dots = pts.filter(Boolean).map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="${dotOf(p.color)}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(fmtDateShort(p.d))} · ${esc(moodInfo(p.mood).label)}</title></circle>`).join('');
-  const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
+  const labels = days.map((d, i) => { if (!hcDate(i, n)) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
   const yLabels = `<text x="${x0 - 8}" y="${yMood(3) + 3}" class="hc-axis" text-anchor="end">Hypomanie</text>
     <text x="${x0 - 8}" y="${yMood(0) + 3}" class="hc-axis" text-anchor="end">Stable</text>
     <text x="${x0 - 8}" y="${yMood(-3) + 3}" class="hc-axis" text-anchor="end">Dépression</text>`;
@@ -25009,7 +25038,7 @@ function healthMoodChartHtml(days) {
 
 // ---- SOMMEIL : barres colorées selon la durée, zone idéale 7-9h, moyenne, repères d'heures ----
 function healthSleepChartHtml(days) {
-  const n = days.length, W = 860, H = 190, x0 = 44, x1 = 850, top = 16, base = 150, MAXH = 12;
+  const n = days.length, W = hcW(), H = 190, x0 = 44, x1 = W - 10, top = 16, base = 150, MAXH = 12;
   const step = (x1 - x0) / n;
   const barW = Math.min(20, step * 0.6);
   const yAt = h => base - Math.min(h, MAXH) / MAXH * (base - top);
@@ -25028,13 +25057,13 @@ function healthSleepChartHtml(days) {
   }).join('');
   const avg = sleeps.length ? sleeps.reduce((a, b) => a + b, 0) / sleeps.length : null;
   const avgLine = avg != null ? `<line x1="${x0}" y1="${yAt(avg)}" x2="${x1}" y2="${yAt(avg)}" class="hc-avg"/><text x="${x1}" y="${yAt(avg) - 4}" class="hc-axis" text-anchor="end">moy. ${avg.toFixed(1)}h</text>` : '';
-  const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); const x = x0 + i * step + step / 2; return `<text x="${x}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
+  const labels = days.map((d, i) => { if (!hcDate(i, n)) return ''; const dd = parseYmd(d); const x = x0 + i * step + step / 2; return `<text x="${x}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="hc-sleep">${bands}${zone}${grid}${bars}${avgLine}${labels}</svg>`;
 }
 
 // ---- HUMEUR + ÉNERGIE : deux courbes superposées (valence −5..+5 et activation 0..10) ----
 function healthMoodEnergyChartHtml(days) {
-  const n = days.length, W = 860, H = 210, x0 = 40, x1 = 824, top = 20, bottom = 168;
+  const n = days.length, W = hcW(), H = 210, x0 = 40, x1 = W - (isMobile() ? 18 : 36), top = 20, bottom = 168;
   const step = n > 1 ? (x1 - x0) / (n - 1) : 0;
   const xAt = i => x0 + i * step;
   const yHum = v => bottom - (v + 5) * ((bottom - top) / 10);   // −5..+5
@@ -25053,7 +25082,7 @@ function healthMoodEnergyChartHtml(days) {
   const yLab = `<text x="${x0 - 6}" y="${yHum(5) + 3}" class="hc-axis" text-anchor="end">+5</text>
     <text x="${x0 - 6}" y="${yHum(0) + 3}" class="hc-axis" text-anchor="end">0</text>
     <text x="${x0 - 6}" y="${yHum(-5) + 3}" class="hc-axis" text-anchor="end">−5</text>`;
-  const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
+  const labels = days.map((d, i) => { if (!hcDate(i, n)) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
   const legend = `<g class="hc-legend"><circle cx="${x0 + 6}" cy="10" r="4" fill="var(--cs-haut)"/><text x="${x0 + 15}" y="13" class="hc-axis">Humeur</text><circle cx="${x0 + 92}" cy="10" r="4" fill="var(--cs-ene)"/><text x="${x0 + 101}" y="13" class="hc-axis">Énergie</text></g>`;
   if (!humPts.some(Boolean) && !enePts.some(Boolean)) return `<div class="hc-corr-empty">Renseigne ton humeur et ton énergie du jour : les deux courbes se rempliront ici.</div>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="hc-moodene">${bands}${grid}${events}${yLab}${legend}${humLine}${eneLine}${humDots}${eneDots}${labels}</svg>`;
@@ -25063,7 +25092,7 @@ function healthMoodEnergyChartHtml(days) {
 function healthQuadrantChartHtml(days) {
   const pts = [];
   days.forEach((k, idx) => { const l = healthLogFor(k); if (l && l.moodVal != null && l.energy != null) pts.push({ mood: l.moodVal, energy: l.energy, d: k, idx }); });
-  const W = 520, H = 380, x0 = 40, x1 = 500, top = 24, bottom = 336;
+  const tel = isMobile(), W = tel ? 340 : 520, H = tel ? 330 : 380, x0 = tel ? 6 : 40, x1 = W - (tel ? 6 : 20), top = 24, bottom = H - 44;
   const xAt = m => x0 + (m + 5) / 10 * (x1 - x0);
   const yAt = e => bottom - e / 10 * (bottom - top);
   const midX = xAt(0), midY = yAt(5);
@@ -25083,8 +25112,8 @@ function healthQuadrantChartHtml(days) {
   const axisLabels = `
     <text x="${x1}" y="${midY - 6}" class="hc-axis" text-anchor="end">Agréable →</text>
     <text x="${x0}" y="${midY - 6}" class="hc-axis" text-anchor="start">← Désagréable</text>
-    <text x="${midX + 6}" y="${top + 10}" class="hc-axis" text-anchor="start">Énergie haute</text>
-    <text x="${midX + 6}" y="${bottom - 4}" class="hc-axis" text-anchor="start">Énergie basse</text>`;
+    <text x="${midX}" y="${top - 8}" class="hc-axis" text-anchor="middle">Énergie haute</text>
+    <text x="${midX}" y="${bottom + 18}" class="hc-axis" text-anchor="middle">Énergie basse</text>`;
   // points : les plus récents plus opaques et plus gros ; le dernier entouré
   const nP = pts.length;
   const dots = pts.map((p, i) => {
@@ -25289,7 +25318,7 @@ function healthQuadHelpHtml() {
 
 // ---- TRAITEMENT + CYCLE : deux rangées de pastilles alignées sur les jours ----
 function healthCycleMedChartHtml(days) {
-  const n = days.length, W = 860, H = 104, x0 = 74, x1 = 846, Y_MED = 20, Y_CYCLE = 82;
+  const n = days.length, W = hcW(), H = 104, x0 = 74, x1 = W - 14, Y_MED = 20, Y_CYCLE = 82;
   const step = n > 1 ? (x1 - x0) / (n - 1) : 0;
   const xAt = i => x0 + i * step;
   const bands = cycleBandsSvg(days, i => Math.max(x0, xAt(i) - step / 2), j => Math.min(x1, xAt(j) + step / 2), 6, 94);
@@ -25304,7 +25333,7 @@ function healthCycleMedChartHtml(days) {
     }).join('');
   }).join('');
   const cycles = days.map((d, i) => { const l = healthLogFor(d); if (!l || !l.cycle) return ''; const cx = xAt(i); return `<path d="M${cx},${Y_CYCLE - 5} C${cx + 3.6},${Y_CYCLE - 1} ${cx + 3.6},${Y_CYCLE + 4} ${cx},${Y_CYCLE + 4} C${cx - 3.6},${Y_CYCLE + 4} ${cx - 3.6},${Y_CYCLE - 1} ${cx},${Y_CYCLE - 5} Z" class="hc-cycle"><title>${esc(fmtDateShort(d))} · règles</title></path>`; }).join('');
-  const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
+  const labels = days.map((d, i) => { if (!hcDate(i, n)) return ''; const dd = parseYmd(d); return `<text x="${xAt(i)}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="hc-cm">${bands}
     <text x="${x0 - 8}" y="${Y_MED + 3}" class="hc-axis" text-anchor="end">Traitement</text>
     <text x="${x0 - 8}" y="${Y_CYCLE + 3}" class="hc-axis" text-anchor="end">Cycle</text>
@@ -25317,7 +25346,7 @@ function healthMoodSleepChartHtml(days) {
   const pts = [];
   days.forEach(k => { const l = healthLogFor(k); if (l && l.moodVal != null && l.sleepHours != null) pts.push({ sleep: l.sleepHours, mood: l.moodVal, d: k }); });
   if (pts.length < 3) return `<div class="hc-corr-empty">Il faut au moins 3 jours avec humeur <b>et</b> sommeil notés sur la période pour dessiner la tendance. Continue à remplir, elle apparaîtra toute seule.</div>`;
-  const W = 860, H = 220, x0 = 74, x1 = 846, top = 18, bottom = 172, MAXH = 12;
+  const W = hcW(), H = 220, x0 = 74, x1 = W - 14, top = 18, bottom = 172, MAXH = 12;
   const xAt = h => x0 + Math.min(Math.max(h, 0), MAXH) / MAXH * (x1 - x0);
   const yAt = m => bottom - (m + 5) * ((bottom - top) / 10);
   let grid = '';
@@ -25404,7 +25433,7 @@ function healthScheduleChartHtml(days) {
   if (have.length < 2) {
     return `<div class="hc-corr-empty">Renseigne l'heure de <b>coucher</b> et de <b>lever</b> dans « Ma nuit » (onglet Aujourd'hui) sur quelques jours : tu verras ici si tes horaires sont réguliers.</div>`;
   }
-  const n = days.length, W = 860, H = 210, x0 = 54, x1 = 850, top = 20, base = 176, MAXX = 1080;
+  const n = days.length, W = hcW(), H = 210, x0 = 54, x1 = W - 10, top = 20, base = 176, MAXX = 1080;
   const step = (x1 - x0) / n;
   const barW = Math.min(16, step * 0.6);
   const yAt = mn => top + Math.min(mn, MAXX) / MAXX * (base - top);
@@ -25424,7 +25453,7 @@ function healthScheduleChartHtml(days) {
     ? `<line x1="${x0}" y1="${yAt(medBed)}" x2="${x1}" y2="${yAt(medBed)}" class="hc-avg"/><text x="${x1}" y="${yAt(medBed) - 4}" class="hc-axis" text-anchor="end">coucher médian</text>
        <line x1="${x0}" y1="${yAt(medWake)}" x2="${x1}" y2="${yAt(medWake)}" class="hc-avg"/><text x="${x1}" y="${yAt(medWake) + 12}" class="hc-axis" text-anchor="end">lever médian</text>`
     : '';
-  const labels = days.map((d, i) => { if (i % 5 !== 0 && i !== n - 1) return ''; const dd = parseYmd(d); const x = x0 + i * step + step / 2; return `<text x="${x}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
+  const labels = days.map((d, i) => { if (!hcDate(i, n)) return ''; const dd = parseYmd(d); const x = x0 + i * step + step / 2; return `<text x="${x}" y="${H - 6}" class="hc-label" text-anchor="middle">${dd.getDate()} ${MONTHS_SHORT[dd.getMonth()]}</text>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="hc-sched">${grid}${medLines}${bars}${labels}</svg>`;
 }
 // lecture en clair de la régularité (amplitude du coucher)
@@ -25484,7 +25513,7 @@ function healthCycleMoodChartHtml(days) {
   const pts = [];
   days.forEach(d => { const l = healthLogFor(d); if (l && l.moodVal != null) { const cd = cycleDayOf(d); if (cd != null && cd <= span + 2) pts.push({ cd: Math.min(cd, span), mood: l.moodVal, d }); } });
   if (pts.length < 3) return `<div class="hc-corr-empty">Encore un peu de patience : il faut quelques journées d'humeur notées sur un cycle pour dessiner ça.</div>`;
-  const W = 860, H = 210, x0 = 74, x1 = 846, top = 18, bottom = 168;
+  const W = hcW(), H = 210, x0 = 74, x1 = W - 14, top = 18, bottom = 168;
   const xAt = cd => x0 + (cd - 1) / Math.max(1, span - 1) * (x1 - x0);
   const yAt = m => bottom - (m + 5) * ((bottom - top) / 10);
   const ovDay = Math.max(periodLen + 2, span - 14);
@@ -27891,9 +27920,9 @@ window.obHaut = obHaut;
 function objCardHtml(o) {
   const col = tlTeinte(o), pr = objProgress(o), pal = opListe(o), faits = pal.filter(opFait).length;
   const retard = o.due && o.due < ymd(new Date()) && !o.done;
-  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(cjDate(o.due))}</span>` : '', pal.length ? `${faits} palier${faits > 1 ? 's' : ''} sur ${pal.length}` : '', pr.pct != null ? pr.pct + ' %' : ''].filter(Boolean).join(' · ');
+  const ligne = [o.due ? `<span class="${retard ? 'late' : ''}">Pour le ${esc(cjDate(o.due))}</span>` : '', pal.length ? `${faits} palier${faits > 1 ? 's' : ''} sur ${pal.length}` : ''].filter(Boolean).join(' · ');
   return `<div class="obj-card ${o.done ? 'done' : ''}">
-    <div class="ob-h"><div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}${o.target ? `<div class="ob-s">${esc(o.target)}</div>` : ''}</div><button class="ob-x" onclick="cjMenu('${o.id}',this)" aria-label="Options : ${esc(o.title || 'Sans titre')}">${OB_POINTS}</button></div>
+    <div class="ob-h">${pr.pct != null ? `<div class="obj-ring" role="img" aria-label="Avancement : ${pr.pct} %" title="Avancement">${progressRing(pr.pct, col, 52, 5)}<span class="obj-ring-val">${pr.pct}%</span></div>` : ''}<div class="ob-tt"><button class="ob-t" onclick="openObjectiveModal('${o.id}')" title="Modifier">${esc(o.title || 'Sans titre')}</button>${ligne ? `<div class="ob-s">${ligne}</div>` : ''}${o.target ? `<div class="ob-s">${esc(o.target)}</div>` : ''}</div><button class="ob-x" onclick="cjMenu('${o.id}',this)" aria-label="Options : ${esc(o.title || 'Sans titre')}">${OB_POINTS}</button></div>
     ${o.note ? `<div class="ob-note">${esc(o.note)}</div>` : ''}
     <div class="cj-c">${cjPaliers(o, col)}<div><div class="cj-h">Ce qui me fait avancer</div>${obLignes(o, col)}</div></div>
     ${obBloc('ob:q:' + o.id, FT_ICO.text, 'Bien définir mon objectif', `<span class="ob-dn" data-obq="${o.id}">${obFaites(o)} sur 5</span>`, () => obQuestions(o))}
@@ -41132,7 +41161,12 @@ document.addEventListener('mousedown', e => {
   if (noteAttachCtx && !e.target.closest('#noteAttachMenu')) closeNoteAttachMenu();
 });
 // sauvegarde automatique différée pendant la frappe (titre et corps)
-$('noteTitle').addEventListener('input', () => noteAutosave());
+/* le titre passe à la ligne tout seul, mais reste un titre : pas de retour à la ligne dedans */
+$('noteTitle').addEventListener('input', e => {
+  const t = e.target; if (/[\r\n]/.test(t.value)) { const p = t.selectionStart; t.value = t.value.replace(/\s*[\r\n]+\s*/g, ' '); t.setSelectionRange(p, p); }
+  noteAutosave();
+});
+$('noteTitle').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (!e.ctrlKey && !e.metaKey) $('noteBody').focus(); } });
 $('noteBody').addEventListener('input', () => { noteAutosave(); nbBuildToc(); nbSyncMarkerColors(); });
 // une case cochée dans l'éditeur est un vrai changement (pas une frappe) : on enregistre aussi ;
 // un clic sur un bloc sous-page ouvre cette sous-page (sauf juste après un drag)
