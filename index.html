@@ -6114,6 +6114,60 @@
   }
   .bl-top .bl-nav-lbl { text-wrap: balance; }
   .bl-top .bl-nav-lbl::first-letter { text-transform: uppercase; }
+  /* vue Année */
+  .an-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 20px; max-width: 1180px; margin: 0 auto; }
+  .an-m { min-width: 0; text-align: left; }
+  .an-t { display: block; margin: 0 0 4px; padding: 4px 8px; border-radius: 8px; font-size: var(--t-t3); font-weight: 600; }
+  .an-t:hover { background: var(--surface-2); } .an-m.ici .an-t, .an-m.ici b { color: var(--accent); }
+  .an-j { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-variant-numeric: tabular-nums; }
+  .an-j i { font-style: normal; font-size: var(--t-sub); color: var(--text-faint); padding: 3px 0; }
+  .an-j button { justify-self: center; width: 27px; height: 27px; margin: 1px 0; border-radius: 8px; font-size: var(--t-note); color: var(--text-soft); }
+  .an-j button:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .an-j .pris { background: var(--accent-soft); color: var(--text); }
+  .an-j button.auj { background: var(--accent); color: #fff; font-weight: 600; }
+  .tb-vue { display: none; }
+  @media (max-width: 640px) {
+    .an { padding: 4px 12px 24px; }
+    .an-nav { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .an-nav button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; font-size: var(--t-corps); font-weight: 500; color: var(--text-soft); }
+    .an-g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+    .an-m { display: block; padding: 6px 4px; border-radius: 10px; align-self: start; } .an-m:active { background: var(--surface-2); }
+    .an-m b { display: block; margin: 0 0 4px 3px; font-size: var(--t-corps); font-weight: 600; }
+    .an-m .an-j { font-size: 10px; line-height: 18px; color: var(--text-soft); }
+    .an-m .an-j .auj { justify-self: center; width: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; }
+    /* barre du haut sur une ligne */
+    .toolbar { flex-wrap: nowrap; gap: 2px; }
+    html[data-verre] .toolbar { gap: 2px; padding: 4px 8px; }
+    .toolbar .nav-btns, .toolbar .view-switch, .toolbar #dayBlockPick { display: none; }
+    .toolbar .tb-logo { order: 0; flex: none; }
+    .toolbar .sync-badge, html[data-verre] .toolbar .sync-badge { order: 1; width: 32px; min-height: 44px; padding: 0; justify-content: center; border: 0; background: none; }
+    .toolbar .sync-txt { display: none; } .toolbar .sync-dot { width: 11px; height: 11px; }
+    .toolbar .sync-badge.reconnect .sync-dot { display: grid; place-items: center; width: 18px; height: 18px; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; } .toolbar .sync-badge.reconnect .sync-dot::after { content: '!'; }
+    .toolbar .period-title { order: 2; flex: 1 1 0; margin: 0; font-size: 17px; text-transform: none; line-height: 44px; }
+    .toolbar .period-title.tb-date { cursor: pointer; }
+    .toolbar .tb-vue { order: 3; flex: none; display: inline-flex; align-items: center; gap: 4px; height: 36px; position: relative; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 10px; font-size: var(--t-corps); font-weight: 500; color: var(--text); }
+    .toolbar .tb-vue[hidden] { display: none; } .tb-vue::after { content: ''; position: absolute; inset: -4px 0; }
+    .toolbar .search-btn { order: 4; flex: none; min-width: 40px; } .toolbar .mail-top-btn { order: 5; margin-left: 0; }
+    .space-title.tb-pris, .space-head.tb-vide { display: none !important; }
+    .ag-ret { display: flex; gap: 8px; margin: 4px 0 10px; } .ag-suite { width: 100%; justify-content: center; margin-top: 16px; }
+  }
+  @media (max-width: 640px) { .space-title.tb-mot { font-size: 0; } .space-title.tb-mot .hm-ren { margin-left: 0; } }
+  @media (max-width: 370px) { .toolbar .period-title { font-size: 15px; } .toolbar .tb-vue { padding: 0 8px; } .toolbar .sync-badge, html[data-verre] .toolbar .sync-badge { width: 26px; } }
+  /* bande du haut : trois lignes au plus, « + N » à gauche */
+  .tg-allday { max-height: 46vh; overflow-y: auto; }
+  .ad-plus { align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; cursor: pointer; background: none; }
+  .ad-plus b { padding: 2px 7px; border-radius: 8px; background: var(--accent-soft); color: var(--text); font-size: var(--t-note); font-weight: 600; white-space: nowrap; }
+  .ad-plus:hover b { box-shadow: inset 0 0 0 1px var(--border-strong); }
+  /* vue Année : les mois dans la couleur choisie dans les réglages */
+  .an-t, .an-m b { color: var(--accent); }
+  @media (max-width: 640px) {
+    .time-grid.is-compact .ev-block, .time-grid.is-compact .hour-label { font-size: var(--t-note); }
+    .ad-plus { padding-right: 4px; } .ad-plus b { padding: 2px 5px; }
+  }
+  .mday-chips > *, .mmw-chips > * { flex: none; } .mday-chips > [hidden], .mmw-chips > [hidden] { display: none; }
+  .mday-chips, .mmw-chips { min-height: 0; } .mweek, .mmw { overflow: hidden; }
+  @media (min-width: 641px) { .month-grid { height: auto; min-height: 100%; } .tg-allday { box-shadow: 0 -10px 0 var(--bg); } }
+  @media (max-width: 640px) { .mmw-bar, .mm-pill { height: 16px; line-height: 16px; } .mm-pill { padding: 0 4px; } .mmw-chips { gap: 1px; padding: 1px 1px 0; } .mm-pmore { line-height: 15px; text-align: center; } }
 </style>
 </head>
 <body>
@@ -6289,8 +6343,10 @@
         <button class="icon-btn" id="nextBtn">›</button>
       </div>
       <div class="period-title" id="periodTitle"></div>
+      <button type="button" class="tb-vue" id="tbVue" aria-haspopup="menu" onclick="tbChoisirVue(this)" hidden><span></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="spacer"></div>
       <div class="view-switch" id="viewSwitch">
+        <button data-view="year">Année</button>
         <button data-view="month" class="active">Mois</button>
         <button data-view="week">Semaine</button>
         <button data-view="days" id="daysViewBtn">3 jours</button>
@@ -17874,13 +17930,14 @@ const doux = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 /* ---- Hauteur de chaque section ---- */
 const posHaut = {}; let posCle = null, posGrille = null;
 const posCleDe = () => state.view + (state.view === 'notes' && notesOpenFolder ? '|' + notesOpenFolder : '');
-function posAvant() { if (posCle) posHaut[posCle] = canvas.scrollTop; posGrille = lastGridKey; }
+const posPas = {};   // hauteur d'une heure au moment où on a quitté la vue
+function posAvant() { if (posCle) { posHaut[posCle] = canvas.scrollTop; posPas[posCle] = gridHourPx; } posGrille = lastGridKey; }
 function posApres() {
   const k = posCleDe(); if (k === posCle) return;
   const grille = ['week', 'days', 'day'].includes(state.view);
   posCle = k;
   if (grille && (lastGridKey !== posGrille || posHaut[k] === undefined)) return;   // la grille se cadre elle-même sur les heures
-  canvas.scrollTop = posHaut[k] || 0;
+  canvas.scrollTop = (posHaut[k] || 0) * (grille && posPas[k] ? gridHourPx / posPas[k] : 1);
 }
 // onglet déjà ouvert, touché une deuxième fois : haut de page, puis accueil des notes
 function posOngletRetouche() {
@@ -17908,7 +17965,7 @@ const gmailErrDe = e => navigator.onLine === false ? 'Pas de connexion internet.
 function gmailReessayer() { gmailErr = ''; return ['kanban', 'tri'].includes(gmailViewMode()) ? gmailFetchKanban() : gmailFetchList(); }
 
 /* ---- Tirer pour synchroniser (téléphone) ---- */
-const TIRER_VUES = ['home', 'agenda', 'month', 'day', 'days', 'mail'], TIRER_SEUIL = 56;
+const TIRER_VUES = ['home', 'agenda', 'year', 'month', 'day', 'days', 'mail'], TIRER_SEUIL = 56;
 let tirer = null, tirerOccupe = false, tirerFin = null, syncVu = 0;
 function tirerEl() {
   let el = $('tirer');
@@ -18190,12 +18247,121 @@ function filSync() {
   ['itemOverlay', 'habitOverlay'].forEach(id => poser($(id).querySelector('.modal-head'), filVue(id) && form && filExiste(form) ? form : null));
   const n = state.notes.find(x => x.id === editingNote); if (n && n.parentId && der && der.t === 'note') $('noteBackBtn').classList.toggle('hidden', der.id === n.parentId);
 }
+/* ============================================================
+   VUE ANNÉE (01/01/2027, préfixe an) : les douze mois sur une page, pour aller loin d'un coup.
+   Téléphone : un mois entier se touche. Ordinateur : un mois ou un jour, et les jours occupés sont teintés.
+   ============================================================ */
+// jours occupés de l'année : { '2027-03-12': ['titre', …] } (événements hors sessions, tâches à faire)
+function anOccupes(y) {
+  const o = {}, met = (k, t) => { (o[k] = o[k] || []).push(t || 'Sans titre'); }, a = y + '-01-01', z = y + '-12-31';
+  state.events.forEach(e => {
+    if (isBlockEv(e) || !catVisible(e.catId) || !evStart(e) || evEnd(e) < a || evStart(e) > z) return;
+    const fin = evEnd(e) > z ? z : evEnd(e);
+    for (let d = parseYmd(evStart(e) < a ? a : evStart(e)); ymd(d) <= fin; d = addDays(d, 1)) met(ymd(d), e.title);
+  });
+  state.tasks.forEach(t => { if (!t.done && t.due && t.due >= a && t.due <= z && catVisible(t.catId)) met(t.due, t.title); });
+  return o;
+}
+function renderYear() {
+  const y = cursor.getFullYear(), auj = new Date(), tel = isMobile(), occ = tel ? {} : anOccupes(y);
+  const lettres = [...Array(7)].map((_, i) => `<i>${DOW_SHORT[(state.weekStart + i) % 7].charAt(0).toUpperCase()}</i>`).join('');
+  const mois = MONTHS.map((nom, m) => {
+    const vide = (new Date(y, m, 1).getDay() - state.weekStart + 7) % 7, n = new Date(y, m + 1, 0).getDate(), ici = y === auj.getFullYear() && m === auj.getMonth(), titre = cap1(nom);
+    let jours = '<span></span>'.repeat(vide);
+    for (let j = 1; j <= n; j++) {
+      const cls = ici && j === auj.getDate() ? 'auj' : '';
+      if (tel) { jours += `<span class="${cls}">${j}</span>`; continue; }
+      const k = ymd(new Date(y, m, j)), l = occ[k];
+      jours += `<button type="button" tabindex="-1" class="${cls} ${l ? 'pris' : ''}" onclick="goToDay('${k}')" ${l ? `title="${esc(l.slice(0, 5).join('\n') + (l.length > 5 ? `\n+ ${l.length - 5}` : ''))}"` : ''}>${j}</button>`;
+    }
+    return tel
+      ? `<button type="button" class="an-m ${ici ? 'ici' : ''}" onclick="anMois(${m})" aria-label="Ouvrir ${esc(nom.toLowerCase())} ${y}"><b>${titre}</b><span class="an-j" aria-hidden="true">${jours}</span></button>`
+      : `<section class="an-m ${ici ? 'ici' : ''}"><button type="button" class="an-t" onclick="anMois(${m})" title="Ouvrir ce mois">${titre}</button><div class="an-j">${lettres}${jours}</div></section>`;
+  }).join('');
+  canvas.innerHTML = `<div class="an ${tel ? 'cal-swipe' : ''}">${tel ? `<div class="an-nav"><button type="button" onclick="navigate(-1)">${DTP_CHEV_L}${y - 1}</button><button type="button" onclick="navigate(1)">${y + 1}${DTP_CHEV_R}</button></div>` : ''}<div class="an-g">${mois}</div></div>`;
+}
+function anMois(m) {
+  if (swipeSuppressClick) return;
+  const a = new Date(), y = cursor.getFullYear();
+  cursor = y === a.getFullYear() && m === a.getMonth() ? a : new Date(y, m, 1);
+  state.view = 'month'; save(); render();
+}
+window.anMois = anMois;
+
+/* ============================================================
+   BARRE DU HAUT DU TÉLÉPHONE : une seule ligne (préfixe tb)
+   logo, rond de synchro, date (touche : aller à une date) ou nom de la section, vue, recherche, mails.
+   ============================================================ */
+const TB_VUES = [
+  ['year', 'Année', '<path d="M80 80h96v96H80zM208 80h96v96h-96zM336 80h96v96h-96zM80 208h96v96H80zM208 208h96v96h-96zM336 208h96v96h-96zM80 336h96v96H80zM208 336h96v96h-96zM336 336h96v96h-96z"/>'],
+  ['month', 'Mois', '<rect x="48" y="80" width="416" height="384" rx="48"/><path d="M128 48v32M384 48v32M464 176H48M176 272h.1M256 272h.1M336 272h.1M176 368h.1M256 368h.1"/>'],
+  ['day', 'Jour', '<rect x="48" y="80" width="416" height="384" rx="48"/><path d="M128 48v32M384 48v32M464 176H48M128 272h256M128 368h256"/>'],
+  ['agenda', 'Agenda', '<path d="M160 144h288M160 256h288M160 368h288M80 144h.1M80 256h.1M80 368h.1"/>'],
+];
+const tbIco = p => `<svg viewBox="0 0 512 512" width="20" height="20" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+// du plus complet au plus court : la barre prend le premier qui tient sans être coupé
+function tbTextes() {
+  const d = cursor, y = d.getFullYear(), loin = y !== new Date().getFullYear(), mc = x => MONTHS_SHORT[x.getMonth()] + (MONTHS_SHORT[x.getMonth()].length < MONTHS[x.getMonth()].length ? '.' : ''), jour = `${d.getDate()} ${mc(d)}`;
+  const court = loin ? [`${jour} ${y}`, `${d.getDate()}/${d.getMonth() + 1}/${y % 100}`] : [`${cap1(DOW_SHORT[d.getDay()])}. ${jour}`, jour];
+  if (state.view === 'year') return [String(y)];
+  if (state.view === 'month') return [`${cap1(MONTHS[d.getMonth()])} ${y}`, `${cap1(mc(d))} ${y}`, cap1(mc(d)) + (loin ? ' ' + y % 100 : '')];
+  if (state.view === 'agenda' && !loin) { const e = addDays(d, AGENDA_DAYS - 1); return [d.getMonth() === e.getMonth() ? `${d.getDate()} – ${e.getDate()} ${mc(e)}` : `${jour} – ${e.getDate()} ${mc(e)}`, ...court]; }
+  return court;
+}
+// le nom de la section monte dans la barre ; son grand titre disparaît de la page
+function tbTitre() {
+  const p = $('periodTitle'), b = $('tbVue'); if (!p || !b) return;
+  const tel = isMobile(), sec = isSpaceView(state.view);
+  b.hidden = !tel || sec;
+  p.classList.toggle('hidden', sec && !tel);
+  ['role', 'tabindex', 'title'].forEach((a, i) => tel && !sec ? p.setAttribute(a, ['button', '0', 'Aller à une date'][i]) : p.removeAttribute(a));
+  p.classList.toggle('tb-date', tel && !sec);
+  if (!tel) return;
+  let t, l;
+  if (sec) {
+    const tete = canvas.querySelector('.space-head'), g = tete && tete.querySelector('.space-title');
+    const o = TB_TOUT.find(x => x[0] === state.view);
+    const agit = g && g.querySelector('button, input'), sous = g && g.querySelector('.space-title-sub');   // un titre avec un bouton (Atelier) ou un sous-titre (Langues)
+    t = (g && !agit && !sous && g.textContent.trim()) || (o ? tbNom(state.view) : '');
+    if (g && t) {
+      g.classList.add(agit ? 'tb-mot' : 'tb-pris');
+      tete.classList.toggle('tb-vide', !agit && ![...tete.children].some(x => x !== g && (x.textContent.trim() || x.querySelector('svg, button, input'))));
+    }
+  } else {
+    l = tbTextes(); t = l[0];
+    const v = (TB_VUES.find(x => x[0] === state.view) || TB_VUES[2])[1];
+    if (b.dataset.v !== v) { b.dataset.v = v; b.firstElementChild.textContent = v; b.setAttribute('aria-label', 'Vue : ' + v); }
+  }
+  if (p.textContent !== t) p.textContent = t;
+  if (l) for (let i = 1; i < l.length && p.scrollWidth > p.clientWidth; i++) p.textContent = l[i];
+}
+new MutationObserver(() => { if (isMobile() && isSpaceView(state.view)) tbTitre(); }).observe(canvas, { childList: true, subtree: true });
+window.matchMedia('(max-width: 640px)').addEventListener('change', () => { if (!window.WIDGET_MODE) render(); });
+window.addEventListener('resize', () => { if (isMobile() && !window.WIDGET_MODE) tbTitre(); });
+function tbChoisirVue(b) {
+  const g = [{ label: 'Vue', items: TB_VUES.map(([value, label, p]) => ({ value, label, icon: tbIco(p) })) }];
+  if (state.view === 'day') g.push({ items: [{ value: 'heures', action: true, label: state.telHeuresLarges ? 'Resserrer les heures' : 'Élargir les heures', icon: tbIco('<path d="M256 96v320M176 176l80-80 80 80M176 336l80 80 80-80"/>') }] });
+  openStyledMenu(b, g, state.view, v => { if (v === 'heures') { telHeures(); return; } state.view = v; save(); render(); });
+}
+window.tbChoisirVue = tbChoisirVue;
+function tbAller() {
+  if (!isMobile() || isSpaceView(state.view)) return;
+  const i = document.createElement('input'); i.type = 'date'; i.value = ymd(cursor); i.dataset.aller = '1';
+  i.addEventListener('change', () => { if (!i.value) return; cursor = parseYmd(i.value); if (state.view === 'year') state.view = 'day'; save(); render(); });
+  dtpOpen(i, $('periodTitle'));
+}
+$('periodTitle').addEventListener('click', e => { if (!isMobile() || isSpaceView(state.view)) return; e.stopPropagation(); tbAller(); });
+$('periodTitle').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.currentTarget.classList.contains('tb-date')) { e.preventDefault(); tbAller(); } });
+// vue Agenda au téléphone : avancer et reculer sans les flèches
+function agAller(n) { if (n) navigate(n); else { cursor = new Date(); render(); } canvas.scrollTop = 0; }
+window.agAller = agAller;
+
 function render() {
   // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
   if (window.WIDGET_MODE) { renderWidget(); return; }
   posAvant();
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
-  if (state.view === 'week' && isMobile()) state.view = 'day';
+  if (['week', 'days'].includes(state.view) && isMobile()) state.view = 'day';   // ni la vue « N jours » (choix de Clémence)
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
      l'accueil « Aujourd'hui » (simple et factuel), sur ordinateur le tableau de bord
      modulaire. L'aiguillage se fait au rendu (comme pour la vue Mois). */
@@ -18233,7 +18399,7 @@ function render() {
   renderCrmSidebar();
   renderHealthSidebar();
   renderPeriodTitle();
-  if (!isSpaceView(state.view)) lastCalView = state.view;   // pour que l'onglet « Calendrier » y revienne
+  if (!isSpaceView(state.view) && state.view !== 'year') lastCalView = state.view;   // pour que l'onglet « Calendrier » y revienne
   renderTabbar();
   // vue Mois mobile : le « + » de la liste du jour remplace le bouton flottant (sinon deux + identiques)
   $('fab').classList.toggle('hidden', isMobile() && state.view === 'month');
@@ -18248,7 +18414,7 @@ function render() {
      c'est le chemin du retour vers le calendrier. */
   const inSpace = isSpaceView(state.view);
   document.querySelector('.nav-btns').classList.toggle('hidden', inSpace);
-  $('periodTitle').classList.toggle('hidden', inSpace);
+  tbTitre();
 
   // la matrice n'est plus un espace mais une disposition des tâches : on migre un ancien état sauvegardé
   if (state.view === 'matrix') { state.view = 'tasks'; tasksSpaceCfg().layout = 'matrix'; }
@@ -18267,6 +18433,7 @@ function render() {
   else if (state.view === 'korean') renderKoreanSpace();
   else if (state.view === 'mail') { renderMailSpace(); gmailAutoLoad(); }
   else if (state.view === 'month') { isMobile() ? renderMonthMobile() : renderMonth(); }
+  else if (state.view === 'year') renderYear();
   else if (state.view === 'agenda') renderAgenda();
   else renderTimeGrid(viewDayCount());
 
@@ -18288,9 +18455,11 @@ const SPACE_VIEWS = ['home', 'daily', 'tasks', 'projects', 'notes', 'crm', 'heal
 const isSpaceView = v => SPACE_VIEWS.includes(v);
 
 function renderPeriodTitle() {
+  if (isMobile()) { tbTitre(); return; }
   if (isSpaceView(state.view)) return;   // pas de période dans un espace de travail
   let t;
-  if (state.view === 'month') t = `${MONTHS[cursor.getMonth()]} ${cursor.getFullYear()}`;
+  if (state.view === 'year') t = String(cursor.getFullYear());
+  else if (state.view === 'month') t = `${MONTHS[cursor.getMonth()]} ${cursor.getFullYear()}`;
   else if (state.view === 'day') t = `${DOW_LONG[cursor.getDay()]} ${cursor.getDate()} ${MONTHS[cursor.getMonth()]}`;
   else if (state.view === 'agenda') {
     const s = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
@@ -18495,7 +18664,9 @@ const AGENDA_DAYS = 14;   // fenêtre glissante affichée à partir du curseur
 
 function renderAgenda() {
   const start = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
-  let html = '<div class="agenda">';
+  const tel = isMobile(), loin = ymd(start) !== ymd(new Date());
+  const suite = tel ? '<button type="button" class="sec-btn ag-suite" onclick="agAller(1)">Jours suivants</button>' : '', retour = tel && loin ? '<div class="ag-ret"><button type="button" class="sec-btn" onclick="agAller(-1)">Jours précédents</button><button type="button" class="sec-btn" onclick="agAller(0)">Aujourd\'hui</button></div>' : '';
+  let html = `<div class="agenda ${tel ? 'cal-swipe' : ''}">${retour}`;
   let vides = 0;
 
   for (let i = 0; i < AGENDA_DAYS; i++) {
@@ -18511,9 +18682,9 @@ function renderAgenda() {
       <div class="ag-items">${entrees.map(e => e.html).join('')}</div>
     </div>`;
   }
-  html += '</div>';
+  html += suite + '</div>';
   if (vides === AGENDA_DAYS) {
-    html = `<div class="agenda"><div class="space-empty" style="padding:40px 20px">Rien de prévu sur ces deux semaines.<br>Utilise les flèches ‹ › pour voir plus loin.${videBtn('Ajouter un événement', "openModal('event')")}</div></div>`;
+    html = `<div class="agenda ${tel ? 'cal-swipe' : ''}">${retour}<div class="space-empty" style="padding:40px 20px">Rien de prévu sur ces deux semaines.${tel ? '' : '<br>Utilise les flèches ‹ › pour voir plus loin.'}${videBtn('Ajouter un événement', "openModal('event')")}</div>${suite}</div>`;
   }
   canvas.innerHTML = html;
   wireItemDrag();
@@ -18852,11 +19023,10 @@ function mmHabitDots(d, k) {
 }
 // pastilles d'un SEUL jour (les événements de plusieurs jours deviennent des barres, voir mmWeekHtml) :
 // événements d'un seul jour, non répétitifs ; les récurrents (work/food/transport) restent masqués.
-function mmDayChips(d, k) {
-  const evs = state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isBlockEv(e) && (!isRecurringEv(e) || isYearlyEv(e)))
+const mmSeuls = k => state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isBlockEv(e) && (!isRecurringEv(e) || isYearlyEv(e)))
     .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-  if (!evs.length) return '';
-  const MAX = 3;
+function mmDayChips(k, p) {
+  if (!p.vus && !p.reste) return '';
   const chip = e => {
     const look = eventLook(e);
     const style = (look.style && look.style.indexOf('undefined') === -1)
@@ -18864,9 +19034,8 @@ function mmDayChips(d, k) {
       : 'background:var(--surface-2,#ece9e4);border-left:3px solid var(--text-faint);color:var(--text)';
     return `<span class="mm-pill" style="${style}" onclick="event.stopPropagation();openEdit('event','${e.id}',event)">${esc(e.title)}</span>`;
   };
-  let pills = evs.slice(0, MAX).map(chip).join('');
-  if (evs.length > MAX) pills += `<span class="mm-pmore" onclick="event.stopPropagation();goToDay('${k}')">+${evs.length - MAX}</span>`;
-  return pills;
+  const pills = mmSeuls(k).slice(0, p.vus).map(chip).join('');
+  return pills + (p.reste ? `<span class="mm-pmore" data-n="${p.reste}" onclick="event.stopPropagation();goToDay('${k}')">+${p.reste}</span>` : '');
 }
 
 /* Une semaine de la grille mensuelle mobile : mêmes barres continues multi-jours que
@@ -18909,9 +19078,8 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
     if (l < 0) { lignes.push([]); l = lignes.length - 1; }
     lignes[l].push([b.s, b.e]); b.lane = l;
   });
-  const nLanes = lignes.length;
-  const rows = `auto ${nLanes ? `repeat(${nLanes}, 15px) ` : ''}1fr`;
-  const chipsRow = nLanes + 2;
+  const plan = moisPlan(barres, days.map(d => mmSeuls(ymd(d)).length)), nLanes = plan.voie;
+  const rows = `auto ${nLanes ? `repeat(${nLanes}, 17px) ` : ''}1fr`;
 
   let html = `<div class="mmw" style="grid-template-rows:${rows}">`;
   // fonds de jour (cible du tap pour sélectionner / ouvrir), sur toute la hauteur
@@ -18929,15 +19097,15 @@ function mmWeekHtml(weekStart, selKey, curMonth) {
       <span class="${numCls}">${d.getDate()}</span>${mmHabitDots(d, k)}</div>`;
   });
   // barres continues multi-jours
-  barres.forEach(b => {
+  barres.filter(b => b.lane < nLanes).forEach(b => {
     html += `<div class="mmw-bar ${b.cut.l ? 'cut-l' : ''} ${b.cut.r ? 'cut-r' : ''}"
       style="grid-column:${b.s + 1}/${b.e + 2};grid-row:${b.lane + 2};${b.style}"
       onclick="event.stopPropagation();${b.open}">${b.label}</div>`;
   });
   // pastilles d'un seul jour
   days.forEach((d, i) => {
-    const chips = mmDayChips(d, ymd(d));
-    if (chips) html += `<div class="mmw-chips" style="grid-column:${i + 1};grid-row:${chipsRow}">${chips}</div>`;
+    const chips = mmDayChips(ymd(d), plan.jours[i]);
+    if (chips) html += `<div class="mmw-chips" style="grid-column:${i + 1};grid-row:${plan.jours[i].haut + 2}/-1">${chips}</div>`;
   });
   return html + '</div>';
 }
@@ -18979,9 +19147,10 @@ function renderMonthMobile() {
 function sizeMonthGrid() {
   const g = document.querySelector('.mm-grid');
   if (!g) return;
-  const top = g.getBoundingClientRect().top;
+  const top = g.getBoundingClientRect().top + canvas.scrollTop;   // mesuré comme si la page était en haut
   const h = Math.max(300, window.innerHeight - top - 4);
   g.style.height = h + 'px';
+  moisAjuster();
 }
 // recalage à la rotation / redimensionnement quand on est sur la vue Mois mobile
 window.addEventListener('resize', () => { if (state.view === 'month' && document.querySelector('.mm-grid')) sizeMonthGrid(); });
@@ -19315,10 +19484,10 @@ function renderMonth() {
       lignes[l].push([b.s, b.e]);
       b.lane = l;
     });
-    const nLanes = lignes.length;
-    const rangeeChips = nLanes + 2;
+    const seuls = days.map(d => { const k = ymd(d); return [...state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isBlockEv(e)).sort((a, b) => (a.start || '').localeCompare(b.start || '')).map(o => ({ kind: 'event', o })), ...tasksOn(d).map(o => ({ kind: 'task', o }))]; });
+    const plan = moisPlan(barres, seuls.map(l => l.length)), nLanes = plan.voie;
     // 22px par voie de barre = 20px de barre + ~2px, aligné sur le gap des pastilles (grille +1px)
-    const rows = `26px ${nLanes ? `repeat(${nLanes}, 22px) ` : ''}1fr`;
+    const rows = `32px ${nLanes ? `repeat(${nLanes}, 22px) ` : ''}minmax(0, 1fr)`;
 
     html += `<div class="mweek" style="grid-template-rows:${rows}">`;
 
@@ -19342,7 +19511,7 @@ function renderMonth() {
     });
 
     // les barres continues
-    barres.forEach(b => {
+    barres.filter(b => b.lane < nLanes).forEach(b => {
       html += `<div class="mbar ${b.cut.l ? 'cut-l' : ''} ${b.cut.r ? 'cut-r' : ''}" ${DRAG_ATTR}
         data-drag-kind="${b.kind}" data-drag-id="${b.id}"
         style="grid-column:${b.s + 1}/${b.e + 2};grid-row:${b.lane + 2};${b.style}"
@@ -19352,12 +19521,7 @@ function renderMonth() {
     // pastilles des éléments d'un seul jour
     days.forEach((d, i) => {
       const k = ymd(d);
-      const evs = state.events.filter(e => e.date === k && evEnd(e) === evStart(e) && catVisible(e.catId) && !isBlockEv(e))
-        .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-      const tks = tasksOn(d);
-      const items = [...evs.map(o => ({ kind: 'event', o })), ...tks.map(o => ({ kind: 'task', o }))];
-      const shown = items.slice(0, 3);
-      const extra = items.length - shown.length;
+      const { haut, vus, reste } = plan.jours[i], shown = seuls[i].slice(0, vus);
       // habitudes : les points sont désormais à côté du numéro du jour (voir en-tête)
       let chips = '';
       shown.forEach(it => {
@@ -19368,8 +19532,8 @@ function renderMonth() {
           chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="${taskStyle(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick ${it.o.cancelled ? 'cancelled' : it.o.done ? 'done' : ''}" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : ''}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${esc(it.o.title)}</div>`;
         }
       });
-      if (extra > 0) chips += `<div class="more-link" onclick="goToDay('${k}')">+${extra} de plus</div>`;
-      html += `<div class="mday-chips" style="grid-column:${i + 1};grid-row:${rangeeChips}">${chips}</div>`;
+      if (reste) chips += `<div class="more-link" data-n="${reste}" onclick="goToDay('${k}')">+${reste} de plus</div>`;
+      html += `<div class="mday-chips" style="grid-column:${i + 1};grid-row:${haut + 2}/-1">${chips}</div>`;
     });
 
     html += '</div>';
@@ -19377,6 +19541,7 @@ function renderMonth() {
   html += '</div>';
   canvas.innerHTML = html;
   wireDayDrop();
+  moisAjuster();
 }
 
 let lastGridKey = null;  // évite de recadrer la grille à chaque rendu
@@ -19447,7 +19612,8 @@ function renderAllDayRow(days, colTemplate, sansTaches) {
     `<div class="ad-cell" data-date="${ymd(d)}" style="grid-column:${i+2};grid-row:1/-1"></div>`).join('');
 
   const openFor = { task:"openPage('tasks',", event:"openPage('events',", project:"openPage('projects'," };
-  const bars = items.map(it => {
+  const trop = items.filter(it => it.lane >= BANDE_MAX).length;
+  const bars = items.filter(it => adTout || it.lane < BANDE_MAX).map(it => {
     const cls = ['ad-bar', it.kind, it.asProject ? 'as-project' : '', it.done ? 'done' : '',
       it.cut && it.cut.left ? 'cut-l' : '', it.cut && it.cut.right ? 'cut-r' : ''].filter(Boolean).join(' ');
     // seuls les éléments qui couvrent une période s'étirent latéralement
@@ -19458,8 +19624,8 @@ function renderAllDayRow(days, colTemplate, sansTaches) {
       onclick="${openFor[it.kind]}'${it.id}')">${handles}<span class="ad-lbl">${it.html}</span></div>`;
   }).join('');
 
-  return `<div class="tg-allday" style="grid-template-columns:${colTemplate};grid-template-rows:repeat(${laneCount},22px)">
-    <div class="ad-corner" style="grid-row:1/-1">Journée</div>
+  return `<div class="tg-allday" style="grid-template-columns:${colTemplate};grid-template-rows:repeat(${adTout ? laneCount : Math.min(laneCount, BANDE_MAX)},22px)">
+    ${trop ? `<button type="button" class="ad-corner ad-plus" style="grid-row:1/-1" aria-expanded="${adTout}" onclick="adDeplier()" title="${adTout ? 'Revenir à trois lignes' : 'Tout afficher'}">Journée<b>${adTout ? 'Réduire' : '+ ' + trop}</b></button>` : '<div class="ad-corner" style="grid-row:1/-1">Journée</div>'}
     ${cells}${bars}
   </div>`;
 }
@@ -19539,7 +19705,7 @@ function toggleWeekCompact() { state.weekCompact = !state.weekCompact; lastGridK
 window.toggleWeekCompact = toggleWeekCompact;
 const weekCompactOn = () => state.view === 'week' && !!state.weekCompact && !isMobile();
 // même chose pour « La grille » de la vue Jour, réglage à part
-const dayCompactOn = () => state.view === 'day' && !!state.dayCompact && !isMobile() && djMode() === 'grille';
+const dayCompactOn = () => state.view === 'day' && (isMobile() ? !state.telHeuresLarges : !!state.dayCompact && djMode() === 'grille');
 function toggleDayCompact() { state.dayCompact = !state.dayCompact; lastGridKey = null; save(); render(); }
 window.toggleDayCompact = toggleDayCompact;
 /* Après le rendu : mesure la place sous l'en-tête et le bandeau « journée ». Si la hauteur d'heure
@@ -19549,26 +19715,66 @@ let compactFitting = false;
 function gridStuckPx() {
   const head = canvas.querySelector('.tg-head'), all = canvas.querySelector('.tg-allday');
   const pad = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
+  const bande = canvas.querySelector('.day-strip');
+  if (!all && bande && bande.offsetHeight) return pad + bande.offsetHeight;
   return all ? pad + (parseFloat(getComputedStyle(all).top) || 0) + all.offsetHeight : head ? pad + (parseFloat(getComputedStyle(head).top) || 0) + head.offsetHeight : 0;
 }
 function fitWeekCompact(nDays) {
   // la grille du jour défile dans son cadre, la semaine dans la page
   const cadre = dayCompactOn() && canvas.querySelector('.dj-g .day-main'), all = cadre && cadre.querySelector('.tg-allday');
-  const place = cadre ? cadre.clientHeight - (all ? all.offsetHeight : 0) : canvas.clientHeight - gridStuckPx();
-  const h = Math.max(18, Math.min(64, Math.floor((place - 10) / (COMPACT_TO - COMPACT_FROM) * 10) / 10));
-  if (compactFitting || Math.abs(h - compactHourPx) < 0.1) return false;
-  compactHourPx = h; if (!cadre) lastGridKey = null;
+  const place = cadre ? cadre.clientHeight - (all ? all.offsetHeight : 0) : canvas.clientHeight - gridStuckPx() - (isMobile() ? parseFloat(getComputedStyle(canvas).paddingBottom) || 0 : 0);
+  const h = Math.max(18, Math.min(64, Math.floor((place - 10) / (compactA() - compactDe()) * 10) / 10));
+  if (compactFitting || adTout || Math.abs(h - compactHourPx) < 0.1) return false;
+  // téléphone, même journée (clavier, bande) : on reste où on était
+  const reste = isMobile() && lastGridKey === state.view + '|' + ymd(cursor), haut = canvas.scrollTop, avant = compactHourPx;
+  compactHourPx = h; if (!cadre && !reste) lastGridKey = null;
   compactFitting = true; try { renderTimeGrid(nDays); } finally { compactFitting = false; }
+  if (reste) canvas.scrollTop = haut * h / avant;
   return true;
 }
 // 05:00 juste sous l'en-tête collant (8 px de marge pour lire l'heure)
 function scrollWeekCompact() {
   const col = canvas.querySelector('.tg-body'); if (!col) return;
   canvas.scrollTop = 0;
-  canvas.scrollTop = col.getBoundingClientRect().top - canvas.getBoundingClientRect().top - gridStuckPx() + COMPACT_FROM * gridHourPx - 8;
+  canvas.scrollTop = col.getBoundingClientRect().top - canvas.getBoundingClientRect().top - gridStuckPx() + compactDe() * gridHourPx - 8;
 }
 // fenêtre redimensionnée : on recale
 new ResizeObserver(() => { if ((weekCompactOn() || dayCompactOn()) && canvas.querySelector('.time-grid.is-compact') && !canvas.querySelector('.dragging')) fitWeekCompact(viewDayCount()); }).observe(document.getElementById('canvas'));
+/* Bande « Journée » et barres du mois : trois lignes au plus (demande de Clémence, 01/01/2027).
+   Semaine / jours / Jour : « + N » dans la colonne de gauche déplie et replie. Mois : voir moisPlan. */
+const BANDE_MAX = 3;
+let adTout = false;
+function adDeplier() { adTout = !adTout; render(); }
+window.adDeplier = adDeplier;
+/* Vue Mois : une case = trois lignes en tout, « +N » compris. Si un jour déborde, la semaine ne garde qu'une barre
+   longue pour que les événements du jour restent lisibles. seuls[i] = nombre d'éléments d'un seul jour. */
+function moisPlan(barres, seuls) {
+  const sous = (i, max) => barres.reduce((m, b) => b.lane < max && b.s <= i && i <= b.e ? Math.max(m, b.lane + 1) : m, 0), voies = barres.reduce((m, b) => Math.max(m, b.lane + 1), 0);
+  const voie = seuls.some((n, i) => n && sous(i, 99) + n > BANDE_MAX) ? Math.min(voies, 1) : voies > BANDE_MAX ? BANDE_MAX - 1 : voies;
+  return { voie, jours: seuls.map((n, i) => {
+    const haut = sous(i, voie), caches = barres.filter(b => b.lane >= voie && b.s <= i && i <= b.e).length, libre = BANDE_MAX - haut;
+    const vus = n <= libre && !caches ? n : Math.min(n, libre - 1);
+    return { haut, vus, reste: n - vus + caches };
+  }) };
+}
+// téléphone : heures resserrées d'office, « Heures larges » dans le menu des vues
+function telHeures() { state.telHeuresLarges = !state.telHeuresLarges; lastGridKey = null; save(); render(); }
+// plage visible sans défiler : 6 h – 19 h au téléphone, 5 h – 22 h sur ordinateur
+const compactDe = () => isMobile() ? 6 : COMPACT_FROM, compactA = () => isMobile() ? 19 : COMPACT_TO;
+
+/* Vue Mois : chaque case garde les pastilles qui tiennent, le reste passe dans le « +N » (il était parfois coupé). */
+function moisAjuster() {
+  const cases = [...canvas.querySelectorAll('.mday-chips, .mmw-chips')].map(e => ({ e, plus: e.querySelector('.more-link, .mm-pmore'), l: [...e.children].filter(x => !x.matches('.more-link, .mm-pmore')) })).filter(c => c.plus);
+  const ecrire = (c, n) => { c.l.forEach((x, i) => { x.hidden = i >= n; }); const t = +c.plus.dataset.n + c.l.length - n; c.plus.hidden = !t; c.plus.textContent = '+' + t + (c.plus.matches('.more-link') ? ' de plus' : ''); };
+  cases.forEach(c => { c.n = c.l.length; ecrire(c, c.n); });
+  for (let i = 0; i < 3; i++) {
+    const trop = cases.filter(c => c.n > 0 && c.e.scrollHeight > c.e.clientHeight + 1);
+    if (!trop.length) break;
+    trop.forEach(c => ecrire(c, --c.n));
+  }
+}
+window.addEventListener('resize', () => { if (state.view === 'month' && !isMobile()) moisAjuster(); });
+
 function renderTimeGrid(nDays) {
   const djDesk = state.view === 'day' && !isMobile();
   if (djDesk && djMode() === 'fil') { renderDayFil(); return; }
@@ -24484,7 +24690,8 @@ function dtpRenderDate() {
   }
   dtpEl.classList.remove('cherche');
   const dans = n => ymd(addDays(today, n)), rac = [["Aujourd'hui", 0], ['Demain', 1], ['Dans une semaine', 7]].map(([l, n]) => `<button type="button" data-rac="${dans(n)}" ${(min && dans(n) < min) || (max && dans(n) > max) ? 'disabled' : ''}>${l}</button>`).join('');
-  dtpEl.innerHTML = pfTete('Choisir une date') + `
+  const aller = !!(dtpInput && dtpInput.dataset.aller);   // se déplacer dans le calendrier : rien à effacer
+  dtpEl.innerHTML = pfTete(aller ? 'Aller à une date' : 'Choisir une date') + `
     <input type="text" class="dtp-q" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="${dtpAvecHeure() ? 'Demain 15h, vendredi…' : 'Demain, vendredi…'}" aria-label="Écrire une date">
     <div class="dtp-idees"></div>
     <div class="dtp-rac">${rac}</div>
@@ -24495,7 +24702,7 @@ function dtpRenderDate() {
     </div>
     <div class="dtp-grid">${dows.map(d => `<span class="dtp-dow">${d}</span>`).join('')}${cells}</div>
     <div class="dtp-foot">
-      <button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button>
+      ${aller ? '<span></span>' : '<button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button>'}
       <button type="button" class="dtp-foot-btn accent" data-act="today">Aujourd'hui</button>
     </div>`;
 }
@@ -34395,7 +34602,7 @@ document.addEventListener('touchcancel', calNavEnd, { passive: true });
 let calWheelLock = 0;
 document.addEventListener('wheel', e => {
   if (!e.shiftKey) return;
-  if (!['month', 'week', 'days', 'agenda'].includes(state.view)) return;
+  if (!['year', 'month', 'week', 'days', 'agenda'].includes(state.view)) return;
   if (e.target.closest && e.target.closest('.overlay.show, select, .styled-menu')) return;
   e.preventDefault();
   const now = Date.now();
@@ -35501,7 +35708,7 @@ function openModal(kind, id, opts) {
     $('fTitle').value = '';
     // accueil « Aujourd'hui » et vue Mois ordinateur : on date à aujourd'hui ;
     // vue Mois mobile : cursor EST le jour sélectionné, on le garde
-    $('fDate').value = ymd((state.view === 'home' || (state.view === 'month' && !isMobile())) ? new Date() : cursor);
+    $('fDate').value = ymd((state.view === 'home' || state.view === 'year' || (state.view === 'month' && !isMobile())) ? new Date() : cursor);
     $('fEndDate').value = $('fDate').value;
     $('fStart').value = '09:00'; $('fEnd').value = '10:00';
     travelDraft = { before: 0, after: 0, notify: null };
@@ -35985,7 +36192,7 @@ function renderSyncBadge() {
   if (syncState === 'error' && authExpired) look = { c: '#c0564f', t: 'À reconnecter' };
   b.classList.toggle('reconnect', syncState === 'error' || syncState === 'offline');
   b.querySelector('.sync-dot').style.background = look.c;
-  b.querySelector('.sync-txt').textContent = look.t;
+  b.querySelector('.sync-txt').textContent = look.t; b.setAttribute('aria-label', 'Synchronisation : ' + look.t);
   b.title = syncState === 'error'
     ? (authExpired ? 'Session expirée — clique pour te reconnecter' : 'Synchro en échec — clique pour réessayer')
     : (auth ? `${look.t} · ${auth.email}` : (cloudReady() ? 'Non connecté — clique pour synchroniser' : 'Synchronisation non configurée'));
@@ -36400,7 +36607,8 @@ window.renderBackupBox = renderBackupBox;
    NAVIGATION
    ============================================================ */
 function navigate(dir) {
-  if (state.view === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth()+dir, 1);
+  if (state.view === 'year') cursor = new Date(cursor.getFullYear()+dir, cursor.getFullYear()+dir === new Date().getFullYear() ? new Date().getMonth() : 0, 1);
+  else if (state.view === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth()+dir, 1);
   else if (state.view === 'week') cursor = addDays(cursor, 7*dir);
   // « N jours » : on avance d'un bloc entier, pas d'un seul jour
   else if (state.view === 'days') cursor = addDays(cursor, dayBlockN()*dir);
