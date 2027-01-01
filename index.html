@@ -5892,8 +5892,19 @@
     #prevBtn, #nextBtn { width: 44px; height: 44px; } #dayBlockPick { min-height: 44px; }
     .overlay .modal-body input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]), .overlay .modal-body select, .overlay .modal-body .styled-select, .overlay .view-icon-btn, .overlay .ptpl-addtask, .compose-panel input { min-height: 44px; }
     .overlay label:has(> input[type="checkbox"]) { min-height: 44px; }
-    #noteOverlay:not(.doc) .modal-head { flex-wrap: wrap; justify-content: flex-end; }
-    #noteOverlay:not(.doc) .note-title-input { order: 9; flex: 1 0 100%; min-height: 44px; }
+    /* parties repliables : toute la ligne se touche */
+    .ts-pli { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t-corps); text-align: left; cursor: pointer; }
+    .ts-pli .grp-head-label { font-weight: 600; } .ts-pli .grp-n { opacity: .75; }
+    .tbl-table.liste .grp-band:has(> .ts-pli) { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+    .tbl-table.liste .grp-band:has(> .ts-pli) { margin: 0; } .liste tr.grp-band-row:has(.ts-pli) { margin: 4px 0; }
+    .tsk-jd .ts-pli > span { flex: none; } .tsk-jd:has(> .ts-pli) { align-items: center; }
+    .grp-band .overdue-btn, .tsk-jd .ts-pli + .overdue-btn { min-height: 36px; }
+    .sec-head.tsk-tete .space-sum { flex: 1 0 100%; }
+    .radar-band.pli { background: var(--surface); padding: 0 14px; margin: 0 0 10px; } .radar-band.pli:has([aria-expanded="true"]) { padding-bottom: 10px; }
+    .pj-info b { color: var(--text); font-weight: 600; }
+    #noteOverlay .modal-head { flex-wrap: wrap; justify-content: flex-end; column-gap: 2px; }
+    #noteOverlay .modal-head > .icon-btn:not(.hidden) { flex: 1 1 32px; max-width: 42px; min-width: 0; padding: 0; }   /* jusqu'à neuf boutons sur une ligne */
+    #noteOverlay .note-title-input { order: 9; flex: 1 0 100%; min-height: 44px; }
   }
   @keyframes feuilleMonte { from { transform: translateY(100%); } to { transform: none; } }
   @media (prefers-reduced-motion: reduce) {
@@ -17540,6 +17551,7 @@ function setSyncState(s) {
   if (s === 'idle') { clearTimeout(syncRetryTimer); syncRetryTimer = null; syncRetryDelay = 0; authExpired = false; }
   renderSyncBadge();
   renderAccountBox();
+  if (s !== 'syncing') setTimeout(() => rapSuite(), 0);   // des rappels attendaient peut-être les données à jour
 }
 // programme une nouvelle tentative de synchro, en espaçant de plus en plus (15s → 2 min max).
 // Ne s'applique pas aux erreurs d'authentification (celles-là attendent une reconnexion).
@@ -18223,7 +18235,7 @@ function ficheVerif() {
   }
   return '';
 }
-$('itemOverlay').addEventListener('change', e => { if (FICHE_DATES.includes(e.target.id)) { ficheTouche = true; ficheVerif(); } });
+$('itemOverlay').addEventListener('change', e => { if (FICHE_DATES.includes(e.target.id)) { ficheTouche = true; ficheVerif(); if (draft.type === 'task') { notifyMontrer(); nvSync(); } } });
 
 /* ---- Touche du clavier du téléphone : Suivant, OK ou Rechercher ---- */
 // « Suivant » seulement là où Entrée n'a pas déjà un rôle (ajouter, enregistrer…)
@@ -22273,7 +22285,7 @@ function renderTasksSpace() {
 
   const groups = groupTasks(list, cfg.groupBy);
   const pc = !isMobile(), montre = tsMontre(cfg), semaine = cfg.filter === 'semaine';
-  const parDate = tsEstJour(cfg) || cfg.layout === 'fil' || (!['kanban', 'matrix', 'projets', 'grille'].includes(cfg.layout) && cfg.groupBy === 'due');
+  const lay = tsLay(cfg), parDate = tsEstJour(cfg) || lay === 'fil' || (!['kanban', 'matrix', 'projets', 'grille'].includes(lay) && cfg.groupBy === 'due');
   // la boîte de réception et le report des retards passent sous les tâches : la liste reste collée au titre
   const dessous = semaine ? '' : (parDate || !montre.includes('late') ? '' : overdueBarHtml()) + (montre.includes('nodate') ? inboxBlockHtml() : '');
   let html = `<div class="space wide${pc ? ' haut' : ''}">${tsTeteHtml(cfg, semaine)}`;
@@ -22286,21 +22298,21 @@ function renderTasksSpace() {
   }
 
   // ---- disposition « Matrice » (Eisenhower) : 4 cadrans par priorité, glisser change la priorité ----
-  if (cfg.layout === 'matrix') {
+  if (lay === 'matrix') {
     poser(ezGridHtml(list));
     return;
   }
 
   const jour = tsEstJour(cfg);
-  if (!groups.length && !((jour || cfg.layout === 'fil') && !fltCount(fltEnsureTree(cfg)) && montre.join() !== 'done')) {
+  if (!groups.length && !((jour || lay === 'fil') && !fltCount(fltEnsureTree(cfg)) && montre.join() !== 'done')) {
     poser(`<div class="space-empty">${fltCount(fltEnsureTree(cfg)) ? 'Aucune tâche ne correspond à tes filtres.' : ({ choix: 'Rien à montrer avec ces choix.', today: "Rien à faire aujourd'hui.", upcoming: 'Rien de prévu pour la suite.', nodate: 'Toutes tes tâches ont une date.', done: 'Aucune tâche terminée pour le moment.' })[cfg.filter] || "Rien ici pour l'instant."}${fltCount(fltEnsureTree(cfg)) ? videBtn('Effacer les filtres', "videFiltres('tasks')") : ['choix', 'today', 'upcoming', 'nodate', 'done'].includes(cfg.filter) ? videBtn('Voir tout ce qui est à faire', 'videTaches()') : videBtn('Ajouter une tâche', 'tsAjouter(true)')}</div>`, 'tsk-cadre');
     return;
   }
-  if (jour || cfg.layout === 'fil') { poser(tsFilHtml(list, cfg, cmp), 'tsk-cadre plein'); return; }
-  if (cfg.layout === 'projets') { poser(tsProjetsHtml(list, cfg, cmp)); return; }
+  if (jour || lay === 'fil') { poser(tsFilHtml(list, cfg, cmp), 'tsk-cadre plein'); return; }
+  if (lay === 'projets') { poser(tsProjetsHtml(list, cfg, cmp)); return; }
 
   // ---- vue kanban : une colonne par groupe, cartes déplaçables entre colonnes ----
-  if (cfg.layout === 'kanban') {
+  if (lay === 'kanban') {
     if (cfg.groupBy === 'project') { poser(kpColonnesHtml(kpTaches(list, cfg)), 'tsk-cadre plein'); return; }
     const allCols = groupTasks(list, cfg.groupBy, true), hiddenKeys = kbHiddenKeys();
     poser('<div class="kanban kp">' + allCols.filter(g => !hiddenKeys.includes(g.key)).map(g => {
@@ -22313,14 +22325,14 @@ function renderTasksSpace() {
     }).join('') + kbPinnedRailHtml(allCols.filter(g => hiddenKeys.includes(g.key))) + '</div>', 'tsk-cadre plein');
     return;
   }
-  if (cfg.layout === 'grille') { poser(kpGrilleHtml(kpTaches(list, cfg)), 'tsk-cadre plein'); return; }
+  if (lay === 'grille') { poser(kpGrilleHtml(kpTaches(list, cfg)), 'tsk-cadre plein'); return; }
 
   /* On masque une colonne déjà portée par le regroupement courant (redondance) :
      groupé par Projet -> pas de colonne Projet, etc. */
   const lp = cfg.listProps;
   // « Tableau » = vue complète : on garde le regroupement (bandes) mais on affiche TOUTES les colonnes,
   // y compris celle qui porte le regroupement (que la vue « Liste » masque par redondance).
-  const fullCols = cfg.layout === 'table';
+  const fullCols = lay === 'table';
   const showProj = !!lp.project && (fullCols || cfg.groupBy !== 'project');
   const showCat  = !!lp.cat && (fullCols || cfg.groupBy !== 'cat');
   const showDue  = !!lp.due;
@@ -22378,8 +22390,8 @@ function renderTasksSpace() {
       <td class="tbl-title" onclick="openPage('tasks','${t.id}')"><span class="tbl-title-in">${chev}${iconOf(t, 'tasks')} ${repIco(t)}${esc(t.title)}${cancelTag(t)}${(showSub && retards) ? `<span class="sub-late" title="${retards} sous-tâche${retards > 1 ? 's' : ''} en retard">${retards} en retard</span>` : ''}${(showSub && pr) ? bulleHtml('t:' + t.id, pr.done, pr.total) : ''}</span>${ctxPts(t.title)}</td>
       ${showProj ? projCell(t) : ''}
       ${showCat ? catCell(t) : ''}
-      ${showDue ? `<td><input type="date" data-tache="${t.id}" class="tbl-date ${late ? 'late' : ''}" value="${t.due || ''}" onclick="event.stopPropagation()" onchange="tblSetDue('${t.id}',event)"></td>` : ''}
-      ${showPrio ? prioCell(t) : ''}
+      ${showDue && !pc ? (t.due ? `<td><button class="tbl-date ${late ? 'late' : ''}" aria-label="Changer la date, ${esc(taskDueText(t))}" onclick="dtpTache('${t.id}',this,event)">${esc(cfg.groupBy === 'due' && !late && t.due === today ? t.dueTime || 'Sans heure' : fmtDateShort(t.due) + (t.dueTime ? ' · ' + t.dueTime : ''))}</button></td>` : '') : showDue ? `<td><input type="date" data-tache="${t.id}" class="tbl-date ${late ? 'late' : ''}" value="${t.due || ''}" onclick="event.stopPropagation()" onchange="tblSetDue('${t.id}',event)"></td>` : ''}
+      ${showPrio && (pc || ['high', 'med'].includes(t.prio || 'med')) ? prioCell(t) : ''}
       ${plus.map(k => k === 'start' ? `<td><input type="date" class="tbl-date" aria-label="Début" value="${t.start || ''}" onclick="event.stopPropagation()" onchange="tsDebut('${t.id}',this.value)"></td>` : `<td class="tbl-custom" onclick="openPage('tasks','${t.id}')">${tsValeur(t, k) || '<span class="tbl-empty"></span>'}</td>`).join('')}
       ${customCols.map(p => tblCustomCell(t, p)).join('')}
     </tr>`;
@@ -22400,7 +22412,9 @@ function renderTasksSpace() {
       /* couleur de bande dérivée de g.pill (couleurs de statut personnalisables) : teinte
          claire en fond, version soutenue pour le texte. « En retard » garde sa teinte rouge. */
       const tinted = g.pill ? `style="${teinte(g.pill, g.ink)}"` : '';
-      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : g.pill ? 'tnt' + (g.ink ? ' enc' : '') : ''}" ${tinted}><span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>${g.late ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
+      const cle = 'tsg:' + cfg.groupBy + ':' + g.key, ferme = !pc && plie(cle);   // téléphone : chaque partie se replie
+      rows += `<tr class="grp-band-row" ondragover="listGrpOver(event,this)" ondragleave="this.classList.remove('grp-over')" ondrop="listGrpDrop(event,'${g.key}',this)"><td colspan="${nCols}"><div class="grp-band ${g.late ? 'late' : g.pill ? 'tnt' + (g.ink ? ' enc' : '') : ''}" ${tinted}>${pc ? `<span class="grp-head-label">${esc(g.label)}</span> <span class="grp-n">· ${g.items.length}</span>` : tsPliHtml(cle, g.label, g.items.length)}${g.late && !ferme ? '<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd\'hui</button>' : ''}</div></td></tr>`;
+      if (ferme) return;
     }
 
     g.items.forEach(t => {
@@ -22564,6 +22578,7 @@ function tsMoment(t) {
   const today = ymd(new Date());
   return t.due < today ? 'late' : t.due === today ? 'today' : t.due <= ymd(addDays(startOfWeek(new Date()), 6)) ? 'week' : 'later';
 }
+const tsLay = cfg => isMobile() ? 'list' : cfg.layout || 'list', prMode = cfg => isMobile() ? 'cards' : cfg.mode;   // téléphone : Liste pour les tâches, Cartes pour les projets
 const tsMontre = cfg => cfg.filter === 'choix' ? cfg.montrer || [] : TS_BASES[cfg.filter] || TS_BASES.active;
 function tsCocher(k) {
   const cfg = tasksSpaceCfg(), m = tsMontre(cfg), l = TS_MOMENTS.map(x => x[0]).filter(x => x === k ? !m.includes(x) : m.includes(x));
@@ -22675,7 +22690,7 @@ const tsPropVue = k => { const cp = spaceProps(); return k === 'tags' && tsCarte
 function tsPropsTout(on) { const cp = spaceProps(); tsProps().forEach(([k]) => { cp[k] = on; }); save(); renderTasksSpace(); }
 function tsPropCherche(v) { const q = v.trim().toLowerCase(); $$('#tsPop .tsp-c').forEach(e => { e.style.display = !q || e.innerText.toLowerCase().includes(q) ? '' : 'none'; }); }
 function tsPanHtml(cfg) {
-  const lay = cfg.layout || 'list', m = tsMontre(cfg), nf = fltCount(fltEnsureTree(cfg)), vue = tsVue(), svg = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const lay = tsLay(cfg), m = tsMontre(cfg), nf = fltCount(fltEnsureTree(cfg)), vue = tsVue(), svg = d => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const coche = (on, l, js) => `<label class="tsp-c"><input type="checkbox" ${on ? 'checked' : ''} onchange="${js}"><span>${esc(l)}</span></label>`;
   const choix = (l, cur, k) => l.map(([v, n]) => `<button class="tsp-r" aria-pressed="${v === cur}" onclick="tsRegler('${k}','${v}')"><span>${esc(n)}</span>${v === cur ? svg('<path d="M5 12.500l4.500 4.500L19 7.500"/>') : ''}</button>`).join('');
   const tete = (t, sous) => `<div class="tsp-h">${sous ? `<button class="et-b" aria-label="Retour" title="Retour" onclick="tsPanneau('menu')">${svg('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>` : ''}<b>${t}</b><button class="et-b" aria-label="Fermer" title="Fermer" onclick="tsPanneau(null)">✕</button></div>`;
@@ -22695,7 +22710,7 @@ function tsPanHtml(cfg) {
     + (vue && tsVueChangee(vue) ? `<button class="sec-btn tsp-w" onclick="tsVueMaj()">Mettre à jour « ${esc(vue.name)} »</button>` : '')
     + `<div class="tsp-g"><span>Garder les réglages actuels</span></div><div class="tsp-l"><input id="tsVueNom" type="text" maxlength="40" placeholder="Nom de la vue" aria-label="Nom de la vue" onkeydown="if(event.key==='Enter'){event.preventDefault();tsVueSauver()}"><button class="sec-btn" onclick="tsVueSauver()">Garder</button></div>${tsNomErr ? `<div class="tsp-e" role="alert">${tsNomErr}</div>` : ''}`;
   const li = (k, d, l, val) => `<button class="tsp-r" onclick="tsPanneau('${k}')">${svg(d)}<span>${l}</span><i>${esc(String(val))}</i>${svg('<path d="M9 6l6 6-6 6"/>')}</button>`;
-  return tete('Affichage') + li('visuel', TS_VISUELS.find(x => x[0] === lay)[2], 'Visuel', nom(TS_VISUELS, lay)) + li('montrer', TS_ICO.montrer, 'Montrer', base === 'active' ? 'À faire' : base === 'all' ? 'Tout' : m.length + ' sur ' + TS_MOMENTS.length)
+  return tete('Affichage') + (isMobile() ? '' : li('visuel', TS_VISUELS.find(x => x[0] === lay)[2], 'Visuel', nom(TS_VISUELS, lay))) + li('montrer', TS_ICO.montrer, 'Montrer', base === 'active' ? 'À faire' : base === 'all' ? 'Tout' : m.length + ' sur ' + TS_MOMENTS.length)
     + (lay === 'matrix' ? '' : li('props', TS_ICO.props, 'Propriétés affichées', tsProps().filter(([k]) => tsPropVue(k)).length)) + li('filtre', TS_ICO.filtre, 'Filtrer', nf || '')
     + (lay === 'matrix' ? '' : li('tri', TS_ICO.tri, 'Trier', nom(tris, cfg.tri || 'due'))) + (noGrp ? '' : li('groupe', TS_ICO.groupe, 'Grouper', fil ? nom(grpF, cfg.filGroup || '') : nom(grps, cfg.groupBy)))
     + (fil || tsEstJour(cfg) ? rgLigne(`tsRegler('filRdv',${cfg.filRdv === false})`, TS_ICO.montrer, 'Rendez-vous', cfg.filRdv === false ? 'masqués' : 'montrés', 1) : '')
@@ -22787,11 +22802,12 @@ function tsFilHtml(list, cfg, cmp) {
     return `<section class="tsk-fg"><button class="grp-band ${x.pill ? 'tnt' : ''} ${x.ink ? 'enc' : ''}" ${x.pill ? `style="${teinte(x.pill, x.ink)}"` : ''} aria-expanded="${on}" onclick="plier('${esc(cle)}')">${TS_CHEV}<span class="grp-head-label">${esc(x.label)}</span> <span class="grp-n">· ${x.items.length}</span></button>${on ? tsFilJours(x.items, cfg, cmp, true) : ''}</section>`; }).join('')
     + tsFaitesHtml(topLevelTasks(list).filter(t => t.done), cfg, cmp);
 }
+const tsPliHtml = (cle, nom, n) => `<button class="ts-pli" aria-expanded="${!plie(cle)}" onclick="plier('${esc(cle)}')"><span class="sub-chev ${plie(cle) ? '' : 'open'}">${ICON_CHEV}</span><span class="grp-head-label">${esc(nom)}</span> <span class="grp-n">· ${n}</span></button>`;
 const tsFilReport = n => n ? `<div class="tsk-rep"><span>${n} en retard</span><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button></div>` : '';
 /* Un jour = son numéro en grand, ses rendez-vous, ses tâches, puis celles du soir.
    t.soir = rangée dans « Ce soir » à la main (lune) ; une tâche à 18:00 ou plus tard y va toute seule. */
 const TS_LUNE = '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>';
-const tsEstJour = cfg => cfg.filter === 'today' && cfg.layout === 'list' && cfg.groupBy === 'due';   // la vue Aujourd'hui en liste
+const tsEstJour = cfg => cfg.filter === 'today' && tsLay(cfg) === 'list' && cfg.groupBy === 'due';   // la vue Aujourd'hui en liste
 const tsSoir = t => t.dueTime ? t.dueTime >= '18:00' : !!t.soir;
 function tsMettreSoir(id, ev) { if (ev) ev.stopPropagation(); const t = state.tasks.find(x => x.id === id); if (!t) return; if (t.soir) delete t.soir; else t.soir = true; save(); render(); }
 function tsRdvHtml(k) {
@@ -22808,7 +22824,8 @@ function tsFilJours(list, cfg, cmp, groupe) {
   if (avecRdv) for (let i = 1; i < 8; i++) { const d = addDays(new Date(), i), k = ymd(d), quand = tsMoment({ due: k }); if (!jours[k] && m.includes(quand) && eventsOn(d).length) jours[k] = []; }
   const cles = Object.keys(jours).sort((a, b) => (a || '9999').localeCompare(b || '9999')), demain = ymd(addDays(new Date(), 1)), ligne = (x, o) => x.map(t => tsLigneHtml(t, cfg, cmp, o)).join('');
   const titre = k => { const d = parseYmd(k), jr = DOW_LONG[d.getDay()].toLowerCase(), mois = k.slice(0, 7) === today.slice(0, 7) ? '' : MONTHS[d.getMonth()].toLowerCase(); return `<b>${d.getDate()}</b><span>${k === today ? `Aujourd'hui <i>${jr}</i>` : k === demain ? `Demain <i>${jr}${mois ? ', ' + mois : ''}</i>` : cap1(jr) + (mois ? ` <i>${mois}</i>` : '')}</span>`; };
-  return (tard.length ? `<section class="tsk-j late"><div class="tsk-jd"><span>En retard <i>${tard.length}</i></span>${groupe ? '' : `<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button>`}</div>${ligne(tard)}</section>` : '')
+  const replie = isMobile() && !groupe && plie('tsg:due:late');
+  return (tard.length ? `<section class="tsk-j late"><div class="tsk-jd">${isMobile() && !groupe ? tsPliHtml('tsg:due:late', 'En retard', tard.length) : `<span>En retard <i>${tard.length}</i></span>`}${groupe || replie ? '' : `<button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button>`}</div>${replie ? '' : ligne(tard)}</section>` : '')
     + cles.map(k => {
       const x = jours[k], soir = k ? x.filter(tsSoir) : [], reste = k ? x.filter(t => !tsSoir(t)) : x, rdv = avecRdv && k ? tsRdvHtml(k) : '', seul = k === today && !groupe && cfg.filter === 'today';
       return `<section class="tsk-j ${k === today ? 'auj' : ''}"><div class="tsk-jd">${k ? titre(k) : '<span>Sans date</span>'}</div>${rdv}${ligne(reste, k ? 'jour' : '')}${!x.length && (!rdv || seul) ? '<div class="tsk-0">Aucune tâche prévue</div>' : ''}${soir.length || (seul && x.length) ? `<div class="tsk-js">${rgSvg(TS_LUNE)}${k === today ? 'Ce soir' : 'Le soir'}</div>${ligne(soir, 'jour') || '<div class="tsk-0">La lune au bout d\'une tâche la range ici.</div>'}` : ''}</section>`;
@@ -23068,7 +23085,7 @@ function kbGroupMenu(e) {
 window.kbGroupMenu = kbGroupMenu;
 let kbPropsOpen = false;
 let taskFilterOpen = false;
-const tsCartes = () => ['kanban', 'grille'].includes(tasksSpaceCfg().layout);
+const tsCartes = () => ['kanban', 'grille'].includes(tsLay(tasksSpaceCfg()));
 function spaceProps() { const cfg = tasksSpaceCfg(); return tsCartes() ? cfg.cardProps : cfg.listProps; }
 function kbToggleProps(e) { e.stopPropagation(); kbPropsOpen = !kbPropsOpen; taskFilterOpen = false; svOpenTasks = false; renderTasksSpace(); }
 function kbToggleProp(k, e) { e.stopPropagation(); const cp = spaceProps(); cp[k] = !cp[k]; save(); renderTasksSpace(); }
@@ -23489,7 +23506,7 @@ const prTris = () => Object.assign({}, PROJ_SORT_LABEL, Object.fromEntries(schem
 /* ---- Fenêtre « Affichage » des Projets : même modèle que Mes tâches ---- */
 const PR_VISUELS = [['cards', 'Cartes', '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/>'],
   ['table', 'Tableau', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>'], ['timeline', 'Chronologie', '<path d="M4 6h9M8 12h10M12 18h8"/>'], ['cols', 'Kanban', KP_ICO_COL], ['grille', 'Grille', KP_ICO]];
-const prCartes = () => ['cols', 'grille'].includes(projSpaceCfg().mode);   // ces deux visuels montrent des tâches
+const prCartes = () => ['cols', 'grille'].includes(prMode(projSpaceCfg()));   // ces deux visuels montrent des tâches
 const prCible = () => prCartes() ? projSpaceCfg().cardProps : projSpaceCfg().properties, prPropsDe = () => prCartes() ? tsProps().filter(([k]) => k !== 'project') : prProps(), prPropOn = k => prCartes() && k === 'tags' ? prCible().tags !== false : !!prCible()[k];
 const PR_ICO = { statut: '<path d="M4 12.500V5h7.500L20 13.500 13.500 20z"/><circle cx="8.300" cy="9.300" r="1"/>', niveau: '<path d="M5 6h14M9 12h10M13 18h6"/>', passe: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', modele: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>' };
 const prProps = () => [['statut', 'Statut'], ['dates', 'Dates'], ['progress', 'Avancement'], ['phase', 'Phase en cours'], ['late', 'Tâches en retard'], ['next', 'Prochaine échéance']].concat(schemaOf('projects').map(p => ['p:' + p.id, p.name]));
@@ -23527,7 +23544,7 @@ function prRegler(k, v) { projSpaceCfg()[k] = v; save(); renderProjectsSpace(); 
 function prProp(k) { prCible()[k] = !prPropOn(k); save(); renderProjectsSpace(); }
 function prPropsTout(on) { const cp = prCible(); prPropsDe().forEach(([k]) => { cp[k] = on; }); save(); renderProjectsSpace(); }
 function prPanHtml() {
-  const cfg = projSpaceCfg(), nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, tl = cfg.mode === 'timeline', tris = Object.entries(prTris());
+  const cfg = projSpaceCfg(), nf = fltCount(fltEnsureTree(cfg)), vue = prVue(), sec = rg.sec, mode = prMode(cfg), tl = mode === 'timeline', tris = Object.entries(prTris());
   if (sec === 'visuel') return rgTete('Visuel', 1) + rgVisuels(PR_VISUELS, cfg.mode, v => `setProjSpace('${v}')`);
   if (sec === 'props') {
     const l = prPropsDe(), gr = (t, on, lien) => { const x = l.filter(([k]) => prPropOn(k) === on); return x.length ? `<div class="tsp-g"><span>${t}</span><button onclick="prPropsTout(${!on})">${lien}</button></div>${x.map(([k, n]) => rgCoche(on, n, `prProp('${k}')`)).join('')}` : ''; };
@@ -23541,11 +23558,11 @@ function prPanHtml() {
     + (cfg.savedViews.map(v => `<div class="tsp-m ${v.id === cfg.vueId ? 'on' : ''}"><button onclick="prVueOuvrir('${v.id}')">${esc(v.name)}</button><button class="et-b" aria-label="Supprimer la vue ${esc(v.name)}" title="Supprimer cette vue" onclick="prVueOter('${v.id}')">✕</button></div>`).join('') || '<div class="tsp-n">Aucune vue enregistrée pour l\'instant.</div>')
     + (vue && prVueChangee(vue) ? `<button class="sec-btn tsp-w" onclick="prVueMaj()">Mettre à jour « ${esc(vue.name)} »</button>` : '')
     + `<div class="tsp-g"><span>Garder les réglages actuels</span></div><div class="tsp-l"><input id="prVueNom" type="text" maxlength="40" placeholder="Nom de la vue" aria-label="Nom de la vue" onkeydown="if(event.key==='Enter'){event.preventDefault();prVueSauver()}"><button class="sec-btn" onclick="prVueSauver()">Garder</button></div>${rgErr ? `<div class="tsp-e" role="alert">${rgErr}</div>` : ''}`;
-  const va = k => `rgOuvrir('pr','${k}')`, vis = PR_VISUELS.find(x => x[0] === cfg.mode) || PR_VISUELS[0];
-  return rgTete('Affichage') + rgLigne(va('visuel'), vis[2], 'Visuel', vis[1])
+  const va = k => `rgOuvrir('pr','${k}')`, vis = PR_VISUELS.find(x => x[0] === mode) || PR_VISUELS[0];
+  return rgTete('Affichage') + (isMobile() ? '' : rgLigne(va('visuel'), vis[2], 'Visuel', vis[1]))
     + (tl ? '' : rgLigne(va('props'), TS_ICO.props, 'Propriétés affichées', prPropsDe().filter(([k]) => prPropOn(k)).length))
     + rgLigne(va('filtre'), TS_ICO.filtre, 'Filtrer', nf || '') + rgLigne(va('tri'), TS_ICO.tri, 'Trier', prTris()[cfg.sort] || '')
-    + (cfg.mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') + colLigne('projects') : '')
+    + (mode === 'table' ? rgLigne(va('niveau'), PR_ICO.niveau, 'Déplier le tableau') + colLigne('projects') : '')
     + (tl ? rgLigne('tlPasses()', PR_ICO.passe, 'Projets passés', cfg.tlTous ? 'montrés' : 'masqués', 1) : '')
     + '<hr>' + rgLigne(va('vues'), TS_ICO.vues, 'Mes vues', vue ? vue.name : cfg.savedViews.length || '')
     + rgLigne(va('statuts'), PR_ICO.statut, 'Noms et couleurs des statuts') + rgLigne("rgFermer();openTplManager('project')", PR_ICO.modele, 'Modèles de projet…', '', 1);
@@ -23827,7 +23844,7 @@ function renderProjectsSpace() {
   const onglet = prOnglet(cfg, filtered);
 
   // ordinateur : tout tient sur la ligne du titre ; téléphone : bande d'alerte et barre à part, comme avant
-  const pc = !isMobile(), tl = cfg.mode === 'timeline', aVoir = projectRadar().length;
+  const pc = !isMobile(), mode = prMode(cfg), tl = mode === 'timeline', aVoir = projectRadar().length;
   const vue = prVue(), nomVue = vue ? vue.name + (prVueChangee(vue) ? ' (modifiée)' : '') : prOngletNom(onglet);
   requestAnimationFrame(rgDessine);   // la petite fenêtre « Affichage », si elle est ouverte
   let html = `<div class="space wide${pc ? ' haut' : ''}">
@@ -23835,12 +23852,12 @@ function renderProjectsSpace() {
       <span class="space-title">Projets</span>
       <span class="space-sum${pc ? ' colle' : ''}">${projSummary(all)}</span>
       ${pc ? `${aVoir ? `<button class="sec-alerte" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()">${aVoir} à surveiller <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : ''}<span class="sec-pousse"></span>${tl && Math.abs(tlPan) > 0.5 ? `<button class="sec-btn on" onclick="resetTlPan()">Recentrer</button>` : ''}` : ''}
-      <div class="sec-seg" role="group" aria-label="Visuel">${PR_VISUELS.map(([v, l, d]) => `<button class="${cfg.mode === v ? 'on' : ''}" aria-pressed="${cfg.mode === v}" aria-label="${l}" title="${l}${v === 'timeline' && pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}" onclick="setProjSpace('${v}')">${rgSvg(d)}</button>`).join('')}</div>
+      ${pc ? `<div class="sec-seg" role="group" aria-label="Visuel">${PR_VISUELS.map(([v, l, d]) => `<button class="${cfg.mode === v ? 'on' : ''}" aria-pressed="${cfg.mode === v}" aria-label="${l}" title="${l}${v === 'timeline' && pc && tl ? '. Glisse un projet ou une étape, ou tire un bord, pour changer les dates. Maj + molette pour avancer dans le temps.' : ''}" onclick="setProjSpace('${v}')">${rgSvg(d)}</button>`).join('')}</div>` : ''}
       ${tl && !vue ? '' : `<button class="sec-btn tsk-vue" aria-haspopup="menu" title="Choisir une vue" onclick="event.stopPropagation();prMenuVues(this)"><span>${esc(nomVue)}</span>${TS_CHEV}</button>`}
       <button id="prAff" class="sec-btn" aria-haspopup="dialog" aria-expanded="false" title="Visuel, propriétés, filtres, tri et vues" onclick="rgOuvrir('pr')">${NDB_ICON_SETTINGS}<span class="tsk-mot">Affichage</span>${nFilters ? `<span class="ndb-badge">${nFilters}</span>` : ''}</button>
       <button class="sec-btn fort" aria-label="Nouveau projet" title="Nouveau projet" onclick="openProjModal()">${ICON_PLUS}<span class="tsk-mot">Ajouter</span></button>
     </div>
-    ${pc && !prRadar ? '' : radarBandHtml()}
+    ${pc && !prRadar ? '' : radarBandHtml(!pc)}
     `;
 
   if (!all.length) {
@@ -23857,12 +23874,12 @@ function renderProjectsSpace() {
     return;
   }
   const tries = sortProjects(montres, cfg.sort, cfg.sortDir === 'desc');
-  html += cfg.mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
-        : cfg.mode === 'table' ? projTableHtml(tries)
+  html += mode === 'cards' ? projCardsHtml(tries, cfg.sort === 'statut' && onglet === 'tous')
+        : mode === 'table' ? projTableHtml(tries)
         : prCartes() ? `<div class="tsk-cadre plein">${(cfg.mode === 'cols' ? kpColonnesHtml : kpGrilleHtml)(kpProjets(tries, cfg))}</div>`
         : (l => (l.length ? projTimelineHtml(l) : `<div class="space-empty">Tous les projets sont masqués.</div>`) + tlMasquesHtml(tries.filter(tlCache)))(tries.filter(p => !tlCache(p)));
   canvas.innerHTML = html + '</div>';
-  if (cfg.mode === 'timeline') { thinTimelineLabels(); wireTimelinePan(); }
+  if (tl) { thinTimelineLabels(); wireTimelinePan(); }
 }
 
 /* Les écarts en pourcentage ne suffisent pas : « janv 2027 » est bien plus large
@@ -23901,13 +23918,15 @@ function projCardsHtml(list, grouper) {
   const cp = projSpaceCfg().properties, today = ymd(new Date());
   return parStatut(list, grouper).map(g => enteteStatut(g) + '<div class="pj-cards">' + g.items.map(p => {
     const st = projStats(p), fini = st.total > 0 && st.done === st.total;
-    const phase = cp.phase ? projPhase(p) : null, custom = projCustomCellsHtml(p), next = cp.next ? projNextTask(p) : null;
+    const etape = cp.phase && isMobile() ? etEnCours(p) : null;   // téléphone : l'étape en cours remplace la chronologie
+    const phase = cp.phase && !etape ? projPhase(p) : null, custom = projCustomCellsHtml(p), next = cp.next ? projNextTask(p) : null;
     const infos = [cp.progress ? (st.total ? `${st.done} tâche${st.done > 1 ? 's' : ''} sur ${st.total}` : 'aucune tâche') : '', cp.dates ? projDatesText(p) : ''].filter(Boolean).join(' · ');
     const ink = p.textColor || inkOn(p.color || '#eae8e4');
     return `<div class="pj-card${fini ? ' fini' : ''}" onclick="openPage('projects','${p.id}')">
       <span class="etq pj-nom" style="${etqStyle(etqProj(p))}">${icoRec(p, 16, ink, { surFond: true })}<span class="etq-t">${esc(p.name)}</span></span>${ctxPts(p.name)}
       ${cp.progress ? `<div class="pj-bar"><div style="width:${st.pct}%;background:${dotOf(p.color)}"></div></div>` : ''}
       ${infos ? `<div class="pj-info">${esc(infos)}</div>` : ''}
+      ${etape ? `<div class="pj-info">Étape en cours : <b>${esc(etape.name)}</b></div>` : ''}
       ${phase ? `<div class="pj-info" title="Phase en cours">${esc(phase.title)} · ${subProgress(phase.id).done}/${subProgress(phase.id).total}</div>` : ''}
       ${cp.late && st.late ? `<div class="pj-info late">${st.late} tâche${st.late > 1 ? 's' : ''} en retard</div>` : ''}
       ${custom ? `<div class="pcard-foot" style="flex-wrap:wrap;gap:4px;justify-content:flex-start">${custom}</div>` : ''}
@@ -35278,7 +35297,7 @@ function tplDataFromForm(kind) {
   };
   return {   // tâche
     title: $('fTitle').value.trim(), prio: draft.prio,
-    dueTime: $('fDueTime').value, dueEnd: $('fDueEnd').value,
+    dueTime: $('fDueTime').value, dueEnd: $('fDueEnd').value, notify: notifyLu(),
     catId: $('fCat').value, projectId: $('fProj').value, note: $('fNote').value.trim(),
   };
 }
@@ -35314,7 +35333,7 @@ function applyTpl(kind, tpl) {
     $('fStart').value = d.start || '09:00';
     $('fEnd').value = d.end || '10:00';
     travelDraft = { before: d.travelBefore || 0, after: d.travelAfter || 0, notify: d.travelNotify ?? null };
-    fillNotify(d.notify);
+    fillNotify(d.notify, 'event');
     setType('event');   // réapplique la visibilité (ligne horaire + trajet) après le changement de journée entière
     syncTravelRow();
     if (d.color) { draft.color = d.color; renderColorPicker(); }
@@ -35323,6 +35342,7 @@ function applyTpl(kind, tpl) {
     setPrio(d.prio || 'med');
     $('fDueTime').value = d.dueTime || '';
     $('fDueEnd').value = d.dueEnd || '';
+    fillNotify(d.notify, 'task'); notifyMontrer();
   }
   nvSync();
 }
@@ -35783,12 +35803,20 @@ window.addEventListener('keydown', e => {
 /* Rappel d'un événement : `e.notify` = minutes avant le début (0 = à l'heure), null/absent = aucun rappel.
    Lu par la fonction serveur (notifications/). Rien n'est envoyé sans choix explicite. */
 const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
-const notifyOptsHtml = v => NOTIFY_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
+/* Rappel d'une tâche : `t.notify` = minutes avant son heure, seulement si elle a une date et une heure. Éteint par défaut. */
+const NOTIFY_OPTS_TACHE = [['', 'Non'], [0, "À l'heure"], [10, '10 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant']];
+const notifyOptsHtml = (v, tache) => (tache ? NOTIFY_OPTS_TACHE : NOTIFY_OPTS).map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
 /* Rappel de départ : `e.travelNotify` = minutes avant l'heure de départ (début − trajet aller), null/absent = aucun.
    Vaut aussi pour une session. Pas de choix sous 10 minutes : le serveur vérifie toutes les 5 minutes. */
 const DEPART_OPTS = [['', 'Non'], [10, '10 minutes avant de partir'], [15, '15 minutes avant de partir'], [30, '30 minutes avant de partir'], [60, '1 heure avant de partir'], [90, '1 h 30 avant de partir'], [120, '2 heures avant de partir']];
 const departOptsHtml = v => DEPART_OPTS.map(([m, l]) => `<option value="${m}" ${(m === '' ? v == null : v === m) ? 'selected' : ''}>${l}</option>`).join('');
-function fillNotify(v) { $('fNotify').innerHTML = notifyOptsHtml(v); }
+function fillNotify(v, type) { $('fNotify').innerHTML = notifyOptsHtml(v, type === 'task'); }
+const notifyLu = () => $('fNotify').value === '' ? null : Number($('fNotify').value);
+// le rappel n'a de sens qu'avec une heure : événement avec un créneau, ou tâche datée avec une heure
+function notifyMontrer() {
+  const tache = draft.type === 'task';
+  $('notifyRow').classList.toggle('hidden', tache ? !($('fDate').value && $('fDueTime').value) : !!draft.block || $('fAllDay').checked);
+}
 /* Champs repliés de la fenêtre « Nouveau » : [clé data-nv, bouton, « a une valeur »].
    Un champ vide et non demandé porte la classe nv-off et laisse place à son bouton « + ».
    Jamais `.hidden` : cette classe-là dit que le champ ne s'applique pas au type choisi (saveItem s'en sert). */
@@ -35836,7 +35864,7 @@ function setType(type) {
   $('timeRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
   // le trajet n'a de sens qu'avec un créneau : événement ou session (ni tâche, ni journée entière)
   $('travelRow').classList.toggle('hidden', type === 'task' || $('fAllDay').checked);
-  $('notifyRow').classList.toggle('hidden', type === 'task' || bloc || $('fAllDay').checked);   // rappel : événement avec une heure seulement
+  fillNotify(notifyLu(), type); notifyMontrer();
   $('taskTimeField').classList.toggle('hidden', type === 'event');
   $('prioField').classList.toggle('hidden', type === 'event');
   // le champ Projet vaut aussi pour les événements : un créneau « je bosse sur ce projet »
@@ -36009,7 +36037,7 @@ function openModal(kind, id, opts) {
   recurDraft = { days: [], touched: false };
   draftParent = '';
   btDraft = []; $('btInput').value = ''; btRender();
-  fillNotify(id && kind === 'event' ? (state.events.find(x => x.id === id) || {}).notify : null);
+  fillNotify(id ? (collArr(kind === 'task' ? 'tasks' : 'events').find(x => x.id === id) || {}).notify : null, kind);
   $('fRecur').value = 'none';
   $('fRecurUntil').value = '';
 
@@ -36075,7 +36103,7 @@ function openModal(kind, id, opts) {
   syncRecurField();
 
   syncDotSelects();
-  nvSync();
+  notifyMontrer(); nvSync();
   $('itemOverlay').classList.add('show'); filSync();
   setTimeout(() => $('fTitle').focus(), 50);
 }
@@ -36111,7 +36139,8 @@ function saveItem() {
       notify: draft.block || $('fAllDay').checked || $('fNotify').value === '' ? null : Number($('fNotify').value) };
   } else {
     data = { title, due: $('fDate').value || '', start: $('fTaskStart').value || '', dueTime: $('fDueTime').value || '',
-      dueEnd: $('fDueEnd').value || '', prio: draft.prio, catId, projectId: $('fProj').value, note };
+      dueEnd: $('fDueEnd').value || '', prio: draft.prio, catId, projectId: $('fProj').value, note,
+      notify: $('fDate').value && $('fDueTime').value ? notifyLu() : null };
     if (draftParent) data.parentId = draftParent;   // création depuis « Ajouter une sous-tâche »
   }
   data.tags = tagDraft.slice();
@@ -36628,6 +36657,8 @@ const GO_ALIAS = {
 };
 const GO_CAL_VIEWS = ['month', 'week', 'day', 'agenda'];   // vues du calendrier (haut de l'écran)
 function handleLaunchAction() {
+  const fiche = /^(events|tasks):(.+)$/.exec(new URLSearchParams(location.search).get('ouvre') || '');
+  if (fiche) { history.replaceState(null, '', location.pathname); return rapOuvrir(fiche[1], fiche[2]); }
   let go = new URLSearchParams(location.search).get('go');
   if (!go) return;
   history.replaceState(null, '', location.pathname);   // on nettoie l'adresse
@@ -36690,11 +36721,99 @@ if ('serviceWorker' in navigator && navigator.serviceWorker) {
     if (m.type === 'navigate' && m.go === 'habits') { state.view = 'habits'; save(); render(); }
     // l'app s'est ouverte depuis sa copie, et une version plus récente vient d'être rangée
     else if (m.type === 'maj' && !window.WIDGET_MODE) showToast('Nouvelle version prête', () => location.reload(), { label: 'Mettre à jour', ms: 20000 });
+    else if (m.type === 'rappel-tache') rapSuite();
+    else if (m.type === 'ouvrir' && (m.coll === 'events' || m.coll === 'tasks') && !window.WIDGET_MODE) rapOuvrir(m.coll, m.id);
     else if (m.type === 'habit-done') { if (applyHabitDone(m.habitId, m.date, m.time)) { save(); render(); } }
   });
 }
 // à chaque retour au premier plan, on vide la file (coches faites app fermée)
-document.addEventListener('visibilitychange', () => { if (!document.hidden) drainPendingHabitDone(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { drainPendingHabitDone(); rapSuite(); } });
+
+/* ---------- Rappel d'une tâche : Terminer, Reporter à demain, ouvrir la fiche ----------
+   Le service worker range le bouton touché dans une file (IndexedDB « mon-agenda-rappels »).
+   L'app ne l'applique qu'après avoir vérifié la version en ligne (syncVu) : la tâche a pu être
+   créée ou déplacée sur un autre appareil. Hors ligne, elle applique ce qu'elle peut et garde le reste. */
+const RAP_GARDE = 7 * 86400000;
+let rapCible = null, rapOccupe = false, rapEncore = false, rapSynchro = 0;
+function rapBase(faire) {   // faire(boutique, rendre) ; null si la file est indisponible
+  return new Promise(res => {
+    let open, out = null;
+    try { open = indexedDB.open('mon-agenda-rappels', 1); } catch (e) { return res(null); }
+    open.onupgradeneeded = () => open.result.createObjectStore('taches', { keyPath: 'key' });
+    open.onerror = () => res(null);
+    open.onsuccess = () => {
+      const db = open.result, fin = v => { db.close(); res(v); };
+      try {
+        const tx = db.transaction('taches', 'readwrite');
+        faire(tx.objectStore('taches'), v => { out = v; });
+        tx.oncomplete = () => fin(out); tx.onerror = tx.onabort = () => fin(null);
+      } catch (e) { fin(null); }
+    };
+  });
+}
+// les données de cet appareil sont-elles assez fraîches pour ce qui s'est passé à l'instant `t` ?
+const rapVerifie = t => !cloudReady() || !auth || syncVu > t;
+const rapPret = t => rapVerifie(t) || authExpired || !navigator.onLine || syncState === 'error' || syncState === 'offline';
+// rend un texte si c'est fait, false si sans objet avec les données actuelles
+function rapAppliquer(r) {
+  const t = state.tasks.find(x => x.id === r.taskId);
+  if (!t || t.done || t.cancelled) return false;
+  const nom = `« ${t.title || 'Sans titre'} »`;
+  if (r.action === 'done') { setTaskDone(t, true); return `${nom} : terminée`; }
+  if (r.action !== 'demain' || t.due !== r.date || (t.dueTime || '') !== r.time) return false;   // déjà déplacée depuis
+  const jour = ymd(new Date(r.at)), k = ymd(addDays(parseYmd(jour > t.due ? jour : t.due), 1));
+  if (t.start) t.start = ymd(addDays(parseYmd(t.start), Math.round((parseYmd(k) - parseYmd(t.due)) / 86400000)));
+  // elle quitte la session de ce jour-là, mais garde son heure : c'est elle qui porte le rappel
+  state.events.filter(b => isBlockEv(b) && b.date === t.due && evLinkedTasks(b).includes(t)).forEach(b => removeLink('events', b.id, 'tasks', t.id));
+  t.due = k; delete t.inbox;
+  return `${nom} : reportée au ${ftDay(k)}`;
+}
+async function rapSuite() {
+  if (_partageSlug) return;   // page partagée : ce n'est pas l'app
+  if (rapOccupe) { rapEncore = true; return; }
+  rapOccupe = true;
+  try {
+    do {
+      rapEncore = false;
+      const file = await rapBase((s, rendre) => { const q = s.getAll(); q.onsuccess = () => { rendre(q.result); s.clear(); }; }) || [];
+      if (!file.length) break;
+      const textes = [], reste = [], m = histMarque();
+      file.sort((a, b) => a.at - b.at).forEach(r => {
+        const txt = rapPret(r.at) && rapAppliquer(r);
+        if (txt) textes.push(txt);
+        else if (!rapVerifie(r.at) && Date.now() - r.at < RAP_GARDE) reste.push(r);
+      });
+      if (reste.length) await rapBase(s => reste.forEach(r => s.put(r)));
+      if (textes.length) {
+        histGeste++; histQuand = Date.now();   // le geste a eu lieu sur le rappel : il s'annule comme les autres
+        save(); render();
+        if (pageCtx && !$('pageOverlay').contains(document.activeElement)) renderPage();
+        histMessage(m, textes.length > 1 ? `${textes.length} tâches mises à jour depuis tes rappels` : textes[0]);
+      }
+      if (reste.length) rapDemander(Math.max(...reste.map(r => r.at)));
+    } while (rapEncore);
+  } finally { rapOccupe = false; }
+  rapMontrer();
+}
+// une seule demande de synchro par bouton touché ; les tentatives suivantes sont celles de la synchro elle-même
+function rapDemander(t) {
+  if (rapSynchro >= t || !auth || authExpired || !navigator.onLine) return;
+  rapSynchro = t;
+  cloudSyncNow().catch(cloudOnError);
+}
+/* Ouvre la fiche du rappel touché. Un formulaire commencé n'est jamais remplacé d'office. */
+function rapOuvrir(coll, id) { rapCible = { coll, id, at: Date.now() }; rapMontrer(); if (rapCible) rapDemander(rapCible.at); }
+function rapMontrer() {
+  const c = rapCible; if (!c) return;
+  if (!collArr(c.coll).some(x => x.id === c.id)) {
+    if (!rapPret(c.at)) return;   // peut-être créé sur un autre appareil : on attend la synchro
+    rapCible = null; showToast('Cet élément n\'existe plus'); return;
+  }
+  rapCible = null;
+  if (askDone || [...document.querySelectorAll('.overlay.show')].some(feuilleEcrite)) return showToast('Ta saisie est gardée', () => openPage(c.coll, c.id), { label: 'Ouvrir la fiche du rappel', ms: 12000 });
+  openPage(c.coll, c.id);
+}
+
 
 async function doInstall() {
   if (!deferredInstall) return;
@@ -36813,7 +36932,7 @@ async function renderNotifBox() {
       <button class="btn-ghost" style="width:100%;margin-top:6px" onclick="disableNotifs()">Désactiver sur cet appareil</button>`;
   } else {
     box.innerHTML = `<button class="btn-primary" style="width:100%" onclick="enableNotifs()">Activer les rappels</button>
-      <p class="hint-txt">Pour ce que tu as choisi : événements, habitudes, oubli de pointage. Même app fermée.</p>`;
+      <p class="hint-txt">Pour ce que tu as choisi : événements, tâches, habitudes, oubli de pointage. Même app fermée.</p>`;
   }
 }
 
@@ -36830,7 +36949,7 @@ function renderNotifChoiceBox() {
   box.innerHTML = `${hs.length ? `<p class="hint-txt" style="margin-top:14px">Habitudes qui te préviennent :</p>${hs.map(h => `<label class="health-check" style="margin-top:6px"><input type="checkbox" ${h.notify ? 'checked' : ''} onchange="setHabitNotify('${h.id}', this.checked)"> ${esc(h.name)} <span style="color:var(--text-soft)">${habitTimes(h).join(' · ')}</span></label>`).join('')}` : ''}
     <label class="health-check" style="margin-top:14px"><input type="checkbox" ${pr.enabled ? 'checked' : ''} onchange="setPunchReminder('enabled', this.checked)"> Oubli de pointage</label>
     <div class="morning-row ${pr.enabled ? '' : 'dim'}"><span>Vérifier à</span><input type="time" value="${esc(pr.time)}" onchange="setPunchReminder('time', this.value)"></div>
-    <p class="hint-txt">Une notification seulement si tu as pointé ton arrivée sans pointer ta sortie. Pour un événement, choisis « Me prévenir » dans sa fiche. Avec un trajet aller, tu peux aussi être prévenue de l'heure de départ.</p>`;
+    <p class="hint-txt">Une notification seulement si tu as pointé ton arrivée sans pointer ta sortie. Pour un événement, ou une tâche qui a une heure, choisis « Me prévenir » dans sa fiche. Avec un trajet aller, tu peux aussi être prévenue de l'heure de départ.</p>`;
 }
 function setHabitNotify(id, on) { const h = state.habits.find(x => x.id === id); if (h) { h.notify = on; save(); } }
 function setPunchReminder(field, value) {
@@ -37009,7 +37128,7 @@ const titleFieldOf = c => TITLE_FIELD[c] || 'title';
 // propriétés intégrées affichées dans la page (hors titre)
 const PAGE_BUILTINS = {
   events:   [['date','Date','date'],['endDate','Dernier jour','date'],['allDay','Journée entière','check'],['start','Début','time'],['end','Fin','time'],['notify','Me prévenir','notify'],['isBlock','Session','check'],['travelBefore','Trajet aller (min)','num'],['travelNotify','Me prévenir du départ','depart'],['travelAfter','Trajet retour (min)','num'],['catId','Agenda','cat'],['projectId','Projet','proj'],['people','Personnes','people'],['color','Couleur','color'],['note','Note','longtext'],['tags','Étiquettes','tags']],
-  tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
+  tasks:    [['done','Terminée','check'],['cancelled','Ne sera pas fait','cancelcheck'],['start','Début','date'],['due','Échéance','date'],['dueTime','Heure','time'],['dueEnd','Fin','time'],['notify','Me prévenir','notify'],['prio','Priorité','prio'],['catId','Agenda','cat'],['projectId','Projet','proj'],['parentId','Tâche parente','task'],['note','Note','longtext'],['tags','Étiquettes','tags']],
   projects: [['start','Début','date'],['end','Fin','date'],['people','Personnes','people'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor'],['tags','Étiquettes','tags']],
   cats:     [['parentId','Rangé dans','catparent'],['color','Couleur','color'],['textColor','Couleur du texte','textcolor']],
   habits:   [['notify','Me prévenir','check'],['freq','Fréquence','hfreq'],['weekTarget','Objectif hebdo','num'],['color','Couleur','color']],
@@ -37068,6 +37187,7 @@ function builtinField(c, rec, f) {
   }
   if (f.kind === 'check') return `<input type="checkbox" ${v?'checked':''} onchange="updDataR(${b},this.checked)">`;
   if (f.kind === 'depart') return !(rec.travelBefore > 0) || isAllDayEv(rec) ? `<span style="color:var(--text-soft);font-size:var(--t-call)">Seulement avec un trajet aller et une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${departOptsHtml(v)}</select>`;
+  if (f.kind === 'notify' && c === 'tasks') return !rec.due || !rec.dueTime ? `<span style="color:var(--text-soft);font-size:var(--t-call)">Seulement avec une date et une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${notifyOptsHtml(v, true)}</select>`;
   if (f.kind === 'notify') return rec.isBlock || rec.allDay ? `<span style="color:var(--text-soft);font-size:var(--t-call)">Seulement pour un événement avec une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${notifyOptsHtml(v)}</select>`;
   if (f.kind === 'cancelcheck') return `<label class="fiche-cancel"><input type="checkbox" ${v?'checked':''} onchange="ficheSetCancel('${rec.id}',this.checked)"> <span>marquer abandonnée (sort des listes « à faire »)</span></label>`;
   if (f.kind === 'num' && (f.key === 'weekTarget' || f.key === 'sleepHours')) {   // petites valeurs : − et ＋, saisie toujours possible
@@ -37486,7 +37606,7 @@ function ftRender(coll, rec) {
     // la note a son onglet : elle n'apparaît ici que si elle est épinglée
     const vis = sorted.filter(f => !off.includes(f.key) && !(f.key === 'note' && !pins.includes('note')));
     const show = f => pins.includes(f.key) || ftShown.has(f.key) || ftFilled(coll, rec, f);
-    rows = vis.filter(show); plus = vis.filter(f => !show(f)).filter(f => !(f.key === 'notify' && (rec.allDay || rec.isBlock)) && !(f.key === 'travelNotify' && (!(rec.travelBefore > 0) || isAllDayEv(rec))));
+    rows = vis.filter(show); plus = vis.filter(f => !show(f)).filter(f => !(f.key === 'notify' && (rec.allDay || rec.isBlock || coll === 'tasks' && !(rec.due && rec.dueTime))) && !(f.key === 'travelNotify' && (!(rec.travelBefore > 0) || isAllDayEv(rec))));
   } else if (ftTab === 'n' && noteIn) rows = [noteF];
   $('pageRecur').classList.toggle('hidden', !det);
   $('pageProps').innerHTML = rows.map(f => ftRow(coll, rec, f)).join('')
@@ -38287,12 +38407,12 @@ function projectRadar() {
   });
   return out.sort((a, b) => a.end.localeCompare(b.end)).slice(0, 6);
 }
-function radarBandHtml() {
+function radarBandHtml(pli) {   // pli : sur téléphone, une ligne repliée
   const items = projectRadar();
   if (!items.length) return '';
-  return `<div class="radar-band">
-    <div class="radar-band-t">⚠ Projets à surveiller <span class="grp-n">· ${items.length}</span></div>
-    ${items.map(({ p, why }) => `<div class="radar-row" onclick="openPage('projects','${p.id}')">
+  return `<div class="radar-band${pli ? ' pli' : ''}">
+    ${pli ? `<button class="ts-pli" aria-expanded="${prRadar}" onclick="prRadar=!prRadar;renderProjectsSpace()"><span class="sub-chev ${prRadar ? 'open' : ''}">${ICON_CHEV}</span><span class="grp-head-label">À surveiller</span> <span class="grp-n">· ${items.length}</span></button>` : `<div class="radar-band-t">⚠ Projets à surveiller <span class="grp-n">· ${items.length}</span></div>`}
+    ${pli && !prRadar ? '' : items.map(({ p, why }) => `<div class="radar-row" onclick="openPage('projects','${p.id}')">
       <span class="pill-dot" style="background:${dotOf(p.color)}"></span>
       <span class="radar-name">${esc(p.name || 'Sans nom')}</span>
       <span class="radar-why">${esc(why)}</span>
@@ -45509,6 +45629,7 @@ if (_partageSlug) {
   initCloud();            // synchro : reprend la session, va chercher les changements de l'autre appareil
   registerServiceWorker(); // app installable + fonctionnement hors ligne
   handleLaunchAction();    // raccourcis d'icône (appui long) : nouvelle tâche / note / aujourd'hui
+  rapSuite();              // tâches terminées ou reportées depuis un rappel
   drainPendingHabitDone(); // habitudes cochées depuis une notification pendant que l'app était fermée
   maybeAutoBackup();       // sauvegarde locale automatique (une par jour), filet de sécurité
   gmailRefreshBadge();     // pastille de mails non lus sur l'enveloppe (téléphone), même hors section Mail
