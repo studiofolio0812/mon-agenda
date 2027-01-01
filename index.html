@@ -1832,6 +1832,19 @@
   /* les heures restent à l'écran pendant que les jours glissent */
   body.cote-gl #canvas > .cal-swipe > .time-grid > :is(.tg-head, .tg-allday, .tg-body) > :first-child { position: relative; left: var(--cote-d, 0px); z-index: 40; background: var(--bg); box-shadow: -24px 0 0 var(--bg); transition: left .28s cubic-bezier(.2,.8,.3,1); }
   body.cote-gl.cote-suit #canvas .time-grid > * > :first-child { transition: none !important; }
+  /* fiches rabattues en onglets */
+  #basBar { display: none; }
+  #noteOverlay.dockhost:not(.en-cote) #noteBasBtn { display: none; }
+  @media (max-width: 640px) { .bas-b { display: none !important; } }
+  body.a-bas .main { padding-bottom: 52px; }
+  body.a-bas #basBar { display: flex; position: fixed; bottom: 9px; z-index: 24; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .bas-o { flex: 0 1 auto; display: flex; align-items: center; min-width: 110px; max-width: 230px; height: 34px; border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--border) inset; }
+  .bas-o button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .bas-t { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 2px 0 12px; font-size: var(--t-call); font-weight: 600; }
+  .bas-o .bas-t { font-size: var(--t-call); font-weight: 600; }
+  .bas-t i { flex: none; width: 9px; height: 9px; border-radius: 50%; } .bas-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bas-o .bas-x { flex: none; width: 30px; height: 100%; font-size: var(--t-note); opacity: .7; } .bas-x:hover { opacity: 1; }
+  .bas-o button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
   .cote-fl { display: none; }
   body.cote-gl .cote-fl { display: grid; place-items: center; position: fixed; z-index: 24; top: 50%; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
   .cote-fl::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
@@ -6532,6 +6545,7 @@
     <div class="canvas" id="canvas"></div>
   </main>
   <!-- Fiche ou note gardée à côté (ordinateur) : la fenêtre de la fiche ou de la note se pose par-dessus #coteF -->
+  <nav id="basBar" aria-label="Fiches rabattues"></nav>
   <aside class="cote" id="cote" aria-label="Gardé à côté">
     <div class="cote-g" id="coteG" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largeur de la partie à côté" title="Glisser pour ajuster, double-clic pour revenir à la taille d'origine"></div>
     <div id="coteF"></div>
@@ -6818,7 +6832,8 @@
       <button class="icon-btn" id="noteReadBtn" title="Aperçu"></button>
       <button class="icon-btn" id="noteZoomBtn" title="Ouvrir en grand"></button>
       <button class="icon-btn hidden" id="noteWideBtn" title="Élargir en paysage"></button>
-      <button class="icon-btn" id="notePrintBtn" title="Imprimer cette note" onclick="printNote()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M384 368h24a40.12 40.12 0 0040-40V168a40.12 40.12 0 00-40-40H104a40.12 40.12 0 00-40 40v160a40.12 40.12 0 0040 40h24"/><rect x="128" y="240" width="256" height="208" rx="24.32" ry="24.32"/><path d="M384 128v-24a40.12 40.12 0 00-40-40H168a40.12 40.12 0 00-40 40v24"/><circle cx="392" cy="184" r="24" fill="currentColor" stroke="none"/></g></svg></button>
+      <button class="icon-btn" id="notePrintBtn" title="Imprimer cette note" onclick="printNote()" ><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M384 368h24a40.12 40.12 0 0040-40V168a40.12 40.12 0 00-40-40H104a40.12 40.12 0 00-40 40v160a40.12 40.12 0 0040 40h24"/><rect x="128" y="240" width="256" height="208" rx="24.32" ry="24.32"/><path d="M384 128v-24a40.12 40.12 0 00-40-40H168a40.12 40.12 0 00-40 40v24"/><circle cx="392" cy="184" r="24" fill="currentColor" stroke="none"/></g></svg></button>
+      <button type="button" class="icon-btn bas-b" id="noteBasBtn" onclick="basReduire()" title="Rabattre en bas de la page" aria-label="Rabattre en bas de la page"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"/></svg></button>
       <button class="icon-btn" data-close>✕</button>
     </div>
     <div id="noteTplBanner" class="tpl-banner hidden"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.48"/><path d="M459.94 53.25a16.06 16.06 0 00-23.22-.56L424.35 65a8 8 0 000 11.31l11.34 11.32a8 8 0 0011.34 0l12.06-12c6.1-6.09 6.67-16.01.85-22.38zM399.34 90L218.82 270.2a9 9 0 00-2.31 3.93L208.16 299a3.91 3.91 0 004.86 4.86l24.85-8.35a9 9 0 003.93-2.31L422 112.66a9 9 0 000-12.66l-9.95-10a9 9 0 00-12.71 0z" fill="currentColor" stroke="none"/></g></svg><span>Tu modifies un modèle de note — les changements sont enregistrés dans le modèle, pas dans une vraie note.</span></div>
@@ -7051,6 +7066,7 @@
         <button class="icon-btn" id="pageDupBtn" title="Dupliquer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><rect x="128" y="128" width="336" height="336" rx="57" ry="57"/><path d="M383.5 128l.5-24a56.16 56.16 0 00-56-56H112a64.19 64.19 0 00-64 64v216a56.16 56.16 0 0056 56h24"/></g></svg></button>
         <button class="icon-btn" id="pageModeBtn" title="Basculer entre fenêtre et panneau latéral"></button>
         <button class="icon-btn danger" id="pageDelBtn" title="Supprimer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(.046875)" stroke-width="38"><path d="M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320"/><path d="M80 112h352" fill="currentColor"/><path d="M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224"/></g></svg></button>
+        <button type="button" class="icon-btn bas-b" id="pageBasBtn" onclick="basReduire()" title="Rabattre en bas de la page" aria-label="Rabattre en bas de la page"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"/></svg></button>
         <button class="icon-btn" data-close title="Fermer">✕</button>
       </div>
     </div>
@@ -18615,7 +18631,7 @@ function coteSync() {
     // pas encore là, supprimée, ou changée depuis un autre appareil sans rien d'écrit ici : on (re)charge
     if (!x || (!noteSale && (x.updated || 0) !== noteVu)) { coteForce = coteCalme = true; try { noteOuvre(x ? x.id : cote.id); } finally { coteForce = coteCalme = false; } }
   }
-  coteBouton(); if (on) filSync(); return bouge;
+  coteBouton(); if (on) filSync(); basDessine(); return bouge;
 }
 // le calendrier ou une liste a changé quelque chose : la fiche à côté suit, sauf pendant qu'on y écrit ou qu'un menu est ouvert
 function coteSuivre() {
@@ -18658,6 +18674,71 @@ function coteNoteBascule() {
   const la = coteNote(); coteFermer(); if (la) openNote(id);
 }
 Object.assign(window, { coteNoteBascule, coteFleche });
+
+/* ---- Fiches rabattues en onglets, en bas de la page (préfixe bas, 2027-01-01, ordinateur) ----
+   Le trait à côté de la croix range la fiche ou la note ouverte ; l'onglet la rouvre où on en était (onglet, défilement, à côté ou non).
+   La barre ne contient que ce qui est rabattu. Ouvrir un onglet rabat ce qui était ouvert. Par appareil, hors synchro. */
+const BAS_KEY = 'mon-agenda-bas';
+let bas = []; try { bas = (JSON.parse(localStorage.getItem(BAS_KEY)) || []).filter(x => x && x.id && (x.t === 'note' || (x.t === 'page' && x.coll))); } catch (e) {}
+const basRetenir = () => { try { localStorage.setItem(BAS_KEY, JSON.stringify(bas)); } catch (e) {} };
+const basActif = () => !window.WIDGET_MODE && !isMobile();
+// la fiche ou la note visible, fenêtre d'abord, sinon ce qui est à côté (la note dans sa colonne de Notes n'en fait pas partie)
+function basIci() {
+  const e = filIci(); if (e) return e.t === 'page' || e.t === 'note' ? e : null;
+  if (cotePage() && pageCtx) return { t: 'page', coll: pageCtx.coll, id: pageCtx.id, tab: ftTab, edit: ftEdit, c: 1 };
+  return coteNote() && editingNote ? { t: 'note', id: editingNote, c: 1 } : null;
+}
+function basReduire(muet) {
+  let e = basIci(); if (!e) return false;
+  if (e.t === 'note' && !e.id) { noteFlush(); e.id = editingNote; if (!e.id) { if (!muet) showToast("Écris d'abord un titre ou quelques mots"); return false; } }
+  const la = !!e.c; delete e.c; e.y = filDef(e.t).map(x => x.scrollTop);
+  e.g = coteEst(e.t === 'note' ? 'notes' : e.coll, e.id) ? 1 : 0;
+  if (la) { if (coteAutre()) coteRevenir(); else coteFermer(); }
+  else {
+    reopenPage = null; reopenNoteAfterPage = reopenData = false; reopenProjDetail = null; filForm = null; filPile.length = 0;
+    $('pageOverlay').classList.remove('over-note'); closeModals();
+  }
+  const i = bas.findIndex(x => filMeme(x, e)); if (i >= 0) bas[i] = e; else bas.push(e);
+  basRetenir(); basDessine(); return true;
+}
+function basRouvrir(i) {
+  const e = bas[i]; if (!e) return;
+  const ici = basIci();
+  if (ici && !(ici.c && !coteAutre() && !e.g)) basReduire(true);   // ce qui est gardé à côté reste : la fiche s'ouvre par-dessus, flèche pour y revenir
+  bas = bas.filter(x => x !== e); basRetenir();
+  const coll = e.t === 'note' ? 'notes' : e.coll;
+  if (e.g && coteLarge() && !(coll === 'notes' && notes3Active())) {
+    coteGarder(coll, e.id);
+    if (e.t === 'page' && e.tab) { ftTab = e.tab; ftEdit = !!e.edit; renderPage(); }
+    (e.y || []).forEach((y, k) => { const x = filDef(e.t)[k]; if (x) x.scrollTop = y; });
+  } else filAller(e);
+  basDessine();
+}
+function basOter(i, ev) { ev.stopPropagation(); bas.splice(i, 1); basRetenir(); basDessine(); }
+function basStyle(e) {
+  const o = e.t === 'note' ? state.notes.find(n => n.id === e.id) : collArr(e.coll).find(x => x.id === e.id);
+  if (e.t === 'page' && e.coll === 'projects') return [etqStyle(etqProj(o)), ''];
+  return ['', dotOf(e.t === 'note' ? o.color || '#eae8e4' : e.coll === 'events' ? etqEvent(o).color : e.coll === 'tasks' ? cvCouleur(o) : o.color || '#eae8e4')];
+}
+let basVu = '';
+function basDessine() {
+  const b = $('basBar'); if (!b) return;
+  const ici = basIci(), n = bas.length;
+  bas = bas.filter(e => filExiste(e) && !filMeme(e, ici)); if (bas.length !== n) basRetenir();
+  const on = basActif() && bas.length > 0, avant = document.body.classList.contains('a-bas');
+  document.body.classList.toggle('a-bas', on);
+  const h = on ? bas.map((e, i) => { const [s, pt] = basStyle(e), nom = esc(filNom(e)); return `<span class="bas-o" style="${s}"><button type="button" class="bas-t" onclick="basRouvrir(${i})" title="Rouvrir « ${nom} »">${pt ? `<i style="background:${pt}"></i>` : ''}<span>${nom}</span></button><button type="button" class="bas-x" onclick="basOter(${i},event)" title="Enlever l'onglet" aria-label="Enlever l'onglet « ${nom} »">✕</button></span>`; }).join('') : '';
+  if (h !== basVu) { b.innerHTML = basVu = h; }
+  if (on) basPlacer();
+  if (on !== avant) window.dispatchEvent(new Event('resize'));   // la page gagne ou perd la hauteur de la barre
+}
+function basPlacer() {
+  const s = document.querySelector('.sidebar').getBoundingClientRect(), p = $('pageOverlay').classList, v = p.contains('show') && p.contains('side') ? $('pageOverlay').querySelector('.page-panel').offsetWidth : document.body.classList.contains('a-cote') ? $('cote').offsetWidth : 0;
+  $('basBar').style.left = Math.round(Math.max(0, s.right) + 14) + 'px'; $('basBar').style.right = v + 14 + 'px';
+}
+window.addEventListener('resize', () => { if (document.body.classList.contains('a-bas') !== (basActif() && bas.length > 0)) basDessine(); else if (bas.length) basPlacer(); });
+$('basBar').addEventListener('wheel', e => { if (e.deltaY && !e.deltaX) { $('basBar').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+Object.assign(window, { basReduire, basRouvrir, basOter });
 
 function render() {
   // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
@@ -37778,9 +37859,10 @@ function ftAdd(key) {
 function ftMenu(btn) {
   const { coll, id } = pageCtx, proj = coll === 'projects', rec = collArr(coll).find(x => x.id === id), side = state.pageMode === 'side';
   const it = (value, label) => ({ value, label, action: true });
-  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(isMobile() ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
+  openStyledMenu(btn, [{ items: [...(isPeopleColl(coll) ? [] : [it('ico', rec.icon ? "Changer l'icône…" : 'Ajouter une icône…')]), it('dup', 'Dupliquer'), ...(cvType(coll, rec) ? [it('conv', 'Convertir en…')] : []), ...(isMobile() ? [] : [...(proj && coteLarge() ? [it('cote', coteEst(coll, id) ? 'Ne plus garder à côté' : 'Garder à côté')] : []), ...(cotePage() ? [] : [it('mode', side ? 'Ouvrir les fiches en fenêtre' : 'Ouvrir les fiches sur le côté')])])] },
     ...(proj ? [{ items: [it('share', 'Partager (lecture seule)…'), it('tpl', 'Modèles…')] }] : []), { items: [it('del', 'Supprimer…')] }], null, v => {
     if (v === 'ico') openIconPicker(coll, id); else if (v === 'dup') duplicateCurrentPage(); else if (v === 'mode') togglePageMode(); else if (v === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); } else if (v === 'del') deleteCurrentPage();
+    else if (v === 'conv') setTimeout(() => openStyledMenu(btn, [{ label: 'Convertir en', items: cvChoix(coll, rec).map(k => it(k, CV[k][0])) }], null, k => cvConvertir(coll, id, k)), 0);
     else if (v === 'share') openShareDialog('project', id); else if (v === 'tpl') openTplMenuProjDetail(btn, id);
   });
 }
@@ -39935,6 +40017,7 @@ const histTitre = x => String((x && (x.title || x.name || (x.year && 'Bilan ' + 
 function histActuel(p) { const [k, c] = p.split('\t'), l = histBoite(k); return Array.isArray(l) ? l.find(y => histCle(y) === c) : null; }
 const HIST_DATES = ['date', 'endDate', 'start', 'end', 'due', 'dueTime', 'dueEnd', 'allDay'];
 function histNom(s) {
+  if (s.conv) return `conversion de « ${s.conv} »`;
   if (s.rendu) return `retour de « ${s.rendu.t} »`;
   if (s.jete) return `suppression de « ${s.jete.t} »`;
   const ch = s.ch, fiche = x => TRASH_TYPES[x.p.split('\t')[0]] || x.p.startsWith('customRecords:');
@@ -39953,6 +40036,8 @@ function histNom(s) {
 /* ---------- corbeille ---------- */
 const trashListe = () => (state.trash || []).slice().sort((a, b) => b.ts - a.ts);
 function trashNoter(step, elle) {
+  if (histConv) step.conv = histConv;
+  if (step.conv) return;   // conversion : l'élément a changé de liste, il n'est pas supprimé
   const l = state.trash || (state.trash = []), refaits = new Set();
   step.ch.forEach(x => { const y = histAjoute(x) ? x.a : x.f ? histActuel(x.p) : null; if (y && y.seriesId) refaits.add(y.seriesId); });   // série recréée : ce n'est pas une suppression
   const partis = step.ch.filter(x => histRetire(x) && !(x.b && x.b.seriesId && refaits.has(x.b.seriesId)) && (TRASH_TYPES[x.p.split('\t')[0]] || x.p.startsWith('customRecords:')));
@@ -40161,6 +40246,7 @@ function ctxRef(el) {
 }
 const ctxSvg = (d, w = 38) => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_LIB[d] || `<g transform="scale(.046875)" stroke-width="${w}">${d}</g>`}</svg>`;
 const CTX_ICO = {
+  conv: '<path d="M304 48l112 112-112 112M398 160H96M208 464L96 352l112-112M114 352h302"/>',
   ouvrir: '<path d="M384 224v184a40 40 0 01-40 40H104a40 40 0 01-40-40V168a40 40 0 0140-40h167.480M336 64h112v112M224 288L440 72"/>',
   ok: '<path d="M416 128L192 384l-96-96"/>', demain: '<path d="M268 112l144 144-144 144M392 256H100"/>', date: 'calendrier', agenda: '<circle cx="256" cy="256" r="192"/>', prio: 'drapeau',
   dup: 'copie', non: '<circle cx="256" cy="256" r="200"/><path d="M114.580 114.580l282.840 282.840"/>', sup: 'corbeille', fav: 'etoile', dos: 'dossier', plus: '<path d="M256 112v288M400 256H112"/>',
@@ -40175,16 +40261,169 @@ function ctxPoints(b, ev) {
   if (x) openCtxMenu(r.right - 252, r.bottom + 4, x.coll, x.id, x.el);
 }
 window.ctxPoints = ctxPoints;
+/* ---- Convertir en tâche, événement, session ou projet (préfixe cv, 2027-01-01) ----
+   L'élément change de liste : ses liens, ses notes et ses tâches le suivent. Ce que le nouveau type ne sait pas garder
+   (priorité, trajet, étapes…) est mis de côté dans rec.conv[ancienne liste] et revient si on reconvertit.
+   Événement ↔ session : même élément, seule la case « isBlock » change. Pas de ligne dans la corbeille : rien n'est supprimé. */
+const CV = { task: ['Tâche', 'une tâche', 'tasks'], event: ['Événement', 'un événement', 'events'], session: ['Session', 'une session', 'events'], projet: ['Projet', 'un projet', 'projects'] };
+const CV_COMMUN = ['id', 'conv', 'title', 'name', 'note', 'tags', 'images', 'icon', 'iconColor', 'iconStyle'];
+const CV_NOTE = { tasks: 'taskId', events: 'eventId', projects: 'projectId' };
+const cvType = (coll, o) => coll === 'tasks' ? 'task' : coll === 'projects' ? 'projet' : coll === 'events' ? (isBlockEv(o) ? 'session' : 'event') : '';
+const cvChoix = (coll, o) => cvType(coll, o) ? Object.keys(CV).filter(k => k !== cvType(coll, o)) : [];
+let histConv = '';
+const cvPlus = (h, n) => fmtMin(Math.min(1439, timeToMin(h) + n));
+const cvFin = (d, f) => f && timeToMin(f) > timeToMin(d) ? f : cvPlus(d, 60);
+// heure proposée quand il n'y en a pas : la prochaine heure ronde si c'est aujourd'hui, sinon 9 h
+const cvHeure = jour => { const h = new Date().getHours() + 1; return jour === ymd(new Date()) && h > 9 ? fmtMin(Math.min(h, 22) * 60) : '09:00'; };
+function cvCouleur(o) { const c = o.catId && catById(o.catId), p = o.projectId && projById(o.projectId); return (p && p.color) || (c && catColor(c)) || o.color || PALETTE[0]; }
+/* un événement devient une session, ou l'inverse. Renvoie ce qui a été inventé (jour, heure) */
+function cvBascule(e, session) {
+  const dit = []; e.isBlock = session;
+  if (!session) {   // retour en événement : journée entière, dernier jour et rappel d'avant
+    const s = (e.conv || {}).session; if (!s) return dit;
+    if (s.h && e.start === s.h) e.allDay = true;
+    if (s.endDate > e.date) e.endDate = s.endDate;
+    if (s.notify != null && e.notify == null) e.notify = s.notify;
+    e.conv = { ...e.conv }; delete e.conv.session; if (!Object.keys(e.conv).length) delete e.conv;
+    return dit;
+  }
+  const avant = {}; ['allDay', 'endDate', 'notify'].forEach(k => { if (e[k] !== undefined && e[k] !== null) avant[k] = e[k]; });
+  if (e.allDay || !e.start) { e.start = cvHeure(e.date); e.end = cvPlus(e.start, 60); avant.h = e.start; dit.push('à ' + e.start); }
+  e.end = cvFin(e.start, e.end); e.allDay = false; e.endDate = e.date; e.notify = null;
+  e.conv = { ...(e.conv || {}), session: avant };
+  return dit;
+}
+/* fabrique le nouvel enregistrement, sans toucher à l'ancien */
+function cvFaire(coll, o, vers) {
+  const but = CV[vers][2], dit = [], auj = ymd(new Date()), garde = (o.conv || {})[but] || {}, titre = o.title || o.name || 'Sans titre';
+  const n = { ...garde };
+  CV_COMMUN.forEach(k => { if (o[k] !== undefined && !['id', 'conv', 'title', 'name'].includes(k)) n[k] = o[k]; });
+  n.id = garde.id && !collArr(but).some(x => x.id === garde.id) ? garde.id : uid();
+  const cote = { id: o.id }; Object.keys(o).forEach(k => { if (!CV_COMMUN.includes(k) && !['seriesId', 'recur', 'parentId'].includes(k)) cote[k] = o[k]; });
+  n.conv = { [coll]: cote };
+  if (but === 'projects' && o.note) cote.note = o.note;
+  // période et heures de l'élément de départ, quel que soit son type
+  let d0, d1, h0 = '', h1 = '', av = null;
+  if (coll === 'tasks') { d1 = o.due || o.start || ''; d0 = o.start && o.start < d1 ? o.start : d1; if (o.due) { h0 = o.dueTime || ''; h1 = o.dueEnd || ''; } av = o.notify; }
+  else if (coll === 'events') { d0 = evStart(o); d1 = evEnd(o); if (!isAllDayEv(o)) { h0 = o.start || ''; h1 = o.end || ''; } av = o.notify; }
+  else { d0 = projStart(o); d1 = projEnd(o) || d0; }
+  const session = coll === 'events' && isBlockEv(o), mis = (o.conv || {}).session || {};
+  if (session && but === 'projects' && mis.endDate > d1) d1 = mis.endDate;
+  if (session && av == null) av = garde.notify ?? mis.notify;
+  // jour proposé faute de date, et gardé tel quel : la tâche redevient sans date
+  if ((o.conv || {}).jour && o.conv.jour === d0 && but !== 'events') { d0 = d1 = h0 = h1 = ''; }
+  // retour d'un projet : les heures et le rappel d'avant reviennent
+  if (coll === 'projects' && d0 && d0 === d1) { if (but === 'tasks') { h0 = garde.dueTime || ''; h1 = garde.dueEnd || ''; } else if (garde.start && !garde.allDay) { h0 = garde.start; h1 = garde.end || ''; } av = garde.notify; }
+  const racine = t => { let x = t, g = 0; while (x && !x.projectId && x.parentId && g++ < 20) x = state.tasks.find(y => y.id === x.parentId); return x && x.projectId || ''; };
+  const proj = coll === 'projects' ? (garde.projectId && projById(garde.projectId) ? garde.projectId : '') : coll === 'tasks' ? racine(o) : o.projectId || '', cat = coll === 'projects' ? garde.catId || '' : o.catId || '';
+  if (but === 'projects') {
+    n.name = titre; n.color = garde.color || cvCouleur({ ...o, projectId: '' }); n.textColor = garde.textColor || '';
+    n.start = d0 || ''; n.end = d1 || ''; if (coll === 'events' && o.people) n.people = o.people.slice();
+    return { n, dit };
+  }
+  n.title = titre; n.note = n.note || ''; n.catId = cat; n.projectId = proj;
+  if (but === 'tasks') {
+    n.done = !!garde.done; n.prio = garde.prio || 'med'; n.due = d1 || ''; n.dueTime = d1 ? h0 : ''; n.dueEnd = d1 ? h1 : '';
+    n.start = d0 && d0 < d1 ? d0 : ''; n.notify = h0 && d1 && av != null && av !== '' && av <= 60 ? (av === 15 ? 10 : av) : null;
+    return { n, dit };
+  }
+  if (!d0) { d0 = d1 = auj; dit.push("aujourd'hui"); n.conv.jour = auj; }
+  else if (vers === 'session' && d1 > d0 && d0 < auj && d1 >= auj) { n.date = auj; dit.push("aujourd'hui"); }
+  n.date = n.date && n.date === auj && dit.length ? auj : d0; n.endDate = d1 || d0; n.allDay = !h0 || d1 > d0; n.start = h0 || '09:00'; n.end = cvFin(n.start, h1);
+  n.color = coll === 'projects' ? o.color || PALETTE[0] : garde.color || cvCouleur({ ...o, projectId: proj }); n.isBlock = false;
+  n.notify = !n.allDay && av != null && av !== '' ? (av === 10 ? 15 : av) : null;
+  if (coll === 'projects' && o.people) n.people = o.people.slice();
+  if (vers === 'session') { if (n.allDay && h0) n.start = ''; dit.push(...cvBascule(n, true)); }
+  return { n, dit };
+}
+/* liens, notes et tâches suivent l'élément */
+function cvSuivre(coll, o, but, n) {
+  const k0 = refKey(coll, o.id), k1 = refKey(but, n.id), T = id => state.tasks.find(t => t.id === id);
+  const prendre = t => {   // une tâche rattachée à l'ancien élément se rattache au nouveau
+    delete t.parentId;
+    if (but === 'projects') { t.projectId = n.id; descendantsOf(t.id).forEach(i => { T(i).projectId = n.id; }); }
+    else {
+      if (coll === 'projects') [t.id, ...descendantsOf(t.id)].forEach(i => { T(i).projectId = ''; });
+      if (but === 'tasks') t.parentId = n.id; else addLink(but, n.id, 'tasks', t.id);
+    }
+  };
+  const siennes = coll === 'tasks' ? subtasksOf(o.id) : coll === 'projects' ? topLevelTasks(state.tasks.filter(t => t.projectId === o.id))
+    : linksOf('events', o.id).map(splitRef).filter(x => x[0] === 'tasks').map(x => T(x[1])).filter(t => t && !isSubtask(t) && (but !== 'projects' || !t.projectId || t.projectId === o.projectId) && (but !== 'tasks' || (t.projectId || '') === (o.projectId || '')));
+  const pris = new Set(siennes.map(t => refKey('tasks', t.id)));
+  const vus = new Set(), gens = refKey(state.crmTableId || '', '');
+  state.links = linkStore().map(p => p.map(k => k === k0 ? k1 : k)).filter(p => {
+    const autre = p[0] === k1 ? p[1] : p[1] === k1 ? p[0] : null; if (!autre) return true;
+    if (autre === k1 || vus.has(autre) || pris.has(autre)) return false;
+    if (n.people && gens && state.crmTableId && autre.startsWith(gens) && n.people.includes(splitRef(autre)[1])) return false;   // déjà dans « Personnes »
+    vus.add(autre); return true;
+  });
+  siennes.forEach(prendre);
+  if (coll === 'projects') {
+    state.tasks.forEach(t => { if (t.projectId === o.id) t.projectId = ''; });
+    state.events.forEach(e => { if (e.projectId === o.id) { e.projectId = ''; addLink(but, n.id, 'events', e.id); } });
+  } else if (but === 'projects') linksOf('projects', n.id).map(splitRef).forEach(([c, id]) => { const e = c === 'events' && state.events.find(x => x.id === id); if (e && !e.projectId) { e.projectId = n.id; removeLink('projects', n.id, 'events', id); } });
+  // une tâche n'a pas de champ « Personnes » : elles deviennent des liens
+  if (but === 'tasks' && state.crmTableId) (o.people || []).forEach(id => addLink('tasks', n.id, state.crmTableId, id));
+  (state.notes || []).forEach(x => { if (x[CV_NOTE[coll]] === o.id) { x[CV_NOTE[coll]] = ''; x[CV_NOTE[but]] = n.id; } });
+  // un projet n'a pas de champ « Note » : le texte devient une note du projet
+  if (but === 'projects' && String(o.note || '').trim()) {
+    (state.notes || (state.notes = [])).push({ id: uid(), title: n.name, body: '<p>' + esc(o.note.trim()).replace(/\n/g, '<br>') + '</p>', color: PALETTE[4], icon: '', folderId: '', projectId: n.id, eventId: '', taskId: '', fav: false, updated: Date.now() });
+    delete n.note;
+  }
+}
+function cvAppliquer(coll, id, vers, serie) {
+  const o = collArr(coll).find(x => x.id === id); if (!o) return;
+  const but = CV[vers][2], m = histMarque(), nom = String(o.title || o.name || 'Sans titre').slice(0, 40);
+  const ouverte = pageVue() && pageCtx && pageCtx.coll === coll && pageCtx.id === id, gardee = coteEst(coll, id);
+  const l = serie && isSeries(o) ? seriesMembers(coll, o.seriesId).slice() : [o], sid = uid();
+  if (gardee) coteFermer();
+  if (ouverte) { if (pageVue()) closeModals(); pageCtx = null; }
+  let dit = [], nid = id;
+  histConv = nom;
+  try {
+    l.forEach(x => {
+      if (coll === but) {
+        const d = cvBascule(x, vers === 'session'); if (x.id === id) dit = d;
+        if (!serie && isSeries(x)) { delete x.seriesId; delete x.recur; }
+        return;
+      }
+      const r = cvFaire(coll, x, vers), a = collArr(coll), ou = but === 'projects' ? state.projects : collArr(but);
+      if (serie) { r.n.seriesId = sid; r.n.recur = x.recur; } else if (!isSeries(x) && x.recur && but !== 'projects') r.n.recur = x.recur;
+      ou.push(r.n); cvSuivre(coll, x, but, r.n); a.splice(a.indexOf(x), 1);
+      if (x.id === id) { dit = r.dit; nid = r.n.id; }
+    });
+    if (coll === 'projects') { if (projectFilter === id) projectFilter = null; if (reopenProjDetail === id) reopenProjDetail = null; if (pdProjId === id) pdProjId = null; }
+    save(); render();
+  } finally { histConv = ''; }
+  if (gardee && but === 'projects') coteGarder(but, nid); else if (ouverte) openPage(but, nid);
+  histMessage(m, `« ${nom} » est maintenant ${CV[vers][1]}${l.length > 1 ? ` (${l.length} fois)` : ''}${dit.length ? ', ' + dit.join(' ') : ''}`);
+}
+async function cvConvertir(coll, id, vers) {
+  const o = collArr(coll).find(x => x.id === id); if (!o || !CV[vers] || cvType(coll, o) === vers) return;
+  if (coll === 'projects') {
+    const n = state.tasks.filter(t => t.projectId === id).length, e = etListe(o).length;
+    if ((n || e) && !(await askConfirm(`Convertir « ${o.name} » en ${CV[vers][0].toLowerCase()} ?\n${[n ? (vers === 'task' ? (n > 1 ? 'Ses ' + n + ' tâches deviennent des sous-tâches.' : 'Sa tâche devient une sous-tâche.') : (n > 1 ? 'Ses ' + n + ' tâches lui restent reliées.' : 'Sa tâche lui reste reliée.')) : '', e ? 'Ses étapes disparaissent, et reviennent si tu le reconvertis en projet.' : ''].filter(Boolean).join(' ')}`, 'Convertir', false))) return;
+  }
+  if (isSeries(o) && vers !== 'projet') {
+    const n = seriesMembers(coll, o.seriesId).length;
+    if (n > 1) return askChoice(`Convertir « ${o.title} »`, `Cet élément se répète : ${n} fois en tout. Veux-tu convertir seulement celui-ci, ou toute la série ?`, 'Seulement celui-ci', 'Toute la série', s => cvAppliquer(coll, id, vers, s === 'all'));
+  }
+  cvAppliquer(coll, id, vers, false);
+}
+const CV_LIGNE = ['conv', 'conv', 'Convertir en', 1];
+const CV_ICO = { task: 'tasks', event: 'cal', projet: 'projects' };
+const cvIco = k => k === 'session' ? ftSvg(FT_ICO.focus) : tbSvg(CV_ICO[k], 17);
+
 // groupes séparés par un trait ; [action, icône, texte, ouvre une liste]. Ce qui ne s'applique pas n'apparaît pas.
 function ctxGroupes(coll, o) {
   const dup = ['dup', 'dup', 'Dupliquer'], ouvrir = ['ouvrir', 'ouvrir', 'Ouvrir'], fin = [['sup', 'sup', 'Supprimer…']];
   const aCote = coteLarge() ? [['cote', 'cote', coteEst(coll, o.id) ? 'Ne plus garder à côté' : 'Garder à côté']] : [];
   if (coll === 'tasks') return [
     [ouvrir, ...(o.cancelled ? [] : [['ok', 'ok', o.done ? 'Remettre à faire' : 'Terminer']]), ...(o.done ? [] : [['demain', 'demain', 'Reporter à demain'], ['date', 'date', o.due ? 'Changer la date…' : 'Choisir une date…']])],
-    [['agenda', 'agenda', 'Agenda', 1], ['prio', 'prio', 'Priorité', 1], dup, ...(o.done && !o.cancelled ? [] : [['non', 'non', o.cancelled ? 'Réactiver la tâche' : 'Ne sera pas fait']])], fin];
-  if (coll === 'events') return [[ouvrir, ['date', 'date', 'Changer la date…']], [['agenda', 'agenda', 'Agenda', 1], dup], fin];
+    [['agenda', 'agenda', 'Agenda', 1], ['prio', 'prio', 'Priorité', 1], dup, CV_LIGNE, ...(o.done && !o.cancelled ? [] : [['non', 'non', o.cancelled ? 'Réactiver la tâche' : 'Ne sera pas fait']])], fin];
+  if (coll === 'events') return [[ouvrir, ['date', 'date', 'Changer la date…']], [['agenda', 'agenda', 'Agenda', 1], dup, CV_LIGNE], fin];
   if (coll === 'notes') return [[ouvrir, ...aCote, ['fav', 'fav', o.fav ? 'Retirer des favoris' : 'Mettre en favori']], [['dos', 'dos', 'Ranger dans', 1], dup, ['masquer', o.hidden ? 'voir' : 'masquer', o.hidden ? 'Réafficher' : 'Masquer']], fin];
-  if (coll === 'projects') return [[ouvrir, ...aCote, ['plus', 'plus', 'Ajouter une tâche…']], [['coul', 'coul', 'Changer la couleur…'], dup, ['part', 'part', 'Partager…']], fin];
+  if (coll === 'projects') return [[ouvrir, ...aCote, ['plus', 'plus', 'Ajouter une tâche…']], [['coul', 'coul', 'Changer la couleur…'], dup, CV_LIGNE, ['part', 'part', 'Partager…']], fin];
   if (isPeopleColl(coll)) return [[ouvrir, ...(o.crmNoRelance || !fcProp('followup') ? [] : [['relance', 'relance', crmFollowUpIn(o) === null ? 'Programmer une relance…' : 'Changer la relance…']])], [dup], fin];
   return [[ouvrir], [dup], fin];
 }
@@ -40219,7 +40458,8 @@ function ctxDessine(quoi) {
   const { coll, id } = ctxTarget, o = ctxRec(ctxTarget); if (!o) return closeCtxMenu();
   const b = (act, ico, txt, suite) => `<button type="button" role="menuitem" data-act="${act}" ${suite ? 'data-suite="1" aria-haspopup="menu"' : ''} class="${act === 'sup' ? 'danger' : ''}">${ctxSvg(CTX_ICO[ico])}<span>${txt}</span>${suite ? ctxSvg(CTX_ICO.suite) : ''}</button>`;
   let h;
-  if (quoi) {
+  if (quoi === 'conv') h = b('retour', 'retour', 'Retour') + '<hr>' + cvChoix(coll, o).map(k => `<button type="button" role="menuitem" data-act="conv" data-v="${k}">${cvIco(k)}<span>${CV[k][0]}</span></button>`).join('');
+  else if (quoi) {
     const { cur, l } = ctxListe(quoi, o);
     h = b('retour', 'retour', 'Retour') + '<hr>' + l.map(([v, t, c, d]) => `<button type="button" role="menuitemradio" aria-checked="${v === cur}" data-act="${quoi}" data-v="${esc(v)}" ${d ? `style="padding-left:${10 + d * 16}px"` : ''}><i class="${c ? '' : 'vide'}" style="${c ? 'background:' + c : ''}"></i><span>${esc(t)}</span>${v === cur ? ctxSvg(CTX_ICO.ok) : ''}</button>`).join('');
   } else h = ctxGroupes(coll, o).map(g => g.map(x => b(...x)).join('')).join('<hr>');
@@ -40274,6 +40514,7 @@ async function ctxFaire(act, v, { coll, id, x, y }) {
   else if (act === 'masquer') { ctxNote(id, n => { n.hidden = !n.hidden; }); fini((ctxRec({ coll, id }) || {}).hidden ? 'Note masquée. Elle est dans « Masquées »' : 'Note réaffichée'); }
   else if (act === 'dup') { if (coll === 'notes' && editingNote === id && isNoteDocked()) noteFlush(); duplicateRecord(coll, id, false); histMessage(m, 'Copie ajoutée'); }
   else if (act === 'cote') { if (coteEst(coll, id)) coteFermer(); else coteGarder(coll, id); }
+  else if (act === 'conv') cvConvertir(coll, id, v);
   else if (act === 'plus') { openModal('task'); $('fProj').value = id; syncDotSelects(); }
   else if (act === 'coul') {
     const i = document.createElement('input'); i.value = /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : DEFAULT_ACCENT;
@@ -43862,7 +44103,7 @@ $$('.overlay').forEach(o => o.addEventListener('mousedown', e => { if (e.target 
   });
   g.addEventListener('dblclick', () => fini(0));
   g.addEventListener('keydown', e => { const p = { ArrowLeft: 24, ArrowRight: -24 }[e.key]; if (p) { e.preventDefault(); fini($('cote').offsetWidth + p); } });
-  new ResizeObserver(() => { if (coteGlOn()) coteGlisse(true); }).observe(document.querySelector('.sidebar'));   // menu réduit ou agrandi : la flèche suit
+  new ResizeObserver(() => { if (coteGlOn()) coteGlisse(true); if (bas.length) basPlacer(); }).observe(document.querySelector('.sidebar'));   // menu réduit ou agrandi : la flèche suit
   let t = 0; window.addEventListener('resize', () => { if (!cote) return; clearTimeout(t); t = setTimeout(() => { if (coteSync()) render(); else if (isNoteDocked()) dockSync(); }, 60); });
 }
 document.addEventListener('keydown', e => {
