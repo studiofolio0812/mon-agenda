@@ -7267,6 +7267,9 @@
       <label>Tâches du modèle</label>
       <div class="ptpl-tasks" id="projTplTaskList"></div>
       <button class="ptpl-addtask" onclick="projTplAddTask()">＋ Ajouter une tâche</button>
+      <label>Notes reliées à chaque projet créé</label>
+      <div class="ptpl-tasks" id="projTplLinkList"></div>
+      <button class="ptpl-addtask" onclick="projTplAddLink(event)">＋ Relier une note</button>
     </div>
     <div class="modal-foot">
       <button class="btn-ghost" data-close>Fermer</button>
@@ -35459,7 +35462,7 @@ let projDraftTextColor = '';
 let editingProj = null;
 function openProjModal(id) {
   editingProj = id || null;
-  projTplTasks = null; projTplSteps = []; $('projTplStart').value = ''; tplSyncDebut();   // on repart sans contenu de modèle
+  projTplTasks = null; projTplSteps = []; projTplLinks = []; $('projTplStart').value = ''; tplSyncDebut();   // on repart sans contenu de modèle
   const isEdit = !!id;
   $('projModalTitle').textContent = isEdit ? 'Modifier le projet' : 'Nouveau projet';
   $('saveProjBtn').textContent = isEdit ? 'Enregistrer' : 'Ajouter';
@@ -35508,7 +35511,7 @@ function saveProj() {
     const pid = uid();
     const np = { id: pid, name, color: projDraftColor, textColor: projDraftTextColor || '', tags: tagDraft.slice() }, deb = $('projTplStart').value, ke = {}, kt = {};
     if (projTplSteps.length) np.steps = projTplSteps.map(s => { const id = ke[s.k] = 'et' + uid(), a = deb && s.off !== undefined ? addDays(parseYmd(deb), s.off) : null; return { id, name: s.name, ...icoChamps(s), start: a ? ymd(a) : '', end: a ? ymd(addDays(a, s.dur || 0)) : '' }; });
-    (projTplTasks || []).forEach(t => { if (t.k) kt[t.k] = uid(); });
+    (projTplTasks || []).forEach(t => { if (t.k || t.links) kt[t.k = t.k || uid()] = uid(); });
     state.projects.push(np);
     // tâches embarquées par un modèle de projet
     if (projTplTasks && projTplTasks.length) projTplTasks.forEach(t => state.tasks.push({
@@ -35516,8 +35519,11 @@ function saveProj() {
       prio: t.prio || 'med', catId: t.catId || '', projectId: pid, note: t.note || '',
       ...(ke[t.step] ? { stepId: ke[t.step] } : {}), ...(kt[t.par] ? { parentId: kt[t.par] } : {}),
     }));
+    const relie = (cle, l) => (l || []).filter(refResolve).forEach(x => linkStore().push([cle, x]));   // une fiche supprimée depuis est ignorée
+    relie(refKey('projects', pid), projTplLinks);
+    (projTplTasks || []).forEach(t => relie(refKey('tasks', kt[t.k]), t.links));
   }
-  projTplTasks = null; projTplSteps = [];
+  projTplTasks = null; projTplSteps = []; projTplLinks = [];
   save(); closeModals(); render();
 }
 function deleteProject(id) {
@@ -36009,6 +36015,7 @@ function recentColors(selected) {
    existant embarque aussi sa liste de tâches dans le modèle.
    ============================================================ */
 let projTplTasks = null;   // tâches à créer avec le prochain projet (venant d'un modèle)
+let projTplLinks = [];     // fiches à relier au projet créé, clés « coll::id »
 let projTplSteps = [];     // ses étapes : { k, name, off, dur } (jours depuis le début du projet, durée en jours)
 // contenu d'un projet pour un modèle : étapes, tâches et sous-tâches, sans dates fixes (k = repère interne)
 function tplDuProjet(pid) {
@@ -36070,6 +36077,7 @@ function applyTpl(kind, tpl) {
     renderProjPicker();
     projTplTasks = (d.tasks || []).map(t => ({ ...t }));   // créées à l'enregistrement
     projTplSteps = (d.steps || []).map(x => ({ ...x })); tplSyncDebut();
+    projTplLinks = [...(d.links || [])];
     return;
   }
   // tâche / événement : on bascule sur le bon type puis on remplit
@@ -36177,7 +36185,7 @@ window.openTplMenuProjDetail = openTplMenuProjDetail;
 let tplManagerKind = null;      // 'project' | 'note' — type géré par le gestionnaire ouvert
 let noteTplEdit = null;         // id du modèle de note en cours d'édition (sinon null)
 let projTplEditId = null;       // id du modèle de projet en cours d'édition
-let projTplEditSteps = [];
+let projTplEditSteps = [], projTplEditLinks = [];
 let projTplEditTasks = [];      // tâches en cours d'édition (copie de travail)
 let projTplEditColor = PALETTE[2];
 let reopenTplManager = null;    // rouvrir le gestionnaire en fermant un éditeur de modèle
@@ -36281,13 +36289,24 @@ function openProjTpl(tplId) {
   projTplEditColor = d.color || PALETTE[2];
   projTplEditSteps = (d.steps || []).map(x => ({ ...x }));
   projTplEditTasks = (d.tasks || []).map(x => ({ ...x, title: x.title || '', prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' }));
+  projTplEditLinks = [...(d.links || [])];
   renderProjTplColor();
   renderProjTplSteps();
   renderProjTplTasks();
+  renderProjTplLinks();
   $('projTplOverlay').classList.add('show');
   setTimeout(() => $('projTplName').focus(), 50);
 }
 window.openProjTpl = openProjTpl;
+function renderProjTplLinks() {
+  $('projTplLinkList').innerHTML = projTplEditLinks.map((k, i) => [refResolve(k), i]).filter(x => x[0]).map(([x, i]) => `<div class="ptpl-task"><span class="ptpl-tname">${esc(x.title)}</span><button class="ptpl-trem" onclick="projTplRemoveLink(${i})" title="Retirer" aria-label="Retirer ${esc(x.title)}">✕</button></div>`).join('') || '<div class="tpl-empty" style="padding:8px 0">Aucune note reliée.</div>';
+}
+function projTplRemoveLink(i) { projTplEditLinks.splice(i, 1); renderProjTplLinks(); }
+function projTplAddLink(ev) {
+  const items = (state.notes || []).filter(n => !projTplEditLinks.includes(refKey('notes', n.id))).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 300).map(n => ({ value: refKey('notes', n.id), label: n.title || 'Sans titre' }));
+  openStyledMenu(ev.currentTarget, [{ label: 'Relier une note', items }], '', v => { if (v) { projTplEditLinks.push(v); renderProjTplLinks(); } });
+}
+Object.assign(window, { projTplRemoveLink, projTplAddLink });
 function renderProjTplColor() { $('projTplColorPicker').innerHTML = paletteHtml(projTplEditColor, 'pickProjTplColor', 'projtpl'); }
 function pickProjTplColor(c) { projTplEditColor = c; rememberColor(c); renderProjTplColor(); }
 window.pickProjTplColor = pickProjTplColor;
@@ -36331,6 +36350,7 @@ function persistProjTplFromForm() {
     name: name,
     color: projTplEditColor,
     steps: projTplEditSteps.filter(x => x.name.trim()).map(x => ({ ...x, name: x.name.trim() })),
+    ...(projTplEditLinks.length ? { links: projTplEditLinks } : {}),
     tasks: projTplEditTasks.filter(x => (x.title || '').trim()).map(x => ({ ...x, title: x.title.trim(), prio: x.prio || 'med', catId: x.catId || '', note: x.note || '' })),
   };
   save();
