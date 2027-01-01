@@ -1310,6 +1310,10 @@
   .hw-railhint { font-size: var(--t-note); line-height: 1.45; color: var(--text-faint); text-align: center;
     padding: 20px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); }
   .hw-flow > .hw-railhint { grid-column: 1 / -1; }
+  /* la colonne descend jusqu'en bas : on peut déposer un widget sous le dernier */
+  .hw-rail { align-self: stretch; } .hw-fin { display: none; } .hw-glisse .hw-fin { display: block; }
+  .hw-cote { display: none; place-items: center; } @container home (min-width: 740px) { .hw-cote { display: inline-grid; } }
+  .hw.hw-dragover { outline: 0; box-shadow: 0 -4px 0 -1px var(--accent); } .hw.hw-dragover.hw-apres { box-shadow: 0 4px 0 -1px var(--accent); } .hw-flow > .hw.hw-dragover:not([data-w="full"]) { box-shadow: -4px 0 0 -1px var(--accent); } .hw-flow > .hw.hw-dragover.hw-apres:not([data-w="full"]) { box-shadow: 4px 0 0 -1px var(--accent); }
   .hw { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm); overflow: hidden; }
   .hw-wide { grid-column: 1 / -1; }
@@ -21722,6 +21726,7 @@ function hwCard(key, opts) {
       </button>
       <span class="hw-title">${w.label}</span>${replie ? (x => x ? `<span class="hw-res">${esc(x)}</span>` : '')(djResume(key)) : ''}
       <span class="hw-tools">
+        ${opts.drag ? `<button class="hw-tool hw-cote" onclick="hwAutreCote('${key}',event)" aria-label="${opts.sized ? 'Mettre dans la colonne de droite' : 'Mettre sous le Focus'}" title="${opts.sized ? 'Mettre dans la colonne de droite' : 'Mettre sous le Focus'}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${opts.sized ? 'M4 12h11M11 7l5 5-5 5M20 5v14' : 'M20 12H9M13 7l-5 5 5 5M4 5v14'}"/></svg></button>` : ''}
         ${widthBtn}
         ${closeBtn}
       </span>
@@ -22809,30 +22814,43 @@ function hwDragStart(key, ev) {
   _hwDrag = key;
   try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', key); } catch (e) {}
   const s = ev.target && ev.target.closest('.hw'); if (s) s.classList.add('hw-dragging');
+  // les emplacements « Déposer ici » n'apparaissent qu'une fois le glisser parti (sinon Chrome l'annule)
+  setTimeout(() => { const l = document.querySelector('.hw-layout'); if (_hwDrag && l) l.classList.add('hw-glisse'); }, 0);
 }
 function hwDragEnd() {
   _hwDrag = null;
   document.querySelectorAll('.hw-dragging').forEach(e => e.classList.remove('hw-dragging'));
-  document.querySelectorAll('.hw-dragover').forEach(e => e.classList.remove('hw-dragover'));
+  document.querySelectorAll('.hw-dragover').forEach(e => e.classList.remove('hw-dragover', 'hw-apres'));
+  document.querySelectorAll('.hw-glisse').forEach(e => e.classList.remove('hw-glisse'));
 }
-function hwCardOver(ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); const s = ev.currentTarget; if (!s.classList.contains('hw-dragging')) s.classList.add('hw-dragover'); }
-function hwCardLeave(ev) { ev.currentTarget.classList.remove('hw-dragover'); }
-function hwCardDrop(key, ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); hwMoveBefore(_hwDrag, key); }
+function hwCardOver(ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); const s = ev.currentTarget; if (s.classList.contains('hw-dragging')) return; s.classList.add('hw-dragover'); s.classList.toggle('hw-apres', hwApres(s, ev)); }
+// moitié basse d'un widget (moitié droite quand plusieurs sont côte à côte) : on dépose après lui
+function hwApres(s, ev) { const b = s.getBoundingClientRect(), w = s.dataset.w; return w && w !== 'full' && b.width < s.parentElement.clientWidth - 4 ? ev.clientX > b.left + b.width / 2 : ev.clientY > b.top + b.height / 2; }
+function hwCardLeave(ev) { ev.currentTarget.classList.remove('hw-dragover', 'hw-apres'); }
+function hwCardDrop(key, ev) { if (!_hwDrag) return; ev.preventDefault(); ev.stopPropagation(); hwMoveBefore(_hwDrag, key, hwApres(ev.currentTarget, ev)); }
 function hwZoneOver(ev) { if (_hwDrag) ev.preventDefault(); }
 function hwZoneDrop(zone, ev) { if (!_hwDrag) return; ev.preventDefault(); hwMoveToZoneEnd(_hwDrag, zone); }
 window.hwDragStart = hwDragStart; window.hwDragEnd = hwDragEnd;
 window.hwCardOver = hwCardOver; window.hwCardLeave = hwCardLeave; window.hwCardDrop = hwCardDrop;
 window.hwZoneOver = hwZoneOver; window.hwZoneDrop = hwZoneDrop;
 
-function hwMoveBefore(from, to) {
+function hwMoveBefore(from, to, apres) {
   if (!from || from === to || from === 'focus') return;
   const c = homeCfg(); if (!homeW(from) || !homeW(to)) return;
   c.zone[from] = homeZoneOf(to);                 // on rejoint la zone de la cible
   const ord = c.order.filter(k => k !== from);
   let ti = ord.indexOf(to); if (ti < 0) ti = ord.length;
-  ord.splice(ti, 0, from);                        // inséré juste avant la cible
+  ord.splice(apres ? ti + 1 : ti, 0, from);       // juste avant la cible, ou juste après
   c.order = ord; save(); render();
 }
+// d'un côté à l'autre en un clic, en bas de la zone d'arrivée ; « Annuler » remet tout en place
+function hwAutreCote(key, ev) {
+  if (ev) ev.stopPropagation();
+  const c = homeCfg(), ord = [...c.order], z = homeZoneOf(key), w = homeW(key); if (!w) return;
+  hwMoveToZoneEnd(key, z === 'rail' ? 'main' : 'rail');
+  showToast(`« ${w.label} » : ${z === 'rail' ? 'sous le Focus' : 'en bas de la colonne de droite'}`, () => { const d = homeCfg(); d.zone[key] = z; d.order = ord; save(); render(); });
+}
+window.hwAutreCote = hwAutreCote;
 function hwMoveToZoneEnd(from, zone) {
   if (!from || from === 'focus') return;
   const c = homeCfg(); if (!homeW(from)) return;
@@ -22850,10 +22868,10 @@ function homeLayoutHtml() {
   const mainKeys = vis.filter(k => k !== 'focus' && homeZoneOf(k) === 'main');
   const focusHtml = vis.includes('focus') ? hwCard('focus', { pinned: true }) : '';
   const railInner = railKeys.length
-    ? railKeys.map(k => hwCard(k, { drag: true })).join('')
+    ? railKeys.map(k => hwCard(k, { drag: true })).join('') + '<div class="hw-railhint hw-fin">Déposer ici</div>'
     : `<div class="hw-railhint">Glisse un widget ici<br>pour le mettre dans cette colonne</div>`;
   const flowInner = mainKeys.length
-    ? mainKeys.map(k => hwCard(k, { drag: true, sized: true })).join('')
+    ? mainKeys.map(k => hwCard(k, { drag: true, sized: true })).join('') + '<div class="hw-railhint hw-fin">Déposer ici</div>'
     : `<div class="hw-railhint">Glisse un widget ici<br>pour le placer sous le Focus</div>`;
   // « Ma semaine » prend la zone principale ; la colonne de widgets reste à côté
   const semaine = hoTab === 'semaine';
