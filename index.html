@@ -5455,9 +5455,6 @@
   .ht-s b { color: var(--text); font-weight: 600; margin-right: 4px; }
   .ht-sm { display: none; }
 
-  .bl-phrase { margin: 14px 0 4px; font-size: var(--t-t2b); line-height: 1.5; max-width: 60ch; }
-  .bl-phrase b { font-weight: 600; }
-  .bl-moy { margin: 0 0 18px; font-size: var(--t-corps); color: var(--text-soft); }
   .bl-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; margin: 6px 0 26px; align-items: start; }
   .bl-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: var(--t-call); font-weight: 600; color: var(--text-soft); }
   .bl-h .bl-sub-toggle { font-weight: 400; }
@@ -5484,7 +5481,6 @@
     .ht-n .hs-ico { width: 26px; height: 26px; border-radius: 8px; }
     .ht-n .hs-name { font-size: var(--t-corps); white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
     .ht-c .hs-cell { width: 23px; height: 23px; font-size: var(--t-note); }
-    .bl-phrase { font-size: var(--t-t2b); }
   }
 
   .crm-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
@@ -6089,6 +6085,35 @@
   .tg-body { z-index: 0; }
   /* mode sombre : un projet sans couleur de texte choisie garde une encre foncée sur son fond clair */
   html[data-theme="dark"] .ad-bar.project { color: var(--ink-on-pastel); }
+  /* Bilan : période et total rangés dans un encadré, le détail dans une bulle */
+  .bl-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+  .bl-carte { margin: 14px 0 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+  .bl-carte > .bl-cols { margin: 0; padding: 20px; }
+  .bl-carte > .space-empty { border: 0; background: none; padding: 20px; }
+  .bl-top .bl-nav { margin: 0; flex-wrap: wrap; }
+  .bl-top .bl-nav-lbl { font-size: var(--t-t2b); font-weight: 600; }
+  .bl-tot { position: relative; }
+  .bl-tot-b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; margin-right: -8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+  .bl-tot-b svg { color: var(--text-faint); flex: none; }
+  .bl-tot-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bl-bulle { position: absolute; top: calc(100% + 6px); right: -8px; z-index: 20; display: grid; gap: 10px; width: max-content; max-width: min(340px, 84vw); padding: 14px 16px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); font-size: var(--t-corps); visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
+  .bl-bulle-l { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; color: var(--text-soft); }
+  .bl-bulle-l b { color: var(--text); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bl-tot.open .bl-bulle, .bl-tot-b:focus-visible + .bl-bulle { visibility: visible; opacity: 1; }
+  @media (hover: hover) { .bl-tot:hover .bl-bulle { visibility: visible; opacity: 1; } }
+  @media (max-width: 640px) {
+    .bl-top { padding: 10px 12px; }
+    .bl-carte > .bl-cols { padding: 16px 14px; }
+    .bl-top .bl-nav { width: 100%; justify-content: space-between; }
+    .bl-top .bl-nav-lbl { flex: 1; text-align: center; }
+    .bl-top .bl-nav .space-tab { order: 1; margin: 0 auto; }
+    .bl-tot { width: 100%; text-align: center; }
+    .bl-tot-b { margin: 0; }
+    .bl-bulle { left: 0; right: 0; margin: 0 auto; max-width: 100%; padding: 12px 14px; text-align: left; }
+    .bl-bulle-l { gap: 14px; }
+  }
+  .bl-top .bl-nav-lbl { text-wrap: balance; }
+  .bl-top .bl-nav-lbl::first-letter { text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -27410,15 +27435,24 @@ function bilanPrevDays() {
   const d = bilanDays(); bilanCursor = garde;
   return d;
 }
-function bilanPhraseHtml(days, groups, total) {
+// « 52 h 05 », « 8 h » ; en dessous d'une heure, « 45 min »
+const blH = m => { m = Math.round(m); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''); };
+// total de la période : la moyenne et l'écart sont rangés dans une bulle (survol, clic ou toucher)
+function bilanTotalHtml(total, moy) {
   if (!total) return '';
-  const week = bilanMode === 'week', courant = days.includes(ymd(new Date()));
-  const top = groups.find(g => g.key !== 'none' && g.key !== '__travel__');
-  const avant = bilanData(bilanPrevDays()).groups.reduce((s, g) => s + g.total, 0), diff = total - avant;
-  const ref = week ? "la semaine d'avant" : "le mois d'avant";
-  const comp = !avant ? '' : Math.abs(diff) < 15 ? ` C'est autant que ${ref}.` : ` C'est ${fmtMinutes(Math.abs(diff))} de ${diff > 0 ? 'plus' : 'moins'} que ${ref}.`;
-  return `<p class="bl-phrase"><b>${fmtMinutes(total)}</b> ${week ? (courant ? 'cette semaine' : 'cette semaine-là') : (courant ? 'ce mois-ci' : 'ce mois-là')}${top ? `, dont ${fmtMinutes(top.total)} pour <b>${esc(top.label)}</b>` : ''}.${comp}</p>`;
+  const avant = bilanData(bilanPrevDays()).groups.reduce((s, g) => s + g.total, 0), diff = Math.round(total - avant);
+  const ref = bilanMode === 'week' ? "à la semaine d'avant" : "au mois d'avant";
+  const ecart = !avant ? '' : `<span class="bl-bulle-l"><span>Par rapport ${ref}</span><b>${Math.abs(diff) < 1 ? 'pareil' : (diff > 0 ? '+ ' : '− ') + blH(Math.abs(diff))}</b></span>`;
+  return `<div class="bl-tot">
+      <button type="button" class="bl-tot-b" aria-expanded="false" aria-describedby="blBulle" onclick="bilanBulle(this)">${blH(total)}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.01"/></svg></button>
+      <div class="bl-bulle" id="blBulle" role="tooltip"><span class="bl-bulle-l"><span>Moyenne par jour actif</span><b>${blH(moy)}</b></span>${ecart}</div>
+    </div>`;
 }
+function bilanBulle(b) { b.setAttribute('aria-expanded', String(b.parentElement.classList.toggle('open'))); }
+window.bilanBulle = bilanBulle;
+function bilanBulleFerme() { const t = document.querySelector('.bl-tot.open'); if (t) bilanBulle(t.querySelector('.bl-tot-b')); }
+document.addEventListener('click', e => { if (!e.target.closest('.bl-tot')) bilanBulleFerme(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') bilanBulleFerme(); });
 
 /* ============================================================
    REVUE DE LA SEMAINE (extension du Bilan, mode Semaine)
@@ -27692,20 +27726,18 @@ function renderBilanSpace() {
     <div class="space-head sec-head"><span class="space-title">Bilan</span></div>
     ${secTabsHtml([['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année']], bilanMode, 'setBilanMode')}
 
-    <div class="bl-nav">
+    <div class="bl-carte"><div class="bl-top"><div class="bl-nav">
       <span class="mini-arrow" onclick="bilanShift(-1)" title="Période précédente">‹</span>
       <span class="bl-nav-lbl">${esc(bilanPeriodLabel())}</span>
       <span class="mini-arrow" onclick="bilanShift(1)" title="Période suivante">›</span>
       ${days.includes(ymd(new Date())) ? '' : `<span class="space-tab" onclick="bilanGoToday()">Revenir à ${bilanMode === 'week' ? 'cette semaine' : 'ce mois'}</span>`}
-    </div>
+    </div>${bilanTotalHtml(totalMin, moy)}</div>
 
-    ${totalMin ? `${bilanPhraseHtml(days, groups, totalMin)}
-    <p class="bl-moy">En moyenne ${fmtMinutes(moy)} par jour actif.</p>
-    <div class="bl-cols">
+    ${totalMin ? `<div class="bl-cols">
       <div><div class="bl-h"><span>Par ${state.bilanBySub ? 'libellé' : 'agenda et projet'}</span>
         <label class="bl-sub-toggle" title="Afficher chaque libellé avec sa propre couleur"><input type="checkbox" ${state.bilanBySub ? 'checked' : ''} onchange="toggleBilanBySub()"> Détailler les libellés</label></div>${legend}</div>
       <div><div class="bl-h"><span>Par jour</span></div>${bilanBarChartHtml(days, groups)}</div>
-    </div>` : '<div class="space-empty">Aucun créneau chronométré sur cette période. Ajoute une heure de début et de fin à tes événements pour les voir ici.' + videBtn('Ajouter un événement', "openModal('event')") + '</div>'}
+    </div>` : '<div class="space-empty">Aucun créneau chronométré sur cette période. Ajoute une heure de début et de fin à tes événements pour les voir ici.' + videBtn('Ajouter un événement', "openModal('event')") + '</div>'}</div>
 
     ${reviewPanelHtml()}
   </div>`;
