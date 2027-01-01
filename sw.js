@@ -29,7 +29,7 @@ self.addEventListener('activate', e => {
    Le message envoyé par la fonction serveur est un JSON { title, body, url, tag,
    data?, actions? }. `tag` évite d'empiler deux notifications identiques.
    `data` porte le type (habit/event) et, pour une habitude, de quoi la cocher
-   (habitId, date, time). `actions` = boutons affichés sous la notification. */
+   (habitId, date, time) ; pour une tâche, taskId, date et time. `actions` = boutons affichés sous la notification. */
 self.addEventListener('push', e => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = { title: 'Mon Agenda', body: e.data ? e.data.text() : '' }; }
@@ -65,6 +65,24 @@ function queueHabitDone(meta) {
   });
 }
 
+// bouton touché sur le rappel d'une tâche : rangé dans une file que l'app applique une fois ses données à jour
+function rangerTache(meta, action) {
+  return new Promise(res => {
+    let open;
+    try { open = indexedDB.open('mon-agenda-rappels', 1); } catch (err) { return res(); }
+    open.onupgradeneeded = () => open.result.createObjectStore('taches', { keyPath: 'key' });
+    open.onerror = () => res();
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction('taches', 'readwrite');
+      tx.objectStore('taches').put({ key: `${meta.taskId}|${meta.date}|${meta.time}`, taskId: meta.taskId, date: meta.date, time: meta.time, action, at: Date.now() });
+      tx.oncomplete = tx.onerror = tx.onabort = () => { db.close(); res(); };
+    };
+  });
+}
+// les fenêtres de l'app, sans le widget
+const fenetresApp = async () => (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+  .filter(c => c.url.startsWith(self.registration.scope) && !/[?&](widget|partage)=/.test(c.url));
+
 self.addEventListener('notificationclick', e => {
   const meta = (e.notification.data && e.notification.data.meta) || {};
   const url = (e.notification.data && e.notification.data.url) || './';
@@ -80,6 +98,23 @@ self.addEventListener('notificationclick', e => {
       // 2) et dans tous les cas on met en file (appliqué à la prochaine ouverture, app fermée comprise)
       await queueHabitDone(meta);
     })());
+    return;
+  }
+
+  // tâche : « Terminer » ou « Reporter à demain », sans ouvrir l'app
+  if (meta.type === 'task' && meta.taskId && (e.action === 'done' || e.action === 'demain')) {
+    e.waitUntil(rangerTache(meta, e.action).then(fenetresApp).then(l => l.forEach(c => c.postMessage({ type: 'rappel-tache' }))));
+    return;
+  }
+
+  // rappel d'une tâche ou d'un événement : on ouvre sa fiche
+  const coll = meta.type === 'task' ? 'tasks' : meta.type === 'event' ? 'events' : '', id = meta.taskId || meta.eventId;
+  if (coll && id) {
+    e.waitUntil(fenetresApp().then(l => {
+      if (!l.length) return self.clients.openWindow(`./?ouvre=${coll}:${encodeURIComponent(id)}`);
+      l[0].postMessage({ type: 'ouvrir', coll, id });
+      return l[0].focus();
+    }));
     return;
   }
 
