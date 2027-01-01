@@ -2603,7 +2603,7 @@
   .hplan-hint { font-size: var(--t-call); color: var(--text-faint); line-height: 1.5; margin-top: 8px; }
   /* Réglage du cycle + légende des phases */
   .cyc-fields { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
-  .cyc-fields label { font-size: var(--t-call); color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+  .cyc-fields label, .cyc-f { font-size: var(--t-call); color: var(--text); display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .cyc-fields input { width: 60px; padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: var(--t-call); }
   .cyc-hint { font-size: var(--t-call); color: var(--text-soft); line-height: 1.5; margin-top: 10px; }
   .cyc-apply { color: var(--accent); cursor: pointer; text-decoration: underline; }
@@ -6026,6 +6026,65 @@
   /* le bandeau « Journée » passe devant la ligne rouge de l'heure, et se cale sous les jours au téléphone */
   .tg-allday { z-index: 5; } @media (max-width: 640px) { .day-strip + .time-grid .tg-allday { top: 70px; } }
   @media (prefers-reduced-transparency: reduce) { html[data-verre], html[data-verre][data-theme="dark"] { --fv: var(--surface); } }
+  /* ---- Confort de saisie et de repérage (2027-01-01) ---- */
+  .att { padding: 6px 2px; animation: attVient .2s .18s both; }
+  .att-dit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .att i { display: block; height: 12px; margin: 10px 0; border-radius: 6px; background: color-mix(in srgb, var(--text) 10%, transparent); animation: attPouls 1.4s ease-in-out infinite; }
+  .att-l { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+  .att-l span { flex: 1; min-width: 0; }
+  .att-l i { margin: 8px 0; }
+  .att i.att-r { flex: none; width: 38px; height: 38px; border-radius: 50%; margin: 0; }
+  .att i.att-g { height: 92px; border-radius: var(--radius-md); }
+  .att i.att-b { height: 62px; border-radius: var(--radius-sm); }
+  .att-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .att-mails { padding: 6px 14px; }
+  .att-echec { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 20px; text-align: center; font-size: var(--t-call); color: var(--text); }
+  .att-echec b { font-size: var(--t-corps); font-weight: 600; }
+  .att-echec p { margin: 0 0 8px; max-width: 42ch; color: var(--text-soft); }
+  @keyframes attVient { from { opacity: 0; } }
+  @keyframes attPouls { 50% { opacity: .45; } }
+  #tirer { position: fixed; left: 50%; z-index: 19; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.12); font-size: var(--t-note); opacity: 0; transform: translate(-50%, -12px); pointer-events: none; visibility: hidden; transition: transform .2s, opacity .2s, visibility 0s .2s; }
+  #tirer.vu { visibility: visible; transition: transform .2s, opacity .2s; }
+  #tirer.suit { transition: none; }
+  #tirer svg { flex: none; color: var(--text-soft); }
+  #tirer.pret svg { color: var(--text); }
+  #tirer.tourne svg { animation: tirerTourne .9s linear infinite; }
+  @keyframes tirerTourne { to { transform: rotate(360deg); } }
+  .pas { display: inline-flex; align-items: center; gap: 4px; }
+  .pas-b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+  .pas-b:hover { border-color: var(--text-soft); }
+  .pas-b:active { background: color-mix(in srgb, var(--text) 10%, var(--surface)); }
+  .pas input[type="number"] { width: 56px !important; flex: none; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+  .pas input::-webkit-inner-spin-button, .pas input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .trav-free .pas-b:last-child { margin-left: 2px; }
+  .ch-err { scroll-margin-bottom: 96px; margin: 6px 0 2px; font-size: var(--t-note); line-height: 1.4; color: #b0504a; }
+  html[data-theme="dark"] .ch-err { color: #e59a94; }
+  [aria-invalid="true"] { border-color: #b0504a !important; }
+  @media (max-width: 640px) { .pas-b { width: 40px; height: 40px; } .pas { gap: 6px; } .cyc-f label { flex: 1 0 100%; } .hm-s.cyc-f label { flex: none; } }
+  @media (max-width: 380px) { .trav-free.pas { gap: 4px; } .trav-free.pas input[type="number"] { width: 46px !important; } .trav-free .pas-b { width: 36px; height: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .att, .att i, #tirer.tourne svg { animation: none; } #tirer, #tirer.vu { transition: none; } }
+  /* boutons du bas toujours visibles quand la fenêtre est plus haute que l'écran */
+  .overlay:not(#searchOverlay, #noteOverlay) > .modal > .modal-foot { position: sticky; bottom: 0; z-index: 4; padding-top: 12px; background: var(--surface); }
+  /* fil des fenêtres : « ‹ fiche précédente » */
+  .fil-r { display: inline-flex; align-items: center; gap: 3px; min-width: 0; max-width: 260px; height: 32px; padding: 0 11px 0 5px; border: 0; border-radius: 10px; background: none; color: var(--text-soft); font: inherit; font-size: var(--t-call); font-weight: 500; cursor: pointer; }
+  .fil-r.hidden { display: none; }
+  .fil-r:hover { background: var(--surface-2); color: var(--text); }
+  .fil-r svg { flex: none; }
+  .fil-r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .page-head.a-fil { gap: 8px; justify-content: flex-start; }
+  .page-head.a-fil > .page-crumb { flex: none; } .page-head.a-fil > :last-child { margin-left: auto; flex: none; }
+  .ft .page-head.a-fil { padding-left: 16px; }
+  .modal-head.a-fil { flex-wrap: wrap; row-gap: 2px; }
+  .modal-head > .fil-r { flex: 0 0 100%; max-width: none; justify-content: flex-start; order: -1; margin: -6px 0 -2px -8px; }
+  .modal-head > .fil-r:hover { background: none; }
+  #noteModal .modal-head.a-fil > .note-title-input { flex: 1 1 0; min-width: 0; }
+  @media (max-width: 640px) {
+    .fil-r { height: 44px; max-width: none; }
+    .page-head.a-fil > .fil-r { flex: 0 1 auto; } .page-head.a-fil > .page-crumb { display: none; }
+    .ft .page-head.a-fil { padding-left: 8px; }
+    .modal-head > .fil-r { margin: -6px 0 -6px -8px; }
+    #noteModal .modal-head.a-fil > .note-title-input { flex: 0 0 100%; }
+  }
 </style>
 </head>
 <body>
@@ -6306,13 +6365,13 @@
             <div class="trav-leg">
               <div class="trav-leg-head"><label>Trajet aller</label><span class="trav-dep" id="travDepTxt"></span></div>
               <div class="trav-quick" id="travBeforeChips"></div>
-              <div class="trav-free"><input type="number" min="0" max="23" id="travBeforeH" placeholder="0" oninput="travelFreeChange('before')"><span>h</span><input type="number" min="0" max="59" id="travBeforeM" placeholder="0" oninput="travelFreeChange('before')"><span>min</span></div>
+              <div class="trav-free pas" data-leg="before"><button type="button" class="pas-b" data-d="-1" aria-label="5 minutes de moins, trajet aller"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="number" min="0" max="23" id="travBeforeH" placeholder="0" aria-label="Heures, trajet aller" oninput="travelFreeChange('before')"><span>h</span><input type="number" min="0" max="59" id="travBeforeM" placeholder="0" aria-label="Minutes, trajet aller" oninput="travelFreeChange('before')"><span>min</span><button type="button" class="pas-b" data-d="1" aria-label="5 minutes de plus, trajet aller"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
               <div class="trav-warn hidden" id="travNotifyRow"><label for="fTravelNotify">Me prévenir du départ</label><select id="fTravelNotify" onchange="travelDraft.notify = this.value === '' ? null : Number(this.value)"></select></div>
             </div>
             <div class="trav-leg">
               <div class="trav-leg-head"><label>Trajet retour</label><span class="trav-dep" id="travRetTxt"></span></div>
               <div class="trav-quick" id="travAfterChips"></div>
-              <div class="trav-free"><input type="number" min="0" max="23" id="travAfterH" placeholder="0" oninput="travelFreeChange('after')"><span>h</span><input type="number" min="0" max="59" id="travAfterM" placeholder="0" oninput="travelFreeChange('after')"><span>min</span></div>
+              <div class="trav-free pas" data-leg="after"><button type="button" class="pas-b" data-d="-1" aria-label="5 minutes de moins, trajet retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="number" min="0" max="23" id="travAfterH" placeholder="0" aria-label="Heures, trajet retour" oninput="travelFreeChange('after')"><span>h</span><input type="number" min="0" max="59" id="travAfterM" placeholder="0" aria-label="Minutes, trajet retour" oninput="travelFreeChange('after')"><span>min</span><button type="button" class="pas-b" data-d="1" aria-label="5 minutes de plus, trajet retour"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
             </div>
           </div></div></div></div>
       </div>
@@ -6799,7 +6858,7 @@
       <button class="mail-panel-close" data-close title="Fermer">✕</button>
     </div>
     <div class="compose-fields">
-      <div class="compose-row"><label>À</label><input id="composeTo" type="text" placeholder="destinataire@exemple.com" autocomplete="off"></div>
+      <div class="compose-row"><label>À</label><input id="composeTo" type="text" inputmode="email" autocapitalize="off" placeholder="destinataire@exemple.com" autocomplete="off"></div>
       <div class="compose-row"><label>Objet</label><input id="composeSubject" type="text" placeholder="Objet du message" autocomplete="off"></div>
     </div>
     <div class="compose-toolbar" id="composeToolbar">
@@ -7086,6 +7145,7 @@
       <div id="notifBox"></div>
       <div id="notifChoiceBox"></div>
       <div id="morningBox"></div>
+      <div id="pastilleBox"></div>
       </div>
       <div class="set-pane" data-pane="data">
       <label style="margin-top:20px;">Compte & synchronisation</label>
@@ -17281,6 +17341,7 @@ function cloudSignOut() {
 /* ---------- envoi / réception ---------- */
 let syncRetryTimer = null, syncRetryDelay = 0, authExpired = false;
 function setSyncState(s) {
+  if (s === 'idle' && syncState === 'syncing') syncVu = Date.now();   // dernière vérification réussie
   syncState = s;
   // synchro réussie : on annule les retentatives et on efface l'état « session expirée »
   if (s === 'idle') { clearTimeout(syncRetryTimer); syncRetryTimer = null; syncRetryDelay = 0; authExpired = false; }
@@ -17470,7 +17531,6 @@ async function appliquer(data, ligne, t, aRenvoyer) {
   applyingRemote = true;
   try { state = Object.assign(defaultState(), data); save(); } finally { applyingRemote = false; }
   syncMeta.lastSyncedAt = t; syncMeta.dirty = !!aRenvoyer; saveSyncMeta();
-  if (!aRenvoyer) notesOpenFolder = null;
   render();
   await ecrireBase(ligne, t);
 }
@@ -17771,9 +17831,340 @@ const canvas = $('canvas');
 /* ============================================================
    RENDU PRINCIPAL
    ============================================================ */
+/* ============================================================
+   CONFORT DE SAISIE ET DE REPÉRAGE (2027-01-01)
+   ------------------------------------------------------------
+   • chaque section se retrouve à la hauteur où on l'a laissée
+   • tirer vers le bas pour synchroniser (téléphone)
+   • lignes grises pendant une attente, message + « Réessayer » en cas d'échec
+   • boutons − et ＋, touche du clavier adaptée, erreur sous le champ
+   • nombre de tâches sur l'icône de l'app
+   ============================================================ */
+const doux = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/* ---- Hauteur de chaque section ---- */
+const posHaut = {}; let posCle = null, posGrille = null;
+const posCleDe = () => state.view + (state.view === 'notes' && notesOpenFolder ? '|' + notesOpenFolder : '');
+function posAvant() { if (posCle) posHaut[posCle] = canvas.scrollTop; posGrille = lastGridKey; }
+function posApres() {
+  const k = posCleDe(); if (k === posCle) return;
+  const grille = ['week', 'days', 'day'].includes(state.view);
+  posCle = k;
+  if (grille && (lastGridKey !== posGrille || posHaut[k] === undefined)) return;   // la grille se cadre elle-même sur les heures
+  canvas.scrollTop = posHaut[k] || 0;
+}
+// onglet déjà ouvert, touché une deuxième fois : haut de page, puis accueil des notes
+function posOngletRetouche() {
+  if (['week', 'days', 'day'].includes(state.view)) { lastGridKey = null; render(); return; }
+  if (state.view === 'notes' && notesOpenFolder && canvas.scrollTop < 8) { openNotesFolder(null); return; }
+  canvas.scrollTo({ top: 0, behavior: doux() });
+}
+
+/* ---- Attentes ---- */
+// lignes grises à la place du contenu ; n'apparaissent qu'après un court instant (pas de clignotement)
+function attenteHtml(forme, dit) {
+  const ligne = '<div class="att-l"><i class="att-r"></i><span><i style="width:46%"></i><i style="width:82%"></i></span></div>';
+  const corps = forme === 'mails' ? ligne.repeat(7)
+    : forme === 'colonnes' ? `<div class="att-cols">${`<div><i style="width:40%"></i>${'<i class="att-b"></i>'.repeat(3)}</div>`.repeat(3)}</div>`
+    : forme === 'mini' ? '<i style="width:70%"></i><i style="width:45%"></i>'
+    : forme === 'texte' ? ['62%', '94%', '88%', '91%', '40%'].map(w => `<i style="width:${w}"></i>`).join('')
+    : '<i class="att-g"></i>' + ligne.replace('<i class="att-r"></i>', '').repeat(4);
+  return `<div class="att att-${forme}" role="status"><span class="att-dit">${esc(dit)}</span><div aria-hidden="true">${corps}</div></div>`;
+}
+const attenteCours = () => attenteHtml('cours', 'Chargement du cours…');
+const echecHtml = (titre, aide, action) => `<div class="att-echec" role="alert"><b>${esc(titre)}</b><p>${esc(aide)}</p><button type="button" class="sec-btn" onclick="${action}">Réessayer</button></div>`;
+const gmailEchecHtml = () => echecHtml('Tes mails n\'ont pas pu se charger', gmailErr, 'gmailReessayer()');
+const gmailErrDe = e => navigator.onLine === false ? 'Pas de connexion internet. Vérifie le wifi ou le réseau, puis réessaie.'
+  : /expir/i.test(e.message) ? 'La connexion à Gmail a expiré. « Réessayer » te proposera de te reconnecter si besoin.' : 'Gmail n\'a pas répondu. Réessaie dans un instant.';
+function gmailReessayer() { gmailErr = ''; return ['kanban', 'tri'].includes(gmailViewMode()) ? gmailFetchKanban() : gmailFetchList(); }
+
+/* ---- Tirer pour synchroniser (téléphone) ---- */
+const TIRER_VUES = ['home', 'agenda', 'month', 'day', 'days', 'mail'], TIRER_SEUIL = 56;
+let tirer = null, tirerOccupe = false, tirerFin = null, syncVu = 0;
+function tirerEl() {
+  let el = $('tirer');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'tirer'; el.setAttribute('role', 'status');
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300"/><path d="M19.500 4v4h-4"/></svg><span></span>';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function tirerDire(texte, px) {
+  const el = tirerEl(), s = el.querySelector('span');
+  if (s.textContent !== texte) s.textContent = texte;
+  el.style.top = (document.querySelector('.toolbar').getBoundingClientRect().bottom) + 'px';
+  el.style.transform = `translate(-50%, ${px}px)`; el.style.opacity = Math.min(1, Math.max(0, px / 10));
+  el.classList.add('vu');
+}
+function tirerCacher() {
+  const el = $('tirer'); if (!el) return;
+  el.classList.remove('suit', 'pret', 'tourne', 'vu'); el.style.transform = 'translate(-50%, -12px)'; el.style.opacity = 0;
+}
+const tirerDepuis = () => { const t = Math.max(syncVu, syncMeta.lastSyncedAt || 0); return t ? 'Dernière synchro ' + fmtSync(t) : 'Tire pour synchroniser'; };
+function tirerPossible(cible) {
+  if (window.WIDGET_MODE || !isMobile() || tirerOccupe || !TIRER_VUES.includes(state.view) || !cible.closest || !canvas.contains(cible) || canvas.scrollTop > 0) return false;
+  if (document.querySelector('.overlay.show') || cible.closest('input, textarea, select, [contenteditable="true"], .mmail-drawer')) return false;
+  for (let e = cible; e && e !== canvas; e = e.parentElement) if (e.scrollTop > 0) return false;
+  return true;
+}
+document.addEventListener('touchstart', e => {
+  tirer = e.touches.length === 1 && tirerPossible(e.target) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, pris: false } : null;
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  const s = tirer; if (!s) return;
+  const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y;
+  if (!s.pris) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    if (dy <= 0 || Math.abs(dx) > dy * .7 || canvas.scrollTop > 0 || (ctxDoigt && ctxDoigt.ouvert) || document.querySelector('.dragging')) { tirer = null; return; }
+    s.pris = true; clearTimeout(tirerFin); tirerEl().classList.add('suit');
+  }
+  if (e.cancelable) e.preventDefault();
+  s.d = Math.max(0, Math.min(84, (dy - 10) * .5));
+  const pret = s.d >= TIRER_SEUIL;
+  tirerEl().classList.toggle('pret', pret);
+  tirerEl().querySelector('svg').style.transform = `rotate(${s.d * 4}deg)`;
+  tirerDire(pret ? 'Relâche pour synchroniser' : tirerDepuis(), s.d * .6);
+}, { passive: false });
+function tirerLacher(e) {
+  const s = tirer; tirer = null; if (!s || !s.pris) return;
+  tirerEl().classList.remove('suit', 'pret'); tirerEl().querySelector('svg').style.transform = '';
+  if (e.type === 'touchend' && s.d >= TIRER_SEUIL) tirerSynchro(); else tirerCacher();
+}
+document.addEventListener('touchend', tirerLacher, { passive: true });
+document.addEventListener('touchcancel', tirerLacher, { passive: true });
+async function tirerSynchro() {
+  tirerOccupe = true; tirerEl().classList.add('tourne'); tirerDire('Synchronisation…', 12);
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  let bilan = '';
+  try {
+    const mails = state.view === 'mail' && (gmailAccessToken || readStoredGmailToken()) ? gmailReessayer() : null;
+    if (navigator.onLine === false) bilan = 'Pas de connexion : ça partira plus tard';
+    else if (!auth) bilan = mails ? 'Mails actualisés' : 'Synchro non activée sur cet appareil';
+    else {
+      await Promise.all([reconnect(), pause(500)]);
+      for (let n = 0; n < 60 && syncState === 'syncing' && !syncQuestion; n++) await pause(250);   // une synchro était déjà en route
+      bilan = syncQuestion || authExpired ? '' : syncState === 'idle' ? 'À jour, ' + fmtSync(syncVu || Date.now()) : 'La synchro n\'a pas abouti. Réessaie dans un instant.';
+    }
+    if (mails) await mails;
+  } catch (e) { bilan = 'La synchro n\'a pas abouti. Réessaie dans un instant.'; }
+  tirerOccupe = false; tirerEl().classList.remove('tourne');
+  if (!bilan) { tirerCacher(); return; }
+  tirerDire(bilan, 12); tirerFin = setTimeout(tirerCacher, 2200);
+}
+
+/* ---- Boutons − et ＋ autour d'un nombre ---- */
+const PAS_ICO = { '-1': '<path d="M5 12h14"/>', '1': '<path d="M12 5v14M5 12h14"/>' };
+const pasBtn = (d, nom) => `<button type="button" class="pas-b" data-d="${d}" aria-label="${d < 0 ? 'Diminuer' : 'Augmenter'}, ${esc(nom)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${PAS_ICO[d]}</svg></button>`;
+const pasHtml = (champ, nom, cle) => `<span class="pas" data-k="${esc(cle)}">${pasBtn(-1, nom)}${champ}${pasBtn(1, nom)}</span>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.pas-b'); if (!b) return;
+  const p = b.closest('.pas'), d = Number(b.dataset.d);
+  if (p.dataset.leg) {   // trajet : de 5 en 5 minutes, heures et minutes ensemble
+    const m = travelDraft[p.dataset.leg] || 0;
+    setTravelLeg(p.dataset.leg, Math.min(1435, Math.max(0, d > 0 ? (Math.floor(m / 5) + 1) * 5 : (Math.ceil(m / 5) - 1) * 5)));
+    return;
+  }
+  const i = p.querySelector('input'), pas = Number(i.dataset.pas) || 1, lim = (v, r) => v === '' ? r : Number(v);
+  const v = i.value === '' ? Number(i.dataset.depart || i.min || 0) : Math.round((Number(i.value) + d * pas) * 100) / 100;
+  const n = Math.min(lim(i.max, Infinity), Math.max(lim(i.min, -Infinity), v));
+  if (String(n) === i.value) return;
+  i.value = n;
+  i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true }));
+  if (!b.isConnected) { const r = document.querySelector(`.pas[data-k="${CSS.escape(p.dataset.k)}"] .pas-b[data-d="${d}"]`); if (r) r.focus({ preventScroll: true }); }   // la page s'est redessinée
+});
+
+/* ---- Erreur expliquée sous le champ ---- */
+let champNo = 0;
+function champErr(el, msg, focus) {
+  if (typeof el === 'string') el = $(el); if (!el) return;
+  if (!el.id) el.id = 'champ' + (++champNo);
+  champOk(el);
+  const e = document.createElement('p'); e.className = 'ch-err'; e.id = el.id + 'Err'; e.dataset.de = el.id; e.setAttribute('role', 'alert'); e.textContent = msg;
+  const main = el.closest('.nv-main');
+  if (main) main.appendChild(e); else (el.closest('.compose-row') || el).insertAdjacentElement('afterend', e);
+  el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id);
+  if (focus) { el.focus(); e.scrollIntoView({ block: 'nearest' }); }
+}
+function champOk(el) {
+  if (!el || !el.id || !el.hasAttribute('aria-invalid')) return;
+  const e = $(el.id + 'Err'); if (e && e.classList.contains('ch-err')) e.remove();
+  el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+}
+const champNet = () => $$('.ch-err').forEach(e => { const i = $(e.dataset.de); if (i) champOk(i); e.remove(); });
+document.addEventListener('input', e => champOk(e.target));
+// adresse e-mail : renvoie ce qui cloche, ou rien
+function mailSouci(a) {
+  a = a.trim(); if (!a || /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;.]{2,}$/.test(a)) return '';
+  if (!a.includes('@')) return `Il manque le « @ » dans « ${a} », par exemple prenom@exemple.com.`;
+  if (/\s/.test(a)) return `Il y a un espace en trop dans « ${a} ».`;
+  return /@[^.]*$/.test(a) ? `Il manque la fin de « ${a} », par exemple « .com » ou « .fr ».` : `L'adresse « ${a} » est incomplète.`;
+}
+// plusieurs destinataires possibles, avec ou sans nom : « Prénom <a@b.fr>, c@d.fr »
+const destSouci = v => v.replace(/"[^"]*"/g, '').split(/[,;]/).map(x => { const m = /<([^>]*)>/.exec(x); return mailSouci(m ? m[1] : x); }).find(Boolean) || '';
+document.addEventListener('focusout', e => {
+  const i = e.target; if (!i.matches || !(i.id === 'composeTo' || i.matches('input[type="email"]'))) return;
+  const on = i.getAttribute('onchange'), m = i.id === 'composeTo' ? destSouci(i.value) : mailSouci(i.value);
+  setTimeout(() => {   // l'enregistrement d'une fiche peut redessiner le champ
+    const c = i.isConnected ? i : on && [...document.querySelectorAll('input[type="email"]')].find(x => x.getAttribute('onchange') === on);
+    if (!c || c === document.activeElement || c.closest('td') || !c.offsetParent) return;
+    if (m) champErr(c, m); else champOk(c);
+  }, 30);
+});
+// fiche événement / tâche : une fin avant le début
+let ficheTouche = false;
+const FICHE_DATES = ['fDate', 'fEndDate', 'fStart', 'fEnd', 'fTaskStart', 'fDueTime', 'fDueEnd', 'fAllDay'];
+function ficheVerif() {
+  FICHE_DATES.forEach(id => champOk($(id)));
+  const v = id => $(id).value, d = v('fDate'), jour = k => friendlyDate(k);
+  if (draft.type === 'event') {
+    const fin = draft.block || nvRow('end').classList.contains('nv-off') ? d : v('fEndDate') || d;
+    if (d && fin < d) { champErr('fEndDate', `La fin tombe avant le début (${jour(d)}). Choisis ce jour-là ou un jour après.`); return 'fEndDate'; }
+    if ((draft.block || !$('fAllDay').checked) && fin === d && v('fStart') && v('fEnd') && v('fEnd') !== '00:00' && v('fEnd') < v('fStart')) {
+      champErr('fEnd', `La fin est avant le début. Choisis une heure après ${v('fStart')}${draft.block ? '' : ', ou ajoute un dernier jour'}.`); return 'fEnd';
+    }
+  } else {
+    if (d && v('fTaskStart') && v('fTaskStart') > d) { champErr('fTaskStart', `Le début est après l'échéance (${jour(d)}). Choisis un jour avant.`); return 'fTaskStart'; }
+    if (v('fDueTime') && v('fDueEnd') && v('fDueEnd') !== '00:00' && v('fDueEnd') < v('fDueTime')) { champErr('fDueEnd', `La fin est avant le début. Choisis une heure après ${v('fDueTime')}.`); return 'fDueEnd'; }
+  }
+  return '';
+}
+$('itemOverlay').addEventListener('change', e => { if (FICHE_DATES.includes(e.target.id)) { ficheTouche = true; ficheVerif(); } });
+
+/* ---- Touche du clavier du téléphone : Suivant, OK ou Rechercher ---- */
+// « Suivant » seulement là où Entrée n'a pas déjà un rôle (ajouter, enregistrer…)
+const CHAMP_SUIVANT = { loginEmail: 'loginPass', composeTo: 'composeSubject', composeSubject: 'composeBody', noteTitle: 'noteBody', ordoName: 'ordoHours', ordoHours: 'ordoQty', travBeforeH: 'travBeforeM', travAfterH: 'travAfterM' };
+function clavierTouche(i) {
+  if (!i.matches || !i.matches('input') || /^(checkbox|radio|range|color|file|date|time|month|button|submit|hidden)$/.test(i.type)) return;
+  if (i.type === 'number' && !i.hasAttribute('inputmode') && Number(i.min) >= 0 && i.min !== '') i.inputMode = Number.isInteger(Number(i.step || 1)) && !i.dataset.pas ? 'numeric' : 'decimal';
+  if (i.hasAttribute('enterkeyhint')) return;
+  i.enterKeyHint = i.type === 'search' || /^(re)?chercher/i.test(i.placeholder) ? 'search' : CHAMP_SUIVANT[i.id] ? 'next' : 'done';
+  i.dataset.touche = '1';
+}
+['pointerdown', 'focusin'].forEach(t => document.addEventListener(t, e => clavierTouche(e.target), true));
+document.addEventListener('keydown', e => {
+  const i = e.target; if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || !isMobile() || !i.dataset || !i.dataset.touche) return;
+  if (i.enterKeyHint === 'next') { const s = $(CHAMP_SUIVANT[i.id]); if (s && s.offsetParent) { e.preventDefault(); s.focus(); return; } }
+  if (!i.getAttribute('onkeydown')) setTimeout(() => { if (document.activeElement === i && i.value.trim()) i.blur(); }, 0);   // replie le clavier
+});
+
+/* ---- Nombre de tâches sur l'icône de l'app ---- */
+let pastilleVue = null, pastilleAttend = null;
+const pastilleNb = () => { const j = ymd(new Date()); return (state.tasks || []).filter(t => !t.done && !t.cancelled && t.due && t.due <= j && catVisible(t.catId)).length; };
+function pastilleIcone() {
+  if (!('setAppBadge' in navigator) || window.WIDGET_MODE) return;
+  clearTimeout(pastilleAttend);
+  pastilleAttend = setTimeout(() => {
+    const n = state.pastilleIcone === false ? 0 : pastilleNb(); if (n === pastilleVue) return;
+    pastilleVue = n; (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  }, 400);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pastilleIcone(); });
+function setPastilleIcone(on) { state.pastilleIcone = on; save(); pastilleIcone(); renderPastilleBox(); }
+function renderPastilleBox() {
+  const box = $('pastilleBox'); if (!box) return;
+  const ok = 'setAppBadge' in navigator, on = state.pastilleIcone !== false;
+  box.innerHTML = `<label class="health-check" style="margin-top:14px"><input type="checkbox" ${on ? 'checked' : ''} onchange="setPastilleIcone(this.checked)"> Nombre de tâches sur l'icône de l'app</label>
+    <p class="hint-txt">Les tâches en retard et celles du jour. ${ok ? 'Visible si l\'app est installée ; le chiffre se met à jour quand tu l\'ouvres.' : 'Cet appareil ne sait pas l\'afficher ; ton ordinateur, oui, si l\'app y est installée.'}</p>`;
+}
+Object.assign(window, { gmailReessayer, setPastilleIcone });
+
+/* ---- Fil des fenêtres (préfixe fil, 2027-01-01) : passer d'une fiche à une autre garde la précédente, « ‹ son nom » y ramène ----
+   Une étape = { t: 'page' | 'note' | 'habit' | 'tags' | 'data' | 'search', … , y: défilements }. Fermer la fenêtre vide le fil. */
+const filPile = [];
+let filDedans = 0, filFerme = 0, filForce = null, filForm = null, filDehors = false;   // filForm : fiche à rouvrir quand un formulaire se ferme
+document.addEventListener('click', e => { filDehors = !!(e.target.closest && e.target.closest('#canvas, .sidebar')); }, true);
+const filVue = id => $(id).classList.contains('show');
+const filMeme = (a, b) => !!a && !!b && a.t === b.t && (a.coll || '') === (b.coll || '') && (a.id || '') === (b.id || '') && (a.t !== 'note' || !!a.id);
+const FIL_OV = { page: 'pageOverlay', note: 'noteOverlay', habit: 'habitDetailOverlay', tags: 'tagsOverlay', data: 'dataOverlay', search: 'searchOverlay' };
+const FIL_DEF = { page: '.page-body', note: '.modal-body, #noteBody, .note-modal', habit: '.modal', tags: '.modal, .modal-body', data: '.data-body', search: '#searchResults' };
+const filDef = t => [...$(FIL_OV[t]).querySelectorAll(FIL_DEF[t])];
+function filIci() {
+  const page = filVue('pageOverlay') && pageCtx, note = filVue('noteOverlay') && !noteTplEdit;
+  if (page && (!note || $('pageOverlay').classList.contains('over-note'))) return { t: 'page', coll: pageCtx.coll, id: pageCtx.id, tab: ftTab, edit: ftEdit };
+  if (note) return { t: 'note', id: editingNote };
+  if (filVue('habitDetailOverlay')) return { t: 'habit', id: habitDetailId };
+  return filVue('dataOverlay') ? { t: 'data' } : null;
+}
+function filExiste(e) {
+  return e.t === 'page' ? (collArr(e.coll) || []).some(x => x.id === e.id) : e.t === 'note' ? state.notes.some(n => n.id === e.id)
+    : e.t === 'habit' ? (state.habits || []).some(h => h.id === e.id) : e.t === 'tags' ? !e.id || !!tagById(e.id) : true;
+}
+function filNom(e) {
+  return (e.t === 'page' ? recTitle(e.coll, e.id) : e.t === 'note' ? (state.notes.find(n => n.id === e.id) || {}).title
+    : e.t === 'habit' ? (state.habits.find(h => h.id === e.id) || {}).name : e.t === 'tags' ? (e.id && (tagById(e.id) || {}).name) || 'Étiquettes' : e.t === 'data' ? 'Mes tables' : 'Recherche') || 'Sans titre';
+}
+function filNoteGarde() { if (!editingNote || state.notes.some(n => n.id === editingNote)) noteFlush(); }   // ce qui est écrit dans la note est enregistré avant de la quitter
+function filOuvre(cible, faire) {
+  if (filDedans) { faire(); return; }
+  const force = filForce, dock = isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null, ici = filIci();
+  filForce = null;
+  const av = force || (filDehors ? null : ici || dock), meme = filMeme(ici || dock, cible);
+  if (cible.t === 'note' && !meme && (dock || (ici && filVue('noteOverlay')))) { filNoteGarde(); if (av && av.t === 'note') av.id = editingNote; }
+  if (av && !force) av.y = filDef(av.t).map(x => x.scrollTop);
+  filDedans++; try { faire(); } finally { filDedans--; }
+  if (!meme) {
+    const i = filPile.findIndex(x => filMeme(x, cible));
+    if (i >= 0) filPile.length = i;
+    else if (av && filExiste(av)) { filPile.push(av); if (filPile.length > 30) filPile.shift(); }
+    else if (!filFerme) { filPile.length = 0; filForm = null; }
+    if (cible.t === 'page' && !filFerme) $('pageOverlay').querySelector('.page-body').scrollTop = 0;
+    if (cible.t === 'page' && av && av.t === 'note') reopenPage = null;   // la fiche d'origine est déjà dans le fil
+  }
+  // section Notes sur ordinateur : la note s'ouvre à sa place, la fiche qui la cachait se retire
+  if (cible.t === 'note' && isNoteDocked() && filVue('pageOverlay')) { $('pageOverlay').classList.remove('show', 'over-note'); reopenPage = null; }
+  filSync();
+}
+function filAller(e) {
+  if (filVue('noteOverlay') || isNoteDocked()) filNoteGarde();
+  const i = filPile.findIndex(x => filMeme(x, e)); if (i >= 0) filPile.length = i;
+  Object.values(FIL_OV).forEach(id => $(id).classList.remove('show')); $('pageOverlay').classList.remove('over-note');
+  reopenPage = null; reopenNoteAfterPage = false; reopenData = false; reopenProjDetail = null; filForm = null;
+  filDedans++;
+  try {
+    if (e.t === 'page') { openPage(e.coll, e.id); if (e.tab) { ftTab = e.tab; ftEdit = !!e.edit; renderPage(); } }
+    else if (e.t === 'note') openNote(e.id);
+    else if (e.t === 'habit') openHabitDetail(e.id);
+    else if (e.t === 'tags') openTagsOverlay(e.id);
+    else if (e.t === 'data') openDataPanel();
+    else { openGlobalSearch(); gsFiltre = e.f || 'tout'; $('globalSearch').value = e.q || ''; renderSearchResults(e.q || ''); }
+  } finally { filDedans--; }
+  const der = filPile[filPile.length - 1]; if (e.t === 'page' && der && (der.t === 'note' || der.t === 'data')) filForm = der;   // comme avant : fermer la fiche ramène à sa note ou à sa table
+  if (e.y) filDef(e.t).forEach((x, k) => { x.scrollTop = e.y[k] || 0; });
+  filSync();
+}
+function filRetour() {
+  const f = ['itemOverlay', 'habitOverlay'].find(filVue);
+  if (f) { feuilleCroix($(f)).click(); return; }   // même chemin que la croix : rien d'écrit n'est perdu sans question
+  while (filPile.length) { const e = filPile.pop(); if (filExiste(e)) { filAller(e); return; } }
+  closeModals();
+}
+// après chaque fermeture : revenir à la fiche d'un formulaire, sinon oublier le fil si plus rien n'est ouvert
+function filApres() {
+  if (filForm && !document.querySelector('.overlay.show')) { const f = filForm; filForm = null; if (filExiste(f)) { filAller(f); return; } }
+  const ici = filIci() || (isNoteDocked() && editingNote ? { t: 'note', id: editingNote } : null), i = filPile.findIndex(x => filMeme(x, ici));
+  if (i >= 0) filPile.length = i; else if (!ici && !document.querySelector('.overlay.show')) filPile.length = 0;
+  filSync();
+}
+function filSync() {
+  while (filPile.length && !filExiste(filPile[filPile.length - 1])) filPile.pop();
+  const der = filPile[filPile.length - 1], form = reopenPage ? { t: 'page', ...reopenPage } : filForm;
+  const poser = (ou, e) => {
+    let b = ou.querySelector(':scope > .fil-r');
+    if (!b) { if (!e) return; b = document.createElement('button'); b.type = 'button'; b.className = 'fil-r'; b.onclick = filRetour; b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>'; ou.insertBefore(b, ou.firstChild); }
+    b.classList.toggle('hidden', !e); ou.classList.toggle('a-fil', !!e);
+    if (e) { const n = filNom(e); b.lastChild.textContent = n; b.title = 'Revenir à « ' + n + ' »'; b.setAttribute('aria-label', b.title); }
+  };
+  poser($('pageOverlay').querySelector('.page-head'), der);
+  poser($('noteModal').querySelector('.modal-head'), der);
+  poser($('habitDetailOverlay').querySelector('.modal-head'), der);
+  ['itemOverlay', 'habitOverlay'].forEach(id => poser($(id).querySelector('.modal-head'), filVue(id) && form && filExiste(form) ? form : null));
+  const n = state.notes.find(x => x.id === editingNote); if (n && n.parentId && der && der.t === 'note') $('noteBackBtn').classList.toggle('hidden', der.id === n.parentId);
+}
 function render() {
   // mode widget (?widget=1) : on ne dessine qu'une vue agenda compacte, pas toute l'app
   if (window.WIDGET_MODE) { renderWidget(); return; }
+  posAvant();
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
   if (state.view === 'week' && isMobile()) state.view = 'day';
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
@@ -17853,6 +18244,7 @@ function render() {
   wireItemDrag(); // rend déplaçables la barre latérale ET les éléments déjà posés
   renderMailTopBadge(); // enveloppe Mail (mobile) : état actif + pastille de non-lus
   if (typeof dockSync === 'function') dockSync(); // éditeur de note adossé : recale sa position (ou le détache hors de la section Notes)
+  posApres(); pastilleIcone();
 }
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 
@@ -21675,7 +22067,6 @@ function renderTasksSpace() {
 /* Ouvre un espace de travail (et revient au calendrier si on reclique dessus). */
 function openSpace(name) {
   state.view = (state.view === name) ? lastCalView : name;
-  if (name === 'notes') notesOpenFolder = null;   // on revient toujours à l'accueil des notes
   save(); render();
 }
 /* Onglets du bas (téléphone) : quatre destinations du quotidien + « Plus », qui ouvre un
@@ -21742,11 +22133,12 @@ const tbSvg = (tab, n = 22, plein) => plein && TB_PLEIN[tab]
 const tbCur = () => isSpaceView(state.view) ? state.view : 'cal';
 function goTab(tab) {
   closeDrawer();
+  const dejaLa = tab === tbCur();
   if (tab === 'more') { openMoreTabs(); return; }
   if (tab === 'trash') { closeModals(); openTrash(); return; }
   if ($('moreOverlay').classList.contains('show')) closeModals();
-  if (tab === 'cal') { state.view = lastCalView || 'month'; }
-  else { state.view = tab; if (tab === 'notes') notesOpenFolder = null; }
+  if (dejaLa) { posOngletRetouche(); return; }
+  state.view = tab === 'cal' ? lastCalView || 'month' : tab;
   save(); render();
 }
 window.goTab = goTab;
@@ -23712,7 +24104,7 @@ $('habitAddTime') && ($('habitAddTime').onclick = () => { habitDraft.times.push(
 
 function saveHabit() {
   const name = $('habitName').value.trim();
-  if (!name) { $('habitName').focus(); return; }
+  if (!name) { champErr('habitName', "Donne un nom à ton habitude, par exemple « Sport ».", true); return; }
   const data = { name, times: habitDraft.times.slice().sort(), days: habitDraft.days.slice().sort(), color: habitDraft.color, icon: habitDraft.icon, iconColor: habitDraft.iconColor || '', iconStyle: habitDraft.iconStyle || '', trackHealth: $('habitTrackHealth').checked, notify: $('habitNotify').checked, freq: habitDraft.freq, weekTarget: habitDraft.weekTarget };
   if (editingHabit) Object.assign(state.habits.find(x => x.id === editingHabit), data);
   else state.habits.push({ id: uid(), ...data });
@@ -23733,7 +24125,8 @@ window.deleteHabit = deleteHabit;
    Inspiré de TickTick : un mois de pastilles (jour fait = pastille pleine) + 4 tuiles
    de stats. On peut naviguer de mois en mois et cocher/décocher un jour passé. */
 let habitDetailId = null, habitDetailMonth = null;
-function openHabitDetail(id) {
+function openHabitDetail(id) { filOuvre({ t: 'habit', id }, () => habitOuvre(id)); }
+function habitOuvre(id) {
   const h = (state.habits || []).find(x => x.id === id); if (!h) return;
   habitDetailId = id; gsVu('habits', id);
   const now = new Date();
@@ -23765,7 +24158,7 @@ function renderHabitDetail() {
   const daysInMonth = new Date(y, mo + 1, 0).getDate();
 
   $('habitDetailTitle').innerHTML = `${h.icon ? iconOf(h, 'habits', 18) : `<span class="hd-swatch" style="background:${dot}"></span>`} ${esc(h.name)}`;
-  $('habitDetailEditBtn').onclick = () => { closeModals(); openHabitModal(h.id); };
+  $('habitDetailEditBtn').onclick = () => { $('habitDetailOverlay').classList.remove('show'); openHabitModal(h.id); filForm = { t: 'habit', id: h.id }; filSync(); };
 
   // ---- statistiques ----
   let monthCount = 0;
@@ -24143,8 +24536,10 @@ window.addEventListener('resize', () => { if (!dtpIsHidden() && !dtpEl.contains(
 const folderById = id => (state.noteFolders || []).find(f => f.id === id);
 /* Dossier de notes = l'icône choisie, seule, dans une pastille à la couleur du dossier
    (choix de Clémence, 2026-12-30). Sans icône choisie : un dossier simple. */
-function folderIco(color, iconName, size = 46, iconColor = '') {
+// style : 'pastille' (par défaut) ou 'duo' = icône seule, sans rond
+function folderIco(color, iconName, size = 46, iconColor = '', style = '') {
   const fond = color || '#eae8e4', boite = Math.max(size, 20);
+  if (style === 'duo') return `<span class="ico-pa fold-ico" style="width:${boite}px;height:${boite}px;color:${dotOf(iconColor || fond)}">${icoRec({ icon: iconName && ICON_LIB[iconName] ? iconName : 'dossier', iconColor, iconStyle: 'duo' }, Math.round(boite * .84), dotOf(fond), { fond })}</span>`;
   return `<span class="ico-pa fold-ico" style="width:${boite}px;height:${boite}px;background:${fond};color:${iconColor ? dotOf(iconColor) : icoEncre(fond)}">${iconSvg(iconName && ICON_LIB[iconName] ? iconName : 'dossier', Math.round(boite * .64), 'currentColor')}</span>`;
 }
 // bulle « notification » : nombre de notes rangées directement dans le dossier
@@ -24780,8 +25175,8 @@ function healthCycleSettingsHtml() {
   return `<div class="health-card health-cycle-cfg">
     <div class="health-card-title">Mon cycle<span class="health-card-hint">les phases colorent le fond des graphiques</span></div>
     <div class="cyc-fields">
-      <label>Durée des règles <input type="number" min="1" max="14" value="${periodLen}" onchange="setHealthCycleCfg('periodLen', this.value)"> jours</label>
-      <label>Durée moyenne du cycle <input type="number" min="15" max="60" value="${avgLen}" onchange="setHealthCycleCfg('avgLen', this.value)"> jours</label>
+      <span class="cyc-f"><label for="cycRegles">Durée des règles</label> ${pasHtml(`<input type="number" id="cycRegles" min="1" max="14" value="${periodLen}" onchange="setHealthCycleCfg('periodLen', this.value)">`, 'durée des règles', 'cycRegles')} jours</span>
+      <span class="cyc-f"><label for="cycDuree">Durée moyenne du cycle</label> ${pasHtml(`<input type="number" id="cycDuree" min="15" max="60" value="${avgLen}" onchange="setHealthCycleCfg('avgLen', this.value)">`, 'durée moyenne du cycle', 'cycDuree')} jours</span>
     </div>
     <div class="cyc-hint">${hint}</div>
     <div class="cyc-legend">${legend}</div>
@@ -26466,7 +26861,7 @@ function toggleFolderHidden(id, ev) { if (ev) ev.stopPropagation(); const f = fo
 function folderTileHtml(f) {
   const face = f.cover
     ? '<div class="folder-tile-cover"><img src="' + f.cover + '" alt="" loading="lazy"' + objFit(f) + '></div>'
-    : '<div class="folder-tile-ico">' + folderIco(f.color, f.icon, 46, f.iconColor) + '</div>';
+    : '<div class="folder-tile-ico">' + folderIco(f.color, f.icon, 46, f.iconColor, f.iconStyle) + '</div>';
   return '<div class="folder-tile' + (f.cover ? ' has-cover' : '') + '" onclick="openNotesFolder(\'' + f.id + '\')" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove(\'drop-hover\')" ondrop="noteDropOnFolder(event,\'' + f.id + '\',this)">' +
     face +
     '<div class="folder-tile-name">' + esc(f.name || 'Dossier') + '</div>' +
@@ -26479,7 +26874,7 @@ function folderTileHtml(f) {
 // ligne compacte de dossier pour l'accueil Notes mobile (alternative aux tuiles)
 function nmobFolderRowHtml(f) {
   return '<div class="nmob-frow" onclick="openNotesFolder(\'' + f.id + '\')" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove(\'drop-hover\')" ondrop="noteDropOnFolder(event,\'' + f.id + '\',this)">' +
-    '<span class="nmob-frow-ico">' + folderIco(f.color, f.icon, 30, f.iconColor) + '</span>' +
+    '<span class="nmob-frow-ico">' + folderIco(f.color, f.icon, 30, f.iconColor, f.iconStyle) + '</span>' +
     '<span class="nmob-frow-name">' + esc(f.name || 'Dossier') + '</span>' +
     folderBulle(f) +
     '<span class="nmob-frow-act">' +
@@ -26493,7 +26888,7 @@ function hiddenTilesHtml(hidNotes, hidFolders) {
   const total = (hidNotes ? hidNotes.length : 0) + (hidFolders ? hidFolders.length : 0);
   if (!total) return '';
   const chips = [];
-  (hidFolders || []).forEach(f => chips.push('<button class="hidden-chip" onclick="toggleFolderHidden(\'' + f.id + '\')" title="Réafficher">' + ICON_EYE_OFF + folderIco(f.color, f.icon, 16, f.iconColor) + esc(f.name || 'Dossier') + '</button>'));
+  (hidFolders || []).forEach(f => chips.push('<button class="hidden-chip" onclick="toggleFolderHidden(\'' + f.id + '\')" title="Réafficher">' + ICON_EYE_OFF + folderIco(f.color, f.icon, 16, f.iconColor, f.iconStyle) + esc(f.name || 'Dossier') + '</button>'));
   (hidNotes || []).forEach(n => chips.push('<button class="hidden-chip" onclick="toggleNoteHidden(\'' + n.id + '\')" title="Réafficher">' + ICON_EYE_OFF + esc(n.title || 'Sans titre') + '</button>'));
   return '<div class="hidden-cols notes-hidden"><span class="lbl">Tuiles masquées :</span>' + chips.join('') + '</div>';
 }
@@ -26523,7 +26918,7 @@ window.toggleFolderHidden = toggleFolderHidden;
 })();
 
 let notesOpenFolder = null;   // dossier ouvert dans l'espace ('__fav__' = favoris, null = accueil)
-function openNotesFolder(id) { notesOpenFolder = id; render(); }
+function openNotesFolder(id) { if (id) delete posHaut['notes|' + id]; notesOpenFolder = id; render(); }
 window.openNotesFolder = openNotesFolder;
 
 /* ===== NOTES : 3 volets façon Bear (BUREAU) — rangement + liste + éditeur adossé =====
@@ -26560,7 +26955,7 @@ function dockSync() {
   nm.style.width = Math.round(r.width) + 'px'; nm.style.height = Math.round(r.height) + 'px';
   const x = nm.querySelector('[data-close]'); if (x) x.onclick = notesCloseDocked;
 }
-function notesCloseDocked() { noteFlush(); notesSel = null; undockNote(); if (state.view === 'notes' && !isMobile()) renderNotesSpace(); }
+function notesCloseDocked() { noteFlush(); filPile.length = 0; notesSel = null; undockNote(); if (state.view === 'notes' && !isMobile()) renderNotesSpace(); }
 window.notesCloseDocked = notesCloseDocked;
 
 function notesTop() { return (state.notes || []).filter(n => !n.parentId); }
@@ -26643,7 +27038,7 @@ function n3FolderNode(f, depth) {
   const cnt = notesInFolder(f.id).filter(x => !x.hidden).length;
   let h = `<div class="n3-fold${notesFilter === f.id ? ' on' : ''}" style="padding-left:${depth * 14}px" ondragover="noteDragOver(event,this)" ondragleave="this.classList.remove('drop-hover')" ondrop="noteDropOnFolder(event,'${f.id}',this)">
       <button class="n3-fold-tw${hasKids ? '' : ' nokids'}" onclick="event.stopPropagation();notesToggleFolder('${f.id}')" title="${open ? 'Replier' : 'Déplier'}">${hasKids ? (open ? '▾' : '▸') : '•'}</button>
-      <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')}">${folderIco(f.color, f.icon, 16, f.iconColor)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
+      <button class="n3-fold-main" onclick="notesFilterSet('${f.id}')" ondblclick="openFolderModal('${f.id}')" title="${esc(f.name || 'Dossier')}">${folderIco(f.color, f.icon, 16, f.iconColor, f.iconStyle)}<span class="n3-fold-name">${esc(f.name || 'Dossier')}</span>${cnt ? `<span class="n3-count">${cnt}</span>` : ''}</button>
       <button type="button" class="n3-fold-gear" onclick="event.stopPropagation();openFolderModal('${f.id}')" title="Modifier le dossier" aria-label="Modifier le dossier ${esc(f.name || '')}">${ICON_GEAR}</button>
     </div>`;
   if (open && hasKids) h += kids.map(k => n3FolderNode(k, depth + 1)).join('');
@@ -26768,7 +27163,7 @@ function renderNotesSpaceMobile() {
     if (isSmart) crumb += ` <span class="crumb-sep">›</span> ${key === '__fav__' ? '<span class="note-star">★</span> ' : ''}${NOTES_SMART_LABELS[key]}`;
     else folderPath(f.id).forEach((pf, i, arr) => {
       crumb += ` <span class="crumb-sep">›</span> ` + (i === arr.length - 1
-        ? `${folderIco(pf.color, pf.icon, 20, pf.iconColor)} ${esc(pf.name)}`
+        ? `${folderIco(pf.color, pf.icon, 20, pf.iconColor, pf.iconStyle)} ${esc(pf.name)}`
         : `<span class="crumb-link" onclick="openNotesFolder('${pf.id}')">${esc(pf.name)}</span>`);
     });
     let h = `<div class="space">
@@ -27884,7 +28279,7 @@ function openObjectiveModal(id) {
 window.openObjectiveModal = openObjectiveModal;
 function saveObjective() {
   const title = $('objTitle').value.trim();
-  if (!title) { $('objTitle').focus(); return; }
+  if (!title) { champErr('objTitle', "Donne un titre à ton objectif.", true); return; }
   const patch = { title, target: $('objTarget').value.trim(), due: $('objDue').value || '', color: objColorDraft, note: $('objNote').value.trim() };
   if (objEditId) { Object.assign(objById(objEditId), patch); }
   else { objArr().push({ id: 'obj_' + uid(), createdAt: new Date().toISOString(), done: false, projectIds: [], habitIds: [], ...patch }); }
@@ -28677,7 +29072,7 @@ function hmOrdoHtml() {
   const order = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Ma commande du mois</div>${rows || '<div class="hm-s" style="margin-bottom:10px">Rien pour ce mois. Ajoute un premier modèle ci-dessous.</div>'}
     <div class="hm-li hm-r"><select class="hm-in hm-g" id="ordoModel" aria-label="Modèle" onchange="ordoPickModel()">${o.models.map(m => `<option value="${m.id}">${esc(m.name)} (${tcFmtHM(m.h * 60)})</option>`).join('')}<option value="new">Nouveau modèle…</option></select>
       <span id="ordoNew" class="hm-r" style="${o.models.length ? 'display:none' : ''}"><input class="hm-in" id="ordoName" placeholder="Nom du modèle" aria-label="Nom du modèle" aria-describedby="ordoErr" maxlength="60" style="width:150px" oninput="ordoFail('')"><input class="hm-in" id="ordoHours" inputmode="decimal" placeholder="Heures" aria-label="Heures par produit" aria-describedby="ordoErr" style="width:80px" oninput="ordoFail('')"></span>
-      <label class="hm-s">Quantité <input class="hm-in" id="ordoQty" type="number" min="1" step="1" value="1" aria-describedby="ordoErr" style="width:64px" oninput="ordoFail('')"></label>
+      <span class="hm-s cyc-f"><label for="ordoQty">Quantité</label> ${pasHtml(`<input class="hm-in" id="ordoQty" type="number" min="1" step="1" value="1" aria-describedby="ordoErr" oninput="ordoFail('')">`, 'quantité', 'ordoQty')}</span>
       <button class="hm-btn pri" onclick="ordoAdd()">Ajouter</button></div><div class="hm-err" id="ordoErr" aria-live="polite">${esc(ordoErr)}</div></div>`;
   const dl = o.deliveries.filter(d => d.month === hmMonth).map((d, i) => ({ d, i, l: lines.find(l => l.id === d.lineId) })).filter(x => x.l).sort((a, b) => a.d.date < b.d.date ? 1 : a.d.date > b.d.date ? -1 : b.i - a.i);
   const hist = `<div class="tc-card"><div class="hm-t" style="margin-bottom:10px">Mes livraisons</div>${dl.map(({ d, l }) => `<div class="hm-li hm-r"><span class="hm-g">${esc(l.name)} <span class="hm-s">${tcFmtHM(l.h * 60)}</span></span><input class="hm-in" type="date" value="${esc(d.date)}" min="${hmMonth}-01" max="${monthLast(hmMonth)}" aria-label="Date de livraison, ${esc(l.name)}" onchange="ordoDelivDate('${d.id}',this.value)"><button class="hm-x" onclick="ordoDelivDel('${d.id}')" aria-label="Retirer cette livraison">✕</button></div>`).join('') || '<div class="hm-s">Aucune livraison ce mois-ci. Appuie sur + à côté d\'un modèle.</div>'}</div>`;
@@ -29178,7 +29573,7 @@ function koPpVocHtml() {
 
 /* ---- Rendu de l'onglet « Mes phrases » ---- */
 function koPhrasesHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return '<div class="ko-cours-load">Chargement du cours…</div>'; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   if (koPpSes) return '<div class="ko-pp-space">' + koPpProdHtml() + '</div>';
   const kc = koPpState();
   const zone = kc.ppZone;
@@ -30702,7 +31097,7 @@ function koExercicesHtml() {
   }).join('')}</div>`;
 }
 function koProgressionHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const kc = koCData();
   const streak = koStreak();
   const totalLec = (COURS.lecons || []).length;
@@ -31219,7 +31614,7 @@ function koReviewList() {
   return out;
 }
 function koParcoursHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const kc = koCData();
   const err = COURS_ERR ? `<div class="ko-sugg"><div class="ko-sugg-t">Le fichier du cours a des points à vérifier :</div><div style="font-size:var(--t-call)">${esc(COURS_ERR)}</div></div>` : '';
   const total = (COURS.lecons || []).length;
@@ -31304,7 +31699,7 @@ function koParcoursHtml() {
 }
 // ---- Onglet Hangeul : la table de l'alphabet (consonnes + voyelles) ----
 function koHangeulHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const H = COURS.hangeul || {};
   const cons = H.consonnes || [], voy = H.voyelles || [];
   const cell = (lettre, sub, tip) => `<button class="ko-glyph" title="${esc(tip || '')}" onclick="koSpeak('${esc(lettre).replace(/'/g, "\\'")}')"><b>${esc(lettre)}</b><small>${esc(sub || '')}</small></button>`;
@@ -31337,7 +31732,7 @@ function koVocCardsHtml() {
   return `<div class="ko-vcount">${list.length} résultat${list.length > 1 ? 's' : ''}</div><div class="ko-vgrid">${cards || '<div class="ko-done-msg">Aucun mot ne correspond.</div>'}</div>`;
 }
 function koVocabHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const kc = koCData();
   const total = (COURS.vocabulaire || []).length;
   const cats = [{ id: 'all', titre: 'Tout' }].concat(COURS.situations || []);
@@ -31395,7 +31790,7 @@ function koFinParcours() {
 }
 // widget d'accueil « Langue du jour » : la leçon à reprendre + le Train du matin + les cartes (langue active)
 function hwKorean() {
-  if (COURS === null) { if (!COURS_LOADING && !COURS_ERR) loadCours(); return `<div class="hw-muted">${COURS_ERR ? 'Cours indisponible.' : 'Chargement…'}</div>`; }
+  if (COURS === null) { if (!COURS_LOADING && !COURS_ERR) loadCours(); return COURS_ERR ? `<div class="hw-muted">Le cours n'a pas pu se charger.</div><button type="button" class="sec-btn" style="margin-top:8px" onclick="event.stopPropagation();koReloadCours()">Réessayer</button>` : attenteHtml('mini', 'Chargement du cours…'); }
   const streak = koStreak();
   const next = koNextLecon();
   const row = (ico, k, t, onclick) => `<button class="ko-home-row" onclick="${onclick}">
@@ -31473,7 +31868,7 @@ window.koCardJudge = function (known) {
   save(); render();
 };
 function koCartesHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const kc = koCData();
   // session en cours
   if (koCards && koCards.queue.length) {
@@ -31609,7 +32004,7 @@ window.koTrainNext = function () {
   render();
 };
 function koTrainHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const kc = koCData();
   // démarrage
   if (!koTrain) {
@@ -31764,7 +32159,7 @@ window.koTrRun = async function () {
   koTrState.loading = false; render();
 };
 function koTraductionHtml() {
-  if (COURS === null) { if (!COURS_LOADING) loadCours(); return `<div class="ko-cours-load">Chargement du cours…</div>`; }
+  if (COURS === null) { if (!COURS_LOADING) loadCours(); return attenteCours(); }
   const dir = koCData().trDir;
   const natif = koNatif(), cible = koCibleNom();
   const srcLabel = dir === 'frko' ? 'Français' : natif;
@@ -31818,8 +32213,8 @@ function renderKoreanSpace() {
   if (COURS === null) {
     if (!COURS_LOADING && !COURS_ERR) loadCours(lang);
     const panel = COURS_ERR
-      ? `<div class="ko-sugg"><div class="ko-sugg-t">Le cours ${esc(koDeCible())} n'a pas pu se charger</div><div style="font-size:var(--t-call);margin-top:4px">${esc(COURS_ERR)}</div><button class="ko-go sm" style="margin-top:12px" onclick="koReloadCours()">Réessayer</button></div>`
-      : `<div class="ko-cours-load">Chargement du cours…</div>`;
+      ? echecHtml(`Le cours ${koDeCible()} n'a pas pu se charger`, navigator.onLine === false ? 'Pas de connexion internet. Vérifie le wifi ou le réseau, puis réessaie.' : 'Le fichier du cours ne répond pas. Réessaie dans un instant.', 'koReloadCours()')
+      : attenteCours();
     canvas.innerHTML = `<div class="space wide">${head}${tabs}<div class="ko-body">${panel}</div></div>`;
     return;
   }
@@ -31970,7 +32365,8 @@ function noteRecordFromForm(title, body) {
   return data;
 }
 
-function openNote(id, presetFolder) {
+function openNote(id, presetFolder) { filOuvre({ t: 'note', id }, () => noteOuvre(id, presetFolder)); }
+function noteOuvre(id, presetFolder) {
   clearTimeout(noteSaveTimer);
   noteTplEdit = null;                       // ouverture d'une VRAIE note : jamais en mode modèle
   $('noteTplBanner').classList.add('hidden');
@@ -33478,7 +33874,7 @@ async function removeNoteDbBlock(id) {
 window.removeNoteDbBlock = removeNoteDbBlock;
 
 /* ---------- Fenêtre « dossier » ---------- */
-let folderDraftColor = PALETTE[4], folderDraftProj = '', folderDraftIcon = '', folderDraftIconColor = '', editingFolder = null;
+let folderDraftColor = PALETTE[4], folderDraftProj = '', folderDraftIcon = '', folderDraftIconColor = '', folderDraftIconStyle = '', editingFolder = null;
 function openFolderModal(id, presetParent) {
   editingFolder = id || null;
   const f = id ? folderById(id) : null;
@@ -33490,6 +33886,7 @@ function openFolderModal(id, presetParent) {
   folderDraftProj = f ? (f.projectId || '') : '';
   folderDraftIcon = f ? (f.icon || '') : '';
   folderDraftIconColor = f ? (f.iconColor || '') : '';
+  folderDraftIconStyle = f ? (f.iconStyle || '') : '';
   folderDraftCover = f ? (f.cover || '') : '';
   folderDraftCoverFit = f ? (f.coverFit || 'cover') : 'cover';
   folderDraftParent = f ? (f.parentId || '') : (presetParent || '');
@@ -33512,7 +33909,7 @@ let folderDraftCover = '', folderDraftCoverFit = 'cover';
 function renderFolderPreview() {
   $('folderPreview').innerHTML = folderDraftCover
     ? `<div class="folder-cover-preview"><img src="${folderDraftCover}" alt=""${folderDraftCoverFit === 'contain' ? ' style="object-fit:contain"' : ''}></div>`
-    : folderIco(folderDraftColor, folderDraftIcon, 76, folderDraftIconColor);
+    : folderIco(folderDraftColor, folderDraftIcon, 76, folderDraftIconColor, folderDraftIconStyle);
 }
 function updateFolderCoverBtn() {
   $('folderCoverBtn').textContent = folderDraftCover ? "Changer l'image" : 'Choisir une image…';
@@ -33527,8 +33924,8 @@ window.pickFolderCover = pickFolderCover; window.clearFolderCover = clearFolderC
 function renderFolderColor() { $('folderColorPicker').innerHTML = paletteHtml(folderDraftColor, 'pickFolderColor', 'folder'); }
 window.pickFolderColor = c => { folderDraftColor = c; rememberColor(c); renderFolderColor(); renderFolderPreview(); };
 function renderFolderIconGrid() {
-  icoT = { sansStyle: true, get: () => ({ icon: folderDraftIcon, iconColor: folderDraftIconColor }), auto: () => dotOf(folderDraftColor),
-    set: p => { if ('iconColor' in p) folderDraftIconColor = p.iconColor; renderFolderPreview(); } };
+  icoT = { styles: [['duo', 'Simple'], ['pastille', 'Pastille']], get: () => ({ icon: folderDraftIcon || 'dossier', iconColor: folderDraftIconColor, iconStyle: folderDraftIconStyle || 'pastille' }), auto: () => dotOf(folderDraftColor),
+    set: p => { if ('iconColor' in p) folderDraftIconColor = p.iconColor; if ('iconStyle' in p) folderDraftIconStyle = p.iconStyle === 'duo' ? 'duo' : ''; renderFolderPreview(); } };
   $('folderIconGrid').innerHTML = '<div class="ico-regl">' + icoReglHtml() + '</div>' + iconCatsRowHtml()
     + '<div class="icon-grid folder-icon-grid">'
     + `<button type="button" class="ipk-always${!folderDraftIcon ? ' sel' : ''}" data-ic="" data-cat="all" title="Aucune" onclick="pickFolderIcon('')">∅</button>`
@@ -33546,12 +33943,12 @@ function updateFolderProjBtn() {
 }
 function saveFolder() {
   const name = $('folderName').value.trim();
-  if (!name) { $('folderName').focus(); return; }
+  if (!name) { champErr('folderName', "Donne un nom au dossier.", true); return; }
   let parentId = folderDraftParent || '';
   if (editingFolder && parentId && (parentId === editingFolder || folderDescendants(editingFolder).has(parentId))) parentId = '';
-  const data = { name, color: folderDraftColor, projectId: folderDraftProj || '', icon: folderDraftIcon || '', iconColor: folderDraftIconColor || '', cover: folderDraftCover || '', coverFit: folderDraftCover ? folderDraftCoverFit : '', parentId };
+  const data = { name, color: folderDraftColor, projectId: folderDraftProj || '', icon: folderDraftIcon || '', iconColor: folderDraftIconColor || '', iconStyle: folderDraftIconStyle || '', cover: folderDraftCover || '', coverFit: folderDraftCover ? folderDraftCoverFit : '', parentId };
   let fid = editingFolder;
-  if (editingFolder) Object.assign(folderById(editingFolder), data);
+  if (editingFolder && folderById(editingFolder)) Object.assign(folderById(editingFolder), data);
   else { fid = uid(); state.noteFolders.push({ id: fid, ...data }); }
   save();
   $('folderOverlay').classList.remove('show');
@@ -33758,7 +34155,7 @@ function pickProjText(v) { projDraftTextColor = v; renderProjTextPicker(); }
 window.pickProjText = pickProjText;
 function saveProj() {
   const name = $('projName').value.trim();
-  if (!name) { $('projName').focus(); return; }
+  if (!name) { champErr('projName', "Donne un nom au projet.", true); return; }
   if (editingProj) {
     const p = projById(editingProj);
     if (p) { p.name = name; p.color = projDraftColor; p.textColor = projDraftTextColor || ''; p.tags = tagDraft.slice(); }
@@ -35104,19 +35501,22 @@ function openModal(kind, id, opts) {
 
   syncDotSelects();
   nvSync();
-  $('itemOverlay').classList.add('show');
+  $('itemOverlay').classList.add('show'); filSync();
   setTimeout(() => $('fTitle').focus(), 50);
 }
 
 /* Ouvre la fiche en mode « toute la série » depuis le bandeau d'une page. */
 function editSeries(coll, id) {
+  if (pageCtx && filVue('pageOverlay')) reopenPage = { coll, id };
   openModal(coll === 'events' ? 'event' : 'task', id, { series: true });
 }
 window.editSeries = editSeries;
 
 function saveItem() {
   const title = $('fTitle').value.trim();
-  if (!title) { $('fTitle').focus(); return; }
+  if (!title) { champErr('fTitle', draft.block ? 'Donne un titre à ta session.' : draft.type === 'event' ? 'Donne un titre à ton événement.' : 'Donne un titre à ta tâche.', true); return; }
+  const souci = ficheTouche && ficheVerif();
+  if (souci) { $(souci + 'Err').scrollIntoView({ block: 'nearest' }); return; }
   const catId = $('fCat').value;
   const note = $('fNote').value.trim();
   const coll = draft.type === 'event' ? 'events' : 'tasks';
@@ -35320,7 +35720,7 @@ function syncCatIcon() {
 }
 function saveCat() {
   const name = $('catName').value.trim();
-  if (!name) { $('catName').focus(); return; }
+  if (!name) { champErr('catName', "Donne un nom à l'agenda.", true); return; }
   const par = (catDraft.parentId && catById(catDraft.parentId)) ? catDraft.parentId : '';
   const champs = {
     name, parentId: par,
@@ -35437,6 +35837,7 @@ function openSettings(tab) {
   renderNotifBox();
   renderNotifChoiceBox();
   renderMorningBox();
+  renderPastilleBox();
   renderStorageBox();
   renderBackupBox();
   $('settingsOverlay').classList.add('show');
@@ -35590,7 +35991,10 @@ function openLogin() {
 window.openLogin = openLogin;
 async function doLogin(creating) {
   const email = $('loginEmail').value.trim(), pass = $('loginPass').value;
-  if (!email || !pass) { $('loginError').textContent = 'Renseigne ton e-mail et ton mot de passe.'; return; }
+  $('loginError').textContent = ''; champOk($('loginEmail')); champOk($('loginPass'));
+  const soucis = email ? mailSouci(email) : 'Indique ton adresse e-mail.';
+  if (soucis) { champErr('loginEmail', soucis, true); return; }
+  if (!pass) { champErr('loginPass', 'Indique ton mot de passe.', true); return; }
   $('loginError').textContent = 'Connexion…';
   try {
     if (creating) await cloudSignUp(email, pass); else await cloudSignIn(email, pass);
@@ -35970,9 +36374,10 @@ function navigate(dir) {
 }
 
 /* ---------- Divers ---------- */
-function closeModals() {
+function closeModals() { filFerme++; try { fenetresFermer(); } finally { filFerme--; } filApres(); }
+function fenetresFermer() {
   if ($('iconOverlay').classList.contains('show')) { closeIconPicker(); return; }
-  closeStyledMenu();
+  closeStyledMenu(); champNet(); ficheTouche = false;
   if (tbEd) { tbEd = false; tbPris = null; renderTabbar(); }
   hideBubble(); hideSlashMenu();
   /* La note s'enregistre en se fermant (croix, Échap, clic à côté) : depuis que
@@ -36088,6 +36493,10 @@ function builtinField(c, rec, f) {
   if (f.kind === 'depart') return !(rec.travelBefore > 0) || isAllDayEv(rec) ? `<span style="color:var(--text-soft);font-size:var(--t-call)">Seulement avec un trajet aller et une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${departOptsHtml(v)}</select>`;
   if (f.kind === 'notify') return rec.isBlock || rec.allDay ? `<span style="color:var(--text-soft);font-size:var(--t-call)">Seulement pour un événement avec une heure</span>` : `<select onchange="updDataNum(${b},this.value)">${notifyOptsHtml(v)}</select>`;
   if (f.kind === 'cancelcheck') return `<label class="fiche-cancel"><input type="checkbox" ${v?'checked':''} onchange="ficheSetCancel('${rec.id}',this.checked)"> <span>marquer abandonnée (sort des listes « à faire »)</span></label>`;
+  if (f.kind === 'num' && (f.key === 'weekTarget' || f.key === 'sleepHours')) {   // petites valeurs : − et ＋, saisie toujours possible
+    const s = f.key === 'sleepHours';
+    return pasHtml(`<input type="number" step="any" ${s ? 'min="0" max="24" data-pas="0.5" data-depart="8"' : 'min="1" max="7" data-depart="3"'} value="${v==null?'':v}" aria-label="${esc(f.label || '')}" onchange="updDataNum(${b},this.value)">`, s ? 'sommeil' : 'objectif par semaine', f.key + rec.id);
+  }
   if (f.kind === 'num')   return `<input type="number" step="any" value="${v==null?'':v}" onchange="updDataNum(${b},this.value)">`;
   if (f.kind === 'mood')  return `<select onchange="updDataNum(${b},this.value)"><option value="">—</option>${MOOD_SCALE.map(m => `<option value="${m.v}" ${v===m.v?'selected':''}>${esc(m.label)}</option>`).join('')}</select>`;
   if (f.kind === 'hfreq') return `<select onchange="updDataR(${b},this.value)"><option value="days" ${v!=='week'?'selected':''}>Jours fixes</option><option value="week" ${v==='week'?'selected':''}>Objectif hebdo</option></select>`;
@@ -36263,7 +36672,8 @@ const ICON_PIN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" st
 const ICON_SIDE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>';
 const ICON_MODAL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>';
 
-function openPage(coll, id) {
+function openPage(coll, id) { filOuvre(coll === 'notes' ? { t: 'note', id } : { t: 'page', coll, id }, () => pageOuvre(coll, id)); }
+function pageOuvre(coll, id) {
   if (coll !== 'notes' && coll !== 'health') gsVu(coll, id);
   // si on ouvre depuis le panneau base de données, on y revient en fermant la page
   if ($('dataOverlay').classList.contains('show')) reopenData = true;
@@ -37319,7 +37729,7 @@ function notesSectionHtml(cible, id) {
   const vide = cible === 'e' ? 'Aucune note rattachée à cet événement.' : cible === 't' ? 'Aucune note rattachée à cette tâche.' : 'Aucune note rattachée à ce projet.';
   return `<div class="page-section-title">Notes</div>`
     + (notes.length ? notes.map(n => `<div class="pd-note" onclick="openNoteFromPage('${n.id}')">
-        <span class="pd-note-ico">${folderById(n.folderId) ? folderIco(folderById(n.folderId).color, folderById(n.folderId).icon, 18, folderById(n.folderId).iconColor) : `<span class="pill-dot" style="background:${dotOf(n.color || '#eae8e4')}"></span>`}</span>
+        <span class="pd-note-ico">${folderById(n.folderId) ? folderIco(folderById(n.folderId).color, folderById(n.folderId).icon, 18, folderById(n.folderId).iconColor, folderById(n.folderId).iconStyle) : `<span class="pill-dot" style="background:${dotOf(n.color || '#eae8e4')}"></span>`}</span>
         <div class="pd-note-body">
           <div class="pd-note-title">${n.fav ? '<span class="note-star">★</span>' : ''}${esc(n.title || 'Sans titre')}</div>
           <div class="pd-note-preview">${esc(notePreview(n.body).slice(0, 90)) || 'Note vide'}</div>
@@ -37640,7 +38050,7 @@ async function renderShareViewer(slug) {
         <aside class="share-toc" id="shareToc"></aside>
         <div class="share-main">
           <div class="share-ro">${ICON_EYE} Lecture seule</div>
-          <div class="share-card" id="shareView"><p class="hint-txt">Chargement…</p></div>
+          <div class="share-card" id="shareView">${attenteHtml('texte', 'Chargement…')}</div>
         </div>
       </div>
       <div class="share-foot">Partagé depuis Mon Agenda</div>
@@ -37799,7 +38209,7 @@ function icoReglHtml(essai) {
   return `<div class="ico-l"><span class="ico-t">Couleur de l'icône</span><div class="ico-c">
       <button type="button" class="cat-tc-btn ${c ? '' : 'on'}" onclick="pickIconColor('')" title="Suit la couleur de l'élément">Auto</button>
       <div class="color-picker">${paletteHtml(c, 'pickIconColor', 'icon')}</div></div></div>`
-    + (icoT.sansStyle ? '' : `<div class="ico-l"><span class="ico-t">Style</span><div class="ico-c">${st('', "Comme l'app")}${st('duo', 'Touche de couleur')}${st('pastille', 'Pastille')}</div></div>`);
+    + `<div class="ico-l"><span class="ico-t">Style</span><div class="ico-c">${(icoT.styles || [['', "Comme l'app"], ['duo', 'Touche de couleur'], ['pastille', 'Pastille']]).map(([v, l]) => st(v, l)).join('')}</div></div>`;
 }
 function icoReglSync(essai) { $$('.ico-regl').forEach(b => { if (icoT && b.offsetParent) b.innerHTML = icoReglHtml(essai); }); }
 function pickIconColor(c) { if (!icoT) return; if (c) rememberColor(c); icoT.set({ iconColor: c }); icoReglSync(); }
@@ -38225,7 +38635,8 @@ function tagFilterSpace(kind, tagId) {
 }
 window.tagFilterSpace = tagFilterSpace;
 function tagOpenRec(coll, id) {
-  closeModals();
+  const d = { t: 'tags', id: tagView };
+  closeModals(); filForce = d;
   if (coll === 'notes') openNote(id);
   else openPage(coll, id);
 }
@@ -38765,7 +39176,7 @@ function deleteSeries(coll, sid) {
 async function deleteRecord(c, id, opts) {
   const name = recTitle(c, id);
   const rec = collArr(c).find(x => x.id === id);
-  const closeIfOpen = () => { if (pageCtx && pageCtx.coll === c && pageCtx.id === id) { pageCtx = null; closeModals(); } };
+  const closeIfOpen = () => { if (pageCtx && pageCtx.coll === c && pageCtx.id === id) { pageCtx = null; if (filPile.length) filRetour(); else closeModals(); } };
 
   /* Une tâche qui contient des sous-tâches : on demande quoi en faire plutôt que
      de les emporter en silence. */
@@ -40955,7 +41366,7 @@ function delPropOpt(i) { propOptsDraft.splice(i, 1); renderPropOptions(); }
 window.delPropOpt = delPropOpt;
 function savePropDef() {
   const name = $('propName').value.trim();
-  if (!name) { $('propName').focus(); return; }
+  if (!name) { champErr('propName', "Donne un nom à la propriété.", true); return; }
   const type = $('propType').value;
   const def = { name, type };
   if (type === 'select' || type === 'multi') def.options = propOptsDraft.filter(o => o.label.trim()).map(o => ({ ...o }));
@@ -41033,7 +41444,7 @@ function syncViewFields() {
 }
 function saveView() {
   const name = $('viewName').value.trim();
-  if (!name) { $('viewName').focus(); return; }
+  if (!name) { champErr('viewName', "Donne un nom à la vue.", true); return; }
   const type = $('viewType').value;
   const def = { name, type, icon: viewDraftIcon || '' };
   if (type === 'kanban') def.groupBy = $('viewGroupBy').value;
@@ -41072,7 +41483,7 @@ function openTableModal(id) {
 window.openTableModal = openTableModal;
 function saveTable() {
   const name = $('tableName').value.trim();
-  if (!name) { $('tableName').focus(); return; }
+  if (!name) { champErr('tableName', "Donne un nom à la base.", true); return; }
   if (!state.customTables) state.customTables = [];
   if (tableCtx) {
     const t = state.customTables.find(x => x.id === tableCtx);
@@ -42433,7 +42844,7 @@ let gmailLabels = []; // libellés utilisateur, [{id, name}] triés par nom
 let gmailFilter = 'inbox'; // 'inbox' | 'starred' | 'label:<id>'
 let gmailOpenedId = null;
 let gmailOpenedBody = null;
-let gmailLoading = false;
+let gmailLoading = false, gmailErr = '';   // gmailErr : pourquoi le dernier chargement a échoué
 let gmailMoveMenuFor = null; // id du message dont le menu « Ranger » est ouvert
 let gmailSearchQuery = ''; // recherche libre (syntaxe Gmail : from:, subject:, mots-clés...)
 let gmailColorMenuFor = null; // id du dossier dont le sélecteur de couleur est ouvert
@@ -42815,7 +43226,7 @@ function gmailBulkMoveMenuHtml() {
 }
 
 async function gmailFetchList() {
-  gmailLoading = true; renderMailSpace();
+  gmailLoading = true; gmailErr = ''; renderMailSpace();
   try {
     if (!gmailProfileEmail) gmailFetchProfile(); // quelle adresse est connectée (non bloquant)
     if (!gmailLabels.length) await gmailFetchLabels();
@@ -42840,7 +43251,7 @@ async function gmailFetchList() {
     gmailList = gmailList.filter(m => !gmailRowHidden(m));
     gmailFetchCounts().then(() => { if (state.view === 'mail') renderMailSpace(); });   // badges (non bloquant)
   } catch (e) {
-    showToast('Erreur Gmail : ' + e.message);
+    gmailErr = gmailErrDe(e);
     gmailList = [];
   }
   gmailLoading = false; renderMailSpace();
@@ -43169,7 +43580,8 @@ async function gmailSendCompose() {
   const to = $('composeTo').value.trim();
   const subject = $('composeSubject').value.trim();
   const bodyHtml = $('composeBody').innerHTML;
-  if (!to) { showToast('Indique au moins un destinataire'); $('composeTo').focus(); return; }
+  const soucis = to ? destSouci(to) : 'Indique au moins un destinataire.';
+  if (soucis) { champErr('composeTo', soucis, true); return; }
   const btn = $('composeSendBtn'); btn.disabled = true; btn.textContent = 'Envoi…';
   try {
     const headers = [];
@@ -43373,7 +43785,7 @@ function renderMailOverlay() {
   box.dataset.mid = gmailOpenedId || '';
   if (!gmailOpenedId) { box.innerHTML = pane ? '<div class="mail-pane-vide">Choisis un mail dans la liste pour le lire ici.</div>' : ''; return; }
   if (!gmailOpenedBody) {
-    box.innerHTML = '<div class="mail-panel-head"><span class="mail-panel-title">Chargement du mail…</span><button class="mail-panel-close" data-close title="Fermer">✕</button></div>';
+    box.innerHTML = '<div class="mail-panel-head"><span class="mail-panel-title"></span><button class="mail-panel-close" data-close title="Fermer" aria-label="Fermer">✕</button></div><div style="padding:4px 20px">' + attenteHtml('texte', 'Chargement du mail…') + '</div>';
     // recable le bouton de fermeture ajouté dynamiquement
     box.querySelector('[data-close]').onclick = mailCloseReading;
     return;
@@ -43577,7 +43989,7 @@ function renderMailMobileHtml() {
   const titre = '<div class="mmail-title">' + esc(gmailMobTitle())
     + (rechercheActive ? ' <span class="mmail-title-x" onclick="gmailClearSearch()">Retour</span>' : '') + '</div>';
 
-  const liste = gmailLoading ? '<div class="mail-loading">Chargement…</div>'
+  const liste = gmailLoading ? attenteHtml('mails', 'Chargement des mails…') : gmailErr ? gmailEchecHtml()
     : (gmailList.map(gmailRowMobileHtml).join('') || '<div class="mail-empty">Aucun mail à afficher.</div>');
 
   const drawer = '<div class="mmail-drawer' + (mailDrawerShown ? ' show' : '') + '" onclick="if(event.target===this)mailDrawerClose()">'
@@ -43647,7 +44059,8 @@ function gmailKanbanCols() {
   return cols;
 }
 async function gmailFetchKanban() {
-  gmailKanbanLoading = true; renderMailSpace();
+  gmailKanbanLoading = true; gmailErr = ''; renderMailSpace();
+  let rates = 0, souci = null;
   try {
     if (!gmailLabels.length) await gmailFetchLabels();
     const cols = gmailKanbanCols();
@@ -43663,9 +44076,10 @@ async function gmailFetchKanban() {
         }));
         // la colonne « Boîte de réception » masque aussi les expéditeurs indésirables
         if (col.key === 'inbox') gmailKanban[col.key] = gmailKanban[col.key].filter(m => !gmailSenderBlocked(gmailFromEmail(m.from)));
-      } catch (e) { gmailKanban[col.key] = gmailKanban[col.key] || []; }
+      } catch (e) { rates++; souci = e; gmailKanban[col.key] = gmailKanban[col.key] || []; }
     }));
-  } catch (e) { showToast('Erreur Gmail : ' + e.message); }
+    if (rates === cols.length && !Object.values(gmailKanban).some(l => l.length)) { gmailKanban = {}; throw souci; }   // rien n'est arrivé : on le dit
+  } catch (e) { gmailErr = gmailErrDe(e); }
   gmailKanbanLoading = false; renderMailSpace();
 }
 function gmailKanbanCardHtml(m, colKey) {
@@ -43678,7 +44092,8 @@ function gmailKanbanCardHtml(m, colKey) {
     + '</div>';
 }
 function gmailKanbanViewHtml() {
-  if (gmailKanbanLoading && !Object.keys(gmailKanban).length) return '<div class="mail-loading">Chargement du tableau…</div>';
+  if (gmailKanbanLoading && !Object.keys(gmailKanban).length) return attenteHtml('colonnes', 'Chargement des mails…');
+  if (gmailErr && !Object.keys(gmailKanban).length) return gmailEchecHtml();
   if ((state.mailKanLayout || 'stack') === 'stack') return gmailKanbanStackHtml();
   const cols = gmailKanbanCols();
   return '<div class="mail-kanban">' + cols.map(col => {
@@ -43900,7 +44315,8 @@ function gmailTriFolderRowHtml(m) {
     + '<div class="tri-frow-subj">' + esc(m.subject || '(sans objet)') + '</div></div></div>';
 }
 function gmailTriViewHtml() {
-  if (gmailKanbanLoading && !Object.keys(gmailKanban).length) return '<div class="mail-loading">Chargement…</div>';
+  if (gmailKanbanLoading && !Object.keys(gmailKanban).length) return attenteHtml('mails', 'Chargement des mails…');
+  if (gmailErr && !Object.keys(gmailKanban).length) return gmailEchecHtml();
   const { unsorted, perLabel } = gmailTriPartition();
   const openMap = state.mailTriOpen || {};
   // haut : zone archiver | cartes | corbeille
@@ -44131,7 +44547,7 @@ function renderMailSpace() {
       + '<button class="sec-btn fort" onclick="gmailNewMail()">' + CRM_ICO('<path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/><path d="m14.500 6.500 3 3"/>') + ' Écrire</button>'
       + '</div>';
 
-    const mainHtml = searchBar + filterBar + bandeauRecherche + bulkBar + (gmailLoading ? '<div class="mail-loading">Chargement…</div>' : listBody);
+    const mainHtml = searchBar + filterBar + bandeauRecherche + bulkBar + (gmailLoading ? attenteHtml('mails', 'Chargement des mails…') : gmailErr ? gmailEchecHtml() : listBody);
     if (isMobile() && view !== 'kanban') {
       // Mobile : liste épurée façon Gmail (avatars + aperçu 2 lignes, tiroir de dossiers, bouton flottant)
       html = renderMailMobileHtml();
@@ -44323,6 +44739,7 @@ function searchOpen(i) {
   const r = searchResultsCache[i], inp = $('globalSearch'); if (!r) return;
   if (r.q) { inp.value = r.titre; renderSearchResults(r.titre); if (!isMobile()) inp.focus(); return; }
   if (r.plus) return gsChoisir(r.plus);
+  if (!filIci() && r.c !== 'objectives') filForce = { t: 'search', q: inp.value, f: gsFiltre };
   gsCherche(inp.value); $('searchOverlay').classList.remove('show'); inp.blur();
   if (r.c === 'notes') { if (isNoteDocked() || $('noteOverlay').classList.contains('show')) noteFlush(); openNote(r.id); }   // la note en cours est enregistrée d'abord
   else if (r.c === 'habits') openHabitDetail(r.id);
