@@ -6213,11 +6213,10 @@
   .dtp-gh { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
   .dtp-gh button { min-width: 0; height: 32px; padding: 0; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: var(--t-corps); font-variant-numeric: tabular-nums; }
   .dtp-gh .nuit { color: var(--text-soft); } .dtp-gh .quart { background: var(--accent-soft); font-weight: 700; }
-  .dtp-gh button:hover, .dtp-time-opt:hover { box-shadow: inset 0 0 0 1.500px var(--border-strong); }
-  .dtp-gh .sel, .dtp-time-opt.sel { background: var(--accent); color: var(--enc); font-weight: 600; }
-  .dtp-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .dtp-time-opt { display: grid; gap: 1px; padding: 7px 11px; border-radius: 10px; background: var(--surface-2); color: var(--text); text-align: left; font-size: var(--t-corps); font-variant-numeric: tabular-nums; } .dtp-time-opt b { font-weight: 600; } .dtp-time-opt span { font-size: var(--t-note); }
-  .dtp-autre { width: 100%; margin-top: 6px; padding: 8px; border-radius: 9px; color: var(--text); font-size: var(--t-corps); font-weight: 600; text-align: center; } .dtp-autre:hover { background: var(--surface-2); }
+  .dtp-gh button:hover, .dtp-dur button:hover { box-shadow: inset 0 0 0 1.500px var(--border-strong); }
+  .dtp-gh .sel, .dtp-dur .sel { background: var(--accent); color: var(--enc); font-weight: 600; }
+  .dtp-dur { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .dtp-dur button { min-width: 0; height: 32px; padding: 0; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: var(--t-corps); font-variant-numeric: tabular-nums; }
+  .dtp-heure { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; margin-top: 8px; padding: 5px 10px; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: var(--t-corps); text-align: left; } .dtp-heure b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; } .dtp-heure:hover { box-shadow: inset 0 0 0 1.500px var(--border-strong); } .dtp.cherche .dtp-heure { display: none; }
   .dtp-timepop .dtp-foot-btn.accent { color: var(--text); }
   .dtp-roues { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; height: 200px; overflow: hidden; } .dtp-roues > b { font-size: 24px; }
   .dtp-roues > i { position: absolute; left: 0; right: 0; top: 80px; height: 40px; border-radius: 11px; background: var(--accent-soft); } .dtp-roues > :not(i) { position: relative; }
@@ -6225,10 +6224,40 @@
   .dtp-roue button { display: block; width: 100%; height: 40px; padding: 0; scroll-snap-align: center; color: var(--text); font-size: 20px; font-variant-numeric: tabular-nums; text-align: center; } .dtp-roue .ici { font-size: 25px; font-weight: 700; }
   .dtp-ok { width: 100%; min-height: 40px; margin-top: 8px; border-radius: 11px; background: var(--accent); color: var(--enc); font-size: var(--t-corps); font-weight: 600; }
   @media (max-width: 640px) {
-    .dtp-gh { gap: 6px; } .dtp-gh button { height: 44px; font-size: var(--t-texte); } .dtp-time-opt { min-height: 54px; } .dtp-autre, .dtp-ok { min-height: 48px; font-size: var(--t-texte); }
+    .dtp-gh { gap: 6px; } .dtp-gh button { height: 44px; font-size: var(--t-texte); } .dtp-dur { gap: 6px; } .dtp-dur button { height: 44px; font-size: var(--t-texte); } .dtp-heure { min-height: 48px; font-size: var(--t-texte); } .dtp-ok { min-height: 48px; font-size: var(--t-texte); }
     .dtp-roues { height: 240px; } .dtp-roues > i { top: 96px; height: 48px; } .dtp-roue { width: 104px; height: 240px; padding: 96px 0; } .dtp-roue button { height: 48px; font-size: 23px; } .dtp-roue .ici { font-size: 30px; }
     .dtp-timepop .dtp-foot { justify-content: space-between; }
   }
+  /* ---------- Montrer qu'il y a une suite ----------
+     Un fondu du côté où il reste quelque chose ; il disparaît au bout. Le navigateur le règle sur le défilement (aucun code).
+     Le contour du cadre n'est pas fondu. --sg / --sd : fondu au début / à la fin. */
+  @property --sg { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --sd { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes suiteDeb { from { --sg: 0px; } to { --sg: var(--st, 34px); } }
+  @keyframes suiteFin { from { --sd: var(--st, 34px); } to { --sd: 0px; } }
+  @supports (animation-timeline: scroll(self inline)) {
+    :is(.kanban, .ptable-wrap, .tsk-def, .table-wrap, .note-db .ndb-kanban, .mail-kanban, .toolbar .view-switch, .pt-niv, .ipk-cats, .mmail-chips, .gs-puces, .htrend-tabs),
+    :is(.side-nav, .ne-liste, .day-aside-inner, .n3-side, .n3-list, #noteOverlay.doc .note-pages, #noteOverlay.doc .note-toc, .share-toc, .folder-icon-grid, #iconPick .icon-grid, .gs-results, .mail-rail, .mail-kan-cards, .pw-tray, .mail-layout.trois .mail-main, .fc #fcSide, .styled-menu.has-search #smBody) {
+      --sens: to right;
+      mask: linear-gradient(var(--sens), transparent, #000 var(--sg), #000 calc(100% - var(--sd)), transparent) padding-box, linear-gradient(#000 0 0) border-box, linear-gradient(#000 0 0) padding-box;
+      mask-composite: add, exclude, add;
+      animation: suiteDeb linear both, suiteFin linear both; animation-timeline: scroll(self inline), scroll(self inline); animation-range: 0px 40px, calc(100% - 40px) 100%;
+    }
+    :is(.side-nav, .ne-liste, .day-aside-inner, .n3-side, .n3-list, #noteOverlay.doc .note-pages, #noteOverlay.doc .note-toc, .share-toc, .folder-icon-grid, #iconPick .icon-grid, .gs-results, .mail-rail, .mail-kan-cards, .pw-tray, .mail-layout.trois .mail-main, .fc #fcSide, .styled-menu.has-search #smBody) { --sens: to bottom; animation-timeline: scroll(self block), scroll(self block); }
+    .n3-list { animation-name: none, suiteFin !important; }   /* son en-tête reste collé en haut */
+    @media (max-width: 720px) { .tgs-side { --sens: to right; mask: linear-gradient(to right, transparent, #000 var(--sg), #000 calc(100% - var(--sd)), transparent); animation: suiteDeb linear both, suiteFin linear both; animation-timeline: scroll(self inline), scroll(self inline); animation-range: 0px 40px, calc(100% - 40px) 100%; } }
+    @media (max-width: 640px) {
+      .mail-rail { --sens: to right !important; animation-timeline: scroll(self inline), scroll(self inline) !important; }
+      .ptable-wrap, .tsk-def { animation-name: none, suiteFin !important; }   /* première colonne fixe : elle montre déjà qu'on a avancé */
+    }
+  }
+  .tl:is(.suite-g, .suite-d) .tl-track { mask: linear-gradient(to right, transparent, #000 var(--sg), #000 calc(100% - var(--sd)), transparent) no-clip; }
+  .tl.suite-g .tl-track { --sg: 48px; } .tl.suite-d .tl-track { --sd: 48px; }
+  .suite-fl { position: fixed; z-index: 3000; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,.2); cursor: pointer; } .suite-fl[hidden] { display: none; } .suite-fl:hover { background: var(--surface-2); }
+  @media print { .suite-fl { display: none; } }
+  .tl-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; min-height: 30px; padding: 0 9px; border-radius: 9px; background: var(--surface-2); color: var(--text); font-size: var(--t-call); font-weight: 500; } .tl-zoom:hover { background: var(--accent-soft); }
+  @media (max-width: 640px) and (max-height: 700px) { .dtp-dur button { height: 36px; } .dtp-timepop .dtp-ok { margin-top: 5px; } }
+  .tl.peu .tl-fine .tl-tick { transform: none; margin-left: 5px; } .tl.peu .tl-auj { transform: none; width: auto; margin-left: 3px; padding: 0 7px; border-radius: 99px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -23929,6 +23958,20 @@ function taskColor(t) {
    l'app sur une frise vide sans comprendre pourquoi. */
 let tlPan = 0;
 let tlSpan = 30;   // largeur de la fenêtre en jours, mise à jour à chaque rendu
+/* Zoom : '' = tout montrer (la frise s'étire sur tous les projets) ; sinon une période, calée sur aujourd'hui. cfg.tlZoom, enregistré. */
+const TL_ZOOMS = [['', 'Tout'], ['semaine', 'Semaine', 7], ['quinzaine', 'Quinzaine', 14], ['mois', 'Mois', 31], ['trimestre', 'Trimestre', 92], ['annee', 'Année', 365], ['5ans', '5 ans', 1826]];
+const tlZoom = () => TL_ZOOMS.find(z => z[0] === (projSpaceCfg().tlZoom || '')) || TL_ZOOMS[0];
+const tlZoomDeb = n => { const a = new Date(); a.setHours(0, 0, 0, 0); return n <= 14 ? startOfWeek(a) : addDays(a, -Math.round(n * .2)); };
+let tlMilieu = null;   // la date au milieu de la frise
+function tlZoomMenu(btn) {
+  openStyledMenu(btn, [{ label: 'Zoom dans le temps', items: TL_ZOOMS.map(([v, l]) => ({ value: v, label: l })) }], tlZoom()[0], v => {
+    const n = (TL_ZOOMS.find(z => z[0] === v) || [])[2];
+    // on s'était déplacé dans le temps : le zoom garde la même période au milieu ; sinon il se cale sur aujourd'hui
+    tlPan = tlPan && n && tlMilieu ? Math.round((tlMilieu - tlZoomDeb(n)) / 86400000 - n / 2) : 0;
+    projSpaceCfg().tlZoom = v; save(); render();
+  });
+}
+window.tlZoomMenu = tlZoomMenu;
 function resetTlPan() { tlPan = 0; render(); }
 window.resetTlPan = resetTlPan;
 
@@ -24020,14 +24063,19 @@ function projTimelineHtml(list) {
   dated.forEach(p => opDuProjet(p.id).forEach(x => { if (opEch(x.s)) bornes.push(opEch(x.s)); }));
   let min = bornes.reduce((m, k) => parseYmd(k) < m ? parseYmd(k) : m, today);
   let max = bornes.reduce((m, k) => parseYmd(k) > m ? parseYmd(k) : m, today);
+  const premier = bornes.reduce((m, k) => k < m ? k : m), dernier = bornes.reduce((m, k) => k > m ? k : m);
   // un peu de marge de chaque côté, et une fenêtre minimale d'un mois
   min = addDays(min, -3); max = addDays(max, 3);
   if ((max - min) / 86400000 < 30) max = addDays(min, 30);
+  const zn = tlZoom()[2];
+  if (zn) { min = tlZoomDeb(zn); max = addDays(min, zn); }
   // décalage appliqué par Maj + molette : on fait glisser toute la fenêtre.
   // Passage par les millisecondes pour accepter un décalage fractionnaire (molette fine).
   if (tlPan) { min = new Date(min.getTime() + tlPan * 86400000); max = new Date(max.getTime() + tlPan * 86400000); }
+  const suite = (parseYmd(premier) < min ? ' suite-g' : '') + (parseYmd(dernier) > max ? ' suite-d' : '');   // fondu du côté où quelque chose est caché
   const span = (max - min) / 86400000;
   tlSpan = span;   // mémorisé pour convertir les pixels de molette en jours
+  tlMilieu = (min.getTime() + max.getTime()) / 2; const ans = span > 800, peu = span <= 16;   // sur plusieurs années : les années en haut, les mois dessous
   const pct = d => ((parseYmd(typeof d === 'string' ? d : ymd(d)) - min) / 86400000 / span) * 100;
 
   /* Deux niveaux de graduation : les mois en haut, puis un niveau plus fin dessous
@@ -24038,19 +24086,27 @@ function projTimelineHtml(list) {
   let mois = '', fin = '', grille = '';
   // même principe pour les mois : tous les traits, mais une étiquette sur N.
   // 7 % d'écart car « janv 2027 » est plus large qu'un numéro de jour.
-  let dernierMois = -99;
+  let dernierMois = -99, premierMois = 999;
   const c = new Date(min.getFullYear(), min.getMonth(), 1);
   while (c <= max) {
     const x = pct(ymd(c));
-    if (x >= 0 && x <= 100) {
+    if (ans && x >= 0 && x <= 100) {
+      const m = c.getMonth();
+      if (!m) { mois += `<div class="tl-tick tl-month" style="left:${x}%">${c.getFullYear()}</div>`; grille += `<div class="tl-grid strong" style="left:${x}%"></div>`; if (dernierMois < 0) dernierMois = x; }
+      else if (m % 3 === 0) { fin += `<div class="tl-tick" style="left:${x}%">${MONTHS_SHORT[m]}</div>`; grille += `<div class="tl-grid" style="left:${x}%"></div>`; }
+    } else if (x >= 0 && x <= 100) {
+      if (dernierMois < 0) premierMois = x;
       grille += `<div class="tl-grid strong" style="left:${x}%"></div>`;
       if (x - dernierMois >= 3) {
         dernierMois = x;
-        mois += `<div class="tl-tick tl-month" style="left:${x}%">${MONTHS_SHORT[c.getMonth()]}${c.getMonth() === 0 ? ' ' + c.getFullYear() : ''}</div>`;
+        mois += `<div class="tl-tick tl-month" style="left:${x}%">${MONTHS_SHORT[c.getMonth()]}${c.getMonth() === 0 || (x === premierMois && x <= 14) ? ' ' + c.getFullYear() : ''}</div>`;
       }
     }
     c.setMonth(c.getMonth() + 1);
   }
+  if (ans) premierMois = dernierMois < 0 ? 999 : dernierMois;
+  // le mois (ou l'année) déjà commencé à gauche garde son nom
+  if (premierMois > 14) mois = `<div class="tl-tick tl-month" style="left:0">${ans ? min.getFullYear() : MONTHS_SHORT[min.getMonth()] + ' ' + min.getFullYear()}</div>` + mois;
 
   /* On produit toutes les graduations, puis on n'ÉTIQUETTE qu'une sur N pour que
      deux nombres ne se chevauchent jamais — les traits, eux, restent tous.
@@ -24068,7 +24124,8 @@ function projTimelineHtml(list) {
   if (pas === 'jour') {
     for (let j = new Date(min); j <= max; j = addDays(j, 1)) {
       const we = j.getDay() === 0 || j.getDay() === 6;
-      graduation(pct(ymd(j)), j.getDate(), we, j.getDay() === state.weekStart);
+      if (peu && pct(ymd(j)) > 97) break;
+      graduation(pct(ymd(j)), peu ? DOW_SHORT[j.getDay()] + ' ' + j.getDate() : j.getDate(), we, peu || j.getDay() === state.weekStart);
     }
   } else if (pas === 'semaine') {
     for (let j = startOfWeek(min); j <= max; j = addDays(j, 7)) {
@@ -24079,12 +24136,12 @@ function projTimelineHtml(list) {
   const todayX = pct(ymd(today));
   const auj = todayX >= 0 && todayX <= 100, todayMark = auj ? `<div class="tl-today" style="left:${todayX}%"></div>` : '';
 
-  let html = `<div class="tl">
+  let html = `<div class="tl${suite}${peu ? ' peu' : ''}">
     <div class="tl-row tl-head-row">
-      <div class="tl-name">Projets</div>
+      <div class="tl-name">Projets<button type="button" class="tl-zoom" aria-haspopup="menu" title="Zoom dans le temps" onclick="tlZoomMenu(this)">${tlZoom()[1]}${DTP_CHEV_BAS}</button></div>
       <div class="tl-scale">
         <div class="tl-months">${mois}</div>
-        <div class="tl-fine">${fin}${auj ? `<span class="tl-auj" style="left:${todayX}%">${today.getDate()}</span>` : ''}</div>
+        <div class="tl-fine">${fin}${auj ? `<span class="tl-auj" style="left:${todayX}%">${peu ? DOW_SHORT[today.getDay()] + ' ' : ''}${today.getDate()}</span>` : ''}</div>
       </div>
     </div>`;
 
@@ -24670,8 +24727,9 @@ function closeStyledMenu() { $('styledMenu').classList.add('hidden'); styledMenu
    Au choix, on écrit input.value + on émet input/change → tout le code existant (onchange) fonctionne sans être touché.
    Pour garder le picker natif sur un champ précis : lui mettre data-native="1". */
 const DTP_CHEV_L = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+const DTP_CHEV_BAS = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const DTP_CHEV_R = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-let dtpEl = null, dtpInput = null, dtpView = null, dtpKind = 'date';
+let dtpAncre = null, dtpEl = null, dtpInput = null, dtpView = null, dtpKind = 'date';
 const dtpIsHidden = () => !dtpEl || dtpEl.classList.contains('hidden');
 function dtpEnsure() {
   if (dtpEl) return dtpEl;
@@ -24712,8 +24770,11 @@ function dtpSetValue(v) {
 }
 // --- Date ---
 function dtpOpen(input, ancre) {
-  dtpEnsure(); dtpInput = input; dtpKind = 'date'; dtpQ = '';
+  dtpEnsure(); dtpInput = input; dtpAncre = ancre || input; dtpKind = 'date'; dtpQ = '';
   dtpEl.classList.remove('dtp-timepop');
+  // une échéance dans une liste ou un tableau : l'heure se choisit au même endroit (dans la fiche, elle est déjà à côté)
+  const ech = input.dataset.tache || (/updData\('tasks','([^']+)','due'/.exec(input.getAttribute('onchange') || '') || [])[1], tu = ech && input.isConnected && !input.closest('.overlay') && state.tasks.find(x => x.id === ech);
+  if (tu) dtpChampHeure(input, tu, dtpGarder(tu));
   const val = /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? parseYmd(input.value) : new Date();
   dtpView = new Date(val.getFullYear(), val.getMonth(), 1);
   dtpRenderDate();
@@ -24758,15 +24819,29 @@ function dtpPrendre(x) {
   if (id && x.t && pageCtx) renderPage();   // l'heure est un autre champ de la fiche
 }
 // changer la date d'une tâche depuis une ligne : même petite fenêtre, sans champ visible
+// enregistre la date ou l'heure changée depuis une ligne, avec « Annuler »
+function dtpGarder(t) {
+  const id = t.id, avant = [t.due, t.dueTime, t.dueEnd, t.inbox];
+  return () => {
+    save(); render(); if (pageCtx) renderPage();
+    showToast(`« ${t.title || 'Sans titre'} » : ${friendlyDate(t.due)}${t.dueTime ? ' ' + t.dueTime : ''}`, () => { const u = state.tasks.find(x => x.id === id); if (!u) return; ['due', 'dueTime', 'dueEnd', 'inbox'].forEach((k, n) => { if (avant[n] === undefined) delete u[k]; else u[k] = avant[n]; }); save(); render(); if (pageCtx) renderPage(); });
+  };
+}
+/* L'heure d'une tâche dans la même petite fenêtre que sa date ; la durée suit si la tâche a une fin */
+function dtpChampHeure(i, t, garder) {
+  const hr = i.champHeure = document.createElement('input'); hr.type = 'time'; hr.value = t.dueTime || '';
+  hr.addEventListener('change', () => {
+    const d = hr.value && t.dueTime && t.dueEnd ? timeToMin(t.dueEnd) - timeToMin(t.dueTime) : 0;
+    if (hr.value && !t.due) { t.due = ymd(new Date()); delete t.inbox; }
+    t.dueTime = hr.value; t.dueEnd = d > 0 ? fmtMin(Math.min(1439, timeToMin(hr.value) + d)) : ''; garder();
+  });
+}
 function dtpTache(id, btn, ev) {
   if (ev) ev.stopPropagation();
   const t = state.tasks.find(x => x.id === id); if (!t) return;
-  const i = document.createElement('input'), avant = [t.due, t.dueTime, t.dueEnd, t.inbox]; i.type = 'date'; i.value = t.due || ''; i.dataset.tache = id;
-  i.addEventListener('change', () => {
-    t.due = i.value; if (t.due) delete t.inbox; else t.dueTime = t.dueEnd = '';
-    save(); render(); if (pageCtx) renderPage();
-    showToast(`« ${t.title || 'Sans titre'} » : ${friendlyDate(t.due)}${t.dueTime ? ' ' + t.dueTime : ''}`, () => { const u = state.tasks.find(x => x.id === id); if (!u) return; ['due', 'dueTime', 'dueEnd', 'inbox'].forEach((k, n) => { if (avant[n] === undefined) delete u[k]; else u[k] = avant[n]; }); save(); render(); if (pageCtx) renderPage(); });
-  });
+  const i = document.createElement('input'), garder = dtpGarder(t); i.type = 'date'; i.value = t.due || ''; i.dataset.tache = id;
+  i.addEventListener('change', () => { t.due = i.value; if (t.due) delete t.inbox; else t.dueTime = t.dueEnd = ''; garder(); });
+  dtpChampHeure(i, t, garder);
   dtpOpen(i, btn);
 }
 window.dtpTache = dtpTache;
@@ -24796,6 +24871,7 @@ function dtpRenderDate() {
       <button type="button" class="dtp-nav" data-act="next" title="Mois suivant">${DTP_CHEV_R}</button>
     </div>
     <div class="dtp-grid">${dows.map(d => `<span class="dtp-dow">${d}</span>`).join('')}${cells}</div>
+    ${dtpInput && dtpInput.champHeure ? `<button type="button" class="dtp-heure" data-act="heure"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12.500h4.500"/></svg>${dtpInput.champHeure.value ? `Heure<b>${dtpInput.champHeure.value}</b>` : 'Ajouter une heure'}</button>` : ''}
     <div class="dtp-foot">
       ${aller ? '<span></span>' : '<button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button>'}
       <button type="button" class="dtp-foot-btn accent" data-act="today">Aujourd'hui</button>
@@ -24803,7 +24879,7 @@ function dtpRenderDate() {
 }
 // --- Heure ---
 /* Choix de Clémence, 01/01/2027 : des grilles sur ordinateur, des roues au téléphone, au choix dans les réglages
-   (state.choixHeure = { ordi, tel } : 'grille' ou 'roue'). L'heure de fin se choisit d'abord par la durée.
+   (state.choixHeure = { ordi, tel } : 'grille' ou 'roue'). L'heure de fin a les mêmes grilles ou roues, avec des durées toutes prêtes en plus.
    dtpH = ce qui est choisi dans la petite fenêtre, pas encore écrit dans le champ. */
 let dtpH = null, dtpPan = '';
 const choixHeure = () => (state.choixHeure || {})[isMobile() ? 'tel' : 'ordi'] || (isMobile() ? 'roue' : 'grille');
@@ -24837,32 +24913,31 @@ function dureeVoir() {
 }
 const dureeBulleDe = i => { const d = dureeDe(dtpCouple(i)); return d ? dureeTxt(d) : ''; };
 ['input', 'change'].forEach(n => document.addEventListener(n, e => { if (e.target.matches && e.target.matches('input[type="time"], input[type="date"]')) dureeVoir(); }));
-function dtpOpenTime(input) {
-  dtpEnsure(); dtpInput = input; dtpKind = 'time';
+function dtpOpenTime(input, ancre) {
+  dtpEnsure(); dtpInput = input; dtpAncre = ancre || input; dtpKind = 'time';
   dtpEl.classList.remove('cherche'); dtpEl.classList.add('dtp-timepop');
   const c = dtpCouple(input), n = new Date(), v = dtpNormTime((input.value || '').slice(0, 5));
-  dtpPan = c && c.fin && c.a.value && timeToMin(c.a.value) < 1425 ? 'duree' : choixHeure();
+  dtpPan = choixHeure();
   dtpH = { h: v ? +v.slice(0, 2) : null, m: v ? +v.slice(3) : null, vide: !v, touche: false };
   if (!v && c && c.fin && c.a.value) { const s = Math.min(1435, timeToMin(c.a.value) + 60); dtpH.h0 = Math.floor(s / 60); dtpH.m0 = s % 60; }
   else if (!v) { dtpH.h0 = n.getHours(); dtpH.m0 = Math.floor(n.getMinutes() / 5) * 5; }
-  dtpRenderTime(); dtpPosition(input); dtpApres();
+  dtpRenderTime(); dtpPosition(dtpAncre); dtpApres();
 }
 const dtpTxt = () => dtpH.h === null ? '' : fmtMin(dtpH.h * 60 + (dtpH.m || 0));
 function dtpRenderTime() {
   const c = dtpCouple(dtpInput), p2 = n => String(n).padStart(2, '0'), fin = c && c.fin;
   const champ = `<div class="dtp-time-top"><input type="text" class="dtp-time-input" value="${dtpTxt()}" placeholder="hh:mm" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="Écrire l'heure, par exemple 9:07"></div>`;
   const pied = (ok, plus) => `<div class="dtp-foot"><button type="button" class="dtp-foot-btn" data-act="clear">Effacer</button>${plus || ''}${ok ? '<button type="button" class="dtp-foot-btn accent" data-act="ok">OK</button>' : ''}</div>`;
+  const a = fin && c.a.value ? timeToMin(c.a.value) : 1440, d = dureeDe(c), durs = [15, 30, 45, 60, 90, 120].filter(x => a + x < 1440);
+  const durees = durs.length ? `<p class="dtp-st">Durée</p><div class="dtp-dur">${durs.map(x => `<button type="button" data-t="${fmtMin(a + x)}" class="${x === d ? 'sel' : ''}" aria-pressed="${x === d}" aria-label="${dureeTxt(x)}, fin à ${fmtMin(a + x)}" title="Fin à ${fmtMin(a + x)}">${dureeTxt(x)}</button>`).join('')}</div>` : '';
   let corps;
-  if (dtpPan === 'duree') {
-    const a = timeToMin(c.a.value), d = dureeDe(c);
-    corps = champ + `<p class="dtp-st">Durée</p><div class="dtp-dur">${[15, 30, 45, 60, 90, 120].filter(x => a + x < 1440).map(x => `<button type="button" data-t="${fmtMin(a + x)}" class="dtp-time-opt ${x === d ? 'sel' : ''}" aria-pressed="${x === d}"><b>${dureeTxt(x)}</b><span>${fmtMin(a + x)}</span></button>`).join('')}</div><button type="button" class="dtp-autre" data-act="autre">Une autre heure…</button>` + pied(false);
-  } else if (dtpPan === 'roue') {
+  if (dtpPan === 'roue') {
     const h = dtpH.h ?? dtpH.h0, m = dtpH.m ?? dtpH.m0, ms = [...new Set([...Array(12)].map((_, i) => i * 5).concat(m))].sort((x, y) => x - y);
     const roue = (k, l, v, nom) => `<div class="dtp-roue" data-k="${k}" tabindex="0" role="spinbutton" aria-label="${nom}" aria-valuemin="0" aria-valuemax="${k === 'h' ? 23 : 59}" aria-valuenow="${v}">${l.map(x => `<button type="button" tabindex="-1" data-v="${x}" class="${x === v ? 'ici' : ''}">${p2(x)}</button>`).join('')}</div>`;
-    corps = `<div class="dtp-roues"><i></i>${roue('h', [...Array(24).keys()], h, 'Heure')}<b>:</b>${roue('m', ms, m, 'Minutes')}</div><button type="button" class="dtp-ok" data-act="ok">OK</button>` + pied(false, '<button type="button" class="dtp-foot-btn" data-act="taper">Écrire l\'heure</button>');
+    corps = `<div class="dtp-roues"><i></i>${roue('h', [...Array(24).keys()], h, 'Heure')}<b>:</b>${roue('m', ms, m, 'Minutes')}</div>${durees}<button type="button" class="dtp-ok" data-act="ok">OK</button>` + pied(false, '<button type="button" class="dtp-foot-btn" data-act="taper">Écrire l\'heure</button>');
   } else {
     const g = (k, l, cl) => `<div class="dtp-gh">${l.map(x => `<button type="button" data-${k}="${x}" class="${cl(x)} ${dtpH[k] === x ? 'sel' : ''}" aria-pressed="${dtpH[k] === x}" aria-label="${k === 'h' ? x + ' heures' : x + ' minutes'}">${k === 'h' ? x : p2(x)}</button>`).join('')}</div>`;
-    corps = champ + (dtpPan === 'ecrire' ? '' : `<p class="dtp-st">Heure</p>${g('h', [...Array(24).keys()], x => x < 7 ? 'nuit' : '')}<p class="dtp-st">Minutes</p>${g('m', [...Array(12)].map((_, i) => i * 5), x => x % 15 ? '' : 'quart')}`) + pied(true);
+    corps = champ + durees + (dtpPan === 'ecrire' ? '' : `<p class="dtp-st">Heure</p>${g('h', [...Array(24).keys()], x => x < 7 ? 'nuit' : '')}<p class="dtp-st">Minutes</p>${g('m', [...Array(12)].map((_, i) => i * 5), x => x % 15 ? '' : 'quart')}`) + pied(true);
   }
   dtpEl.style.setProperty('--enc', inkOn(state.accent));
   dtpEl.innerHTML = pfTete(fin ? 'Heure de fin' : c ? 'Heure de début' : "Choisir l'heure") + corps;
@@ -24912,7 +24987,7 @@ function dtpClicHeure(e) {
   else if (b.dataset.v) { const r = b.parentElement; r.scrollTo({ top: [...r.children].indexOf(b) * b.offsetHeight, behavior: 'smooth' }); }
   else if (act === 'ok') dtpOk();
   else if (act === 'clear') dtpHeure('');
-  else if (act === 'autre' || act === 'taper') { const a = dtpInput; dtpPan = act === 'taper' ? 'ecrire' : choixHeure(); dtpRenderTime(); dtpPosition(a); dtpApres(); }
+  else if (act === 'taper') { dtpPan = 'ecrire'; dtpRenderTime(); dtpPosition(dtpAncre); dtpApres(); }
   else return false;
   return true;
 }
@@ -24942,6 +25017,7 @@ function dtpOnClick(e) {
   else if (act === 'next') { dtpView.setMonth(dtpView.getMonth() + 1); dtpRenderDate(); }
   else if (act === 'today') { const t = new Date(); dtpView = new Date(t.getFullYear(), t.getMonth(), 1); dtpSetValue(ymd(t)); }
   else if (act === 'clear') { dtpSetValue(''); }
+  else if (act === 'heure') dtpOpenTime(dtpInput.champHeure, dtpAncre);
 }
 // interception globale : ouvre le popover au lieu du calendrier natif
 document.addEventListener('mousedown', e => {
@@ -24949,6 +25025,8 @@ document.addEventListener('mousedown', e => {
   const inp = (e.button === 0 && e.target.closest) ? e.target.closest('input[type="date"], input[type="time"]') : null;
   if (inp && !inp.readOnly && !inp.disabled && inp.dataset.native !== '1') {
     e.preventDefault();   // empêche le focus + le picker natif
+    // téléphone : on range d'abord le clavier (le titre de « Nouveau » l'ouvre), sinon le volet s'ouvre derrière lui
+    const act = document.activeElement; if (isMobile() && act && act !== document.body && act.matches('input, textarea, [contenteditable]')) act.blur();
     if (dtpInput === inp && !dtpIsHidden()) { dtpQuitter(); return; }
     if (!dtpIsHidden()) dtpQuitter();
     if (inp.type === 'date') dtpOpen(inp); else dtpOpenTime(inp);
@@ -24960,11 +25038,66 @@ document.addEventListener('mousedown', e => {
 // qui défile (sinon le scrollIntoView de l'heure sélectionnée referme le popover aussitôt)
 window.addEventListener('scroll', (e) => {
   if (dtpIsHidden()) return;
-  if (dtpEl && dtpEl.contains(document.activeElement) && isMobile()) return;   // le clavier fait défiler la page
+  if (isMobile()) return;   // volet du bas : le clavier qui s'ouvre ou se range fait bouger la page
   if (dtpEl && e.target && dtpEl.contains(e.target)) return;   // défilement interne au popover : on garde
   dtpClose();
 }, true);
-window.addEventListener('resize', () => { if (!dtpIsHidden() && !dtpEl.contains(document.activeElement)) dtpClose(); });
+window.addEventListener('resize', () => { if (!dtpIsHidden() && !isMobile() && !dtpEl.contains(document.activeElement)) dtpClose(); });
+
+/* ---------- Montrer qu'il y a une suite ----------
+   Le fondu est tout en style (« Montrer qu'il y a une suite » dans la feuille) : il suit le défilement sans code.
+   Ici, la flèche à la souris, pour ce qui dépasse sur le côté. Deux boutons pour toute l'app, posés au bord du cadre survolé.
+   Chronologie : les flèches avancent ou reculent dans le temps, comme Maj + molette. */
+const SUITE_FL = '.kanban, .ptable-wrap, .tsk-def, .table-wrap, .ndb-kanban, .mail-kanban, .tl';
+let suiteEl = null, suiteImg = 0;
+const suiteBtn = ['g', 'd'].map(s => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'suite-fl ' + s; b.hidden = true; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');   // au clavier, ces cadres défilent déjà avec les flèches
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${s === 'g' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}"/></svg>`;
+  b.onmousedown = e => { e.preventDefault(); e.stopPropagation(); };
+  b.onclick = e => { e.stopPropagation(); suiteAller(s === 'g' ? -1 : 1); };
+  document.body.appendChild(b);
+  return b;
+});
+const suiteSouris = matchMedia('(hover: hover) and (pointer: fine)');
+function suitePoser() {
+  suiteImg = 0;
+  const e = suiteEl, non = () => { suiteBtn.forEach(b => b.hidden = true); };
+  if (!e || !e.isConnected || isMobile() || pfHaut() || !$('ctxMenu').classList.contains('hidden')) return non();
+  const tl = e.matches('.tl'), r = (tl && e.querySelector('.tl-scale') || e).getBoundingClientRect(), c = e.getBoundingClientRect();
+  let haut = Math.max(0, c.top), bas = Math.min(innerHeight, c.bottom), g = r.left, d = c.right;
+  for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
+    if (getComputedStyle(p).overflowY === 'visible') continue;
+    const q = p.getBoundingClientRect(); haut = Math.max(haut, q.top); bas = Math.min(bas, q.bottom); g = Math.max(g, q.left); d = Math.min(d, q.right);
+  }
+  if (!e.closest('.overlay')) haut = Math.max(haut, document.querySelector('.toolbar').getBoundingClientRect().bottom);
+  if (bas - haut < 70) return non();
+  const reste = [e.scrollLeft, e.scrollWidth - e.clientWidth - e.scrollLeft];
+  suiteBtn.forEach((b, i) => {
+    b.title = tl ? (i ? 'Avancer dans le temps' : 'Reculer dans le temps') : (i ? 'Voir la suite' : 'Revenir');
+    b.style.top = (haut + bas) / 2 - 18 + 'px'; b.style.left = (i ? d - 44 : g + 8) + 'px';
+    b.hidden = true;   // jamais par-dessus une fenêtre ou un menu ouvert : on regarde ce qu'il y a dessous
+    const dessous = document.elementFromPoint(i ? d - 26 : g + 26, (haut + bas) / 2);
+    b.hidden = (!tl && reste[i] < 4) || !dessous || !e.contains(dessous);
+  });
+}
+const suiteBientot = () => { if (suiteEl && !suiteImg) suiteImg = requestAnimationFrame(suitePoser); };
+function suiteAller(sens) {
+  if (!suiteEl) return;
+  if (suiteEl.matches('.tl')) { tlPan = Math.max(-3650, Math.min(3650, tlPan + sens * tlSpan / 2)); render(); suiteEl = document.querySelector('.tl'); suitePoser(); return; }
+  suiteEl.scrollBy({ left: sens * suiteEl.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+document.addEventListener('mouseover', e => {
+  if (!suiteSouris.matches || !e.target.closest || e.target.closest('.suite-fl')) return;
+  const x = e.buttons ? null : e.target.closest(SUITE_FL);
+  if (x === suiteEl && (x === null || !suiteBtn[0].hidden || !suiteBtn[1].hidden)) return;
+  suiteEl = x; suitePoser();
+});
+document.documentElement.addEventListener('mouseleave', () => { suiteEl = null; suitePoser(); });
+document.addEventListener('dragstart', () => { suiteEl = null; suitePoser(); });
+document.addEventListener('click', () => setTimeout(suiteBientot, 60), true);
+document.addEventListener('scroll', suiteBientot, { capture: true, passive: true });
+window.addEventListener('resize', suiteBientot);
 
 /* ---------- Dossiers de notes ---------- */
 const folderById = id => (state.noteFolders || []).find(f => f.id === id);
