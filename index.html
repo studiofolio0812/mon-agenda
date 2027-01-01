@@ -1328,6 +1328,26 @@
     width: 22px; height: 22px; border-radius: 5px; line-height: 1; }
   .hw-tool:hover:not(:disabled) { background: var(--surface-2); color: var(--accent); }
   .hw-tool:disabled { opacity: .28; cursor: default; }
+  .hw.is-collapsed .hw-title:has(+ .hw-res) { flex: 0 0 auto; max-width: 75%; }
+  .hw-res { flex: 1 1 0; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-soft); font-size: var(--t-note); }
+  /* widget étroit : le résumé passe sous le titre */
+  .hw[data-w="third"].is-collapsed .hw-head:has(.hw-res) { flex-wrap: wrap; row-gap: 2px; } .hw[data-w="third"] .hw-res { flex: 1 0 100%; padding-left: 56px; text-align: left; }
+  /* météo */
+  .met { --met-s: #f0ae1c; --met-n: #a3b1c2; --met-p: #3a86d0; --met-l: #8f9cc4; display: grid; gap: 12px; }
+  .met-t { display: flex; align-items: center; gap: 10px; } .met-t svg { flex: none; } .met-t strong { font-size: 32px; line-height: 1; font-weight: 600; } .met-t > span { min-width: 0; font-size: var(--t-corps); font-weight: 500; line-height: 1.35; } .met-t small { display: block; font-size: var(--t-note); font-weight: 400; color: var(--text-soft); }
+  .met-h { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: var(--t-note); color: var(--text-soft); } .met-h > div { min-width: 0; } .met-h span { white-space: nowrap; } .met-h svg { display: block; margin: 5px auto; } .met-h b { display: block; color: var(--text); font-weight: 600; font-size: var(--t-corps); font-variant-numeric: tabular-nums; } .met-h i { display: block; min-height: 17px; font-style: normal; color: color-mix(in srgb, var(--met-p) 78%, var(--text)); white-space: nowrap; }
+  .met-s > div { display: grid; grid-template-columns: 36px 24px 28px 1fr 30px; align-items: center; gap: 7px; padding: 3px 0; font-size: var(--t-call); font-variant-numeric: tabular-nums; } .met-s i { font-style: normal; text-align: right; color: var(--text-soft); } .met-s b { text-align: right; font-weight: 600; }
+  .met-s em { position: relative; height: 5px; border-radius: 9px; background: var(--surface-2); } .met-s em::before { content: ''; position: absolute; inset: 0 var(--b) 0 var(--a); min-width: 5px; border-radius: 9px; background: linear-gradient(90deg, #7fb6e6, #9fd0b4, #f4cf6a); }
+  .met-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; } .met-b .wk-by { flex: none; } .met-b .wk-by button { padding: 4px 9px; }
+  .met-v { display: inline-flex; align-items: center; gap: 3px; min-width: 0; min-height: 28px; padding: 2px 4px; border: 0; border-radius: 6px; background: none; color: var(--text-soft); font: 400 var(--t-note) var(--font-sans); cursor: pointer; } .met-v:hover { color: var(--text); } .met-v span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .met-v svg { flex: none; }
+  .met-o { justify-self: start; margin-top: -6px; font-size: var(--t-note); color: var(--text-soft); text-decoration: none; } .met-o:hover { text-decoration: underline; }
+  .met-ville form { display: flex; gap: 6px; } .met-ville input { flex: 1; min-width: 0; } .met-ville .met-v { justify-self: start; } .met-r:empty { display: none; } .met-r p { margin: 0; font-size: var(--t-call); color: var(--text-soft); }
+  .met-r button { display: block; width: 100%; padding: 7px 6px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: 400 var(--t-call) var(--font-sans); text-align: left; cursor: pointer; } .met-r button:last-child { border: 0; } .met-r button:hover { background: var(--surface-2); } .met-r b { font-weight: 600; } .met-r span { display: block; font-size: var(--t-note); color: var(--text-soft); }
+  :is(.hw, .dw):has(.met.ciel) { --text: #fff; --text-soft: #f1f6fb; --text-faint: #f1f6fb; --border: #ffffff3d; --surface-2: #ffffff2e; --surface: var(--met-c); --accent: #fff; background: var(--met-f); border-color: transparent; color: #fff; }
+  .met.ciel { --met-s: #ffd25a; --met-n: #fff; --met-p: #cfe8ff; --met-l: #f2f0d8; } .met.ciel .met-h i { color: #fff; } .met.ciel .wk-by button.on { background: #fff; color: #24405c; }
+  :is(.hw, .dw):has(.ciel-clair) { --met-c: #2867a0; --met-f: linear-gradient(170deg, #205c94, #2f73ae); } :is(.hw, .dw):has(.ciel-gris) { --met-c: #56687c; --met-f: linear-gradient(170deg, #4b5c70, #5f7186); } :is(.hw, .dw):has(.ciel-pluie) { --met-c: #426585; --met-f: linear-gradient(170deg, #38597a, #4c7092); } :is(.hw, .dw):has(.ciel-nuit) { --met-c: #28355c; --met-f: linear-gradient(170deg, #1d2848, #374674); }
+  .bt-l button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: 400 var(--t-corps) var(--font-sans); text-align: left; cursor: pointer; } .bt-l button:last-child { border: 0; } .bt-l button:hover span { text-decoration: underline; } .bt-l span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bt-l b { flex: none; font-weight: 500; font-size: var(--t-note); color: var(--text-soft); }
+  .met button:focus-visible, .met a:focus-visible, .bt-l button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .hw-body { padding: 12px 14px 14px; }
 
   .hw-empty { text-align: center; padding: 14px 8px 6px; }
@@ -5334,6 +5354,7 @@
   .hw-jour { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: var(--t-texte); font-weight: 600; }
   .hw-jour span::first-letter { text-transform: uppercase; }
   .hw-tl .ev-checklist { margin-left: 120px; }
+  .hw-tasks > .hf-fb { grid-column: 1 / -1; justify-self: start; } .hf-fb { width: fit-content; }
   .wk-pan { padding: 14px 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
   .wk-av { display: flex; justify-content: space-between; gap: 10px; font-size: var(--t-call); }
   .wk-av span:last-child { color: var(--text-soft); }
@@ -19504,13 +19525,20 @@ function eventGridChecklistHtml(e) {
 }
 // bloc sous un événement dans les listes (agenda / accueil-jour mobile) : ses tâches, cochables
 // glisser = true : lignes attrapables une par une (Focus de l'accueil)
+/* Focus du jour, ordinateur : les tâches faites se rangent sous « Terminées N » (2027-01-01, l'accueil était trop long) */
+const hfOuv = new Set();   // ouvertes à la main, refermées au prochain chargement
+function hfVoir(cle, ev) { if (ev) ev.stopPropagation(); hfOuv.has(cle) ? hfOuv.delete(cle) : hfOuv.add(cle); render(); const b = document.querySelector(`.hf-fb[data-cle="${cle}"]`); if (b) b.focus({ preventScroll: true }); }
+window.hfVoir = hfVoir;
+const hfLigne = (cle, n) => n ? `<button type="button" class="et-fb hf-fb" data-cle="${cle}" aria-expanded="${hfOuv.has(cle)}" onclick="hfVoir('${cle}',event)"><span class="sub-chev ${hfOuv.has(cle) ? 'open' : ''}">${ICON_CHEV}</span>Terminées <b>${n}</b></button>` : '';
 function eventChecklistBlockHtml(e, glisser) {
   const tks = evLinkedTasks(e);
   if (!tks.length) return '';
-  return `<div class="ev-checklist">` + tks.map(t => { const pc = prioCol(t.prio || 'med');
+  const ligne = t => { const pc = prioCol(t.prio || 'med');
     return `<div class="evc-item task ${t.done ? 'done' : ''}"${glisser ? ` ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}"` : ''}>
       <span class="task-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
-      <span class="evc-txt" onclick="openEdit('task','${t.id}',event)">${esc(t.title)}</span></div>`; }).join('') + `</div>`;
+      <span class="evc-txt" onclick="openEdit('task','${t.id}',event)">${esc(t.title)}</span></div>`; };
+  const finies = glisser ? tks.filter(t => t.done) : [], cle = 's-' + e.id;
+  return `<div class="ev-checklist">` + tks.filter(t => !finies.includes(t)).map(ligne).join('') + hfLigne(cle, finies.length) + (hfOuv.has(cle) ? finies.map(ligne).join('') : '') + `</div>`;
 }
 
 function dayEntries(d, styled, opts) {
@@ -20618,6 +20646,9 @@ function djResume(key) {
   if (key === 'habits') { const l = (state.habits || []).filter(h => habitScheduledOn(h, auj)), n = l.filter(h => habitDayDone(h, auj)).length; return l.length ? `${n} faite${n > 1 ? 's' : ''} sur ${l.length}` : "Rien de prévu aujourd'hui"; }
   if (key === 'health') { const g = healthLogFor(ymd(auj)) || {}; return g.moodVal != null || g.mood || g.energy != null || g.sleepHours != null || g.note ? 'Journée notée' : 'À remplir'; }
   if (key === 'projects') { const n = (state.projects || []).filter(p => projStatut(p) !== 'fini').length; return n + ' en cours'; }
+  if (key === 'horoscope' || key === 'zodiac') return hwResHoro(key);
+  if (key === 'meteo') { const m = metLire(); return m ? `${Math.round(m.d.current.temperature_2m)}°, ${metQuoi(m.d.current.weather_code)[1].toLowerCase()}` : ''; }
+  if (key === 'bientot') { const x = btProche()[0]; return x ? `${x.nom}, ${btDans(x.n)}` : ''; }
   return '';
 }
 function djUnOver(e, el) { if (!dragItem || dragItem.kind !== 'task') return; e.preventDefault(); el.classList.add('drop-hover'); }
@@ -21470,8 +21501,10 @@ const HOME_WIDGETS = {
   zodiac:   { label: 'Horoscope des signes',      body: () => hwZodiac() },
   humandesign:{ label: 'Human Design du jour',    body: () => hwHumanDesign() },
   korean:   { label: 'Langue du jour',            body: () => hwKorean() },
+  meteo:    { label: 'Météo',                     body: () => hwMeteo() },
+  bientot:  { label: 'Bientôt',                   body: () => hwBientot() },
 };
-const HOME_ORDER_DEFAUT = ['health', 'habits', 'korean', 'focus', 'projects', 'horoscope', 'zodiac', 'humandesign', 'notes', 'bilan'];
+const HOME_ORDER_DEFAUT = ['health', 'meteo', 'habits', 'korean', 'focus', 'projects', 'horoscope', 'zodiac', 'bientot', 'humandesign', 'notes', 'bilan'];
 // largeurs (px) des colonnes du Focus du jour — ajustables à la souris, mémorisées dans state.home.cols
 const HOME_COLS_DEFAUT = { projet: 152, agenda: 132, prio: 102, due: 96 };
 const HOME_COL_MIN = 62, HOME_COL_MAX = 340;
@@ -21506,6 +21539,7 @@ function homeCfg() {
     c.cols[k] = (v >= HOME_COL_MIN && v <= HOME_COL_MAX) ? Math.round(v) : HOME_COLS_DEFAUT[k];
   });
   const ordre = c.order.filter(k => homeW(k));
+  if (!ordre.includes('meteo') && ordre.includes('health')) ordre.splice(ordre.indexOf('health') + 1, 0, 'meteo');
   HOME_ORDER_DEFAUT.forEach(k => { if (!ordre.includes(k)) ordre.push(k); });
   c.feeds.forEach(f => { const k = 'feed:' + f.id; if (!ordre.includes(k)) ordre.push(k); });
   c.order = ordre;
@@ -21669,7 +21703,7 @@ function hwCard(key, opts) {
       <button class="hw-chev" onclick="homeToggleCollapse('${key}',event)" title="${replie ? 'Déplier' : 'Replier'}">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
-      <span class="hw-title">${w.label}</span>
+      <span class="hw-title">${w.label}</span>${replie ? (x => x ? `<span class="hw-res">${esc(x)}</span>` : '')(djResume(key)) : ''}
       <span class="hw-tools">
         ${widthBtn}
         ${closeBtn}
@@ -21882,7 +21916,7 @@ function hwFocus() {
       ondblclick="homeColReset('${col}',event)" title="Glisser pour ajuster la colonne ${lbl} · double-clic pour réinitialiser"></span>`;
     const bloc = (titre, l, cls) => l.length ? `<div class="hw-tasks-h ${cls || ''}">${titre}</div>` + l.map(t => hwTaskRow(t, tk)).join('') : '';
     h += `<div class="hw-tasks" style="${homeColsStyle()}">
-      ${bloc('À faire', jour)}${bloc(late.length > 3 ? `En retard (3 sur ${late.length})` : 'En retard', vus, 'late')}${bloc('À venir', suite)}
+      ${bloc('À faire', jour.filter(t => !t.done))}${hfLigne('j-' + k, jour.filter(t => t.done).length)}${hfOuv.has('j-' + k) ? jour.filter(t => t.done).map(t => hwTaskRow(t, tk)).join('') : ''}${bloc(late.length > 3 ? `En retard (3 sur ${late.length})` : 'En retard', vus, 'late')}${bloc('À venir', suite)}
       <div class="hw-grips" aria-hidden="true"><span></span><span></span>${grip('projet', 'Projet')}${grip('agenda', 'Agenda')}${grip('prio', 'Priorité')}${grip('due', 'Échéance')}</div>
     </div>`;
   }
@@ -22074,6 +22108,110 @@ function hwHoroscope() {
 }
 function horoCalcBascule(ev) { if (ev) ev.stopPropagation(); const c = homeCfg(); c.horoCalc = !c.horoCalc; save(); render(); }
 window.horoCalcBascule = horoCalcBascule;
+
+// horoscope replié : le mot-clé du jour, ou la phrase d'ouverture
+function hwResHoro(key) {
+  if (key === 'zodiac') { const b = document.createElement('div'); b.innerHTML = hwZodiac(); const p = b.querySelector('.zod-gen'); return p ? p.textContent.trim() : ''; }
+  const n = noteByTitle('Horoscope du jour'); if (!n) return '';
+  const s = horoSignes(n.body), b = document.createElement('div'); b.innerHTML = (s ? s[horoSigne()] : n.body || '').replace(/<\/(p|li|h\d|div)>|<br\s*\/?>/gi, '$&\n');
+  const m = /mot[- ]cl[ée]\s*:?\s*([^\n.]{2,40})/i.exec(b.textContent.replace(/\u00a0/g, ' ')); return m ? 'Mot-clé : ' + m[1].trim() : '';
+}
+
+/* ---- Météo (préfixe met, 2027-01-01, maquette B de Clémence : courte, avec un bouton pour la semaine) ----
+   Données : Open-Meteo, sans clé, gratuit pour un usage non commercial, source à citer. Seule la position de la ville choisie est envoyée.
+   Réglages dans state.home.meteo = { nom, lat, lon, ciel, sem } ; dernière réponse par appareil (localStorage MET_KEY). */
+const MET_KEY = 'mon-agenda-meteo', MET_FRAIS = 30 * 60000;
+let metEnCours = false, metEchec = 0, metCherche = null, metTexte = '', metRep = null;   // metRep : résultats de la recherche de ville
+const metCfg = () => { const c = homeCfg(); return c.meteo && typeof c.meteo === 'object' ? c.meteo : (c.meteo = {}); };
+function metLire() {
+  const c = metCfg(); if (!c.nom) return null;
+  try { const m = JSON.parse(localStorage.getItem(MET_KEY)); return m && m.k === c.lat + ',' + c.lon && m.d && m.d.current && m.d.hourly && m.d.daily && Date.now() - m.t < 24 * 3600000 ? m : null; } catch (e) { return null; }
+}
+// code du temps → [dessin, mots, famille de ciel]
+function metQuoi(c) {
+  return c === 0 ? ['s', 'Ciel clair', 'clair'] : c === 1 ? ['s', 'Plutôt dégagé', 'clair'] : c === 2 ? ['e', 'Éclaircies', 'clair'] : c === 3 ? ['n', 'Couvert', 'gris'] : c === 45 || c === 48 ? ['b', 'Brouillard', 'gris']
+    : c >= 51 && c <= 57 ? ['p', 'Bruine', 'pluie'] : c >= 61 && c <= 67 ? ['p', 'Pluie', 'pluie'] : (c >= 71 && c <= 77) || c === 85 || c === 86 ? ['g', 'Neige', 'gris'] : c >= 80 && c <= 82 ? ['p', 'Averses', 'pluie'] : c >= 95 ? ['o', 'Orage', 'pluie'] : ['n', 'Nuageux', 'gris'];
+}
+function metIco(code, jour, t) {
+  const k = metQuoi(code)[0], soleil = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--met-s)"/><path stroke="var(--met-s)" stroke-width="1.7" d="${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), p = d => (x + c * d).toFixed(1) + ' ' + (y + s * d).toFixed(1); return 'M' + p(r + 2.1) + 'L' + p(r + 3.8); }).join('')}"/>`;
+  const lune = (x, y, e) => `<path transform="translate(${x} ${y}) scale(${e})" fill="var(--met-l)" d="M8 1.500A7.500 7.500 0 1014.500 12 6.500 6.500 0 018 1.500z"/>`, nuage = y => `<path transform="translate(0 ${y})" fill="var(--met-n)" d="M7 19a4 4 0 01-.4-8A5.500 5.500 0 0117 10.300 4.400 4.400 0 0117.500 19z"/>`;
+  const bas = d => `<path stroke="var(--met-p)" stroke-width="1.9" d="${d}"/>`;
+  const x = k === 's' ? (jour ? soleil(12, 12, 4.6) : lune(3.500, 3.500, 1.050)) : k === 'e' ? (jour ? soleil(15.500, 8, 3.300) : lune(10, 1.500, .72)) + nuage(1.500) : k === 'n' ? nuage(-1)
+    : k === 'b' ? nuage(-4) + '<path stroke="var(--met-n)" stroke-width="1.9" d="M6 18.500h12M8 22h8"/>' : k === 'g' ? nuage(-4) + bas('M8 18.500v.01M12 21.500v.01M16 18.500v.01') : k === 'o' ? nuage(-4) + '<path fill="var(--met-s)" d="M13 14.500l-4 5h2.600l-1 4 4.400-5.500h-2.700z"/>' : nuage(-4) + bas('M8 18l-1 3M12.500 18l-1 3M17 18l-1 3');
+  return `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke-linecap="round" aria-hidden="true">${x}</svg>`;
+}
+const metDessine = () => $$('.met').forEach(e => { e.outerHTML = hwMeteo(); });
+async function metCharger(force) {
+  const c = metCfg(), m = metLire(); if (!c.nom || metEnCours || (!force && ((m && Date.now() - m.t < MET_FRAIS) || Date.now() - metEchec < 5 * 60000))) return;
+  metEnCours = true; const k = c.lat + ',' + c.lon;
+  try {
+    const q = new URLSearchParams({ latitude: c.lat, longitude: c.lon, current: 'temperature_2m,weather_code,is_day', hourly: 'temperature_2m,weather_code,precipitation_probability,is_day', daily: 'weather_code,temperature_2m_max,temperature_2m_min', timezone: 'auto', forecast_days: 7 });
+    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000), rep = await fetch('https://api.open-meteo.com/v1/forecast?' + q, { signal: ctl.signal }).finally(() => clearTimeout(stop));
+    const d = rep.ok ? await rep.json() : null; if (!d || !d.current || !d.hourly || !d.daily) throw new Error('meteo');
+    metEchec = 0; try { localStorage.setItem(MET_KEY, JSON.stringify({ k, t: Date.now(), d })); } catch (e) {}
+  } catch (e) { metEchec = Date.now(); }
+  metEnCours = false; metDessine();
+}
+function metReessayer() { metEchec = 0; metCharger(true); metDessine(); }
+setInterval(() => { if (!document.hidden && document.querySelector('.met')) metCharger(); }, 5 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.querySelector('.met')) metCharger(); });
+function hwMeteo() {
+  const c = metCfg();
+  if (!c.nom || metCherche) return metVilleHtml();
+  const m = metLire(); setTimeout(metCharger, 0);
+  if (!m) return `<div class="met">${metEchec ? echecHtml("La météo n'a pas répondu", navigator.onLine === false ? 'Pas de connexion internet.' : 'Réessaie dans un instant.', 'metReessayer()') : attenteHtml('mini', 'Chargement de la météo…')}</div>`;
+  const d = m.d, a = d.current, q = metQuoi(a.weather_code), T = x => Math.round(x) + '°', H = d.hourly, J = d.daily;
+  // l'heure en cours dans la ville choisie, même si la dernière réponse date un peu
+  const ici = new Date(Date.now() + (d.utc_offset_seconds || 0) * 1000).toISOString(), i = Math.max(0, H.time.findIndex(x => x.slice(0, 13) === ici.slice(0, 13))), j = Math.max(0, J.time.indexOf(ici.slice(0, 10)));
+  const vieux = Date.now() - m.t > 2 * 3600000, maint = vieux ? { t: H.temperature_2m[i], c: H.weather_code[i], j: H.is_day[i] } : { t: a.temperature_2m, c: a.weather_code, j: a.is_day }, mq = metQuoi(maint.c);
+  const heures = () => `<div class="met-h">${[0, 1, 2, 3, 4, 5].filter(n => H.time[i + n]).map(n => { const p = H.precipitation_probability[i + n], x = n ? { t: H.temperature_2m[i + n], c: H.weather_code[i + n], j: H.is_day[i + n] } : maint; return `<div title="${metQuoi(x.c)[1]}${p >= 10 ? ', pluie ' + p + ' %' : ''}"><span>${n ? +H.time[i + n].slice(11, 13) + ' h' : 'Maint.'}</span>${metIco(x.c, x.j, 25)}<b>${T(x.t)}</b><i>${p >= 10 ? p + ' %' : ''}</i></div>`; }).join('')}</div>`;
+  const semaine = () => { const min = Math.min(...J.temperature_2m_min.slice(j)), max = Math.max(...J.temperature_2m_max.slice(j)), e = Math.max(1, max - min);
+    return `<div class="met-s">${J.time.slice(j).map((x, n) => { const y = j + n, bas = J.temperature_2m_min[y], haut = J.temperature_2m_max[y], jn = DOW_LONG[parseYmd(x).getDay()].slice(0, 3); return `<div title="${metQuoi(J.weather_code[y])[1]}"><span>${n ? jn[0].toUpperCase() + jn.slice(1) + '.' : 'Auj.'}</span>${metIco(J.weather_code[y], 1, 22)}<i>${T(bas)}</i><em style="--a:${((bas - min) / e * 100).toFixed(1)}%;--b:${((max - haut) / e * 100).toFixed(1)}%"></em><b>${T(haut)}</b></div>`; }).join('')}</div>`; };
+  const ciel = c.ciel ? ' ciel ciel-' + (maint.j ? mq[2] : mq[2] === 'clair' ? 'nuit' : mq[2]) : '';
+  return `<div class="met${ciel}"><div class="met-t">${metIco(maint.c, maint.j, 46)}<strong>${T(maint.t)}</strong><span>${mq[1]}<small>Entre ${T(J.temperature_2m_min[j])} et ${T(J.temperature_2m_max[j])}</small></span></div>
+    ${c.sem ? semaine() : heures()}
+    <div class="met-b"><div class="wk-by" role="group" aria-label="Météo à afficher"><button type="button" class="${c.sem ? '' : 'on'}" aria-pressed="${!c.sem}" onclick="metVue(0)">Heures</button><button type="button" class="${c.sem ? 'on' : ''}" aria-pressed="${!!c.sem}" onclick="metVue(1)">Semaine</button></div><button type="button" class="met-v" onclick="metMenu(this)" title="Changer de ville ou de fond"><span>${esc(c.nom)}</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <a class="met-o" href="https://open-meteo.com/" target="_blank" rel="noopener">${metEchec ? "Mise à jour impossible, prévisions de " + new Date(m.t).toTimeString().slice(0, 5) : 'Données Open-Meteo'}</a></div>`;
+}
+function metVue(s) { metCfg().sem = !!s; save(); metDessine(); }
+function metMenu(btn) {
+  const c = metCfg();
+  openStyledMenu(btn, [{ label: 'Météo', items: [{ value: 'ville', label: 'Changer de ville…' }] }, { label: 'Fond', items: [{ value: 'blanc', label: 'Simple' }, { value: 'ciel', label: 'Ciel, selon le temps' }] }], c.ciel ? 'ciel' : 'blanc', v => {
+    if (v === 'ville') { metCherche = true; metTexte = ''; metRep = null; metDessine(); const e = document.querySelector('.met input'); if (e) e.focus(); }
+    else if (v) { c.ciel = v === 'ciel'; save(); metDessine(); }
+  });
+}
+// choix de la ville : la recherche ne part qu'au bouton ou à Entrée
+const metRepHtml = () => metRep === null ? '' : metRep === 'attente' ? '<p>Recherche…</p>' : metRep === 'echec' ? "<p>La recherche n'a pas abouti. Vérifie ta connexion et réessaie.</p>" : !metRep.length ? '<p>Aucune ville trouvée. Vérifie l\'écriture.</p>' : metRep.map((v, i) => `<button type="button" onclick="metPrendre(${i})"><b>${esc(v.name)}</b><span>${esc([v.admin2 || v.admin1, v.country].filter(Boolean).join(', '))}</span></button>`).join('');
+const metVilleHtml = () => `<div class="met met-ville"><form onsubmit="metTrouver(event)"><input type="text" placeholder="Ta ville" aria-label="Ta ville" autocomplete="off" value="${esc(metTexte)}" oninput="metTexte=this.value"><button type="submit" class="sec-btn">Chercher</button></form><div class="met-r" role="status">${metRepHtml()}</div>${metCfg().nom ? '<button type="button" class="met-v" onclick="metAnnuler()">Annuler</button>' : ''}</div>`;
+async function metTrouver(ev) {
+  ev.preventDefault(); const q = metTexte.trim(); if (q.length < 2) return;
+  const voir = () => $$('.met-r').forEach(e => { e.innerHTML = metRepHtml(); });
+  metRep = 'attente'; voir();
+  try { const r = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + new URLSearchParams({ name: q, count: 5, language: 'fr', format: 'json' })); if (!r.ok) throw 0; const l = (await r.json()).results || []; if (q !== metTexte.trim()) return; metRep = l; } catch (e) { metRep = 'echec'; }
+  voir();
+}
+function metPrendre(i) { const v = metRep && metRep[i]; if (!v) return; Object.assign(metCfg(), { nom: v.name, lat: +v.latitude.toFixed(2), lon: +v.longitude.toFixed(2) }); metCherche = null; metRep = null; metEchec = 0; save(); metDessine(); }
+function metAnnuler() { metCherche = null; metRep = null; metDessine(); }
+Object.assign(window, { metVue, metMenu, metTrouver, metPrendre, metAnnuler, metReessayer });
+Object.defineProperty(window, 'metTexte', { get: () => metTexte, set: v => { metTexte = v; } });
+
+/* ---- Bientôt (préfixe bt-, 2027-01-01) : ce qui arrive dans les 30 jours, à partir de demain ----
+   Rendez-vous (pas les répétitions, sauf une fois par an), anniversaires du CRM, tâches de priorité haute, fins de projets. */
+const btDans = n => n === 1 ? 'demain' : `dans ${n} jours`;
+function btProche() {
+  const auj = parseYmd(ymd(new Date())), tk = ymd(auj), fin = ymd(addDays(auj, 30)), l = [], vu = new Set(), ok = k => k > tk && k <= fin;
+  const met = (k, nom, coll, id) => l.push({ n: Math.round((parseYmd(k) - auj) / 86400000), nom: nom || 'Sans titre', coll, id });
+  state.events.filter(e => ok(evStart(e)) && !isBlockEv(e) && catVisible(e.catId) && (!isRecurringEv(e) || isYearlyEv(e))).sort((a, b) => evStart(a).localeCompare(evStart(b))).forEach(e => { const s = e.seriesId || e.id; if (!vu.has(s)) { vu.add(s); met(evStart(e), e.title, 'events', e.id); } });
+  state.tasks.filter(t => t.due && ok(t.due) && !t.done && !t.cancelled && t.prio === 'high' && !t.parentId && catVisible(t.catId)).forEach(t => met(t.due, t.title, 'tasks', t.id));
+  state.projects.filter(p => projStatut(p) !== 'fini' && ok(projEnd(p))).forEach(p => met(projEnd(p), 'Fin de ' + p.name, 'projects', p.id));
+  const tid = state.crmTableId || peopleTableId(); if (tid) crmRecords().forEach(c => { const n = crmBdayIn(c); if (n > 0 && n <= 30) l.push({ n, nom: 'Anniversaire de ' + c.title, coll: tid, id: c.id }); });
+  return l.sort((a, b) => a.n - b.n);
+}
+function hwBientot() {
+  const l = btProche(); if (!l.length) return hwEmpty('Rien de particulier dans les 30 prochains jours.', 'Ajouter un événement', "openModal('event')");
+  return `<div class="bt-l">${l.slice(0, 5).map(x => `<button type="button" onclick="openPage('${x.coll}','${x.id}')"><span>${esc(x.nom)}</span><b>${btDans(x.n)}</b></button>`).join('')}</div>`;
+}
 
 /* ============================================================
    HUMAN DESIGN DU JOUR — transit Soleil+Lune calculé (librairie astronomy-engine
@@ -22590,7 +22728,7 @@ function hwBilan() {
    et dans la zone principale sa LARGEUR se règle (⅓ ½ ⅔ pleine largeur) — on peut ainsi
    élargir l'horoscope / la météo et les empiler en pleine largeur sous le Focus.
    Mémorisé dans state.home.zone (rail|main par widget) et state.home.sizes (largeur). */
-const HOME_RAIL_DEFAULT = ['health', 'habits', 'korean'];
+const HOME_RAIL_DEFAULT = ['health', 'meteo', 'habits', 'korean'];
 const HW_SIZES = ['third', 'half', 'twothirds', 'full'];
 const HW_SIZE_LBL = { third: '⅓', half: '½', twothirds: '⅔', full: '■' };
 function homeZoneOf(key) {
@@ -22598,7 +22736,7 @@ function homeZoneOf(key) {
   const c = homeCfg();
   return c.zone[key] || (HOME_RAIL_DEFAULT.includes(key) ? 'rail' : 'main');
 }
-function hwSizeOf(key) { const c = homeCfg(); return HW_SIZES.includes(c.sizes[key]) ? c.sizes[key] : 'third'; }
+function hwSizeOf(key) { const c = homeCfg(); return HW_SIZES.includes(c.sizes[key]) ? c.sizes[key] : key === 'bientot' ? 'half' : 'third'; }
 function hwCycleWidth(key, ev) {
   if (ev) ev.stopPropagation();
   const c = homeCfg();
