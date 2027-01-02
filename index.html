@@ -6282,6 +6282,43 @@
   .an-j button:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
   .an-j .pris { background: var(--accent-soft); color: var(--text); }
   .an-j button.auj { background: var(--accent); color: #fff; font-weight: 600; }
+  /* Ma journée et Tâches au téléphone (préfixe jt) : ni cadre ni séparateur */
+  .tb-coeur { display: none; }
+  @media (max-width: 640px) {
+    .jt { padding: 0 18px 30px; }
+    body.jt-page .toolbar .tb-logo { display: none; } body.jt-page .toolbar .period-title { padding-left: 8px; line-height: 1.2; overflow: hidden; }
+    body.jt-page .toolbar .period-title { display: flex; align-items: center; gap: 10px; min-height: 48px; } .period-title.hidden { display: none !important; }
+    .jt-n { font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.02em; } .jt-m { flex: 1; min-width: 0; display: grid; } .jt-m > span { display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; white-space: nowrap; } .jt-m svg { flex: none; color: var(--text-soft); } .jt-m small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 400; color: var(--text-soft); }
+    body.jt-page .toolbar .tb-coeur { position: relative; order: 3; flex: none; display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--text); } .tb-coeur[aria-expanded="true"] { background: var(--voile, var(--surface-2)) !important; } .tb-coeur.a-noter::after { content: ''; position: absolute; top: 9px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .jt-cal { display: grid; grid-template-columns: repeat(7, 1fr); padding-top: 8px; text-align: center; } .jt-cal small { padding-bottom: 4px; font-size: 13px; color: var(--text-soft); }
+    .jt-cal button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 46px; padding: 0; border: 0; background: none; color: var(--text); } .jt-cal.mois button { min-height: 44px; }
+    .jt-cal b { display: grid; place-items: center; width: 38px; height: 34px; border-radius: 17px; font-size: 17px; font-weight: 500; } .jt-cal .we b { color: var(--text-soft); } .jt-cal .hors b { color: var(--text-faint); font-weight: 400; } .jt-cal .auj b { color: var(--accent); font-weight: 700; } .jt-cal .sel b { background: var(--accent); color: #fff; font-weight: 600; }
+    .jt-cal i { width: 5px; height: 5px; border-radius: 50%; background: var(--text-faint); opacity: .6; } .jt-cal i.v { visibility: hidden; }
+    .jt-p { position: relative; display: grid; place-items: center; width: 100%; height: 22px; margin-bottom: 4px; padding: 0; border: 0; border-bottom: 1px solid var(--border); background: none; } .jt-p::after { content: ''; position: absolute; inset: -2px 0 -14px; } .jt-p i { width: 40px; height: 5px; border-radius: 3px; background: var(--border-strong); }
+    .jt .hm-t { min-height: 44px; } .jt .inbox-btn { min-height: 40px; }
+    .jt .inbox-block { margin: 10px 0 0; padding: 0; border: 0; background: none; } .jt .inbox-head { min-height: 44px; display: flex; align-items: center; border: 0; font-size: 16px; font-weight: 600; color: var(--text); } .jt .inbox-title { font-size: 16px; }
+    .jt-ts { padding: 4px 6px 30px; }
+    .jt .hm-pan { margin: 10px 0 4px; } .jt .hm-pan.late { margin: 0 0 8px; padding: 0 0 0 22px; background: none; }
+    .jt-hab { display: flex; gap: 2px; margin: 0 -18px; padding: 14px 14px 6px; overflow-x: auto; scrollbar-width: none; } .jt-hab::-webkit-scrollbar { display: none; }
+    .jt-hab button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 400 12.5px/1.25 var(--font-sans); text-align: center; } .jt-hab button > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+    .jt-o { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid; border-radius: 50%; font-size: 18px; } .jt-o > i { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--text); color: var(--surface); font: 700 11px/1 var(--font-sans); }
+    .jt-tard, .jt-pl { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 600 16px var(--font-sans); } .jt-pl small { font-size: 14px; font-weight: 400; color: var(--text-soft); }
+    .jt-tard { font-size: 15px; } .jt-tard, .jt-st.late .jt-pl { color: #b4544f; } html[data-theme="dark"] :is(.jt-tard, .jt-st.late .jt-pl) { color: #e59a94; }
+    :is(.jt-tard, .jt-pl, .jt-v) svg { flex: none; width: 15px; height: 15px; color: var(--text-soft); transition: transform .15s; } :is(.jt-tard, .jt-pl, .jt-v)[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .jt-l { padding-top: 4px; }
+    .jt-e { display: flex; gap: 12px; padding: 9px 0; } .jt-e > .jt-bar { flex: none; width: 5px; margin: 1px 9px 1px 10px; border-radius: 3px; } .jt-b { flex: 1; min-width: 0; display: block; }
+    .jt-l .ag-item.jt-r, .tsk-l.jt-r { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; min-height: 44px; padding: 9px 0; border: 0; border-radius: 0; background: none; } .ag-item.jt-r > .ag-swipe-fg { align-items: flex-start; gap: 12px; padding: 9px 0; }
+    .jt-g { flex: none; display: flex; justify-content: center; width: 24px; } .jt-2 .jt-g { padding-top: 8px; }
+    .jt-r .task-check.jt-c { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-width: 2px; border-radius: 50%; } .jt-r .task-check.jt-c::before { content: ''; position: absolute; inset: -12px; } .jt-r .task-check.jt-c.done::after { color: var(--jc); font-size: 13px; }
+    .jt-h { display: block; font-size: 14px; line-height: 1.35; color: var(--text-soft); } .jt-t { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 1.35; color: var(--text); } .jt-t .ag-title { flex: 0 1 auto; min-width: 0; font-weight: 500; white-space: normal; overflow: visible; overflow-wrap: anywhere; } .jt-t em { margin-left: auto; flex: none; font-size: 14px; font-style: normal; color: var(--text-soft); }
+    .jt-r.done .ag-title { font-weight: 400; } .tsk-l.jt-r.done .ag-title { text-decoration: line-through; color: var(--text-faint); }
+    .jt-v { position: relative; flex: none; display: grid; place-items: center; width: 18px; height: 22px; margin-left: -3px; padding: 0; border: 0; background: none; } .jt-v::after { content: ''; position: absolute; inset: -11px -12px; }
+    .jt-l .ag-item.jt-s { min-height: 40px; padding: 7px 0; } .jt-eh + .jt-s { margin-top: 4px; } .jt-s .jt-t { font-size: 15px; } .jt-s .ag-swipe-fg { padding: 7px 0; }
+    .jt-0 { padding: 26px 0; color: var(--text-soft); font-size: 15px; }
+    .jt-sec { padding-bottom: 12px; } .jt-st { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .jt-rep { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-soft); font: 500 14px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
+    .jt-r .tsk-t { flex: 0 1 auto; padding: 0; font-size: 16px; } .jt-d { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; } .jt-d::after { content: ''; position: absolute; inset: -10px -8px -4px; } .jt-q { flex: none; margin: -7px 0; opacity: .55; } .jt-x { display: flex; flex-wrap: wrap; gap: 4px; }
+    .more-grid .more-regl { grid-column: 1 / -1; min-height: 44px; }
+  }
   .tb-vue { display: none; }
   @media (max-width: 640px) {
     .an { padding: 4px 12px 64px; }
@@ -6613,6 +6650,7 @@
         <button class="icon-btn" id="nextBtn">›</button>
       </div>
       <div class="period-title" id="periodTitle"></div>
+      <button type="button" class="tb-coeur" id="tbCoeur" title="Santé" onclick="hsVoir('sante')"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.600 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg></button>
       <button type="button" class="tb-vue" id="tbVue" aria-haspopup="menu" onclick="tbChoisirVue(this)" hidden><span></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="spacer"></div>
       <div class="view-switch" id="viewSwitch">
@@ -17465,7 +17503,7 @@ const defaultState = () => ({
   view: 'home',
   // tableau de bord d'accueil (ordinateur) : ordre, widgets masqués, widgets repliés
   home: { order: [], hidden: [], collapsed: {} },
-  onglets: ['home', 'cal', 'tasks', 'notes'],   // barre du bas du téléphone
+  onglets: ['cal', 'tasks', 'notes'],   // barre du bas du téléphone
   dayBlock: 3,          // nombre de jours affichés par la vue « N jours »
   sidebarCollapsed: false,
   // sections dépliées de la barre latérale (repliables pour ne pas manger tout l'espace)
@@ -18010,7 +18048,8 @@ async function envoyer(row) {
 // remplace l'état local, sans déclencher un renvoi ; « ligne » = ce qui est réellement en ligne
 async function appliquer(data, ligne, t, aRenvoyer) {
   applyingRemote = true;
-  try { state = Object.assign(defaultState(), data); save(); } finally { applyingRemote = false; }
+  const vue = state.view;
+  try { state = Object.assign(defaultState(), data); if (isMobile()) state.view = vue; save(); } finally { applyingRemote = false; }
   syncMeta.lastSyncedAt = t; syncMeta.dirty = !!aRenvoyer; saveSyncMeta();
   render();
   await ecrireBase(ligne, t);
@@ -18325,12 +18364,12 @@ const doux = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /* ---- Hauteur de chaque section ---- */
 const posHaut = {}; let posCle = null, posGrille = null;
-const posCleDe = () => state.view + (state.view === 'notes' && notesOpenFolder ? '|' + notesOpenFolder : '');
+const posCleDe = () => jtOn() ? 'jt' : state.view + (state.view === 'notes' && notesOpenFolder ? '|' + notesOpenFolder : '');
 const posPas = {};   // hauteur d'une heure au moment où on a quitté la vue
 function posAvant() { if (posCle) { posHaut[posCle] = canvas.scrollTop; posPas[posCle] = gridHourPx; } posGrille = lastGridKey; }
 function posApres() {
   const k = posCleDe(); if (k === posCle) return;
-  const grille = ['week', 'days', 'day'].includes(state.view);
+  const grille = !jtOn() && ['week', 'days', 'day'].includes(state.view);
   posCle = k;
   if (k === 'year' && posHaut[k] === undefined && isMobile()) return;   // première ouverture : elle se place sur le mois en cours
   if (grille && (lastGridKey !== posGrille || posHaut[k] === undefined)) return;   // la grille se cadre elle-même sur les heures
@@ -18338,6 +18377,7 @@ function posApres() {
 }
 // onglet déjà ouvert, touché une deuxième fois : haut de page, puis accueil des notes
 function posOngletRetouche() {
+  if (jtOn()) { jtMois = false; cursor = new Date(); render(); canvas.scrollTo({ top: 0, behavior: doux() }); return; }
   if (['week', 'days', 'day'].includes(state.view)) { lastGridKey = null; render(); return; }
   if (state.view === 'notes' && notesOpenFolder && canvas.scrollTop < 8) { openNotesFolder(null); return; }
   canvas.scrollTo({ top: 0, behavior: doux() });
@@ -18686,7 +18726,8 @@ function anMois(m) {
   if (swipeSuppressClick) return;
   const a = new Date(), y = cursor.getFullYear();
   cursor = y === a.getFullYear() && m === a.getMonth() ? a : new Date(y, m, 1);
-  state.view = 'month'; save(); render();
+  state.view = 'month'; if (isMobile()) { jtAller('mois'); return; }
+  save(); render();
 }
 window.anMois = anMois;
 
@@ -18714,11 +18755,13 @@ function tbTextes() {
 function tbTitre() {
   const p = $('periodTitle'), b = $('tbVue'); if (!p || !b) return;
   const tel = isMobile(), sec = isSpaceView(state.view);
-  b.hidden = !tel || sec;
+  b.hidden = !tel || sec || jtOn();
   p.classList.toggle('hidden', sec && !tel);
   ['role', 'tabindex', 'title'].forEach((a, i) => tel && !sec ? p.setAttribute(a, ['button', '0', 'Aller à une date'][i]) : p.removeAttribute(a));
   p.classList.toggle('tb-date', tel && !sec);
   if (!tel) return;
+  if (jtOn()) { jtTitre(p); return; }
+  p.removeAttribute('aria-haspopup');
   let t, l;
   if (sec) {
     const tete = canvas.querySelector('.space-head'), g = tete && tete.querySelector('.space-title');
@@ -18731,7 +18774,7 @@ function tbTitre() {
     }
   } else {
     l = tbTextes(); t = l[0];
-    const v = (TB_VUES.find(x => x[0] === state.view) || TB_VUES[2])[1];
+    const v = state.view === 'day' ? 'Heures' : (TB_VUES.find(x => x[0] === state.view) || TB_VUES[2])[1];
     if (b.dataset.v !== v) { b.dataset.v = v; b.firstElementChild.textContent = v; b.setAttribute('aria-label', 'Vue : ' + v); }
   }
   if (p.textContent !== t) p.textContent = t;
@@ -18740,11 +18783,7 @@ function tbTitre() {
 new MutationObserver(() => { if (isMobile() && isSpaceView(state.view)) tbTitre(); }).observe(canvas, { childList: true, subtree: true });
 window.matchMedia('(max-width: 640px)').addEventListener('change', () => { if (!window.WIDGET_MODE) render(); });
 window.addEventListener('resize', () => { if (isMobile() && !window.WIDGET_MODE) tbTitre(); });
-function tbChoisirVue(b) {
-  const g = [{ label: 'Vue', items: TB_VUES.map(([value, label, p]) => ({ value, label, icon: tbIco(p) })) }];
-  if (state.view === 'day') g.push({ items: [{ value: 'heures', action: true, label: state.telHeuresLarges ? 'Resserrer les heures' : 'Élargir les heures', icon: tbIco('<path d="M256 96v320M176 176l80-80 80 80M176 336l80 80 80-80"/>') }] });
-  openStyledMenu(b, g, state.view, v => { if (v === 'heures') { telHeures(); return; } state.view = v; save(); render(); });
-}
+function tbChoisirVue(b) { jtMenu(b); }
 window.tbChoisirVue = tbChoisirVue;
 function tbAller() {
   if (!isMobile() || isSpaceView(state.view)) return;
@@ -18752,8 +18791,8 @@ function tbAller() {
   i.addEventListener('change', () => { if (!i.value) return; cursor = parseYmd(i.value); if (state.view === 'year') state.view = 'day'; save(); render(); });
   dtpOpen(i, $('periodTitle'));
 }
-$('periodTitle').addEventListener('click', e => { if (!isMobile() || isSpaceView(state.view)) return; e.stopPropagation(); tbAller(); });
-$('periodTitle').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.currentTarget.classList.contains('tb-date')) { e.preventDefault(); tbAller(); } });
+$('periodTitle').addEventListener('click', e => { if (!isMobile() || isSpaceView(state.view)) return; e.stopPropagation(); jtOn() ? jtMenu(e.currentTarget) : tbAller(); });
+$('periodTitle').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.currentTarget.classList.contains('tb-date')) { e.preventDefault(); jtOn() ? jtMenu(e.currentTarget) : tbAller(); } });
 // vue Agenda au téléphone : avancer et reculer sans les flèches
 function agAller(n) { if (n) navigate(n); else { cursor = new Date(); render(); } canvas.scrollTop = 0; }
 window.agAller = agAller;
@@ -19102,6 +19141,9 @@ function render() {
   if (window.WIDGET_MODE) { renderWidget(); return; }
   if (!FEN) { posAvant(); coteAvant(); }
   // la vue Semaine n'existe pas sur téléphone (grille 7 colonnes illisible) : on retombe sur Jour
+  // téléphone : l'app s'ouvre sur aujourd'hui, et l'accueil est la page Ma journée
+  if (!FEN && isMobile()) { if (!jtDebut && state.view !== 'day') state.view = 'day'; if (state.view === 'home') state.view = 'day'; }
+  jtDebut = true;
   if (!FEN && ['week', 'days'].includes(state.view) && isMobile()) state.view = 'day';   // ni la vue « N jours » (choix de Clémence)
   /* La vue « home » existe des deux côtés mais n'a rien à voir : sur téléphone c'est
      l'accueil « Aujourd'hui » (simple et factuel), sur ordinateur le tableau de bord
@@ -19160,7 +19202,9 @@ function render() {
   // la matrice n'est plus un espace mais une disposition des tâches : on migre un ancien état sauvegardé
   if (state.view === 'matrix') { state.view = 'tasks'; tasksSpaceCfg().layout = 'matrix'; }
   if (state.view !== 'objectives') obFicheFerme();
-  if (state.view === 'home') { isMobile() ? renderHomeMobile() : renderHomeSpace(); }
+  document.body.classList.toggle('jt-page', jtOn());
+  if (jtOn()) renderJourTel();
+  else if (state.view === 'home') renderHomeSpace();
   else if (state.view === 'daily') renderDailySpace();
   else if (state.view === 'tasks') renderTasksSpace();
   else if (state.view === 'projects') renderProjectsSpace();
@@ -19683,66 +19727,146 @@ function dayEntries(d, styled, opts) {
 }
 
 /* ============================================================
-   ACCUEIL « AUJOURD'HUI » — TÉLÉPHONE
-   Tuiles de synthèse + prochain événement + liste du jour.
-   (Propre au téléphone ; sur ordinateur on retombe sur le mois.)
+   MA JOURNÉE — TÉLÉPHONE (2027-01-02, préfixe jt)
+   ------------------------------------------------------------
+   Une seule page remplace l'accueil et la vue Jour : semaine (ou mois déplié), bulles d'habitudes,
+   puis le jour choisi et lui seul. C'est la vue « day » du téléphone ; jtHeures la rend en grille d'heures.
+   Lignes sans cadre : bande de couleur pour un événement ou une session, rond pour une tâche, heure au-dessus du titre.
    ============================================================ */
-function renderHomeMobile() {
-  const today = new Date(), tk = ymd(today);
-  const retard = overdueTasks();
-  const nTaches = state.tasks.filter(t => t.due === tk && !t.done && catVisible(t.catId)).length;
-  const evToday = state.events.filter(e => e.date === tk && !isAllDayEv(e) && e.start && catVisible(e.catId));
-  const nBlocs = evToday.filter(isBlockEv).length, nEvts = evToday.length - nBlocs;
-  const occs = habitsOn(today), habFaites = occs.filter(x => habitIsDone(x.habit.id, tk, x.time)).length;
-  const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+let jtMois = false, jtHeures = false, jtDebut = false, jtVu = '';
+const jtOn = () => isMobile() && !FEN && !window.WIDGET_MODE && state.view === 'day' && !jtHeures;
+// couleurs telles que choisies, jamais retouchées
+const jtColEv = e => { const p = e.projectId ? projById(e.projectId) : null, c = !p && e.catId ? catById(e.catId) : null; return (p ? p.color : c ? catColor(c) : e.color) || PALETTE[0]; };
+// tâche → événement ou session où elle est rangée
+function jtLiens() {
+  const m = new Map();
+  linkStore().forEach(p => { const a = splitRef(p[0]), b = splitRef(p[1]), e = a[0] === 'events' ? a : b, t = a[0] === 'events' ? b : a; if (e[0] === 'events' && t[0] === 'tasks' && !m.has(t[1])) { const x = evFind(e[1]); if (x) m.set(t[1], x); } });
+  return m;
+}
+const jtColT = (t, ev) => ev ? jtColEv(ev) : catById(t.catId) || (t.projectId && projById(t.projectId)) ? taskColor(t) : 'var(--text-faint)';
+const jtCase = (t, col, js) => `<span class="task-check jt-c ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${col};background:${t.done ? col : 'none'};--jc:${t.done && /^#[0-9a-f]{6}$/i.test(col) ? inkOn(col) : '#fff'}" role="checkbox" tabindex="0" aria-checked="${!!t.done}" aria-label="${esc(t.title || 'Sans titre')}" onclick="${js}">${t.cancelled ? '✕' : ''}</span>`;
+const jtPlus = t => t.prio === 'high' && !t.done ? 'priorité haute' : '';
+const jtHeure = l => { const x = l.filter(Boolean).join(' · '); return x ? `<span class="jt-h">${x}</span>` : ''; };
 
-  const hlog = (typeof healthLogFor === 'function' ? healthLogFor(tk) : null) || {};
-  const healthNoted = hlog.moodVal != null || !!hlog.mood || hlog.energy != null || hlog.sleepHours != null
-    || !!hlog.bedTime || !!hlog.wakeTime || !!hlog.note || (Array.isArray(hlog.signals) && hlog.signals.length);
-  const cyc = (typeof cyclePeriodMessage === 'function') ? cyclePeriodMessage() : null;
+function jtTache(t, col, sous) {
+  const h = sous ? '' : t.dueTime ? t.dueTime + (t.dueEnd ? ' – ' + t.dueEnd : '') : '', haut = jtHeure([h, jtPlus(t)]);
+  return `<div class="ag-item task jt-r ${sous ? 'jt-s' : ''} ${haut ? 'jt-2' : ''} ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" data-task="${t.id}" onclick="openEdit('task','${t.id}',event)">
+    <span class="jt-g">${jtCase(t, col, `toggleTask('${t.id}',event)`)}</span>
+    <span class="jt-b">${haut}<span class="jt-t">${iconOf(t, 'tasks', 15)}${repIco(t)}<span class="ag-title">${esc(t.title || 'Sans titre')}${cancelTag(t)}</span>${rapIco(t, true)}</span></span></div>`;
+}
+function jtEvent(e, d) {
+  const col = jtColEv(e), jour = isAllDayEv(e) || !e.start, l = evLinkedTasks(e), cle = 'jt:' + e.id, ouvert = !plie(cle), tr = jour ? null : evTravel(e);
+  const h = !jour ? e.start + (e.end ? ' – ' + e.end : '') : evEnd(e) > evStart(e) ? `Du ${fmtDateShort(evStart(e))} au ${fmtDateShort(evEnd(e))}` : 'Toute la journée';
+  const dep = tr && tr.before ? `<span class="jt-h">Départ ${tr.depStr}${tr.depPrevDay ? ' (la veille)' : ''}</span>` : '';
+  return `<div class="jt-e"><i class="jt-bar" style="background:${col}"></i><div class="jt-b">
+    <div class="jt-eh" onclick="openEdit('event','${e.id}',event)">${jtHeure([h])}<div class="jt-t">${l.length ? `<button class="jt-v" aria-expanded="${ouvert}" aria-label="${ouvert ? 'Replier' : 'Déplier'} les tâches de ${esc(e.title)}" onclick="event.stopPropagation();plier('${cle}')">${ICON_CHEV}</button>` : ''}${iconOf(e, 'events', 15, { surFond: false })}${repIco(e)}<span class="ag-title">${esc(e.title || 'Sans titre')}</span>${rapIco(e, true)}${l.length ? `<em>${l.filter(t => t.done).length} sur ${l.length}</em>` : ''}</div>${dep}</div>
+    ${ouvert ? l.map(t => jtTache(t, col, true)).join('') : ''}</div></div>`;
+}
+function jtListe(d) {
+  const ev = eventsOn(d), pris = new Set(ev.flatMap(e => evLinkedTasks(e).map(t => t.id))), liens = jtLiens(), l = [];
+  ev.forEach(e => l.push([isAllDayEv(e) || !e.start ? '0' : '2' + e.start, jtEvent(e, d)]));
+  tasksOn(d).forEach(t => { if (!pris.has(t.id)) l.push([t.dueTime ? '2' + t.dueTime : '1', jtTache(t, jtColT(t, liens.get(t.id)))]); });
+  return l.sort((a, b) => a[0].localeCompare(b[0])).map(x => x[1]).join('');
+}
+function jtHabits(d) {
+  const k = ymd(d), l = habitsOn(d); if (!l.length) return '';
+  return `<div class="jt-hab" role="group" aria-label="Habitudes">${l.map(o => {
+    const h = o.habit, ok = habitIsDone(h.id, k, o.time), col = h.color || '#c9c6c0', encre = ok ? (/^#[0-9a-f]{6}$/i.test(col) ? inkOn(col) : '#fff') : dotOf(h.iconColor || col), plus = l.filter(x => x.habit === h).length > 1;
+    const ic = h.icon && ICON_LIB[h.icon] ? iconSvg(h.icon, 19, encre, true) : h.icon && /[^\x00-\x7F]/.test(h.icon) ? esc(h.icon) : ok ? '✓' : '';
+    return `<button aria-pressed="${ok}" onclick="toggleHabitDone('${h.id}','${k}','${o.time}',event)"><span class="jt-o" style="border-color:${col};background:${ok ? col : 'none'};color:${encre}">${ic}${ok && ic !== '✓' ? '<i>✓</i>' : ''}</span><span>${esc(h.name)}${plus ? ' ' + o.time : ''}</span></button>`; }).join('')}</div>`;
+}
+function jtCal() {
+  const sel = ymd(cursor), auj = ymd(new Date()), m = cursor.getMonth();
+  const debut = startOfWeek(jtMois ? new Date(cursor.getFullYear(), m, 1) : cursor), jours = [];
+  for (let i = 0; i < 7 || (jtMois && (i % 7 || addDays(debut, i).getMonth() === m)); i++) jours.push(addDays(debut, i));
+  return `<div class="jt-cal cal-swipe ${jtMois ? 'mois' : ''}">${jours.slice(0, 7).map(d => `<small>${DOW_SHORT[d.getDay()]}</small>`).join('')}${jours.map(d => {
+    const k = ymd(d), we = [0, 6].includes(d.getDay());
+    return `<button class="${k === sel ? 'sel' : ''} ${k === auj ? 'auj' : ''} ${jtMois && d.getMonth() !== m ? 'hors' : we ? 'we' : ''}" aria-pressed="${k === sel}" aria-label="${DOW_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}" onclick="jtJour('${k}')"><b>${d.getDate()}</b><i class="${eventsOn(d).length || tasksOn(d).length ? '' : 'v'}"></i></button>`; }).join('')}</div>
+    <button class="jt-p" aria-expanded="${jtMois}" aria-label="${jtMois ? 'Revenir à la semaine' : 'Déplier le mois'}" onclick="jtDeplier()"><i></i></button>`;
+}
+function jtJour(k) { if (swipeSuppressClick) return; cursor = parseYmd(k); render(); }
+function jtDeplier() { jtMois = !jtMois; render(); const b = canvas.querySelector('.jt-p'); if (b) b.focus({ preventScroll: true }); }
+const jtSante = k => { const l = healthLogFor(k) || {}; return { l, note: l.moodVal != null || !!l.mood || l.energy != null || l.sleepHours != null || !!l.bedTime || !!l.wakeTime || !!l.note || !!(Array.isArray(l.signals) && l.signals.length) }; };
 
-  /* Haut de page sur UNE ligne (maquette C, 2026-12-30) : la date, puis une icône + un nombre par information.
-     Tâches et événements ouvrent leur écran ; retard, habitudes et santé déplient un panneau juste dessous (hsOuvert, un seul à la fois). */
-  if ((hsOuvert === 'retard' && !retard.length) || (hsOuvert === 'hab' && !occs.length)) hsOuvert = null;
-  const ico = (d, n, titre, clic, cle, cls) => `<button class="hm-i ${cls || ''}" title="${titre}" aria-label="${titre}" ${cle ? `aria-expanded="${hsOuvert === cle}"` : ''} onclick="${cle ? `hsVoir('${cle}')` : clic}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>${n}</button>`;
-  const icones = [
-    retard.length ? ico('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16h.01"/>', retard.length, pl(retard.length, 'tâche') + ' en retard', '', 'retard', 'late') : '',
-    ico('<circle cx="12" cy="12" r="8.500"/><path d="M8.5 12.5l2.500 2.500 4.500-5.500"/>', nTaches, pl(nTaches, 'tâche') + " aujourd'hui", "openSpace('tasks')"),
-    ico('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', evToday.length, pl(nEvts, 'événement') + (nBlocs ? ' et ' + pl(nBlocs, 'session') : ''), `goToDay('${tk}')`),
-    occs.length ? ico('<path d="M5 11V9.500a3.500 3.500 0 0 1 3.500-3.500H19M16 3l3 3-3 3M19 13v1.500a3.500 3.500 0 0 1-3.500 3.500H5M8 21l-3-3 3-3"/>', habFaites + '/' + occs.length, 'Habitudes du jour : ' + habFaites + ' sur ' + occs.length, '', 'hab') : '',
-    ico('<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.600 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>', healthNoted ? '' : '<i class="hm-pt"></i>', healthNoted ? 'Santé : journée notée' : 'Santé : journée à noter', '', 'sante')
-  ].join('');
+function renderJourTel() {
+  const tk = ymd(new Date()), k = ymd(cursor), auj = k === tk, retard = overdueTasks(), vieux = canvas.querySelector('.jt-hab'), x = vieux && jtVu === k ? vieux.scrollLeft : 0;
+  if (hsOuvert === 'retard' && (!retard.length || !auj)) hsOuvert = null;
+  let pan = '', tard = '';
+  if (hsOuvert === 'sante') {
+    const s = jtSante(tk), cyc = cyclePeriodMessage();
+    pan = `<div class="hm-pan">${cyc ? `<button class="hm-cyc" onclick="openSpace('health')">${esc(cyc.text)}</button>` : ''}<div class="ho-chips">
+      <button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">${s.note ? '✓ Journée notée' : '+ Noter ma journée santé'}</button>
+      ${s.l.cycle ? `<button class="ho-chip ho-chip-on" onclick="toggleCycleToday()" title="Retirer : je n’ai pas mes règles aujourd’hui">✓ Règles notées</button>` : `<button class="ho-chip" onclick="toggleCycleToday()">Règles aujourd’hui ?</button>`}</div></div>`;
+  }
+  if (auj && retard.length) tard = `<button class="jt-tard" aria-expanded="${hsOuvert === 'retard'}" onclick="hsVoir('retard')">${ICON_CHEV}${retard.length} en retard</button>${hsOuvert === 'retard' ? `<div class="hm-pan late">${retard.slice().sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5).map(t => `<button class="hm-t" onclick="openPage('tasks','${t.id}')"><span>${esc(t.title || 'Sans titre')}</span><small>${esc(fmtDateShort(t.due))}</small></button>`).join('')}
+      <div class="hm-pb"><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button>${retard.length > 5 ? `<button class="hm-plus" onclick="openSpace('tasks')">Voir les ${retard.length}</button>` : ''}</div></div>` : ''}`;
+  const liste = jtListe(cursor), pr = projectsOn(cursor), po = plie('jt+projets');
+  canvas.innerHTML = `<div class="jt">${jtCal()}${pan}${jtHabits(cursor)}${tard}
+    <div class="ho-list jt-l">${liste || '<div class="jt-0">Rien ce jour-là. Touche <b>+</b> pour ajouter.</div>'}</div>
+    ${pr.length ? `<button class="jt-pl" aria-expanded="${po}" onclick="plier('jt+projets')">${ICON_CHEV}Projets en cours <small>${pr.length}</small></button>${po ? pr.map(p => `<div class="jt-e" onclick="openPage('projects','${p.id}')"><i class="jt-bar" style="background:${p.color || '#eae8e4'}"></i><div class="jt-b"><div class="jt-t">${iconOf(p, 'projects', 15)}<span class="ag-title">${esc(p.name)}</span></div></div></div>`).join('') : ''}` : ''}
+    ${auj ? inboxBlockHtml() : ''}</div>`;
+  const hab = canvas.querySelector('.jt-hab'); if (hab) hab.scrollLeft = x;
+  if (jtVu !== k) { if (jtVu) canvas.scrollTop = 0; jtVu = k; }
+}
+/* barre du haut : le jour en grand, le mois (qui ouvre le menu), puis le jour de la semaine */
+function jtTitre(p) {
+  const d = cursor, k = ymd(d), a = new Date(), jr = DOW_LONG[d.getDay()].toLowerCase(), dit = k === ymd(a) ? "Aujourd'hui" : k === ymd(addDays(a, 1)) ? 'Demain' : k === ymd(addDays(a, -1)) ? 'Hier' : '';
+  const sous = dit ? [`${dit}, ${jr}`, dit] : [cap1(jr)], mois = cap1(MONTHS[d.getMonth()]) + (d.getFullYear() !== a.getFullYear() ? ' ' + d.getFullYear() : '');
+  const mettre = s => { const t = `<b class="jt-n">${d.getDate()}</b><span class="jt-m"><span>${mois}${TS_CHEV}</span><small>${s}</small></span>`; if (p._jt !== t || !p.firstElementChild) { p.innerHTML = t; p._jt = t; } };
+  mettre(sous[0]); const q = p.querySelector('.jt-m small'); if (sous[1] && q.scrollWidth > q.clientWidth) mettre(sous[1]);
+  p.setAttribute('title', 'Changer de vue ou de date'); p.setAttribute('aria-haspopup', 'menu');
+  const c = $('tbCoeur'), n = jtSante(ymd(a)).note; c.setAttribute('aria-expanded', hsOuvert === 'sante'); c.setAttribute('aria-label', n ? 'Santé : journée notée' : 'Santé : journée à noter'); c.classList.toggle('a-noter', !n);
+}
+const JT_VUES = { sem: 'Semaine', mois: 'Mois', year: 'Année', heures: 'Heures du jour', month: 'Mois détaillé', agenda: 'Liste à venir' };
+function jtAller(v) {
+  if (v === 'sem' || v === 'mois') { jtMois = v === 'mois'; jtHeures = false; state.view = 'day'; }
+  else if (v === 'heures') { jtHeures = true; lastGridKey = null; state.view = 'day'; }
+  else state.view = v;
+  save(); render();
+}
+const jtVueCle = () => state.view !== 'day' ? state.view : jtHeures ? 'heures' : jtMois ? 'mois' : 'sem';
+function jtMenu(b, suite) {
+  const ico = k => tbIco(TB_VUES.find(x => x[0] === k)[2]), it = (value, k) => ({ value, label: JT_VUES[value], icon: ico(k) }), act = (value, label, p) => ({ value, label, action: true, icon: tbIco(p) });
+  const loin = ymd(cursor) !== ymd(new Date()), calP = TB_VUES[1][2];
+  const g = suite ? [{ label: 'Autres vues', items: [it('heures', 'day'), it('month', 'month'), it('agenda', 'agenda')] }]
+    : [{ items: [it('sem', 'day'), it('mois', 'month'), it('year', 'year')] }, { items: [...(loin ? [act('auj', "Revenir à aujourd'hui", '<path d="M176 128L80 224l96 96M96 224h208a112 112 0 010 224h-48"/>')] : []), act('date', 'Aller à une date', calP), act('suite', 'Autres vues', '<path d="M96 160h320M96 256h320M96 352h320"/>')] }];
+  if (!suite && state.view === 'day' && jtHeures) g.push({ items: [act('larges', state.telHeuresLarges ? 'Resserrer les heures' : 'Élargir les heures', '<path d="M256 96v320M176 176l80-80 80 80M176 336l80 80 80-80"/>')] });
+  openStyledMenu(b, g, jtVueCle(), v => {
+    if (v === 'larges') telHeures();
+    else if (v === 'auj') { cursor = new Date(); render(); }
+    else if (v === 'date') setTimeout(tbAller, 0);
+    else if (v === 'suite') setTimeout(() => jtMenu(b, true), 0);
+    else jtAller(v);
+  });
+}
+Object.assign(window, { jtJour, jtDeplier, jtMenu });
 
-  let pan = '';
-  if (hsOuvert === 'retard') pan = `<div class="hm-pan late">${retard.slice().sort((a, b) => a.due.localeCompare(b.due)).slice(0, 5).map(t => `<button class="hm-t" onclick="openPage('tasks','${t.id}')"><span>${esc(t.title || 'Sans titre')}</span><small>${esc(fmtDateShort(t.due))}</small></button>`).join('')}
-      <div class="hm-pb"><button class="overdue-btn" onclick="rescheduleOverdue()">Tout reporter à aujourd'hui</button>${retard.length > 5 ? `<button class="hm-plus" onclick="openSpace('tasks')">Voir les ${retard.length}</button>` : ''}</div></div>`;
-  else if (hsOuvert === 'hab') pan = `<div class="hm-pan">${homeHabitDots(today, tk)}</div>`;
-  else if (hsOuvert === 'sante') pan = `<div class="hm-pan">${cyc ? `<button class="hm-cyc" onclick="openSpace('health')">${esc(cyc.text)}</button>` : ''}<div class="ho-chips">
-      <button class="ho-chip ho-chip-health" onclick="openHealthDay('${tk}')">${healthNoted ? '\u2713 Journée notée' : '+ Noter ma journée santé'}</button>
-      ${hlog.cycle ? `<button class="ho-chip ho-chip-on" onclick="toggleCycleToday()" title="Retirer : je n\u2019ai pas mes règles aujourd\u2019hui">\u2713 Règles notées</button>` : `<button class="ho-chip" onclick="toggleCycleToday()">Règles aujourd\u2019hui ?</button>`}</div></div>`;
-
-  let html = `<div class="home">
-    <div class="hm-l"><button class="hm-d" onclick="goToDay('${tk}')" title="Ouvrir la journée">${DOW_SHORT[today.getDay()].replace(/^./, x => x.toUpperCase())}. ${today.getDate()} ${MONTHS_SHORT[today.getMonth()]}</button><div class="hm-is">${icones}</div></div>
-    ${pan}`;
-
-  // L'encadré « prochain événement » a été retiré de l'accueil mobile le 2026-12-27 :
-  // le déroulé complet de la journée juste en dessous montre déjà les événements à venir.
-
-  // Le planning du jour est remonté juste après les compteurs (demandé le 2026-12-27 :
-  // on ne devait plus scroller longtemps avant de le voir). L'ajout rapide + la boîte de
-  // réception passent EN DESSOUS de la liste.
-  const entrees = dayEntries(today, true, { skipHabits: true });
-  html += entrees.length
-    ? `<div class="ag-items ho-list">${entrees.map(e => e.html).join('')}</div>`
-    : `<div class="mm-empty">Rien de prévu aujourd'hui. Touche <b>+</b> pour ajouter.</div>`;
-
-  // La saisie rapide (« Ajouter vite ») n'est plus posée sur la page : elle s'ouvre avec le
-  // bouton + flottant (openQuickAdd), demandé le 2026-12-27. Reste la boîte de réception.
-  html += inboxBlockHtml();
-
-  html += `</div>`;
-  canvas.innerHTML = html;
-  wireItemDrag();
+/* ---- Tâches au téléphone : des groupes qui se plient, une tâche par ligne, sans cadre ni nom de session ---- */
+function jtTacheLigne(t, cfg, cmp, liens, n = 0) {
+  const lp = cfg.listProps, p = t.projectId ? projById(t.projectId) : null, c = catById(t.catId), enf = lp.sub ? subtasksOf(t.id).filter(x => !x.done || tsMontre(cfg).includes('done')).sort(cmp) : [], ferme = subCollapsed(t.id), nom = esc(t.title || 'Sans titre');
+  const txt = [lp.project && p && !n ? esc(p.name) : '', lp.cat && c && !n ? esc(c.name) : '', lp.prio ? 'priorité ' + PRIO_LABEL[t.prio || 'med'].toLowerCase() : jtPlus(t), ...tsPlus(lp, '').filter(k => !(n && k === 'parent')).map(k => tsValeur(t, k).replace(/<[^>]*>/g, '').trim())].filter(Boolean);
+  const date = lp.due && t.due ? `<button class="jt-d" title="Changer la date" onclick="dtpTache('${t.id}',this,event)">${esc(fmtDateShort(t.due))}${t.dueTime ? ' · ' + t.dueTime : ''}</button>` : '', haut = date || txt.length ? `<span class="jt-h">${[date, ...txt].filter(Boolean).join(' · ')}</span>` : '';
+  const perso = kbCustomCellsHtml(t, { cardProps: lp, groupBy: '' });
+  return `<div class="tsk-l jt-r ${haut ? 'jt-2' : ''} ${t.done ? 'fait done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="--d:0;margin-left:${n * 36}px"><span class="jt-g">${jtCase(t, jtColT(t, liens.get(t.id)), `cocheLigne('${t.id}',this,event)`)}</span>
+    <span class="jt-b">${haut}<span class="jt-t">${enf.length ? `<button class="jt-v" aria-expanded="${!ferme}" aria-label="${ferme ? 'Déplier' : 'Replier'} ${nom}" onclick="toggleSubtasks('${t.id}',event)">${ICON_CHEV}</button>` : ''}<button class="tsk-t" onclick="openPage('tasks','${t.id}')">${iconOf(t, 'tasks', 15)}${repIco(t)}<span class="ag-title">${nom}${cancelTag(t)}</span></button></span>${perso ? `<span class="jt-x">${perso}</span>` : ''}</span>
+    ${t.due || t.done ? '' : `<button class="et-b jt-q" title="Choisir une date" aria-label="Choisir la date de ${nom}" onclick="dtpTache('${t.id}',this,event)">${rgSvg(TS_ICO.montrer)}</button>`}</div>${ferme ? '' : enf.map(x => jtTacheLigne(x, cfg, cmp, liens, n + 1)).join('')}`;
+}
+function jtTachesHtml(list, cfg, cmp) {
+  const fin = ymd(addDays(startOfWeek(new Date()), 13)), m = tsMontre(cfg), g = {}, liens = jtLiens();
+  topLevelTasks(list).forEach(t => { let k = tsMoment(t); if (k === 'later' && t.due <= fin) k = 'next'; (g[k] = g[k] || []).push(t); });
+  if (cfg.filter === 'active') delete g.today;   // celles du jour sont dans la page Agenda
+  const noms = [['late', 'En retard'], ['today', "Aujourd'hui"], ['week', 'Cette semaine'], ['next', 'La semaine prochaine'], ['later', 'Plus tard'], ['nodate', 'Sans date'], ['done', 'Terminées']];
+  return noms.filter(x => g[x[0]]).map(([k, nom]) => { const cle = 'jt:g:' + k, on = !plie(cle);
+    return `<section class="jt-sec"><div class="jt-st ${k === 'late' ? 'late' : ''}"><button class="jt-pl" aria-expanded="${on}" onclick="plier('${cle}')">${ICON_CHEV}${nom} <small>${g[k].length}</small></button>${k === 'late' && on ? '<button class="jt-rep" onclick="rescheduleOverdue()">Reporter à aujourd\'hui</button>' : ''}</div>${on ? g[k].map(t => jtTacheLigne(t, cfg, cmp, liens)).join('') : ''}</section>`; }).join('')
+    || `<div class="jt-0">${fltCount(fltEnsureTree(cfg)) ? 'Aucune tâche ne correspond à tes filtres.' : "Rien d'autre à faire. Les tâches d'aujourd'hui sont dans Agenda."}</div>`;
+}
+// le téléphone garde ses propres réglages des tâches ; les vues enregistrées restent communes avec l'ordinateur
+let jtPc = null, jtVues = null;
+function jtCfg() {
+  const pc = state.tasksSpace, t = state.tasksSpaceTel || (state.tasksSpaceTel = { groupBy: 'due', filter: 'active', listProps: { prio: false, project: false, cat: false, due: true, sub: true } });
+  if (jtPc === pc && t.savedViews !== jtVues) pc.savedViews = t.savedViews; else t.savedViews = pc.savedViews;
+  jtPc = pc; jtVues = pc.savedViews;
+  return t;
 }
 
 /* ============================================================
@@ -19983,28 +20107,6 @@ function habitChip(occ, k) {
    + icône, sans le nom (gain de place), un tap pour cocher/décocher. Elles remplacent la bulle
    « N habitudes à cocher » ET les habitudes de la liste « Aujourd'hui ». Le nom reste en
    infobulle. Pleine = faite, contour clair = à faire. */
-function homeHabitDots(d, k) {
-  const occs = habitsOn(d);
-  if (!occs.length) return '';
-  const dots = occs.map(occ => {
-    const h = occ.habit, done = habitIsDone(h.id, k, occ.time);
-    const raw = h.color || '#c9c6c0', border = dotOf(raw);
-    const bg = done ? border : lighten(raw);
-    // Couleur de l'icône : BLANC quand la pastille est pleine (faite), sinon la couleur forte de
-    // l'habitude. (Avant, iconOf la dessinait toujours dans la couleur de l'habitude → invisible
-    // sur une pastille cochée du même ton.) Repli texte pour une éventuelle ancienne icône emoji.
-    const icColor = done ? '#ffffff' : border;
-    let ic = '';
-    if (h.icon && ICON_LIB[h.icon]) ic = iconSvg(h.icon, 17, done ? icColor : (h.iconColor ? dotOf(h.iconColor) : icColor), true);
-    else if (h.icon && /[^\x00-\x7F]/.test(h.icon)) ic = `<span class="ho-habdot-emo">${esc(h.icon)}</span>`;
-    return `<button class="ho-habdot ${done ? 'done' : ''}" style="background:${bg};border-color:${border}"
-      onclick="toggleHabitDone('${h.id}','${k}','${occ.time}',event)" aria-pressed="${done}"
-      title="${esc(h.name)}${occ.time ? ' · ' + occ.time : ''} — ${done ? 'fait, clique pour décocher' : 'clique pour marquer fait'}">
-      <span class="ho-habdot-ic">${ic}</span>${done ? '<span class="ho-habdot-chk">\u2713</span>' : ''}</button>`;
-  }).join('');
-  return `<div class="ho-habdots">${dots}</div>`;
-}
-
 /* ============================================================
    ESPACE HABITUDES — séries (streaks) + vue de la semaine
    ============================================================ */
@@ -21080,7 +21182,11 @@ function tasksSpaceCfg() {
   if (!state.tasksSpace.filters) state.tasksSpace.filters = [];
   if (!state.tasksSpace.savedViews) state.tasksSpace.savedViews = [];
   if (!state.tasksSpace.kbColWidths) state.tasksSpace.kbColWidths = {};
-  return state.tasksSpace;
+  if (!isMobile() || FEN) return state.tasksSpace;
+  const t = jtCfg();
+  ['cardProps', 'kbHidden', 'kbColWidths'].forEach(k => { if (!t[k]) t[k] = JSON.parse(JSON.stringify(state.tasksSpace[k])); });
+  if (!t.layout) t.layout = 'list'; if (!t.filters) t.filters = [];
+  return t;
 }
 const PRIO_LABEL = { high: 'Haute', med: 'Moyenne', low: 'Basse', none: 'Aucune' };
 // couleurs par défaut ; les couleurs réellement affichées passent par prioCol() ci-dessous,
@@ -23105,6 +23211,7 @@ function renderTasksSpace() {
   }
 
   const jour = tsEstJour(cfg);
+  if (!pc && !jour && lay === 'list' && cfg.groupBy === 'due') { canvas.innerHTML = html + `<div class="jt jt-ts">${jtTachesHtml(list, cfg, cmp)}</div></div>`; return; }
   if (!groups.length && !((jour || lay === 'fil') && !fltCount(fltEnsureTree(cfg)) && montre.join() !== 'done')) {
     poser(`<div class="space-empty">${fltCount(fltEnsureTree(cfg)) ? 'Aucune tâche ne correspond à tes filtres.' : ({ choix: 'Rien à montrer avec ces choix.', today: "Rien à faire aujourd'hui.", upcoming: 'Rien de prévu pour la suite.', nodate: 'Toutes tes tâches ont une date.', done: 'Aucune tâche terminée pour le moment.' })[cfg.filter] || "Rien ici pour l'instant."}${fltCount(fltEnsureTree(cfg)) ? videBtn('Effacer les filtres', "videFiltres('tasks')") : ['choix', 'today', 'upcoming', 'nodate', 'done'].includes(cfg.filter) ? videBtn('Voir tout ce qui est à faire', 'videTaches()') : videBtn('Ajouter une tâche', 'tsAjouter(true)')}</div>`, 'tsk-cadre');
     return;
@@ -23294,8 +23401,8 @@ Object.assign(TB_PLEIN, {
 });
 /* Barre du bas (téléphone) : quatre onglets au choix (state.onglets), puis « Plus », toujours là.
    On les change dans « Plus » › Modifier. La corbeille n'est pas une page : elle reste dans « Plus ». */
-const TB_DEPART = ['home', 'cal', 'tasks', 'notes'];
-const TB_TOUT = [['home', 'Accueil'], ['cal', 'Agenda'], ['tasks', 'Tâches'], ['notes', 'Notes'], ['projects', 'Projets'], ['habits', 'Habitudes'], ['objectives', 'Objectifs'], ['timeclock', 'Heures'], ['health', 'Santé'], ['korean', 'Langues'],
+const TB_DEPART = ['cal', 'tasks', 'notes'];
+const TB_TOUT = [['cal', 'Agenda'], ['tasks', 'Tâches'], ['notes', 'Notes'], ['projects', 'Projets'], ['habits', 'Habitudes'], ['objectives', 'Objectifs'], ['timeclock', 'Heures'], ['health', 'Santé'], ['korean', 'Langues'],
   ['bilan', 'Bilan'], ['crm', 'CRM'], ['mail', 'Mails'], ['daily', 'Widgets'], ['tags', 'Étiquettes'], ['trash', 'Corbeille']];
 const tbSvg = (tab, n = 22, plein) => plein && TB_PLEIN[tab]
   ? `<svg viewBox="0 0 512 512" width="${n}" height="${n}" fill="currentColor" aria-hidden="true">${TB_PLEIN[tab]}</svg>`
@@ -23313,10 +23420,10 @@ function goTab(tab) {
 }
 window.goTab = goTab;
 const tbNom = k => k === 'timeclock' && tcData().name ? tcData().name : TB_TOUT.find(x => x[0] === k)[1];
-// quatre onglets valables et tous différents, quoi que dise l'enregistrement
+// trois ou quatre onglets valables et tous différents, quoi que dise l'enregistrement
 function tbOnglets() {
   const ok = k => k !== 'trash' && TB_TOUT.some(x => x[0] === k), l = [...new Set((Array.isArray(state.onglets) ? state.onglets : []).filter(ok))].slice(0, 4);
-  [...TB_DEPART, ...TB_TOUT.map(x => x[0])].forEach(k => { if (l.length < 4 && ok(k) && !l.includes(k)) l.push(k); });
+  [...TB_DEPART, ...TB_TOUT.map(x => x[0])].forEach(k => { if (l.length < 3 && ok(k) && !l.includes(k)) l.push(k); });
   return l;
 }
 let tbEd = false, tbPris = null;   // « Modifier » ouvert ; section touchée en premier
@@ -23333,6 +23440,7 @@ function renderMoreTabs() {
   $('moreGrid').innerHTML = TB_TOUT.filter(([k]) => !bas.includes(k)).map(([k]) => tbEd
     ? `<button type="button" data-k="${k}" class="${k === t ? 'pris' : t && bas.includes(t) ? 'vise' : ''}" aria-pressed="${k === t}" ${k === 'trash' ? 'disabled' : ''} onclick="tbToucher('${k}')">${tbSvg(k, 24)}<span>${esc(tbNom(k))}</span></button>`
     : `<button type="button" data-k="${k}" class="${k === cur ? 'on' : ''}" onclick="goTab('${k}')" ${k === cur ? 'aria-current="page"' : ''}>${tbSvg(k, 24)}<span>${esc(tbNom(k))}</span></button>`).join('')
+    + (!tbEd ? `<button type="button" class="more-regl" onclick="closeModals();openSettings()">Réglages</button>` : t && !bas.includes(t) && bas.length < 4 ? `<button type="button" class="more-depart" onclick="tbNombre('${t}')">Ajouter ${esc(tbNom(t))} en plus</button>` : t && bas.includes(t) && bas.length > 3 ? `<button type="button" class="more-depart" onclick="tbNombre('${t}')">Retirer ${esc(tbNom(t))} de la barre</button>` : '')
     + (tbEd && bas.join() !== TB_DEPART.join() ? '<button type="button" class="more-depart" onclick="tbRemettre()">Remettre les onglets du début</button>' : '');
 }
 function tbModifier() { tbEd = !tbEd; tbPris = null; renderMoreTabs(); renderTabbar(); }
@@ -23348,6 +23456,8 @@ function tbToucher(k) {
   renderMoreTabs(); renderTabbar();
   const b = document.querySelector(`#tabbar [data-tab="${k}"], #moreGrid [data-k="${k}"]`); if (b) b.focus({ preventScroll: true });
 }
+function tbNombre(k) { const l = tbOnglets(); state.onglets = l.includes(k) ? l.filter(x => x !== k) : [...l, k]; tbPris = null; save(); renderMoreTabs(); renderTabbar(); $('moreModif').focus({ preventScroll: true }); }
+window.tbNombre = tbNombre;
 function tbRemettre() { state.onglets = TB_DEPART.slice(); tbPris = null; save(); renderMoreTabs(); renderTabbar(); $('moreModif').focus({ preventScroll: true }); }
 Object.assign(window, { tbModifier, tbToucher, tbRemettre });
 function renderTabbar() {
@@ -37230,7 +37340,7 @@ function quickAddAt(dateStr, hour) {
   $('fEnd').value = String((hour+1)%24).padStart(2,'0')+':00';
 }
 window.quickAddAt = quickAddAt;
-function goToDay(dateStr) { cursor = parseYmd(dateStr); state.view = 'day'; save(); render(); }
+function goToDay(dateStr) { cursor = parseYmd(dateStr); jtHeures = false; state.view = 'day'; save(); render(); }
 window.goToDay = goToDay;
 
 /* ============================================================
@@ -37680,6 +37790,7 @@ function handleLaunchAction() {
   if (go === 'today' || go === "aujourd'hui" || go === 'cal') { cursor = new Date(); state.view = lastCalView || 'month'; save(); render(); return; }
   const target = GO_ALIAS[go] || go;
   // 3) une vue du calendrier
+  if (isMobile() && ['month', 'day'].includes(target)) { cursor = new Date(); jtAller(target === 'month' ? 'mois' : 'sem'); return; }
   if (GO_CAL_VIEWS.includes(target)) { cursor = new Date(); state.view = target; lastCalView = target; save(); render(); return; }
   // 4) n'importe quelle section de la barre latérale
   if (isSpaceView(target)) { state.view = target; if (target === 'notes') notesOpenFolder = null; goAccueil(target); save(); render(); return; }
@@ -38068,6 +38179,11 @@ window.renderBackupBox = renderBackupBox;
    NAVIGATION
    ============================================================ */
 function navigate(dir) {
+  if (jtOn()) {   // glisser la semaine ou le mois
+    if (!jtMois) cursor = addDays(cursor, 7 * dir);
+    else { const a = new Date(), m = new Date(cursor.getFullYear(), cursor.getMonth() + dir, 1); cursor = m.getFullYear() === a.getFullYear() && m.getMonth() === a.getMonth() ? a : m; }
+    render(); return;
+  }
   if (state.view === 'year') cursor = new Date(cursor.getFullYear()+dir, cursor.getFullYear()+dir === new Date().getFullYear() ? new Date().getMonth() : 0, 1);
   else if (state.view === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth()+dir, 1);
   else if (state.view === 'week') cursor = addDays(cursor, 7*dir);
