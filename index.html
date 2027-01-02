@@ -1538,6 +1538,16 @@
   /* onglet « Mes widgets du jour » (téléphone) */
   .daily-space { padding: 10px 14px calc(80px + env(safe-area-inset-bottom)); }
   .ds-head { margin: 4px 2px 14px; }
+  .wg-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .wg-mod, .wg-ret { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--accent); font: 600 var(--t-corps) var(--font-sans); cursor: pointer; }
+  .wg-ret { display: inline-flex; align-items: center; gap: 2px; margin-left: -8px; font-weight: 500; } .wg-page h1 { margin: 2px 2px 14px; } .wg-page .dw { padding: 16px; } .wg-aide { margin: 0 2px 12px; font-size: var(--t-call); color: var(--text-soft); }
+  .wg-h.ed { position: sticky; top: 0; z-index: 6; margin: 0 0 6px; padding: 0 2px; background: var(--bg); } body:has(.wg-h.ed) #fab { display: none; } .daily-space:has(.wg-h) { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .wgg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .wg-c { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 134px; padding: 14px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); font-family: var(--font-sans); text-align: left; overflow-wrap: anywhere; } button.wg-c { cursor: pointer; } button.wg-c:active { background: var(--surface-2); } .wg-c > svg { flex: none; width: 23px; height: 23px; color: var(--accent); }
+  .wg-n { margin-top: 9px; font-size: var(--t-call); color: var(--text-soft); } .wg-c b { margin-top: 2px; font-size: var(--t-corps); font-weight: 600; line-height: 1.3; } .wg-c small { margin-top: 2px; font-size: var(--t-note); line-height: 1.35; color: var(--text-soft); } .wg-c b, .wg-c small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wgg.ed .wg-c { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .wg-c.tire { z-index: 5; box-shadow: 0 10px 26px #0003; cursor: grabbing; }
+  .wg-o { position: absolute; top: 1px; right: 1px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; touch-action: manipulation; } .wg-o i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); } .wg-o svg { width: 16px; height: 16px; }
+  .wg-mq { margin: 24px 2px 4px; font-size: var(--t-corps); font-weight: 600; } .wg-r { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font: 400 var(--t-corps) var(--font-sans); text-align: left; cursor: pointer; } .wg-r span { flex: 1; min-width: 0; } .wg-r svg { flex: none; color: var(--text-soft); } .wg-r svg:last-child { color: var(--accent); } .daily-space .wg-r ~ .dw-add { margin-top: 16px; }
+  @media (max-width: 640px) { .wgg { grid-template-columns: 1fr 1fr; } }
   .ds-title { font-size: var(--t-t1b); font-weight: 700; letter-spacing: -.01em; }
   .ds-sub { font-size: var(--t-call); color: var(--text-faint); margin-top: 2px; }
   .dw { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -18394,6 +18404,7 @@ function posApres() {
 }
 // onglet déjà ouvert, touché une deuxième fois : haut de page, puis accueil des notes
 function posOngletRetouche() {
+  if (state.view === 'daily' && wgOuvert) { wgFermer(); return; }
   if (jtOn()) { jtMois = false; cursor = new Date(); render(); canvas.scrollTo({ top: 0, behavior: doux() }); return; }
   if (['week', 'days', 'day'].includes(state.view)) { lastGridKey = null; render(); return; }
   if (state.view === 'notes' && notesOpenFolder && canvas.scrollTop < 8) { openNotesFolder(null); return; }
@@ -19219,6 +19230,7 @@ function render() {
   // la matrice n'est plus un espace mais une disposition des tâches : on migre un ancien état sauvegardé
   if (state.view === 'matrix') { state.view = 'tasks'; tasksSpaceCfg().layout = 'matrix'; }
   if (state.view !== 'objectives') obFicheFerme();
+  if (state.view !== 'daily') wgQuitter();
   document.body.classList.toggle('jt-page', jtOn());
   if (jtOn()) renderJourTel();
   else if (state.view === 'home') renderHomeSpace();
@@ -22417,7 +22429,7 @@ function metIco(code, jour, t) {
     : k === 'b' ? nuage(-4) + '<path stroke="var(--met-n)" stroke-width="1.9" d="M6 18.500h12M8 22h8"/>' : k === 'g' ? nuage(-4) + bas('M8 18.500v.01M12 21.500v.01M16 18.500v.01') : k === 'o' ? nuage(-4) + '<path fill="var(--met-s)" d="M13 14.500l-4 5h2.600l-1 4 4.400-5.500h-2.700z"/>' : nuage(-4) + bas('M8 18l-1 3M12.500 18l-1 3M17 18l-1 3');
   return `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke-linecap="round" aria-hidden="true">${x}</svg>`;
 }
-const metDessine = () => $$('.met').forEach(e => { e.outerHTML = hwMeteo(); });
+const metDessine = () => { $$('.met').forEach(e => { e.outerHTML = hwMeteo(); }); if (document.querySelector('.wgg') && !wgMod) { const y = canvas.scrollTop; renderDailySpace(); canvas.scrollTop = y; } };
 async function metCharger(force) {
   const c = metCfg(), m = metLire(); if (!c.nom || metEnCours || (!force && ((m && m.d.daily.uv_index_max && Date.now() - m.t < MET_FRAIS) || Date.now() - metEchec < 5 * 60000))) return;
   metEnCours = true; const k = c.lat + ',' + c.lon;
@@ -22430,8 +22442,8 @@ async function metCharger(force) {
   metEnCours = false; metDessine();
 }
 function metReessayer() { metEchec = 0; metCharger(true); metDessine(); }
-setInterval(() => { if (!document.hidden && document.querySelector('.met')) metCharger(); }, 5 * 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.querySelector('.met')) metCharger(); });
+setInterval(() => { if (!document.hidden && document.querySelector('.met, .wgg')) metCharger(); }, 5 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.querySelector('.met, .wgg')) metCharger(); });
 // indice UV le plus haut de la journée, arrondi comme on l'annonce d'habitude ; à partir de 3 : crème solaire (seuil de l'OMS, demande de Clémence)
 const metAuj = d => Math.max(0, d.daily.time.indexOf(new Date(Date.now() + (d.utc_offset_seconds || 0) * 1000).toISOString().slice(0, 10)));
 const metUv = (d, n) => { const u = (d.daily.uv_index_max || [])[n]; return typeof u === 'number' ? Math.round(u) : null; };
@@ -23173,24 +23185,89 @@ function renderHomeSpace() {
    pour les consulter d'un coup sur le téléphone (le rituel du matin). Même rendu
    (hwNoteFeed via homeW), donc rien à maintenir en double.
    ============================================================ */
-function renderDailySpace() {
-  const keys = dayAsideKeys();
-  const today = new Date();
-  const dateTxt = `${DOW_LONG[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
-  let html = `<div class="space daily-space">
-    <div class="ds-head">
-      <div class="ds-title">Mes widgets du jour</div>
-      <div class="ds-sub">${dateTxt.charAt(0).toUpperCase() + dateTxt.slice(1)}</div>
-    </div>`;
-  if (!keys.length) {
-    html += `<div class="mm-empty">Aucun widget pour l'instant.<br>Ajoute ceux de ton choix ci-dessous.</div>`;
-  } else {
-    html += keys.map(k => dwCard(k, { eye: true, aside: true })).join('');
-  }
-  html += `<button class="hw-cta dw-add" onclick="dayAddWidgetMenu(event)">＋ Widget</button>`;
-  html += `</div>`;
-  canvas.innerHTML = html;
+/* ---- Widgets du téléphone en grille (préfixe wg, 2027-01-02, maquette validée par Clémence) ----
+   Une carte par widget avec l'essentiel ; on la touche, le vrai widget s'ouvre en page entière (retour : « Widgets » ou
+   le bouton retour du téléphone). Liste et ordre propres au téléphone : state.home.tel. Absente au départ, elle reprend
+   celle de la vue Jour ; elle n'est enregistrée qu'au premier changement. */
+let wgOuvert = null, wgMod = false, wgPos = 0, wgTire = null;
+const WG_ICO = { meteo: '<path d="M400 240c-8.890-89.540-71-144-144-144-69 0-113.440 48.200-128 96-60 6-112 43.590-112 112 0 66 54 112 120 112h260c55 0 100-27.440 100-88 0-59.820-53-85.760-96-88z"/>',
+  horoscope: '<path d="M160 136c0-30.620 4.510-61.610 16-88C99.570 81.270 48 159.320 48 248c0 119.290 96.710 216 216 216 88.680 0 166.730-51.570 200-128-26.390 11.490-57.380 16-88 16-119.290 0-216-96.710-216-216z"/>',
+  zodiac: '<path d="M480 208H308L256 48l-52 160H32l140 96-54 160 138-100 138 100-54-160z"/>', humandesign: '<path d="M256 48l80 96H176zM256 200l72 72-72 72-72-72zM256 344v120M176 464h160"/>' };
+const wgIco = k => WG_ICO[k] ? tbIco(WG_ICO[k]) : tbSvg(k === 'bientot' ? 'cal' : TB_ICO[k] ? k : 'daily', 20);
+function wgListe() {
+  const c = homeCfg(), l = Array.isArray(c.tel) ? c.tel : (j => j.includes('meteo') ? j : ['meteo', ...j])([...dayAsideKeys()]);
+  return [...new Set(l)].filter(k => k !== 'focus' && homeW(k));
 }
+const wgTous = () => [...HOME_ORDER_DEFAUT, ...(homeCfg().feeds || []).map(f => 'feed:' + f.id)].filter(k => k !== 'focus' && homeW(k));
+function wgPoser(l) { homeCfg().tel = l; save(); renderDailySpace(); }
+// [l'essentiel, une petite ligne] : du texte simple, jamais de HTML
+function wgResume(k) {
+  const note = (titre, mots) => { const n = noteByTitle(titre); if (!n) return ['Pas encore de note']; const t = mots || texteExtrait(n.body, 70), d = n.updated ? new Date(n.updated) : null;
+    return [t || (/<img/i.test(n.body || '') ? 'Une image' : 'Pas encore écrit'), t && d && ymd(d) !== ymd(new Date()) ? `Du ${d.getDate()} ${MONTHS[d.getMonth()].toLowerCase()}` : '']; };
+  try {
+    if (k.startsWith('feed:')) return note(homeW(k).feed.note);
+    if (k === 'horoscope') return note('Horoscope du jour', hwResHoro(k));
+    if (k === 'zodiac') { const b = document.createElement('div'); b.innerHTML = hwZodiac(); const o = b.querySelector('option[selected]'), p = hwResHoro(k); return o ? [o.textContent.trim(), p] : [p]; }
+    if (k === 'meteo') { const m = metLire(); if (!m) return [metCfg().nom ? (metEchec ? 'Pas de réponse' : 'Chargement…') : 'Choisis ta ville']; const u = metUv(m.d, metAuj(m.d)); return [djResume(k).replace(/, UV \d+$/, ''), u === null ? '' : `UV ${u}, ${u >= 3 ? 'crème conseillée' : 'pas de crème'}`]; }
+    if (k === 'bientot') { const x = btProche()[0]; return x ? [x.nom, btDans(x.n)] : ['Rien de prévu']; }
+    if (k === 'korean') { if (!COURS) { if (COURS === null && !COURS_LOADING && !COURS_ERR) setTimeout(loadCours, 0); return [COURS_ERR ? 'Cours indisponible' : 'Chargement…']; } const n = koNextLecon(); return n ? [n.titre, `Semaine ${n.semaine}, ${n.bilan ? 'bilan' : 'jour ' + n.jour}`] : ['Leçons à jour']; }
+    if (k === 'humandesign') { const g = hdToday().sun; return [HD_GATE_NAMES[g.gate] || 'Le transit du jour', `Soleil, porte ${g.gate}`]; }
+    if (k === 'notes') { const l = (state.notes || []).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)); return l.length ? [l[0].title || 'Sans titre', `${l.length} note${l.length > 1 ? 's' : ''}`] : ['Aucune note']; }
+    if (k === 'bilan') { const m = bilanData().groups.reduce((s, g) => s + g.total, 0); return m ? [fmtMinutes(m, true), 'de temps planifié'] : ['Rien à résumer']; }
+    return [djResume(k)];
+  } catch (e) { return ['']; }
+}
+function renderDailySpace() {
+  if (wgTire) return;   // une carte est au bout du doigt : rien ne se redessine dessous
+  if (wgOuvert && !homeW(wgOuvert)) wgOuvert = null;
+  const chev = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  if (wgOuvert) {
+    const w = homeW(wgOuvert);
+    canvas.innerHTML = `<div class="space daily-space wg-page"><button type="button" class="wg-ret" onclick="wgFermer()">${chev}Widgets</button><h1 class="ds-title">${esc(w.label)}</h1><section class="dw"><div class="dw-body">${w.body()}</div></section></div>`;
+    return;
+  }
+  const l = wgListe(), masq = wgTous().filter(k => !l.includes(k)), t = new Date(), date = `${DOW_LONG[t.getDay()]} ${t.getDate()} ${MONTHS[t.getMonth()].toLowerCase()}`;
+  const carte = k => { const r = wgResume(k), nom = esc(homeW(k).label), dans = `${wgIco(k)}<span class="wg-n">${nom}</span>${r[0] ? `<b>${esc(r[0])}</b>` : ''}${r[1] ? `<small>${esc(r[1])}</small>` : ''}`;
+    return wgMod ? `<div class="wg-c" data-wg="${k}">${dans}<button type="button" class="wg-o" onclick="wgMasquer('${k}')" aria-label="Masquer ${nom}"><i>${tbIco('<path d="M400 256H112"/>')}</i></button></div>` : `<button type="button" class="wg-c" data-wg="${k}" onclick="wgOuvrir('${k}')">${dans}</button>`; };
+  canvas.innerHTML = `<div class="space daily-space"><div class="ds-head wg-h ${wgMod ? 'ed' : ''}"><div class="ds-title">${date.charAt(0).toUpperCase() + date.slice(1)}</div><button type="button" class="wg-mod" onclick="wgModifier()">${wgMod ? 'Terminé' : 'Modifier'}</button></div>
+    ${wgMod && l.length > 1 ? '<p class="wg-aide">Garde le doigt sur une carte, puis glisse-la.</p>' : ''}
+    ${l.length ? `<div class="wgg ${wgMod ? 'ed' : ''}">${l.map(carte).join('')}</div>` : `<div class="mm-empty">Aucun widget affiché.${wgMod ? '' : '<br>Touche « Modifier » pour en ajouter.'}</div>`}
+    ${wgMod ? `<div class="wg-mq">${masq.length ? 'Masqués' : ''}</div>${masq.map(k => `<button type="button" class="wg-r" onclick="wgAjouter('${k}')" aria-label="Afficher ${esc(homeW(k).label)}">${wgIco(k)}<span>${esc(homeW(k).label)}</span>${tbIco('<path d="M256 112v288M400 256H112"/>')}</button>`).join('')}<button type="button" class="hw-cta dw-add" onclick="wgNouveau()">Nouveau widget-note</button>` : ''}</div>`;
+  if (l.includes('meteo')) setTimeout(metCharger, 0);
+}
+function wgOuvrir(k) { wgPos = canvas.scrollTop; wgOuvert = k; if (isMobile()) history.pushState({ wg: 1 }, ''); renderDailySpace(); canvas.scrollTop = 0; }
+function wgGrille() { wgOuvert = null; renderDailySpace(); canvas.scrollTop = wgPos; }
+function wgFermer() { if (history.state && history.state.wg) history.back(); else wgGrille(); }
+// on quitte la page Widgets par un onglet : l'étape ajoutée pour le bouton retour s'en va aussi
+function wgQuitter() { wgMod = false; if (wgOuvert) { wgOuvert = null; if (history.state && history.state.wg) history.back(); } }
+window.addEventListener('popstate', () => {
+  if (!wgOuvert || state.view !== 'daily') return;
+  if (document.querySelector('.overlay.show')) { history.pushState({ wg: 1 }, ''); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return; }   // une fiche est ouverte par-dessus : le retour la ferme d'abord
+  wgGrille();
+});
+function wgModifier() { wgMod = !wgMod; renderDailySpace(); }
+function wgMasquer(k) { wgPoser(wgListe().filter(x => x !== k)); }
+function wgAjouter(k) { wgPoser([...wgListe(), k]); }
+async function wgNouveau() { const nom = await askPrompt('Nom du widget\nCe sera aussi le titre de la note que ta routine réécrira chaque matin.', '', 'Créer'); if (!nom) return; const l = wgListe(), k = homeAddFeed(nom); if (k) wgPoser([...l, k]); }
+/* Déplacer : la souris prend la carte tout de suite, le doigt après un court appui (sinon il fait défiler la page) */
+document.addEventListener('pointerdown', e => {
+  const c = wgMod && !wgTire && e.isPrimary && !e.button && e.target.closest && e.target.closest('.wgg.ed .wg-c'); if (!c || e.target.closest('.wg-o')) return;
+  const id = e.pointerId, r = c.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, doigt = e.pointerType !== 'mouse'; let x = e.clientX, y = e.clientY, attente = 0, defile = 0;
+  const poser = () => { c.style.transform = ''; const z = c.getBoundingClientRect(); c.style.transform = `translate(${x - dx - z.left}px,${y - dy - z.top}px) scale(1.03)`; };
+  const viser = () => { const g = c.parentNode, o = [...g.children].find(z => { if (z === c) return false; const q = z.getBoundingClientRect(); return x > q.left && x < q.right && y > q.top && y < q.bottom; });
+    if (o) { const a = [...g.children]; g.insertBefore(c, a.indexOf(c) < a.indexOf(o) ? o.nextSibling : o); } poser(); };
+  const prendre = () => { attente = 0; wgTire = c; tirer = null; c.classList.add('tire'); poser();
+    defile = setInterval(() => { const q = canvas.getBoundingClientRect(), v = y < q.top + 70 ? -9 : y > innerHeight - 130 ? 9 : 0; if (!v) return; const a = canvas.scrollTop; canvas.scrollTop += v; if (canvas.scrollTop !== a) viser(); }, 16); };
+  const bouge = ev => { if (ev.pointerId !== id) return; if (attente) { if (Math.hypot(ev.clientX - x, ev.clientY - y) > 8) fin(); return; } x = ev.clientX; y = ev.clientY; if (wgTire) viser(); };
+  const tenir = ev => { if (wgTire && ev.cancelable) ev.preventDefault(); };
+  const fin = ev => { if (ev && ev.pointerId !== id) return; clearTimeout(attente); clearInterval(defile);
+    ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => document.removeEventListener(n, i ? fin : bouge)); document.removeEventListener('touchmove', tenir);
+    if (wgTire !== c) return; const l = c.isConnected ? [...c.parentNode.children].map(z => z.dataset.wg) : null; wgTire = null; if (l) wgPoser(l); else if (state.view === 'daily') renderDailySpace(); };
+  document.addEventListener('pointermove', bouge); document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin); document.addEventListener('touchmove', tenir, { passive: false });
+  if (doigt) attente = setTimeout(prendre, 180); else { e.preventDefault(); prendre(); }
+});
+document.addEventListener('contextmenu', e => { if (wgMod && e.target.closest && e.target.closest('.wgg')) e.preventDefault(); });
+Object.assign(window, { wgOuvrir, wgFermer, wgModifier, wgMasquer, wgAjouter, wgNouveau });
 
 /* ---------- Matrice d'Eisenhower : 4 cadrans = 4 niveaux de priorité, glisser change la priorité ---------- */
 const EZ_QUADS = [
