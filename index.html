@@ -5529,6 +5529,7 @@
   .dj-rien { font-size: var(--t-call); color: var(--text-soft); padding-left: 60px; }
   .dj-ad { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
   .dj-ad .dj-e { padding: 6px 12px; font-size: var(--t-call); }
+  .hw-jr { margin: 2px 4px 10px; } .hw-jr .dragging { opacity: .5; } .hw-jr-l { flex: 1 0 100%; } .hw-jr-l > .dj-e { display: inline-block; max-width: 100%; }
   @media (max-width: 1000px) { .dj-f.day-split { grid-template-columns: minmax(0, 1fr) minmax(230px, 270px); gap: 20px; } .dj-g.day-split { grid-template-columns: 220px minmax(0, 1fr); } }
   /* Tâches > Préparer ma semaine (préfixe pw) */
   .pw-nav { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: var(--t-corps); font-weight: 600; }
@@ -19358,7 +19359,7 @@ const TRAIN_ICO = '<svg class="trav-ico" viewBox="0 0 24 24" width="11" height="
 function eventsOn(d) {
   const k = ymd(d);
   return state.events.filter(e => catVisible(e.catId) && evStart(e) <= k && k <= evEnd(e))
-    .sort((a,b) => (a.start||'').localeCompare(b.start||''));
+    .sort((a,b) => isAllDayEv(b) - isAllDayEv(a) || (a.start||'').localeCompare(b.start||''));   // les journées entières d'abord, même si une ancienne heure leur reste
 }
 // grille horaire : seulement les événements d'un seul jour qui ont un créneau
 function timedEventsOn(d) {
@@ -22192,9 +22193,12 @@ function hwFocus() {
     return tete + hwEmpty(auj ? "Rien d'urgent aujourd'hui. Profites-en !" : 'Rien de prévu ce jour-là.', auj ? 'Planifier ma journée' : 'Ajouter une tâche', 'homePlanDay()');
 
   let h = tete;
-  if (evs.length) h += `<div class="hw-tl">` + evs.map(e => {
+  // journées entières : en pastilles au-dessus des heures, comme dans « Le fil » ; leurs tâches liées restent dessous
+  const entiers = evs.filter(isAllDayEv), heures = evs.filter(e => !isAllDayEv(e));
+  if (entiers.length) h += `<div class="dj-ad hw-jr">${entiers.map(e => { const c = eventChecklistBlockHtml(e, true), p = `<div class="dj-e" style="${eventLook(e).style}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" title="Toute la journée. Glisse vers un autre jour pour déplacer" onclick="openEdit('event','${e.id}',event)">${iconOf(e, 'events', 14)} ${esc(e.title || 'Sans titre')}</div>`; return c ? `<div class="hw-jr-l">${p}${c}</div>` : p; }).join('')}</div>`;
+  if (heures.length) h += `<div class="hw-tl">` + heures.map(e => {
     const look = eventLook(e);
-    const heure = isAllDayEv(e) ? 'journée' : `${e.start || ''}${e.end ? ' – ' + e.end : ''}`;
+    const heure = `${e.start || ''}${e.end ? ' – ' + e.end : ''}`;
     return `<div class="hw-tl-row" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" title="Glisse vers un autre jour pour déplacer" onclick="openEdit('event','${e.id}',event)">
       <span class="hw-tl-time">${esc(heure)}</span>
       <span class="hw-tl-chip" style="${look.style}">${iconOf(e, 'events', 13)}<span class="hw-tl-name">${esc(e.title)}</span></span>
