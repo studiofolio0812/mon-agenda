@@ -1339,6 +1339,7 @@
   /* météo */
   .met { --met-s: #f0ae1c; --met-n: #a3b1c2; --met-p: #3a86d0; --met-l: #8f9cc4; display: grid; gap: 12px; }
   .met-t { display: flex; align-items: center; gap: 10px; } .met-t svg { flex: none; } .met-t strong { font-size: 32px; line-height: 1; font-weight: 600; } .met-t > span { min-width: 0; font-size: var(--t-corps); font-weight: 500; line-height: 1.35; } .met-t small { display: block; font-size: var(--t-note); font-weight: 400; color: var(--text-soft); }
+  .met-u { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: var(--t-corps); } .met-u b { font-weight: 600; } .met-u span { font-size: var(--t-call); color: var(--text-soft); } .met-u.creme span { font-weight: 600; color: inherit; } .met.ciel .met-u span { color: inherit; }
   .met-h { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; font-size: var(--t-note); color: var(--text-soft); } .met-h > div { min-width: 0; } .met-h span { white-space: nowrap; } .met-h svg { display: block; margin: 5px auto; } .met-h b { display: block; color: var(--text); font-weight: 600; font-size: var(--t-corps); font-variant-numeric: tabular-nums; } .met-h i { display: block; min-height: 17px; font-style: normal; color: color-mix(in srgb, var(--met-p) 78%, var(--text)); white-space: nowrap; }
   .met-s > div { display: grid; grid-template-columns: 36px 24px 28px 1fr 30px; align-items: center; gap: 7px; padding: 3px 0; font-size: var(--t-call); font-variant-numeric: tabular-nums; } .met-s i { font-style: normal; text-align: right; color: var(--text-soft); } .met-s b { text-align: right; font-weight: 600; }
   .met-s em { position: relative; height: 5px; border-radius: 9px; background: var(--surface-2); } .met-s em::before { content: ''; position: absolute; inset: 0 var(--b) 0 var(--a); min-width: 5px; border-radius: 9px; background: linear-gradient(90deg, #7fb6e6, #9fd0b4, #f4cf6a); }
@@ -20878,7 +20879,7 @@ function djResume(key) {
   if (key === 'health') { const g = healthLogFor(ymd(auj)) || {}; return g.moodVal != null || g.mood || g.energy != null || g.sleepHours != null || g.note ? 'Journée notée' : 'À remplir'; }
   if (key === 'projects') { const n = (state.projects || []).filter(p => projStatut(p) !== 'fini').length; return n + ' en cours'; }
   if (key === 'horoscope' || key === 'zodiac') return hwResHoro(key);
-  if (key === 'meteo') { const m = metLire(); return m ? `${Math.round(m.d.current.temperature_2m)}°, ${metQuoi(m.d.current.weather_code)[1].toLowerCase()}` : ''; }
+  if (key === 'meteo') { const m = metLire(); return m ? `${Math.round(m.d.current.temperature_2m)}°, ${metQuoi(m.d.current.weather_code)[1].toLowerCase()}${metUv(m.d, metAuj(m.d)) === null ? '' : ', UV ' + metUv(m.d, metAuj(m.d))}` : ''; }
   if (key === 'bientot') { const x = btProche()[0]; return x ? `${x.nom}, ${btDans(x.n)}` : ''; }
   return '';
 }
@@ -22418,10 +22419,10 @@ function metIco(code, jour, t) {
 }
 const metDessine = () => $$('.met').forEach(e => { e.outerHTML = hwMeteo(); });
 async function metCharger(force) {
-  const c = metCfg(), m = metLire(); if (!c.nom || metEnCours || (!force && ((m && Date.now() - m.t < MET_FRAIS) || Date.now() - metEchec < 5 * 60000))) return;
+  const c = metCfg(), m = metLire(); if (!c.nom || metEnCours || (!force && ((m && m.d.daily.uv_index_max && Date.now() - m.t < MET_FRAIS) || Date.now() - metEchec < 5 * 60000))) return;
   metEnCours = true; const k = c.lat + ',' + c.lon;
   try {
-    const q = new URLSearchParams({ latitude: c.lat, longitude: c.lon, current: 'temperature_2m,weather_code,is_day', hourly: 'temperature_2m,weather_code,precipitation_probability,is_day', daily: 'weather_code,temperature_2m_max,temperature_2m_min', timezone: 'auto', forecast_days: 7 });
+    const q = new URLSearchParams({ latitude: c.lat, longitude: c.lon, current: 'temperature_2m,weather_code,is_day', hourly: 'temperature_2m,weather_code,precipitation_probability,is_day', daily: 'weather_code,temperature_2m_max,temperature_2m_min,uv_index_max', timezone: 'auto', forecast_days: 7 });
     const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000), rep = await fetch('https://api.open-meteo.com/v1/forecast?' + q, { signal: ctl.signal }).finally(() => clearTimeout(stop));
     const d = rep.ok ? await rep.json() : null; if (!d || !d.current || !d.hourly || !d.daily) throw new Error('meteo');
     metEchec = 0; try { localStorage.setItem(MET_KEY, JSON.stringify({ k, t: Date.now(), d })); } catch (e) {}
@@ -22431,6 +22432,10 @@ async function metCharger(force) {
 function metReessayer() { metEchec = 0; metCharger(true); metDessine(); }
 setInterval(() => { if (!document.hidden && document.querySelector('.met')) metCharger(); }, 5 * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && document.querySelector('.met')) metCharger(); });
+// indice UV le plus haut de la journée, arrondi comme on l'annonce d'habitude ; à partir de 3 : crème solaire (seuil de l'OMS, demande de Clémence)
+const metAuj = d => Math.max(0, d.daily.time.indexOf(new Date(Date.now() + (d.utc_offset_seconds || 0) * 1000).toISOString().slice(0, 10)));
+const metUv = (d, n) => { const u = (d.daily.uv_index_max || [])[n]; return typeof u === 'number' ? Math.round(u) : null; };
+function metUvHtml(d) { const u = metUv(d, metAuj(d)); return u === null ? '' : `<div class="met-u ${u >= 3 ? 'creme' : ''}"><b>Indice UV ${u}</b><span>${u >= 3 ? 'Crème solaire conseillée' : 'Pas besoin de crème'}</span></div>`; }
 function hwMeteo() {
   const c = metCfg();
   if (!c.nom || metCherche) return metVilleHtml();
@@ -22442,10 +22447,10 @@ function hwMeteo() {
   const vieux = Date.now() - m.t > 2 * 3600000, maint = vieux ? { t: H.temperature_2m[i], c: H.weather_code[i], j: H.is_day[i] } : { t: a.temperature_2m, c: a.weather_code, j: a.is_day }, mq = metQuoi(maint.c);
   const heures = () => `<div class="met-h">${[0, 1, 2, 3, 4, 5].filter(n => H.time[i + n]).map(n => { const p = H.precipitation_probability[i + n], x = n ? { t: H.temperature_2m[i + n], c: H.weather_code[i + n], j: H.is_day[i + n] } : maint; return `<div title="${metQuoi(x.c)[1]}${p >= 10 ? ', pluie ' + p + ' %' : ''}"><span>${n ? +H.time[i + n].slice(11, 13) + ' h' : 'Maint.'}</span>${metIco(x.c, x.j, 25)}<b>${T(x.t)}</b><i>${p >= 10 ? p + ' %' : ''}</i></div>`; }).join('')}</div>`;
   const semaine = () => { const min = Math.min(...J.temperature_2m_min.slice(j)), max = Math.max(...J.temperature_2m_max.slice(j)), e = Math.max(1, max - min);
-    return `<div class="met-s">${J.time.slice(j).map((x, n) => { const y = j + n, bas = J.temperature_2m_min[y], haut = J.temperature_2m_max[y], jn = DOW_LONG[parseYmd(x).getDay()].slice(0, 3); return `<div title="${metQuoi(J.weather_code[y])[1]}"><span>${n ? jn[0].toUpperCase() + jn.slice(1) + '.' : 'Auj.'}</span>${metIco(J.weather_code[y], 1, 22)}<i>${T(bas)}</i><em style="--a:${((bas - min) / e * 100).toFixed(1)}%;--b:${((max - haut) / e * 100).toFixed(1)}%"></em><b>${T(haut)}</b></div>`; }).join('')}</div>`; };
+    return `<div class="met-s">${J.time.slice(j).map((x, n) => { const y = j + n, bas = J.temperature_2m_min[y], haut = J.temperature_2m_max[y], jn = DOW_LONG[parseYmd(x).getDay()].slice(0, 3); return `<div title="${metQuoi(J.weather_code[y])[1]}${metUv(d, y) === null ? '' : ', indice UV ' + metUv(d, y)}"><span>${n ? jn[0].toUpperCase() + jn.slice(1) + '.' : 'Auj.'}</span>${metIco(J.weather_code[y], 1, 22)}<i>${T(bas)}</i><em style="--a:${((bas - min) / e * 100).toFixed(1)}%;--b:${((max - haut) / e * 100).toFixed(1)}%"></em><b>${T(haut)}</b></div>`; }).join('')}</div>`; };
   const ciel = c.ciel ? ' ciel ciel-' + (maint.j ? mq[2] : mq[2] === 'clair' ? 'nuit' : mq[2]) : '';
   return `<div class="met${ciel}"><div class="met-t">${metIco(maint.c, maint.j, 46)}<strong>${T(maint.t)}</strong><span>${mq[1]}<small>Entre ${T(J.temperature_2m_min[j])} et ${T(J.temperature_2m_max[j])}</small></span></div>
-    ${c.sem ? semaine() : heures()}
+    ${metUvHtml(d)}${c.sem ? semaine() : heures()}
     <div class="met-b"><div class="wk-by" role="group" aria-label="Météo à afficher"><button type="button" class="${c.sem ? '' : 'on'}" aria-pressed="${!c.sem}" onclick="metVue(0)">Heures</button><button type="button" class="${c.sem ? 'on' : ''}" aria-pressed="${!!c.sem}" onclick="metVue(1)">Semaine</button></div><button type="button" class="met-v" onclick="metMenu(this)" title="Changer de ville ou de fond"><span>${esc(c.nom)}</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
     <a class="met-o" href="https://open-meteo.com/" target="_blank" rel="noopener">${metEchec ? "Mise à jour impossible, prévisions de " + new Date(m.t).toTimeString().slice(0, 5) : 'Données Open-Meteo'}</a></div>`;
 }
