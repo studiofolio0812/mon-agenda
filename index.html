@@ -6284,6 +6284,17 @@
   .an-j button.auj { background: var(--accent); color: #fff; font-weight: 600; }
   /* Ma journée et Tâches au téléphone (préfixe jt) : ni cadre ni séparateur */
   .tb-coeur { display: none; }
+  :is(.jt-tard, .jt-pl, .jt-v) svg { flex: none; width: 15px; height: 15px; color: var(--text-soft); transition: transform .15s; } :is(.jt-tard, .jt-pl, .jt-v)[aria-expanded="true"] svg { transform: rotate(90deg); }
+  .jt-l { padding-top: 4px; }
+  .jt-e { display: flex; gap: 12px; padding: 9px 0; } .jt-e > .jt-bar { flex: none; width: 5px; margin: 1px 9px 1px 10px; border-radius: 3px; } .jt-b { flex: 1; min-width: 0; display: block; }
+  .jt-l .ag-item.jt-r, .tsk-l.jt-r { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; min-height: 44px; padding: 9px 0; border: 0; border-radius: 0; background: none; } .ag-item.jt-r > .ag-swipe-fg { align-items: flex-start; gap: 12px; padding: 9px 0; }
+  .jt-g { flex: none; display: flex; justify-content: center; width: 24px; } .jt-2 .jt-g { padding-top: 8px; }
+  .jt-r .task-check.jt-c { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-width: 2px; border-radius: 50%; } .jt-r .task-check.jt-c::before { content: ''; position: absolute; inset: -12px; } .jt-r .task-check.jt-c.done::after { color: var(--jc); font-size: 13px; }
+  .jt-h { display: block; font-size: 14px; line-height: 1.35; color: var(--text-soft); } .jt-t { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 1.35; color: var(--text); } .jt-t .ag-title { flex: 0 1 auto; min-width: 0; font-weight: 500; white-space: normal; overflow: visible; overflow-wrap: anywhere; } .jt-t em { margin-left: auto; flex: none; font-size: 14px; font-style: normal; color: var(--text-soft); }
+  .jt-r.done .ag-title { font-weight: 400; } .tsk-l.jt-r.done .ag-title { text-decoration: line-through; color: var(--text-faint); }
+  .jt-v { position: relative; flex: none; display: grid; place-items: center; width: 18px; height: 22px; margin-left: -3px; padding: 0; border: 0; background: none; } .jt-v::after { content: ''; position: absolute; inset: -11px -12px; }
+  .jt-l .ag-item.jt-s { min-height: 40px; padding: 7px 0; } .jt-eh + .jt-s { margin-top: 4px; } .jt-s .jt-t { font-size: 15px; } .jt-s .ag-swipe-fg { padding: 7px 0; }
+  .jt-r .tsk-t { flex: 0 1 auto; padding: 0; font-size: 16px; } .jt-d { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; } .jt-d::after { content: ''; position: absolute; inset: -10px -8px -4px; } .jt-q { flex: none; margin: -7px 0; opacity: .55; } .jt-x { display: flex; flex-wrap: wrap; gap: 4px; }
   @media (max-width: 640px) {
     .jt { padding: 0 18px 30px; }
     body.jt-page .toolbar .tb-logo { display: none; } body.jt-page .toolbar .period-title { padding-left: 8px; line-height: 1.2; overflow: hidden; }
@@ -6304,21 +6315,26 @@
     .jt-o { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid; border-radius: 50%; font-size: 18px; } .jt-o > i { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--text); color: var(--surface); font: 700 11px/1 var(--font-sans); }
     .jt-tard, .jt-pl { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 600 16px var(--font-sans); } .jt-pl small { font-size: 14px; font-weight: 400; color: var(--text-soft); }
     .jt-tard { font-size: 15px; } .jt-tard, .jt-st.late .jt-pl { color: #b4544f; } html[data-theme="dark"] :is(.jt-tard, .jt-st.late .jt-pl) { color: #e59a94; }
-    :is(.jt-tard, .jt-pl, .jt-v) svg { flex: none; width: 15px; height: 15px; color: var(--text-soft); transition: transform .15s; } :is(.jt-tard, .jt-pl, .jt-v)[aria-expanded="true"] svg { transform: rotate(90deg); }
-    .jt-l { padding-top: 4px; }
-    .jt-e { display: flex; gap: 12px; padding: 9px 0; } .jt-e > .jt-bar { flex: none; width: 5px; margin: 1px 9px 1px 10px; border-radius: 3px; } .jt-b { flex: 1; min-width: 0; display: block; }
-    .jt-l .ag-item.jt-r, .tsk-l.jt-r { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; min-height: 44px; padding: 9px 0; border: 0; border-radius: 0; background: none; } .ag-item.jt-r > .ag-swipe-fg { align-items: flex-start; gap: 12px; padding: 9px 0; }
-    .jt-g { flex: none; display: flex; justify-content: center; width: 24px; } .jt-2 .jt-g { padding-top: 8px; }
-    .jt-r .task-check.jt-c { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-width: 2px; border-radius: 50%; } .jt-r .task-check.jt-c::before { content: ''; position: absolute; inset: -12px; } .jt-r .task-check.jt-c.done::after { color: var(--jc); font-size: 13px; }
-    .jt-h { display: block; font-size: 14px; line-height: 1.35; color: var(--text-soft); } .jt-t { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 1.35; color: var(--text); } .jt-t .ag-title { flex: 0 1 auto; min-width: 0; font-weight: 500; white-space: normal; overflow: visible; overflow-wrap: anywhere; } .jt-t em { margin-left: auto; flex: none; font-size: 14px; font-style: normal; color: var(--text-soft); }
-    .jt-r.done .ag-title { font-weight: 400; } .tsk-l.jt-r.done .ag-title { text-decoration: line-through; color: var(--text-faint); }
-    .jt-v { position: relative; flex: none; display: grid; place-items: center; width: 18px; height: 22px; margin-left: -3px; padding: 0; border: 0; background: none; } .jt-v::after { content: ''; position: absolute; inset: -11px -12px; }
-    .jt-l .ag-item.jt-s { min-height: 40px; padding: 7px 0; } .jt-eh + .jt-s { margin-top: 4px; } .jt-s .jt-t { font-size: 15px; } .jt-s .ag-swipe-fg { padding: 7px 0; }
     .jt-0 { padding: 26px 0; color: var(--text-soft); font-size: 15px; }
     .jt-sec { padding-bottom: 12px; } .jt-st { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .jt-rep { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-soft); font: 500 14px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
-    .jt-r .tsk-t { flex: 0 1 auto; padding: 0; font-size: 16px; } .jt-d { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; } .jt-d::after { content: ''; position: absolute; inset: -10px -8px -4px; } .jt-q { flex: none; margin: -7px 0; opacity: .55; } .jt-x { display: flex; flex-wrap: wrap; gap: 4px; }
     .more-grid .more-regl { grid-column: 1 / -1; min-height: 44px; }
   }
+  /* Calendrier : événements pleins, sessions à fond léger + bande pleine (--sb), tâches à dérouler */
+  .ev-block .t { font-weight: 600; }
+  .ev-block.is-tblock { padding: 3px 8px 3px 14px; }
+  .ev-block.is-tblock::before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 4px; border-radius: 3px; background: var(--sb); }
+  .is-tblock > .t.cal-t { display: flex; align-items: flex-start; gap: 3px; } .cal-t > span:not(.rap-ic):not(.cal-c) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .cal-c { flex: none; display: grid; place-items: center; width: 18px; height: 1.35em; margin-left: auto; } .cal-c svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 3.4; transform: none !important; } .jt-t .cal-c { width: 22px; } .jt-t .cal-c svg { width: 21px; height: 21px; }
+  .cal-v { position: relative; z-index: 4; flex: none; display: grid; place-items: center; width: 16px; height: 1.35em; margin-left: -4px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ev-ink, var(--ink-soft-on-pastel)); cursor: pointer; } .cal-v::after { content: ''; position: absolute; inset: -5px; } .cal-v svg { width: 13px; height: 13px; transition: transform .15s; } .cal-v[aria-expanded="true"] svg { transform: rotate(90deg); } .cal-v:focus-visible { outline: 2px solid var(--accent); }
+  .ev-block.plie > .evg-list { display: none; }
+  .ev-block.ouv { height: auto !important; min-height: var(--ht); } .ev-block.long { z-index: 8; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); } .tg-day-col:has(.long) .on-tblock { z-index: 9; }
+  .time-grid.is-compact .ev-block.is-tblock { padding: 2px 6px 2px 13px; } .time-grid.is-compact .is-short.ouv { display: block; } .time-grid.is-compact .is-short.ouv > .evg-list { display: flex; }
+  .is-tblock .evg-txt { white-space: normal; overflow-wrap: anywhere; } .is-tblock .evg-item { align-items: flex-start; } .is-tblock .evg-check { margin-top: 1px; } .evg-haut { flex: none; font-weight: 700; }
+  /* Le fil : mêmes lignes que « Ma journée » du téléphone */
+  .dj-fl { font-size: 16px; } .dj-fl .jt-eh, .dj-fl .jt-r { cursor: pointer; border-radius: 10px; } .dj-fl .jt-eh:hover .ag-title, .dj-fl .jt-r:hover .ag-title { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; } .dj-fl .jt-r.done:hover .ag-title { text-decoration: line-through; }
+  .dj-fl .ev-people { font-size: var(--t-call); color: var(--text-soft); }
+  .dj-fl .dj-libre { margin: 2px 0 2px 36px; width: calc(100% - 36px); padding: 6px 10px; border-color: transparent; } .dj-fl .dj-libre:hover { border-color: var(--border-strong); } .dj-fl .dj-libre.drop-hover { border: 2px solid var(--accent); }
+  .dj-m .dj-rien { padding-left: 36px; }
+  .ev-block.long > .ev-resize.bottom { display: none; }
   .tb-vue { display: none; }
   @media (max-width: 640px) {
     .an { padding: 4px 12px 64px; }
@@ -19360,11 +19376,11 @@ function projectsOn(d) {
    Fond : la couleur, éclaircie ; déjà très pâle, elle est gardée telle quelle. Écriture : la couleur de texte choisie ;
    si elle ne se voit pas sur ce fond (blanc sur rose pâle), la couleur du projet ou de l'agenda, sinon l'encre habituelle. */
 const contraste = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-function sessionTeintes(base, txt, op = 26, regle, exact = true) {
+function sessionTeintes(base, txt, op = 17, regle, exact = true) {
   const c = hexRgb(base);
   if (!c) return { fond: lighten(base), ink: txt || 'var(--ink-on-pastel)' };
-  // session : une couleur déjà très pâle reste exacte jusqu'à 26 %, puis s'efface
-  const k = exact && relLum(base) > .7 ? Math.min(1, op / 26) : op / 100;
+  // session : une couleur déjà très pâle reste exacte jusqu'à 17 %, puis s'efface
+  const k = exact && relLum(base) > .7 ? Math.min(1, op / 17) : op / 100;
   // dessous : blanc ; en thème sombre, un réglage choisi s'efface vers le fond sombre et non vers le blanc
   const mur = regle && document.documentElement.dataset.theme === 'dark' ? [33, 32, 28] : [255, 255, 255];
   const fond = k === 1 ? base : '#' + c.map((v, i) => Math.round(v * k + mur[i] * (1 - k)).toString(16).padStart(2, '0')).join('');
@@ -19375,7 +19391,7 @@ function sessionTeintes(base, txt, op = 26, regle, exact = true) {
 const encreSur = fond => contraste(INK_ON_DARK, fond) > contraste('#33312c', fond) ? INK_ON_DARK : 'var(--ink-on-pastel)';
 /* Réglages › Apparence : opacité (0 à 100) et contour des événements, sessions et tâches.
    state.looks[genre] = { op, contour } ; une valeur absente = affichage d'origine. */
-const LOOK_GENRES = [['event', 'Événement', 100], ['session', 'Session', 26], ['task', 'Tâche', 0]];
+const LOOK_GENRES = [['event', 'Événement', 100], ['session', 'Session', 17], ['task', 'Tâche', 0]];
 const lookDe = g => (state.looks && state.looks[g]) || {};
 // contour : la couleur choisie ; si elle est presque blanche, la couleur de texte, pour qu'il se voie
 const contourCol = (base, txt) => hexRgb(base) && relLum(base) > .7 && hexRgb(txt) && relLum(txt) < relLum(base) ? txt : dotOf(base);
@@ -19425,6 +19441,26 @@ function eventLook(e) {
   // --ev-ink : quand une couleur de texte est imposée, l'heure (.ev-h) la suit aussi (au lieu de sa teinte douce)
   const extra = custom ? `;--ev-ink:${custom}` : '';
   return { style: `background:${col};border-left:3px solid ${dotOf(col)};color:${ink}${extra}`, dot: dotOf(col), ink, isProject: false };
+}
+/* Calendrier (grille, mois) : un événement à heure fixe est plein, dans la couleur choisie ; une session a un fond léger et une
+   bande pleine à gauche (--sb) : la couleur choisie ou, si elle est presque blanche, la couleur de texte choisie.
+   Ce qui dure toute la journée garde son apparence (eventLook). */
+const calTxt = e => { const p = e.projectId ? projById(e.projectId) : null, c = !p && e.catId ? catById(e.catId) : null; return (p ? p.textColor : c ? catTextColor(c) : '') || ''; };
+// couleur choisie ; presque blanche, elle ne se voit pas en bande ou en rond : la couleur de texte choisie, sinon un gris
+const calVue = (b, txt) => !hexRgb(b) || relLum(b) <= .7 ? b : hexRgb(txt) && relLum(txt) < relLum(b) ? txt : '#c9c6c0';
+const calBande = e => calVue(jtColEv(e), calTxt(e));
+// petit cercle de progression, dans la couleur de l'écriture qui l'entoure
+function calCercle(l, col) {
+  const n = l.filter(t => t.done).length, c = 2 * Math.PI * 8, dit = `${n} tâche${n > 1 ? 's' : ''} faite${n > 1 ? 's' : ''} sur ${l.length}`;
+  return `<span class="cal-c" role="img" aria-label="${dit}" title="${dit}"${col ? ` style="color:${col}"` : ''}><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" opacity=".28"/>${n ? `<circle cx="11" cy="11" r="8" stroke-dasharray="${(c * n / l.length).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 11 11)"/>` : ''}</svg></span>`;
+}
+// écriture choisie, posée sur le fond de la page : la couleur de texte, sinon la couleur elle-même
+const calEcrit = e => { const b = jtColEv(e), f = document.documentElement.dataset.theme === 'dark' ? '#21201c' : '#ffffff'; return [calTxt(e), b, dotOf(b)].find(x => x && hexRgb(x) && contraste(x, f) >= 1.7) || 'var(--text)'; };
+function calLook(e) {
+  if (isBlockEv(e)) { const l = eventLook(e); return { ...l, style: l.style + ';--sb:' + calBande(e) }; }
+  if (isAllDayEv(e)) return eventLook(e);
+  const b = jtColEv(e), l = lookStyle('event', b, calTxt(e));
+  return { ...l, style: hexRgb(b) && relLum(b) > .7 ? l.style : l.style.replace(/;border-left:3px solid [^;]+/, ''), dot: dotOf(b), isProject: !!e.projectId };
 }
 // couleur d'écriture d'un projet dans le calendrier : celle choisie sur le projet, sinon l'encre auto (foncée)
 const projInk = p => (p && p.textColor) || 'var(--ink-on-pastel)';
@@ -19635,10 +19671,11 @@ window.evAddAgendaTasks = evAddAgendaTasks;
 function eventGridChecklistHtml(e) {
   const tks = evLinkedTasks(e);
   if (!tks.length) return '';
-  return `<div class="evg-list">` + tks.map(t => { const pc = prioCol(t.prio || 'med');
+  const ses = isBlockEv(e) && !isAllDayEv(e);   // session : ronds de sa couleur, la priorité haute est notée « ! »
+  return `<div class="evg-list">` + tks.map(t => { const pc = ses ? calBande(e) : prioCol(t.prio || 'med');
     return `<div class="evg-item ${t.done ? 'done' : ''}">
       <span class="evg-check ${t.done ? 'done' : ''}" style="${t.done ? `background:${pc};border-color:${pc}` : `border-color:${pc}`}" onclick="event.stopPropagation();toggleTask('${t.id}',event)" title="Cocher / décocher"></span>
-      <span class="evg-txt" onclick="event.stopPropagation();openEdit('task','${t.id}',event)">${esc(t.title)}</span></div>`; }).join('') + `</div>`;
+      <span class="evg-txt" onclick="event.stopPropagation();openEdit('task','${t.id}',event)">${esc(t.title)}</span>${ses && t.prio === 'high' && !t.done ? '<span class="evg-haut" title="Priorité haute" role="img" aria-label="Priorité haute">!</span>' : ''}</div>`; }).join('') + `</div>`;
 }
 // bloc sous un événement dans les listes (agenda / accueil-jour mobile) : ses tâches, cochables
 // glisser = true : lignes attrapables une par une (Focus de l'accueil)
@@ -19743,7 +19780,7 @@ function jtLiens() {
   linkStore().forEach(p => { const a = splitRef(p[0]), b = splitRef(p[1]), e = a[0] === 'events' ? a : b, t = a[0] === 'events' ? b : a; if (e[0] === 'events' && t[0] === 'tasks' && !m.has(t[1])) { const x = evFind(e[1]); if (x) m.set(t[1], x); } });
   return m;
 }
-const jtColT = (t, ev) => ev ? jtColEv(ev) : catById(t.catId) || (t.projectId && projById(t.projectId)) ? taskColor(t) : 'var(--text-faint)';
+const jtColT = (t, ev) => { if (ev) return calBande(ev); const c = catById(t.catId), p = t.projectId ? projById(t.projectId) : null, col = taskColor(t); return !c && !p ? 'var(--text-faint)' : calVue(col, [c, p].filter(Boolean).map(x => x === c ? catTextColor(c) : p.textColor)[0]); };
 const jtCase = (t, col, js) => `<span class="task-check jt-c ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${col};background:${t.done ? col : 'none'};--jc:${t.done && /^#[0-9a-f]{6}$/i.test(col) ? inkOn(col) : '#fff'}" role="checkbox" tabindex="0" aria-checked="${!!t.done}" aria-label="${esc(t.title || 'Sans titre')}" onclick="${js}">${t.cancelled ? '✕' : ''}</span>`;
 const jtPlus = t => t.prio === 'high' && !t.done ? 'priorité haute' : '';
 const jtHeure = l => { const x = l.filter(Boolean).join(' · '); return x ? `<span class="jt-h">${x}</span>` : ''; };
@@ -19754,12 +19791,13 @@ function jtTache(t, col, sous) {
     <span class="jt-g">${jtCase(t, col, `toggleTask('${t.id}',event)`)}</span>
     <span class="jt-b">${haut}<span class="jt-t">${iconOf(t, 'tasks', 15)}${repIco(t)}<span class="ag-title">${esc(t.title || 'Sans titre')}${cancelTag(t)}</span>${rapIco(t, true)}</span></span></div>`;
 }
-function jtEvent(e, d) {
-  const col = jtColEv(e), jour = isAllDayEv(e) || !e.start, l = evLinkedTasks(e), cle = 'jt:' + e.id, ouvert = !plie(cle), tr = jour ? null : evTravel(e);
+function jtEvent(e, d, pc) {
+  const col = calBande(e), jour = isAllDayEv(e) || !e.start, l = evLinkedTasks(e), cle = 'jt:' + e.id, ouvert = !plie(cle), tr = jour ? null : evTravel(e);
   const h = !jour ? e.start + (e.end ? ' – ' + e.end : '') : evEnd(e) > evStart(e) ? `Du ${fmtDateShort(evStart(e))} au ${fmtDateShort(evEnd(e))}` : 'Toute la journée';
+  const mn = pc && e.start && e.end ? timeToMin(e.end) - timeToMin(e.start) : 0;
   const dep = tr && tr.before ? `<span class="jt-h">Départ ${tr.depStr}${tr.depPrevDay ? ' (la veille)' : ''}</span>` : '';
   return `<div class="jt-e"><i class="jt-bar" style="background:${col}"></i><div class="jt-b">
-    <div class="jt-eh" onclick="openEdit('event','${e.id}',event)">${jtHeure([h])}<div class="jt-t">${l.length ? `<button class="jt-v" aria-expanded="${ouvert}" aria-label="${ouvert ? 'Replier' : 'Déplier'} les tâches de ${esc(e.title)}" onclick="event.stopPropagation();plier('${cle}')">${ICON_CHEV}</button>` : ''}${iconOf(e, 'events', 15, { surFond: false })}${repIco(e)}<span class="ag-title">${esc(e.title || 'Sans titre')}</span>${rapIco(e, true)}${l.length ? `<em>${l.filter(t => t.done).length} sur ${l.length}</em>` : ''}</div>${dep}</div>
+    <div class="jt-eh" onclick="openEdit('event','${e.id}',event)">${jtHeure([h, mn > 0 ? fmtMinutes(mn) : ''])}<div class="jt-t">${l.length ? `<button class="jt-v" aria-expanded="${ouvert}" aria-label="${ouvert ? 'Replier' : 'Déplier'} les tâches de ${esc(e.title)}" onclick="event.stopPropagation();plier('${cle}')">${ICON_CHEV}</button>` : ''}${iconOf(e, 'events', 15, { surFond: false })}${repIco(e)}<span class="ag-title"${pc && isBlockEv(e) ? ` style="color:${calEcrit(e)}"` : ''}>${esc(e.title || 'Sans titre')}</span>${rapIco(e, true)}${l.length ? calCercle(l, calEcrit(e)) : ''}</div>${dep}${pc && tr && tr.after ? `<span class="jt-h">Retour ${tr.retStr}</span>` : ''}${pc ? eventPeopleHtml(e) : ''}</div>
     ${ouvert ? l.map(t => jtTache(t, col, true)).join('') : ''}</div></div>`;
 }
 function jtListe(d) {
@@ -20387,8 +20425,8 @@ function renderMonth() {
       let chips = '';
       shown.forEach(it => {
         if (it.kind === 'event') {
-          const look = eventLook(it.o);
-          chips += `<div class="chip event ${look.isProject ? 'as-project' : ''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${it.o.id}" style="${look.style}" onclick="openEdit('event','${it.o.id}',event)"><span class="ev-dot" style="background:${look.dot}"></span>${it.o.start ? `<span class="ev-h">${it.o.start}</span> ` : ''}${repIco(it.o)}${iconOf(it.o, 'events', 11)}${rapMet(it.o, esc(it.o.title))}</div>`;
+          const look = calLook(it.o);
+          chips += `<div class="chip event ${look.isProject ? 'as-project' : ''}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${it.o.id}" style="${look.style}" onclick="openEdit('event','${it.o.id}',event)"><span class="ev-dot" style="background:${look.dot}"></span>${it.o.start ? `<span class="ev-h">${it.o.start}</span> ` : ''}${repIco(it.o)}${iconOf(it.o, 'events', 11)}${rapMet(it.o, esc(it.o.title), look.style)}</div>`;
         } else {
           chips += `<div class="chip task ${it.o.done ? 'done' : ''} ${it.o.cancelled ? 'cancelled' : ''}" ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${it.o.id}" style="${taskStyle(it.o)}" onclick="openEdit('task','${it.o.id}',event)"><span class="tick ${it.o.cancelled ? 'cancelled' : it.o.done ? 'done' : ''}" onclick="toggleTask('${it.o.id}',event)" title="${it.o.cancelled ? 'Réactiver' : 'Cocher / décocher'}">${it.o.cancelled ? '✕' : ''}</span>${repIco(it.o)}${iconOf(it.o, 'tasks', 11)}${rapMet(it.o, esc(it.o.title))}</div>`;
         }
@@ -20645,6 +20683,18 @@ function moisAjuster() {
 }
 window.addEventListener('resize', () => { if (state.view === 'month' && !isMobile()) moisAjuster(); });
 
+/* Tâches d'une session dans la grille : déroulées d'office si elles tiennent dans sa durée, sinon repliées.
+   Le choix fait à la flèche est gardé (state.plis, calo: ouverte, calf: fermée) ; ouverte, elle peut dépasser sa durée à l'écran. */
+function calAjuster() {
+  canvas.querySelectorAll('.ev-block.auto').forEach(b => { if (!b.matches('.is-short') && b.scrollHeight <= b.clientHeight + 1) return; b.classList.add('plie'); b.querySelector('.cal-v').setAttribute('aria-expanded', 'false'); });
+  canvas.querySelectorAll('.ev-block.ouv').forEach(b => b.classList.toggle('long', b.offsetHeight > parseFloat(b.style.height) + 1));
+}
+function calPlier(id, ev) {
+  ev.stopPropagation(); const ferme = ev.currentTarget.getAttribute('aria-expanded') === 'true', j = ev.currentTarget.closest('.tg-day-col').dataset.date;
+  state.plis = (state.plis || []).filter(x => x !== 'calo:' + id && x !== 'calf:' + id); plier((ferme ? 'calf:' : 'calo:') + id, true);
+  const b = canvas.querySelector(`.tg-day-col[data-date="${j}"] .ev-block[data-drag-id="${id}"] .cal-v`); if (b) b.focus({ preventScroll: true });
+}
+window.calPlier = calPlier;
 function renderTimeGrid(nDays) {
   const djDesk = state.view === 'day' && !isMobile();
   if (djDesk && djMode() === 'fil') { renderDayFil(); return; }
@@ -20705,11 +20755,11 @@ function renderTimeGrid(nDays) {
       const [eh, em] = (e.end||'10:00').split(':').map(Number);
       const top = (sh*60 + sm) *gridHourPx/60;
       const height = Math.max(minH, ((eh*60+em) - (sh*60+sm)) *gridHourPx/60);
-      const look = eventLook(e);
-      evLinkedTasks(e).forEach(t => evTaskIds.add(t.id));
-      body += `<div class="ev-block ${look.isProject?'as-project':''} ${isBlockEv(e)?'is-tblock':''} ${overBlock(e)?'on-tblock':''} ${shortCls(height)}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" style="top:${top}px;height:${height}px;${look.style}" onclick="openEdit('event','${e.id}',event)">
+      const look = calLook(e), ses = isBlockEv(e), lt = evLinkedTasks(e), pl = ses && lt.length ? plie('calo:' + e.id) ? 'ouv' : plie('calf:' + e.id) ? 'plie' : 'auto' : '';
+      lt.forEach(t => evTaskIds.add(t.id));
+      body += `<div class="ev-block ${look.isProject?'as-project':''} ${isBlockEv(e)?'is-tblock':''} ${overBlock(e)?'on-tblock':''} ${pl} ${shortCls(height)}" ${DRAG_ATTR} data-drag-kind="event" data-drag-id="${e.id}" style="top:${top}px;height:${height}px;--ht:${height}px;${look.style}" onclick="openEdit('event','${e.id}',event)">
         <div class="ev-resize top" data-edge="top"></div>
-        ${rapIco(e)}<div class="t">${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}</div><div class="h">${e.start||''}${shortCls(height) ? '' : ` – ${e.end||''}`}</div>
+        ${rapIco(e, false, look.style)}<div class="t ${pl ? 'cal-t' : ''}">${pl ? `<button type="button" class="cal-v" aria-expanded="${pl !== 'plie'}" aria-label="Tâches de ${esc(e.title || 'Sans titre')}" title="Dérouler ou replier les tâches" onmousedown="event.stopPropagation()" onclick="calPlier('${e.id}',event)">${ICON_CHEV}</button><span>` : ''}${repIco(e)}${iconOf(e,'events',12)}${esc(e.title)}${pl ? `</span>${calCercle(lt)}` : ''}</div><div class="h">${e.start||''}${shortCls(height) ? '' : ` – ${e.end||''}`}</div>
         ${eventPeopleHtml(e)}
         ${eventGridChecklistHtml(e)}
         <div class="ev-resize bottom" data-edge="bottom"></div>
@@ -20779,6 +20829,7 @@ function renderTimeGrid(nDays) {
     // Téléphone / vues Semaine et N jours : zone glissable pour changer de période (navigate).
     canvas.innerHTML = `<div class="cal-swipe">${strip}${gridHtml}</div>`;
   }
+  calAjuster();
   wireDayDrop();
   wireTimeDrag();
   wireEventResize();
@@ -20886,15 +20937,14 @@ const DJ_ICO = [['Matin', '#BA7517', '<path d="M3 18h18M6 14a6 6 0 0 1 12 0M12 3
   ['Soir', '#7F77DD', '<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>']];
 function djFilHtml(d) {
   const k = ymd(d), liees = djLiees(d), its = [], secs = [[], [], []], sec = m => m < 720 ? 0 : m < 1080 ? 1 : 2;
-  const ligne = (h, html) => `<div class="dj-r"><time>${h}</time>${html}</div>`;
+  const ligne = html => `<div class="dj-fl jt-l">${html}</div>`, liens = jtLiens();
   timedEventsOn(d).forEach(e => {
     const s = timeToMin(e.start || '09:00'), f = Math.max(s, timeToMin(e.end || fmtMin(Math.min(1439, s + 60)))), tr = evTravel(e);
-    const sous = [f > s ? fmtMinutes(f - s) : '', tr && tr.before ? `départ à ${tr.depStr}${tr.depPrevDay ? ' la veille' : ''}` : '', tr && tr.after ? 'retour à ' + tr.retStr : ''].filter(Boolean).join(', ');
-    its.push({ s, a: tr ? tr.depMin : s, b: tr ? tr.retMin : f, html: ligne(e.start || '', `<div class="dj-e ${isBlockEv(e) ? 'est-session' : ''}" style="${eventLook(e).style}" onclick="openEdit('event','${e.id}',event)"><div class="dj-e-t">${repIco(e)}${iconOf(e, 'events', 15)}<span>${esc(e.title || 'Sans titre')}</span>${rapIco(e)}</div>${sous ? `<div class="dj-e-s">${sous}</div>` : ''}${eventPeopleHtml(e)}${eventGridChecklistHtml(e)}</div>`) });
+    its.push({ s, a: tr ? tr.depMin : s, b: tr ? tr.retMin : f, html: ligne(jtEvent(e, d, true)) });
   });
   timedTasksOn(d).filter(t => !liees.has(t.id)).forEach(t => {
-    const s = timeToMin(t.dueTime), f = Math.max(s + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1439, s + 30)))), pc = prioCol(t.prio || 'med');
-    its.push({ id: t.id, s, a: s, b: t.cancelled ? s : f, html: ligne(t.dueTime, `<div ${t.done || t.cancelled ? '' : `${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}"`} class="dj-e ${t.done || t.cancelled ? 'done' : ''}" style="${djTaskStyle(t)}" onclick="openEdit('task','${t.id}',event)"><div class="dj-e-t"><span class="task-check ${t.done ? 'done' : ''} ${t.cancelled ? 'cancelled' : ''}" style="border-color:${pc}${t.done ? ';background:' + pc : ''}" onclick="toggleTask('${t.id}',event)" title="Cocher / décocher">${t.cancelled ? '✕' : ''}</span>${repIco(t)}${iconOf(t, 'tasks', 15)}<span>${esc(t.title || 'Sans titre')}</span>${rapIco(t)}</div></div>`) });
+    const s = timeToMin(t.dueTime), f = Math.max(s + 15, timeToMin(t.dueEnd || fmtMin(Math.min(1439, s + 30))));
+    its.push({ id: t.id, s, a: s, b: t.cancelled ? s : f, html: ligne(jtTache(t, jtColT(t, liens.get(t.id))).replace('<div ', t.done || t.cancelled ? '<div ' : `<div ${DRAG_ATTR} data-drag-kind="task" data-drag-id="${t.id}" `)) });
   });
   its.sort((x, y) => x.s - y.s);
   djOcc = its.map(x => ({ id: x.id, a: x.a, b: x.b })).sort((x, y) => x.a - y.a);
@@ -20904,7 +20954,7 @@ function djFilHtml(d) {
   its.forEach(it => {
     if (auj && it.s > nm && fin !== null && fin >= nm) mettreNow();
     // moment libre entre deux choses, trajets compris
-    if (fin !== null && it.a - fin >= 30) secs[prev].push(ligne('', `<button type="button" class="dj-libre" ${djDepot(`null,${fin},${it.a}`)} onclick="djLibre(${fin},${it.a})" title="Ajouter un événement ici, ou y déposer une tâche">${fmtMinutes(it.a - fin)} ${it.a - fin >= 120 ? 'libres' : 'libre'}</button>`));
+    if (fin !== null && it.a - fin >= 30) secs[prev].push(ligne(`<button type="button" class="dj-libre" ${djDepot(`null,${fin},${it.a}`)} onclick="djLibre(${fin},${it.a})" title="Ajouter un événement ici, ou y déposer une tâche">${fmtMinutes(it.a - fin)} ${it.a - fin >= 120 ? 'libres' : 'libre'}</button>`));
     if (auj && it.s > nm) mettreNow();
     secs[prev = sec(it.s)].push(it.html); fin = Math.max(fin || 0, it.b);
   });
@@ -36244,8 +36294,9 @@ function wireEventResize() {
         ? Math.max(startMin + 15, timeToMin(ev.dueEnd || fmtMin(Math.min(1440, startMin + 30))))
         : timeToMin(ev.end || '10:00');
       const toMin = y => Math.max(0, Math.min(1440, Math.round((y / gridHourPx * 60) / 15) * 15));
-      let newStart = startMin, newEnd = endMin; const h0 = block.style.height;
+      let newStart = startMin, newEnd = endMin; const h0 = block.style.height, ouv = block.classList.contains('ouv');
       const move = mv => {
+        block.classList.remove('ouv', 'long');
         const m = toMin(mv.clientY - colRect.top);
         if (edge === 'bottom') {
           newEnd = Math.max(startMin + 15, m);
@@ -36259,7 +36310,7 @@ function wireEventResize() {
       const up = () => {
         document.removeEventListener('mousemove', move);
         document.removeEventListener('mouseup', up);
-        if (newStart === startMin && newEnd === endMin) { block.style.top = (startMin * gridHourPx / 60) + 'px'; block.style.height = h0; return; }   // rien n'a bougé : simple clic
+        if (newStart === startMin && newEnd === endMin) { block.style.top = (startMin * gridHourPx / 60) + 'px'; block.style.height = h0; block.classList.toggle('ouv', ouv); calAjuster(); return; }   // rien n'a bougé : simple clic
         const m = histMarque();
         if (isTask) { ev.dueTime = fmtMin(newStart); ev.dueEnd = fmtMin(newEnd); }
         else { ev.start = fmtMin(newStart); ev.end = fmtMin(newEnd); }
@@ -36902,17 +36953,17 @@ function rapDits(o) {
 }
 /* Couleur de la cloche : celle choisie pour l'élément (projet, agenda ou la sienne), code exact. Si elle se confond avec le fond,
    la couleur de texte choisie, sinon l'encre habituelle : même règle que le titre des sessions. `page` = ligne sans fond de couleur. */
-function rapCol(o, page) {
+function rapCol(o, page, sty) {
   const tache = 'due' in o && !('date' in o), p = o.projectId ? projById(o.projectId) : null, c = o.catId ? catById(o.catId) : null;
   const src = tache ? c || p : p || c, base = (!src ? o.color : src === p ? p.color : catColor(c)) || (tache ? '' : PALETTE[0]);
   if (!base) return '';
-  const st = page ? '' : tache ? taskStyle(o) : eventLook(o).style, m = /background:(#[0-9a-f]{6})/i.exec(st), b = hexRgb(base);
+  const st = sty || (page ? '' : tache ? taskStyle(o) : eventLook(o).style), m = /background:(#[0-9a-f]{6})/i.exec(st), b = hexRgb(base);
   const fond = m ? m[1] : /color-mix/.test(st) && b ? '#' + b.map(v => Math.round(v * .45 + 255 * .55).toString(16).padStart(2, '0')).join('') : document.documentElement.dataset.theme === 'dark' ? '#21201c' : '#ffffff';
   return [dotOf(base), base, src === p && p ? p.textColor : c ? catTextColor(c) : ''].find(x => x && hexRgb(x) && contraste(x, fond) >= 1.7) || encreSur(fond);
 }
-const rapIco = (o, page) => { const q = rapDits(o); return q.length ? `<span class="rap-ic" style="color:${rapCol(o, page)}" role="img" aria-label="Rappel" title="Rappel : ${q.join(', ')}">${RAP_CLOCHE}</span>` : ''; };
+const rapIco = (o, page, sty) => { const q = rapDits(o); return q.length ? `<span class="rap-ic" style="color:${rapCol(o, page, sty)}" role="img" aria-label="Rappel" title="Rappel : ${q.join(', ')}">${RAP_CLOCHE}</span>` : ''; };
 // titre puis cloche au bord droit ; sans rappel, le titre est rendu tel quel
-const rapMet = (o, html) => { const c = rapIco(o); return c ? `<span class="rap-tx">${html}</span>${c}` : html; };
+const rapMet = (o, html, sty) => { const c = rapIco(o, false, sty); return c ? `<span class="rap-tx">${html}</span>${c}` : html; };
 const RAP_CLOCHE = '<svg viewBox="0 0 512 512" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M427.68 351.43C402 320 383.87 304 383.87 217.35 383.87 138 343.35 109.73 310 96c-4.43-1.82-8.6-6-9.95-10.55C294.2 65.54 277.8 48 256 48s-38.21 17.55-44 37.47c-1.35 4.6-5.52 8.71-9.95 10.53-33.39 13.75-73.87 41.92-73.87 121.35C128.13 304 110 320 84.32 351.43 73.68 364.45 83 384 101.61 384h308.88c18.51 0 27.77-19.61 17.19-32.57zM192 408a64 56 0 00128 0z"/></svg>';
 const NOTIFY_OPTS = [['', 'Non'], [0, "À l'heure du début"], [15, '15 minutes avant'], [30, '30 minutes avant'], [60, '1 heure avant'], [1440, 'La veille, à la même heure']];
 /* Rappel d'une tâche : `t.notify` = minutes avant son heure, seulement si elle a une date et une heure. Éteint par défaut. */
